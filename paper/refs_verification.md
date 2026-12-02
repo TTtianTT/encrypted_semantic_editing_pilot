@@ -43,4 +43,15 @@
 | chen2022thex | 元数据由负责人核实（Findings of ACL 2022，pp. 3510–3520，DOI 10.18653/v1/2022.findings-acl.277） |
 | fu2026c2c | 元数据由负责人核实（ICLR 2026） |
 | hao2024coconut | 负责人核实 arXiv:2412.06769；Claude 检索发现 arXiv 记录注明 "Accepted to COLM 2025"，按指令改为会议版本（键名不变） |
-- wu2024reft: added 2026-11-29 for the v9 LoReFT baseline (B2); metadata from memory (NeurIPS 2024), **pending verification by the lead**.
+- wu2024reft: added 2026-11-29 for the v9 LoReFT baseline (B2); metadata from memory (NeurIPS 2024), verified by the lead on 2026-12-02 (see below).
+
+## 第 3 轮写作（2026-12-02，负责人与 Claude 检索核实）
+
+| key | 状态 | 说明 |
+| --- | --- | --- |
+| wu2024reft | 检索核实 | Wu, Arora, Wang, Geiger, Jurafsky, Manning, Potts；NeurIPS 2024（Advances in NeurIPS 37）；arXiv:2404.03592；LoReFT 出自本文。补 volume 37 与 arXiv 号 |
+| gemmateam2024gemma2 | 检索核实 | Gemma Team, "Gemma 2: Improving Open Language Models at a Practical Size", arXiv:2408.00118（2024-07；v3 2024-10） |
+| geiger2024das | 检索核实 | CLeaR 2024，PMLR 236:160–187；arXiv:2303.02536 |
+| todd2024function | 检索核实 | ICLR 2024；arXiv:2310.15213 |
+| ilharco2023task | 检索核实 | ICLR 2023；arXiv:2212.04089 |
+| meng2023memit | 作者写法 | "Sharma, Arnab Sen" 改为 "Sen Sharma, Arnab"（姓为 Sen Sharma），与 todd2024function 一致 |

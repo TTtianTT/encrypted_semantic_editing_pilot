@@ -32,7 +32,7 @@ in-plane: restoring the slot's in-plane position alone repairs \CLfifteenRAbartP
 trajectories show where the error goes: on all \CLsixteenCombos{} (backbone, domain) combinations the off-manifold part of the slot falls
 within one one-way cycle ($\rho(N)/\rho(1)$ between \CLsixteenNOneMin{} and \CLsixteenNOneMax{}), whereas on alternating chains it
 accumulates to \CLsixteenAltMin{}--\CLsixteenAltMax{} times the one-way value after $2N$ steps. A first-order account in which one-way
-errors cancel over a cycle (Proposition~4, Appendix~\ref{app:theory}) fits the training templates (cycle-sum ratio
+errors cancel over a cycle (Remark~1, Appendix~\ref{app:theory}) fits the training templates (cycle-sum ratio
 \CLsixteenCycDevMin{}--\CLsixteenCycDevMax{}, exploratory) but not the held-out ones (\CLsixteenCycMin{}--\CLsixteenCycMax{}), so we
 keep it as an unconfirmed explanation. Pairing the operator with its exact inverse does not help: used as the minus operator, the
 inverse fails from the first steps ($\Rk{2N} = \CLsixteenInvMax{}$ on every combination).
@@ -120,8 +120,9 @@ $\Rk{2N} \ge \CLtwentyeightRtwoN{}$) at \CLtwentyeightBartRe{} s per step on BAR
 \CLtwentyeightBartLat{} s and \CLtwentyeightTfiveLat{} s for the latent operator followed by the decode used to score it (reference).
 Any $N$ centred points decompose into harmonic planes; the content of the Fourier account is which planes carry the state and how
 the editors treat them, and a scrambled state order composes at a different rank (CL11), so the account describes these domains rather
-than a requirement of every composable edit. Trained-editor results rest on three seeds (eight for binding, where the three-seed result
-of the sixth round did not replicate).
+than a requirement of every composable edit. The main editor results (C1 and C3-U4) hold on eight seeds in \CLtwentyfourCells{} cells
+(Section~\ref{sec:instructions}); other trained-editor results rest on three seeds (eight for binding, where the three-seed
+result of the sixth round did not replicate).
 The latent predictor's vote weights are calibrated on decoded dev probes, and the one-step test decodes the first step; neither
 decodes the confirmation chains whose outcome they predict. Part of the predictor's agreement is at the level of cells: a reference that
 predicts each cell's majority outcome, which needs the decoded outcomes, reaches \CLeightMajBart{} and \CLeightMajTfive{} (exploratory).

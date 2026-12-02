@@ -11,15 +11,26 @@
 \newcommand{\Dhi}{0.5}\newcommand{\Dlo}{0.2}   % locked D thresholds (v5 protocol, L3a-c)
 \input{generated/numbers.tex}
 
-% working title (DECISIONS 2026-11-25); after v8: keep if natural text and scale hold, else append "in Encoder--Decoder Models"
-\title{Decodable Is Not Composable: What Latent Edits Must Write and Preserve in Encoder--Decoder Models}
+% title (DECISIONS 2026-12-02): "Must" removed (review M4); "in Encoder--Decoder Models" kept (PLAN v9 section 7)
+\title{Decodable Is Not Composable: What Composable Latent Edits Write and Preserve in Encoder--Decoder Models}
 \author{\TODO{authors}}
 \date{}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-\TODO{abstract (lead; exploratory results do not enter the abstract)}
+Latent edits, maps applied to a model's internal representations, are usually judged by decoding the edited representation once.
+Systems that pass representations on without decoding them, such as encrypted inference, cache exchange between models and reasoning in
+latent space, need edits that compose: applying an edit $k$ times should move the underlying variable by $k$ steps. We measure
+composition exactly by editing the encoder states of frozen encoder--decoder models (BART-base and T5Gemma up to 9B--9B, on templated
+and natural sentences) so as to move a cyclic attribute such as a weekday or a month. Editors trained through the decoder to be correct
+after one step decode correctly at that step, yet no chain survives the second step; LoReFT, full-rank and MLP editors trained with the
+same objective behave alike, and no constant steering vector implements the step from every state. These editors write an instruction
+that the decoder executes once, not the next state. Editors that write the state compose, and they preserve the harmonic code of the
+slot: the fundamental plane changes least per step, so on ideal codes a rank-limited least-squares fit drops it first, and freezing it
+produces failure signatures that we prove for ideal codes and confirmed in preregistered tests. A readout of the slot's harmonic
+coordinates predicts which chains succeed without decoding them, and a single decoded step tells the two kinds of editor apart. All
+confirmatory results come from \CLmetaRounds{} preregistered rounds.
 \end{abstract}
 
 \input{sections/01_intro}
