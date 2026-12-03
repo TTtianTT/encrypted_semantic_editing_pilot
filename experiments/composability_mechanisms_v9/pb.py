@@ -43,7 +43,7 @@ def main():
         if d not in probes: probes[d] = probe(bb, d)
         for path, ol in PATHS(N).items():
             ol = ol[:3] if smoke else ol
-            R = dev_chain(eng, bb, d, 'natural', ops, ol, split=spd(d))
+            R = [x['rate'] for x in dev_chain(eng, bb, d, 'natural', ops, ol, split=spd(d))]
             lat = latent_readouts(bb, d, cops, ol, spc(d), probes[d][1]) if not smoke else latent_readouts(bb, d, ops, ol, spd(d), probes[d][1])
             out[f'{key}/{path}'] = dict(family=fam, domain=d, method=name, dev_R=R, dev_worlds=len(worlds5(d, spd(d))), **lat)
             summ['cells'][f'{key}/{path}'] = dict(family=fam, domain=d, dev_R2N=R[-1], dev_worlds=len(worlds5(d, spd(d))))

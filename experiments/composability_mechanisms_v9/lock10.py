@@ -32,12 +32,12 @@ OPERATIONAL = {
     'beta': 'DEVIATIONS 2：每个（目标函数，骨干，领域）用 seed 50 在 β ∈ {0.1, 1, 10} 上训练，取 dev 第 1 步成功率 ≥ 0.90 的最大 β。',
 }
 LOCKED10 = ['symutil.py', 'sym5_semantics.py', 'sym5_evaluator.py', 'lib10.py', 'lcore.py', 'cells10.py', 'sim10.py', 'chains10.py', 'analyze10.py', 'pb_cells.py',
-            'pb.py', 'pb_analyze.py', 'hp.py', 'rk_fit.py', 'train10.py', 'prep_ord.py', 'ord_gate.py', 'job_gpu.slurm', 'job_cpu.slurm']
+            'pb.py', 'pb_analyze.py', 'hp.py', 'prelock.py', 'seed_registry10.py', 'rk_fit.py', 'train10.py', 'prep_ord.py', 'ord_gate.py', 'job_gpu.slurm', 'job_cpu.slurm']
 
 
 def main():
-    require_slurm(); t0 = time.time(); rv = read(ROOT / 'results/prelock_review.json')
-    assert rv.get('lead_confirmed'), 'the lead has not confirmed the pre-lock review'
+    require_slurm(); t0 = time.time(); rv = read(ROOT / 'results/prelock_review.json'); lc = ROOT / 'data/lead_confirmation.json'
+    assert lc.exists() and read(lc).get('confirmed') is True, 'the lead has not confirmed the pre-lock review (data/lead_confirmation.json)'
     sh = ROOT / 'results/shards'; assert not sh.exists() or not any(sh.glob('chain_*')), 'confirm decoded output exists before the lock'
     for pat in ('chains10_*_complete.json', 'predictions.json', 'pb_analysis.json'): assert not list((ROOT / 'results').glob(pat)), pat
     sec = dict(seed_registry=read(ROOT / 'seed_registry.json'), ord_audit=read(ROOT / 'results/ord_audit.json'),
@@ -45,7 +45,7 @@ def main():
                train10={f'{bb}_{p}': read(ROOT / f'results/train10_{bb}_{p}.json') for bb in ('bart', 't5') for p in ('CV', 'TF', 'ORD')},
                sim10={bb: read(ROOT / f'results/sim10_{bb}_summary.json')['sha256'] for bb in ('bart', 't5')},
                smoke={f.stem: read(f)['pass_'] for f in sorted((ROOT / 'local/smoke').glob('*_complete.json'))} | {f.stem: read(f)['pass_'] for f in sorted((ROOT / 'local/smoke').glob('pb_*_summary.json'))},
-               prelock_review=dict(sha256=sha(ROOT / 'results/prelock_review.json'), lead_confirmed=rv['lead_confirmed']))
+               prelock_review=dict(sha256=sha(ROOT / 'results/prelock_review.json')), lead_confirmation=read(lc))
     assert sec['seed_registry']['pass_'] and all(sec['smoke'].values()) and sec['smoke'], sec['smoke']
     data = {str(f.relative_to(REPO)): sha(f) for f in sorted((ROOT / 'data').rglob('*')) if f.is_file()}
     for f in sorted((ROOT / 'results').glob('sim10_*.json.gz')) + sorted((ROOT / 'results').glob('pb_*.json.gz')) + sorted((ROOT / 'local').glob('*.pt')): data[str(f.relative_to(REPO))] = sha(f)

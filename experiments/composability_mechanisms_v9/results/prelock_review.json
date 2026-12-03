@@ -1,0 +1,4415 @@
+{
+  "predictions": {
+    "G10_0": "锁定后的健全性闸门：基算子 RRR-16（v4 拟合）在模板 0 的 weekday 与 month 上、两种骨干，单向 R_2N ≥ 0.95；不通过即停止排查。",
+    "CV": "每个（骨干，领域，放置方式 CVc1 / CVslot），3 个 seed 中至少 2 个满足才算。H-const-instr：R_1 ≥ 0.90、R_2 ≤ 0.20、D ≥ 0.80。H-const-weak：R_1 ≤ 0.50。其他记为 mixed。CVst 为描述性对照。负责人的预期：H-const-instr。",
+    "TF": "每个（目标函数 TFcyc / TFinv / TFcycU，骨干，领域），以通过准入的 seed 中的多数（超过一半）为准。H-target-needed：单向 R_2N ≤ 0.20。H-closure-suffices：单向 R_2N ≥ 0.90 且 D ≤ 0.20。其他记为 mixed；没有 seed 通过准入记为\"没学会目标\"。负责人的预期：TFcyc 与 TFinv 为 H-target-needed；TFcycU 不登记预期（双侧）。",
+    "RK": "只对 RK-full 的 r* > N−1 的格子判定（r* = 网格中单向 R_2N ≥ 0.95 的最小秩；没有则记为 > 最大秩）。在 r = N−1：H-neither：RK-world ≤ 0.50；否则 H-tokens：RK-slot ≥ 0.95 且 RK-full ≤ 0.50；否则 H-worlds：RK-slot ≤ 0.50 且 RK-world ≥ 0.95；其他 mixed。",
+    "RK_fund": "（确认性，见 DEVIATIONS 5）在判定的格子里，r = N−1 时 RK-full 的 ρ_1 在各平面中最小（加一与减一平均）；至少 2/3 的格子满足记为 H-fund-first-real，否则写出最小的是哪个平面。",
+    "ORD_C1": "（确认性，闸门已通过）C1（seed 中位数）：R_1 ≥ 0.90、R_2 ≤ 0.20、D ≥ 0.80。含义：指令写入不依赖循环结构。",
+    "ORD_state": "（确认性）RRR-16 与 C3-U4（seed 中位数）：加一与减一路径的 R_6 都 ≥ 0.90。RRR-11 为描述性。",
+    "HP": "描述性：沿单向链的各平面偏差 d_k(t) 的中位数与 90% 分位数。",
+    "PB": "预先登记的估计（confirm 早已解码，不是盲预测，不做方向性判定）：七种预测器在三个总体上的一致率、成功与失败方向的精确率与召回率、与主读出的配对差，附 world 簇 bootstrap 95% CI。",
+    "DA": "描述性：D ≤ 0.20 ⇒ 可组合 的误放率；D ≥ 0.50 ⇒ 指令写入 的检出率。",
+    "DR": "描述性：17 条被移除或降级的条件表与两种确认率。",
+    "ST": "描述性：表 1 每行的 n、点值与 CI。"
+  },
+  "operational": {
+    "general": "R_k = 解码后第 1..k 步都成功的 world 比例；路径从 world 起点开始（ORD 从 start_plus / start_minus）。单向 R_2N = 加一路径 2N 步。D = 第 1 步解码可解析的 world 中，锁定读出（循环领域为投票模型，ORD 为最近的干净槽位编码）与解码状态不同的比例。CV 与 ORD-C1 的 R_1、R_2、D 取加一与减一路径的平均；TF 与 RK 用加一路径（DEVIATIONS 4）。confirm 集：weekday、month 为 confirm7；hour、compass8 为 confirm5（RK，DEVIATIONS 3）；ORD 为本轮新建的 confirm。",
+    "design_rule_1": "区分力预检只记录 dev 模拟值；任何条件都不因 dev 模拟被移除或降级（PLAN v10 第 2 节）。",
+    "admission": "TFcyc / TFinv / ORD-C1：dev 第 1 步成功率 ≥ 0.90；TFcycU / ORD-C3U4：dev 第 1–4 步 R_4 ≥ 0.90；不过则两倍更新次数重训一次，仍不过记为\"没学会目标\"。CV 不设准入。",
+    "beta": "DEVIATIONS 2：每个（目标函数，骨干，领域）用 seed 50 在 β ∈ {0.1, 1, 10} 上训练，取 dev 第 1 步成功率 ≥ 0.90 的最大 β。"
+  },
+  "beta": {
+    "bart": {
+      "TFcyc/weekday": {
+        "beta": 0.1,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 0.5,
+          "10": 0.0
+        }
+      },
+      "TFinv/weekday": {
+        "beta": 1.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 1.0,
+          "10": 0.6027
+        }
+      },
+      "TFcycU/weekday": {
+        "beta": 1.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 0.9085,
+          "10": 0.0
+        }
+      },
+      "TFcyc/month": {
+        "beta": 0.1,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 0.5,
+          "10": 0.0
+        }
+      },
+      "TFinv/month": {
+        "beta": 1.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 0.9948,
+          "10": 0.8633
+        }
+      },
+      "TFcycU/month": {
+        "beta": 0.1,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 0.6576,
+          "10": 0.0
+        }
+      }
+    },
+    "t5": {
+      "TFcyc/weekday": {
+        "beta": 10.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 1.0,
+          "10": 1.0
+        }
+      },
+      "TFinv/weekday": {
+        "beta": 10.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 1.0,
+          "10": 1.0
+        }
+      },
+      "TFcycU/weekday": {
+        "beta": 10.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 1.0,
+          "10": 0.9978
+        }
+      },
+      "TFcyc/month": {
+        "beta": 1.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 1.0,
+          "10": 0.0
+        }
+      },
+      "TFinv/month": {
+        "beta": 10.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 1.0,
+          "10": 1.0
+        }
+      },
+      "TFcycU/month": {
+        "beta": 10.0,
+        "any_qualifies": true,
+        "dev_single_seed50": {
+          "0.1": 1.0,
+          "1": 1.0,
+          "10": 1.0
+        }
+      }
+    }
+  },
+  "ord": {
+    "bart": {
+      "audit": {
+        "train": 100,
+        "dev": 40,
+        "confirm": 180
+      },
+      "gate_dev": {
+        "n": 480,
+        "k": 480,
+        "rate": 1.0,
+        "ci95": [
+          0.9920605009127221,
+          1.0
+        ]
+      },
+      "gate_train": {
+        "n": 1200,
+        "k": 1200,
+        "rate": 1.0,
+        "ci95": [
+          0.9968089993972651,
+          1.0
+        ]
+      }
+    },
+    "t5": {
+      "audit": {
+        "train": 100,
+        "dev": 40,
+        "confirm": 180
+      },
+      "gate_dev": {
+        "n": 480,
+        "k": 480,
+        "rate": 1.0,
+        "ci95": [
+          0.9920605009127221,
+          1.0
+        ]
+      },
+      "gate_train": {
+        "n": 1200,
+        "k": 1200,
+        "rate": 1.0,
+        "ci95": [
+          0.9968089993972651,
+          1.0
+        ]
+      }
+    }
+  },
+  "cells": {
+    "bart": {
+      "base": {
+        "cells": 2,
+        "chains": 6,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 1,
+          "month": 1
+        }
+      },
+      "CV": {
+        "cells": 18,
+        "chains": 54,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 9,
+          "month": 9
+        }
+      },
+      "TF": {
+        "cells": 12,
+        "chains": 36,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 6,
+          "month": 6
+        }
+      },
+      "RK": {
+        "cells": 72,
+        "chains": 216,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 19,
+          "month": 17,
+          "hour": 17,
+          "compass8": 19
+        }
+      },
+      "ORD": {
+        "cells": 8,
+        "chains": 16,
+        "worlds_per_chain": [
+          180
+        ],
+        "by_domain": {
+          "ord": 8
+        }
+      }
+    },
+    "t5": {
+      "base": {
+        "cells": 2,
+        "chains": 6,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 1,
+          "month": 1
+        }
+      },
+      "CV": {
+        "cells": 18,
+        "chains": 54,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 9,
+          "month": 9
+        }
+      },
+      "TF": {
+        "cells": 16,
+        "chains": 48,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 9,
+          "month": 7
+        }
+      },
+      "RK": {
+        "cells": 74,
+        "chains": 222,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 19,
+          "month": 17,
+          "hour": 19,
+          "compass8": 19
+        }
+      },
+      "ORD": {
+        "cells": 8,
+        "chains": 16,
+        "worlds_per_chain": [
+          180
+        ],
+        "by_domain": {
+          "ord": 8
+        }
+      }
+    }
+  },
+  "admissions": {
+    "bart/CV": {
+      "CVc1/weekday/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5223,
+        "note": null
+      },
+      "CVc1/weekday/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5246,
+        "note": null
+      },
+      "CVc1/weekday/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5,
+        "note": null
+      },
+      "CVslot/weekday/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5,
+        "note": null
+      },
+      "CVslot/weekday/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5,
+        "note": null
+      },
+      "CVslot/weekday/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5,
+        "note": null
+      },
+      "CVst/weekday/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/weekday/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/weekday/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVc1/month/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5326,
+        "note": null
+      },
+      "CVc1/month/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5156,
+        "note": null
+      },
+      "CVc1/month/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.5273,
+        "note": null
+      },
+      "CVslot/month/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.6185,
+        "note": null
+      },
+      "CVslot/month/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.6341,
+        "note": null
+      },
+      "CVslot/month/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.6068,
+        "note": null
+      },
+      "CVst/month/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/month/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/month/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      }
+    },
+    "bart/TF": {
+      "TFcyc/weekday/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/weekday/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/weekday/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/weekday/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/weekday/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 0.9844,
+        "note": null
+      },
+      "TFinv/weekday/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcycU/weekday/s50": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.5,
+        "note": "cannot learn"
+      },
+      "TFcycU/weekday/s51": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.375,
+        "note": "cannot learn"
+      },
+      "TFcycU/weekday/s52": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.6562,
+        "note": "cannot learn"
+      },
+      "TFcyc/month/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/month/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/month/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/month/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 0.9948,
+        "note": null
+      },
+      "TFinv/month/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 0.9987,
+        "note": null
+      },
+      "TFinv/month/s52": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcycU/month/s50": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.7812,
+        "note": "cannot learn"
+      },
+      "TFcycU/month/s51": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.6562,
+        "note": "cannot learn"
+      },
+      "TFcycU/month/s52": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.875,
+        "note": "cannot learn"
+      }
+    },
+    "bart/ORD": {
+      "ORDC1/ord/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC1/ord/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC1/ord/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC3U4/ord/s50": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC3U4/ord/s51": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC3U4/ord/s52": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      }
+    },
+    "t5/CV": {
+      "CVc1/weekday/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.1696,
+        "note": null
+      },
+      "CVc1/weekday/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.1696,
+        "note": null
+      },
+      "CVc1/weekday/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.183,
+        "note": null
+      },
+      "CVslot/weekday/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVslot/weekday/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVslot/weekday/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/weekday/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/weekday/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/weekday/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVc1/month/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVc1/month/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVc1/month/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVslot/month/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVslot/month/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVslot/month/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/month/s50": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/month/s51": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      },
+      "CVst/month/s52": {
+        "admitted": false,
+        "updates": 600,
+        "dev": 0.0,
+        "note": null
+      }
+    },
+    "t5/TF": {
+      "TFcyc/weekday/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/weekday/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/weekday/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/weekday/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/weekday/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/weekday/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcycU/weekday/s50": {
+        "admitted": true,
+        "updates": 2400,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcycU/weekday/s51": {
+        "admitted": true,
+        "updates": 2400,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcycU/weekday/s52": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/month/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/month/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcyc/month/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/month/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/month/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFinv/month/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "TFcycU/month/s50": {
+        "admitted": true,
+        "updates": 2400,
+        "dev": 0.9375,
+        "note": null
+      },
+      "TFcycU/month/s51": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.0,
+        "note": "cannot learn"
+      },
+      "TFcycU/month/s52": {
+        "admitted": false,
+        "updates": 2400,
+        "dev": 0.875,
+        "note": "cannot learn"
+      }
+    },
+    "t5/ORD": {
+      "ORDC1/ord/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC1/ord/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC1/ord/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC3U4/ord/s50": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC3U4/ord/s51": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      },
+      "ORDC3U4/ord/s52": {
+        "admitted": true,
+        "updates": 1200,
+        "dev": 1.0,
+        "note": null
+      }
+    }
+  },
+  "dev_sim": {
+    "bart": {
+      "base/weekday/RRR16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "base/weekday/RRR16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "base/weekday/RRR16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "base/month/RRR16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "base/month/RRR16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "base/month/RRR16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "CV/weekday/CVc1_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/month/CVc1_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/weekday/TFcyc_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/month/TFcyc_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/weekday/RKfull4/plus": {
+        "R1": 1.0,
+        "R2": 0.906,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKfull4/minus": {
+        "R1": 1.0,
+        "R2": 0.781,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKfull4/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 0.688
+      },
+      "RK/weekday/RKslot4/plus": {
+        "R1": 1.0,
+        "R2": 0.906,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKslot4/minus": {
+        "R1": 1.0,
+        "R2": 0.781,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKslot4/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 0.719
+      },
+      "RK/weekday/RKfull5/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.094,
+        "R14": 0.094
+      },
+      "RK/weekday/RKfull5/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.281,
+        "R14": 0.188
+      },
+      "RK/weekday/RKfull5/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot5/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.156,
+        "R14": 0.156
+      },
+      "RK/weekday/RKslot5/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.281,
+        "R14": 0.25
+      },
+      "RK/weekday/RKslot5/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull6/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull6/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull6/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot6/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot6/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot6/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull7/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull7/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot7/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot7/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull8/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull8/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot8/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot8/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/month/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.031,
+        "R24": 0.0
+      },
+      "RK/month/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/month/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.844
+      },
+      "RK/month/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.031,
+        "R24": 0.0
+      },
+      "RK/month/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/month/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.875
+      },
+      "RK/month/RKfull10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.656,
+        "R24": 0.0
+      },
+      "RK/month/RKfull10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.344,
+        "R24": 0.0
+      },
+      "RK/month/RKfull10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.688,
+        "R24": 0.0
+      },
+      "RK/month/RKslot10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.344,
+        "R24": 0.0
+      },
+      "RK/month/RKslot10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.469,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.438,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.531
+      },
+      "RK/hour/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.656,
+        "R24": 0.0
+      },
+      "RK/hour/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.531,
+        "R24": 0.031
+      },
+      "RK/hour/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.531
+      },
+      "RK/hour/RKfull10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.5,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.438,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.5
+      },
+      "RK/hour/RKslot10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.562,
+        "R24": 0.094
+      },
+      "RK/hour/RKslot10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.625,
+        "R24": 0.094
+      },
+      "RK/hour/RKslot10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.562,
+        "R24": 0.094
+      },
+      "RK/hour/RKfull11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.625,
+        "R24": 0.094
+      },
+      "RK/hour/RKfull11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/compass8/RKfull5/plus": {
+        "R1": 1.0,
+        "R2": 0.188,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull5/minus": {
+        "R1": 1.0,
+        "R2": 0.156,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull5/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot5/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot5/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot5/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 0.594
+      },
+      "RK/compass8/RKfull6/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull6/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull6/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 0.594
+      },
+      "RK/compass8/RKslot6/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot6/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.188,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot6/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull7/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull7/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.188,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot7/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot7/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull8/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull8/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot8/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot8/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "ORD/ord/ORDC1_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC3U4_s50/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s50/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s51/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s51/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s52/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s52/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/RRR11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.55
+      },
+      "ORD/ord/RRR11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.45
+      },
+      "ORD/ord/RRR16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/RRR16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      }
+    },
+    "t5": {
+      "base/weekday/RRR16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "base/weekday/RRR16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "base/weekday/RRR16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "base/month/RRR16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "base/month/RRR16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "base/month/RRR16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "CV/weekday/CVc1_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVc1_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVslot_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/weekday/CVst_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CV/month/CVc1_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVc1_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVslot_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CV/month/CVst_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/weekday/TFcyc_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcyc_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFinv_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/month/TFcyc_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcyc_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFinv_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/weekday/RKfull4/plus": {
+        "R1": 1.0,
+        "R2": 0.312,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKfull4/minus": {
+        "R1": 1.0,
+        "R2": 0.625,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKfull4/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.781,
+        "R14": 0.5
+      },
+      "RK/weekday/RKslot4/plus": {
+        "R1": 1.0,
+        "R2": 0.312,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKslot4/minus": {
+        "R1": 1.0,
+        "R2": 0.625,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "RK/weekday/RKslot4/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.781,
+        "R14": 0.5
+      },
+      "RK/weekday/RKfull5/plus": {
+        "R1": 1.0,
+        "R2": 0.781,
+        "R6": 0.281,
+        "R14": 0.281
+      },
+      "RK/weekday/RKfull5/minus": {
+        "R1": 1.0,
+        "R2": 0.906,
+        "R6": 0.281,
+        "R14": 0.281
+      },
+      "RK/weekday/RKfull5/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 0.781
+      },
+      "RK/weekday/RKslot5/plus": {
+        "R1": 1.0,
+        "R2": 0.781,
+        "R6": 0.281,
+        "R14": 0.281
+      },
+      "RK/weekday/RKslot5/minus": {
+        "R1": 1.0,
+        "R2": 0.906,
+        "R6": 0.281,
+        "R14": 0.281
+      },
+      "RK/weekday/RKslot5/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 0.969
+      },
+      "RK/weekday/RKfull6/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull6/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull6/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot6/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot6/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot6/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull7/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull7/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot7/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot7/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull8/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull8/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot8/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot8/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/weekday/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R14": 1.0
+      },
+      "RK/month/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.406,
+        "R24": 0.156
+      },
+      "RK/month/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.531,
+        "R24": 0.031
+      },
+      "RK/month/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.594
+      },
+      "RK/month/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.656,
+        "R24": 0.5
+      },
+      "RK/month/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.688,
+        "R24": 0.625
+      },
+      "RK/month/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.656
+      },
+      "RK/month/RKfull10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.562,
+        "R24": 0.094
+      },
+      "RK/month/RKfull10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.438,
+        "R24": 0.094
+      },
+      "RK/month/RKfull10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.938
+      },
+      "RK/month/RKslot10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.562,
+        "R24": 0.094
+      },
+      "RK/month/RKslot10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.438,
+        "R24": 0.094
+      },
+      "RK/month/RKslot10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.438
+      },
+      "RK/month/RKfull11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.5
+      },
+      "RK/month/RKfull11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.469
+      },
+      "RK/month/RKfull12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.5
+      },
+      "RK/month/RKfull12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/month/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 0.5,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 0.344,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.75,
+        "R24": 0.625
+      },
+      "RK/hour/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.5,
+        "R24": 0.0
+      },
+      "RK/hour/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.188,
+        "R24": 0.0
+      },
+      "RK/hour/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.75
+      },
+      "RK/hour/RKfull10/plus": {
+        "R1": 1.0,
+        "R2": 0.688,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull10/minus": {
+        "R1": 1.0,
+        "R2": 0.625,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.656
+      },
+      "RK/hour/RKslot10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.531,
+        "R24": 0.062
+      },
+      "RK/hour/RKslot10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.406,
+        "R24": 0.219
+      },
+      "RK/hour/RKslot10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.281,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.094,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.594
+      },
+      "RK/hour/RKslot11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot11/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.562,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.219,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.656
+      },
+      "RK/hour/RKslot12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.562,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.375,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.719
+      },
+      "RK/hour/RKslot13/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot13/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot13/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.688,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.531,
+        "R24": 0.0
+      },
+      "RK/hour/RKfull14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot14/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot14/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot14/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.281
+      },
+      "RK/hour/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 0.156
+      },
+      "RK/hour/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull32/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull32/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKfull32/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot32/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot32/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/hour/RKslot32/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R24": 1.0
+      },
+      "RK/compass8/RKfull5/plus": {
+        "R1": 0.906,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull5/minus": {
+        "R1": 0.906,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull5/alt": {
+        "R1": 0.906,
+        "R2": 0.906,
+        "R6": 0.906,
+        "R16": 0.906
+      },
+      "RK/compass8/RKslot5/plus": {
+        "R1": 1.0,
+        "R2": 0.812,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot5/minus": {
+        "R1": 1.0,
+        "R2": 0.719,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot5/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 0.906
+      },
+      "RK/compass8/RKfull6/plus": {
+        "R1": 0.781,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull6/minus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull6/alt": {
+        "R1": 0.781,
+        "R2": 0.781,
+        "R6": 0.781,
+        "R16": 0.781
+      },
+      "RK/compass8/RKslot6/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot6/minus": {
+        "R1": 1.0,
+        "R2": 0.844,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKslot6/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 0.969
+      },
+      "RK/compass8/RKfull7/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull7/minus": {
+        "R1": 1.0,
+        "R2": 0.062,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot7/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot7/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot7/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull8/plus": {
+        "R1": 1.0,
+        "R2": 0.375,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull8/minus": {
+        "R1": 1.0,
+        "R2": 0.406,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 0.906
+      },
+      "RK/compass8/RKslot8/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot8/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot8/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull9/plus": {
+        "R1": 1.0,
+        "R2": 0.594,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull9/minus": {
+        "R1": 1.0,
+        "R2": 0.719,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot9/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot9/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot9/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull10/plus": {
+        "R1": 1.0,
+        "R2": 0.812,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull10/minus": {
+        "R1": 1.0,
+        "R2": 0.719,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 0.969
+      },
+      "RK/compass8/RKslot10/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot10/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot10/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull12/plus": {
+        "R1": 1.0,
+        "R2": 0.906,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull12/minus": {
+        "R1": 1.0,
+        "R2": 0.781,
+        "R6": 0.0,
+        "R16": 0.0
+      },
+      "RK/compass8/RKfull12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot12/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot12/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot12/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKfull16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "RK/compass8/RKslot16/alt": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0,
+        "R16": 1.0
+      },
+      "ORD/ord/ORDC1_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC1_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0
+      },
+      "ORD/ord/ORDC3U4_s50/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s50/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s51/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s51/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.9
+      },
+      "ORD/ord/ORDC3U4_s52/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 1.0
+      },
+      "ORD/ord/ORDC3U4_s52/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.6
+      },
+      "ORD/ord/RRR11/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0
+      },
+      "ORD/ord/RRR11/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0
+      },
+      "ORD/ord/RRR16/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0
+      },
+      "ORD/ord/RRR16/minus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R6": 0.0
+      }
+    }
+  },
+  "notes": [
+    "RK-world (dev): not simulated, the per-world fits exist for the confirmation worlds only; at r = N-1 its latent readout is exact by construction (indistinguishable in the latent model), the decoded outcome is not.",
+    "RK_fund: rho is computed from the train fits before the lock (DEVIATIONS 5); only the set of judged cells depends on the confirmation runs."
+  ],
+  "lead_confirmed": false
+}
