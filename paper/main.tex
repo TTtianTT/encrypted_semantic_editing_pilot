@@ -26,7 +26,7 @@ composition exactly by editing the encoder states of frozen encoder--decoder mod
 and natural sentences) so as to move a cyclic attribute such as a weekday or a month. Editors trained through the decoder to be correct
 after one step decode correctly at that step, yet no chain survives the second step; LoReFT, full-rank and MLP editors trained with the
 same objective behave alike, and no constant steering vector implements the step from every state. These editors write an instruction
-that the decoder executes once, not the next state. Editors that write the state compose, and they preserve the harmonic code of the
+that the decoder executes once, not the next state. Editors that compose write the next state instead, and they preserve the harmonic code of the
 slot: the fundamental plane changes least per step, so on ideal codes a rank-limited least-squares fit drops it first, and freezing it
 produces failure signatures that we prove for ideal codes and confirmed in preregistered tests. A readout of the slot's harmonic
 coordinates predicts which chains succeed without decoding them, and a single decoded step tells the two kinds of editor apart. All

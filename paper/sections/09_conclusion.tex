@@ -4,9 +4,9 @@
 
 \paragraph{Summary.}
 A latent edit that decodes correctly after one step need not compose. In our setting the difference lies in what the edit writes.
-Editors trained through the decoder for one step write an instruction that the decoder executes once. Editors fitted to pairs of states,
-or trained with a target for the state, write the next state, and these compose. What they preserve is the harmonic code of the slot,
-including the fundamental, which changes least per step and is the plane a rank-limited fit drops first. Because composability is a
+Editors trained through the decoder for one step write an instruction that the decoder executes once. The editors that compose, built
+in closed form from the encodings of the states or trained with a target for the state, write the next state. What they preserve is the harmonic code of the slot, including
+the fundamental, which changes least per step and which, on ideal codes, a rank-limited fit drops first. Because composability is a
 property of the latent trajectory, it can be predicted from encoder states alone, and one decoded step separates the two kinds of
 editor.
 
@@ -15,8 +15,12 @@ First, one-step decoding is the wrong acceptance test for an edit that will be c
 alternating, are cheap and expose instruction writes at once; the step-1 disagreement between a latent readout and the decoded output
 flags them after a single step (Section~\ref{sec:prediction}). Second, the objective matters more than the editor. With the decoder
 objective alone, over one step or several, none of our editors composed: they wrote instructions, learned step counters or did not
-learn the objective at all. A target for the state itself, or a closed-form fit to pairs of states, gave editors that compose, with one
-exception that we report (LoReFT with the state target on T5Gemma month; Section~\ref{sec:instructions}). Third, a single constant vector
+learn the objective at all. The editors that composed were
+built in closed form from the encodings of the states or trained with a target for the state. In our experiments this was needed but
+not enough on its own. On real encodings the rank needed can exceed the bound of Proposition~1 (T5Gemma L-L month, exploratory;
+Section~\ref{sec:scope}). One-step training with a state target composes only once it has converged far enough (exploratory), and
+LoReFT with the state target did not compose on T5Gemma month, a condition removed before the lock (Section~\ref{sec:instructions}).
+For binding edits, even editors trained with multi-step state supervision decayed (Section~\ref{sec:scope}). Third, a single constant vector
 cannot implement the step from every state of a cyclic attribute, so steering such an attribute needs a write that depends on the
 current state. Fourth, when rank is scarce the fundamental is at risk, and its loss shows up only at large displacements, which short
 evaluations do not reach; reserving rank for it repaired the operators on T5Gemma 2B--2B but not on every backbone

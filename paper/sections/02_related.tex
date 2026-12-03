@@ -1,6 +1,6 @@
 \section{Related work}\label{sec:related}
 % Lead + Claude, 2026-12-02. Keys from refs.bib; geiger2024das, todd2024function and ilharco2023task are new entries (verified
-% 2026-12-02, see refs_additions.bib). Descriptions of storan2026group and wurgaft2026manifold stay at the level of their titles.
+% 2026-12-02, see refs_verification.md). Descriptions of storan2026group and wurgaft2026manifold stay at the level of their titles.
 
 \paragraph{Editing representations.}
 Activation steering adds a fixed vector to the hidden states, for example the difference between the activations of two contrasting
@@ -38,8 +38,9 @@ group-invariant statistics determine embedding geometry through harmonic analysi
 come to be represented as manifolds relates distances in representation space to the intrinsic geometry of the
 feature~\citep{modell2025origins}. Manifold steering has been used to show that representations and behaviour share this
 geometry~\citep{wurgaft2026manifold}. We build on this picture but ask a different question. Engels et al.\ intervene once on a
-low-dimensional circular subspace; we apply edits repeatedly and find that composition depends on the whole multi-plane code, that the
-fundamental is the plane a rank-limited fit drops first, and that which planes an edit preserves predicts which chains succeed.
+low-dimensional circular subspace; we apply edits repeatedly and find that composition depends on the whole multi-plane code,
+including the fundamental, which changes least per step and which a rank-limited fit drops first on ideal codes, and that which planes
+an edit preserves predicts which chains succeed.
 
 \paragraph{Shortcuts.}
 Shortcut learning describes decision rules that satisfy the training objective and standard tests but fail under other test

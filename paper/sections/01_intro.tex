@@ -35,7 +35,7 @@ An editor trained through the decoder to produce the target sentence after one s
 world after that step (step-1 success \CLoneVfiveCOneRoneMin), yet no chain survives the second step ($\Rk{2}=\CLoneVfiveCOneRtwoMax$).
 The same happens over eight seeds, on natural text with both backbones and at 9B--9B ($\Rk{2}$ at most \CLtwentyfourCOneRtwoMax,
 \CLseventeenCOneRtwoMax{} and \CLeighteenCOneRtwoMax). A closed-form operator of the same form, fitted only to pairs of encoder states,
-composes: its one-way $\Rk{2N}$ is \CLoneVfiveBaseMin{} in every single-template backbone--domain combination (rank 16, or 32 for hour
+composes: its one-way $\Rk{2N}$ is \CLoneVfiveBaseMin{} in every single-template domain on both main backbones (rank 16, or 32 for hour
 on T5Gemma; Figure~\ref{fig:fig1}). C1's objective asks only for the right output after one step, so its failure is permitted; the
 point is that the usual one-step check cannot tell it apart from an operator that composes.
 % CL1; CL24 (S); CL17 (N3); CL18 (G1)
@@ -53,8 +53,8 @@ worse: the mean difference between consecutive states cancels around the cycle a
 the difference that belongs to the state read from the slot composes (one-way $\Rk{2N}=\CLtwentyBonecMin$). Training through longer
 chains with the decoder objective alone does not produce state writes either: it yields a step counter that fails one or two steps past
 the training horizon, even when the horizon spans a full cycle, and with longer or random horizons most such editors do not even learn
-their own horizon (\CLtwentytwoAdmitted{} of \CLtwentytwoTrained{} did). Adding a target for the state itself makes unrolled editors
-compose (one-way $\Rk{2N}$ \CLfourTfiveCThreeUfour{} on T5Gemma 2B--2B, \CLeighteenCThreeMin{} at 9B--9B, and at least
+their own horizon (\CLtwentytwoAdmitted{} of \CLtwentytwoTrained{} did). Adding a target for the state itself makes the unrolled affine
+editor (C3-U4) compose (one-way $\Rk{2N}$ \CLfourTfiveCThreeUfour{} on T5Gemma 2B--2B, \CLeighteenCThreeMin{} at 9B--9B, and at least
 \CLtwentyfourCThreeMin{} on each of eight seeds; Section~\ref{sec:instructions}).
 % CL2; CL21 (B2, B3); CL20 (B1a-c); CL3 (compass: horizon = one turn); CL22 (B4, decided on BART weekday); CL4; CL18 (G6); CL24 (S)
 
@@ -109,8 +109,8 @@ best editor we trained survives 30 steps on \CLthirteenSurvivors{} of eight seed
 instructions for the decoder rather than states, across the parameterizations and capacities we tested, and no constant steering
 vector implements the step from every state (Sections~\ref{sec:phenomenon}--\ref{sec:instructions}).
 \item We identify what composable low-rank edits preserve in these domains---the harmonic planes of the slot code, including the
-fundamental, which a rank-limited fit drops first---and prove the rank bound, the order in which planes are dropped and the freeze
-signatures for ideal codes (Section~\ref{sec:fourier}, Appendix~\ref{app:theory}).
+fundamental, which changes least per step---and prove for ideal codes the rank bound, the order in which a rank-limited fit drops planes
+(the fundamental first) and the freeze signatures (Section~\ref{sec:fourier}, Appendix~\ref{app:theory}).
 \item We predict composability without decoding the chains, and give a one-step test that tells decoder-trained from state-supervised
 editors apart (Section~\ref{sec:prediction}).
 \item All confirmatory results come from \CLmetaRounds{} preregistered rounds, on templated and natural text, up to T5Gemma 9B--9B and on
