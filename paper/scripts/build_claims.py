@@ -70,7 +70,24 @@ def _ce_slot_stays(key):
     return sum(1 for i in range(len(s['start'])) if s['argmax']['full'][i][0] == s['start'][i])
 
 
+DO9 = 'experiments/composability_mechanisms_v8'
+DO9_FILES = [f'{DO9}/logs/73816.out', f'{DO9}/results/do_tokens2.json', f'{DO9}/results/do_prep_smol.json']
+
+
+def _do9_other_failed():
+    """v9 DO (DEVIATIONS 5-7): second-family candidates that failed the tokenization or full-repetition gate (0.99). Qwen2.5-1.5B:
+    repetition (dev gate printed in the log of job 73816, the only record); OLMo-2-1B and Phi-3.5-mini: tokenization (do_tokens2);
+    SmolLM2-1.7B: full repetition gate on weekday (do_prep_smol). Mistral-7B was never downloaded (disk quota) and is not counted."""
+    qwen = [float(l.split()[-1]) for l in (REPO / DO9_FILES[0]).read_text().splitlines() if l.startswith('DO gate qwen ')]
+    failed = {'qwen': bool(qwen) and min(qwen) < 0.99}
+    failed |= {m: not v['passes'] for m, v in read(DO9_FILES[1])['tokens'].items() if 'passes' in v and 'SmolLM2' not in m}
+    failed['smol'] = read(DO9_FILES[2])['domains']['weekday']['gate']['rate'] < 0.99
+    assert len(failed) == 4 and all(failed.values()), failed
+    return len(failed)
+
+
 DERIVED = {
+    'v9_do_other_failed': (_do9_other_failed, DO9_FILES),
     'v1_c1_r2_max': (lambda: max(v['rate'] for v in get(read(P['v1']), 'predictions/P5/observed/C1_R2').values()), [P['v1']]),
     'v2_g20_rrr16_min': (lambda: min(v['rate'] for v in get(read(P['v2']), 'G2_0/RRR16_R2N').values()), [P['v2']]),
     'v5_g50_c1_max': (lambda: max(v['rate'] for v in read(f'{V5}/results/g50_bart.json')['C1'].values()), [f'{V5}/results/g50_bart.json']),
@@ -253,7 +270,7 @@ def main():
             tex.append(f'\\newcommand{{\\{name}}}{{\\TODO{{v6}}}}' if pend else f'\\newcommand{{\\{name}}}{{{txt}}}')
         out.append(dict(id=c['id'], zh=c['zh'], en=c['en'], nature=c['nature'], predictions=c.get('predictions', []),
                         counter_predictions=c.get('counter_predictions', []), exploratory_sources=c.get('exploratory_sources', []), figures=c.get('figures', []),
-                        lock_commits={r: locks.get(r) for r in rounds}, evidence={f: sha(f) for f in sorted(files)}, numbers=nums))
+                        **({'notes': c['notes']} if c.get('notes') else {}), lock_commits={r: locks.get(r) for r in rounds}, evidence={f: sha(f) for f in sorted(files)}, numbers=nums))
     (PAPER / 'claims.yaml').write_text(yaml.safe_dump(dict(generated_by='paper/scripts/build_claims.py', lock_commits=locks, claims=out), allow_unicode=True, sort_keys=False))
     (PAPER / 'generated').mkdir(exist_ok=True); (PAPER / 'generated/numbers.tex').write_text('\n'.join(tex) + '\n')
     print('claims', len(out), 'numbers', sum(len(c['numbers']) for c in out), 'pending', sum(n['pending'] for c in out for n in c['numbers']), flush=True)

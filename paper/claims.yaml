@@ -1065,6 +1065,10 @@ claims:
   figures:
   - figS2
   - figS3
+  notes:
+  - 'Supervision: the binding editors (Att2L-U8, Att2L-U4, Att1-U8, OR-U8) were trained
+    with multi-step canonical (unrolled L2) supervision (v7 PLAN, K unit: "all trained
+    with unrolled L2"; paper Section 8), so they count as state-target editors.'
   lock_commits:
     v5: 8667c907769e475f78d46f593266efa46aac9dd6
     v6: 85f6bd332a3ede6f1dee347c968cd163a62fd5f9
@@ -2264,6 +2268,12 @@ claims:
   exploratory_sources:
   - v9 B4 admission rates (DEVIATIONS 5)
   figures: []
+  notes:
+  - 'Scope of the decision: H-counter is decided only on BART weekday (2 of 3 U8 editors
+    admitted); BART month, T5Gemma weekday and T5Gemma month are descriptive (fewer
+    than 2 admitted editors). The admission rate (3 of 21) is exploratory. The "full
+    cycle" case rests on compass (v4/v5, horizon = N = 4) and BART weekday U8 (horizon
+    8 > N = 7).'
   lock_commits:
     v9: 6ca34f01e5923fe5b2a05749bef6a80a85e08926
   evidence:
@@ -2403,9 +2413,9 @@ claims:
     note: null
     pending: false
 - id: CL25
-  zh: decoder-only：Gemma 2 2B 的 weekday 上全部复现；第二个家族没有模型过闸门（v9 DO，部分复现）
+  zh: decoder-only：Gemma 2 2B 的 weekday 上全部复现；其他家族的 4 个模型没过分词或完整复述闸门（v9 DO，部分复现）
   en: In the decoder-only Gemma 2 2B every decoder-only test replicates on weekday;
-    no model of a second family passed the reconstruction gate.
+    four models of other families failed the tokenization or full-repetition gate.
   nature: decided (v9 DO - Gemma weekday replicates; second family not evaluable,
     so partial)
   predictions:
@@ -2422,6 +2432,9 @@ claims:
   lock_commits:
     v9: 6ca34f01e5923fe5b2a05749bef6a80a85e08926
   evidence:
+    experiments/composability_mechanisms_v8/logs/73816.out: f3e98eb2375418f84274ddbbcd0641ec75fd8323b0c273ebeac20550d98e165c
+    experiments/composability_mechanisms_v8/results/do_prep_smol.json: 68c8f83f31cf3ac844231e038b8dbf43f63db47de097ca6a25377953652f30bf
+    experiments/composability_mechanisms_v8/results/do_tokens2.json: 09025564ad43a3fc259b44b159d493c01891f30005c1dc7d0fbcc97feef97e76
     experiments/composability_mechanisms_v8/results/predictions.json: 526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09
   numbers:
   - macro: CLtwentyfiveRstar
@@ -2486,6 +2499,15 @@ claims:
     source: derived:v9_do_naive
     path: null
     note: null
+    pending: false
+  - macro: CLtwentyfiveOtherModels
+    value: 4
+    text: '4'
+    source: derived:v9_do_other_failed
+    path: null
+    note: 'v9 DEVIATIONS 5-7: Qwen2.5-1.5B (full repetition, dev 0.24 / 0.31), OLMo-2-1B
+      and Phi-3.5-mini (tokenization), SmolLM2-1.7B (full repetition on weekday, 0.950
+      < 0.99); Mistral-7B not downloaded (disk quota), not counted'
     pending: false
 - id: CL26
   zh: 写入几何（探索性）：C1 的写入近乎常数，与规范写入的夹角处在随机零基线，目标状态探针读不到目标（v9 P9a、P9d）
@@ -2730,7 +2752,8 @@ claims:
     text: '131'
     source: experiments/composability_mechanisms_v6/results/theory/t_theory.json
     path: T1_3/pattern_small_ok_half_fail
-    note: configurations showing small displacements correct and about half a turn wrong (Appendix C, 2026-12-03)
+    note: configurations showing small displacements correct and about half a turn
+      wrong (Appendix C, 2026-12-03)
     pending: false
   - macro: CLtheoryTtwoBAgree
     value: 44

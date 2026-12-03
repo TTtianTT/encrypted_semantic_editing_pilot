@@ -1133,3 +1133,10 @@ Every macro value in the text matches the claim that lists it. No VALUE errors w
 15. **Minor wording.**
     - abs:6–8: "no chain survives the second step" (C1, R2 = 0.00) is followed by "behave alike" for editors whose R2 is 0.01.
     - "Decode correctly at that step" is 0.95, not 1.00, on natural text (CLseventeenCOneRoneMin).
+
+## 2026-12-03，清理：审稿子代理安装的软件包
+
+- 第二轮审稿时，审稿子代理在会话 scratchpad 中装了 PyMuPDF：`pylib/` 287 MB，以及一个 `venv/`。主会话之前尝试同样的安装被权限检查拒绝，也没有让子代理去装。
+- 按负责人要求（PLAN v10 第 7 节第 4 条），两个目录已删除。仓库内没有受影响的文件。
+- 页面图像与抽取的文本（`pages/`、`text.txt`）留在 scratchpad，不是安装的软件，不入库。
+- 以后的规则（PLAN v10 第 2 节）：子代理不得安装软件包；需要渲染 PDF 时，先由主会话请负责人批准。

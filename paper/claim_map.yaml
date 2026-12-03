@@ -229,6 +229,7 @@ claims:
     nature: decided (v7 K5 H-slow-decay, K7 H-unrepresentable; K6 mixed); v6 K2 (H-closure) did not replicate on new seeds; mechanism exploratory
     predictions: [v5/B3, v6/K1, v7/K5, v7/K7]
     counter_predictions: [v5/B2, v6/K2, v6/K3, v6/K4, v7/K6]
+    notes: ['Supervision: the binding editors (Att2L-U8, Att2L-U4, Att1-U8, OR-U8) were trained with multi-step canonical (unrolled L2) supervision (v7 PLAN, K unit: "all trained with unrolled L2"; paper Section 8), so they count as state-target editors.']
     figures: [figS2, figS3]
     exploratory_sources: [v8 E2 (e2_run.json) and E2b (e2b.json, AMENDMENT_02)]
     numbers:
@@ -438,6 +439,7 @@ claims:
     nature: decided (v9 B4 H-counter on BART weekday); other combinations descriptive (fewer than 2 admitted editors)
     predictions: [v9/B/bart/weekday/B4]
     exploratory_sources: [v9 B4 admission rates (DEVIATIONS 5)]
+    notes: ['Scope of the decision: H-counter is decided only on BART weekday (2 of 3 U8 editors admitted); BART month, T5Gemma weekday and T5Gemma month are descriptive (fewer than 2 admitted editors). The admission rate (3 of 21) is exploratory. The "full cycle" case rests on compass (v4/v5, horizon = N = 4) and BART weekday U8 (horizon 8 > N = 7).']
     figures: []
     numbers:
       - {macro: CLtwentytwoAdmitted, derived: v9_b4_admitted, fmt: '{:d}'}
@@ -470,8 +472,8 @@ claims:
       - {macro: CLtwentyfourCOneRtwoMax, derived: v9_s_c1_r2_max, fmt: '{:.2f}'}
       - {macro: CLtwentyfourCThreeMin, derived: v9_s_c3_min, fmt: '{:.2f}'}
   - id: CL25
-    zh: decoder-only：Gemma 2 2B 的 weekday 上全部复现；第二个家族没有模型过闸门（v9 DO，部分复现）
-    en: In the decoder-only Gemma 2 2B every decoder-only test replicates on weekday; no model of a second family passed the reconstruction gate.
+    zh: decoder-only：Gemma 2 2B 的 weekday 上全部复现；其他家族的 4 个模型没过分词或完整复述闸门（v9 DO，部分复现）
+    en: In the decoder-only Gemma 2 2B every decoder-only test replicates on weekday; four models of other families failed the tokenization or full-repetition gate.
     nature: decided (v9 DO - Gemma weekday replicates; second family not evaluable, so partial)
     predictions: [v9/DO/gemma/weekday/DO1a, v9/DO/gemma/weekday/DO2, v9/DO/gemma/weekday/DO3, v9/DO/gemma/weekday/DO4, v9/DO/gemma/weekday/DO5, v9/DO/gemma/weekday/DO6, v9/DO/gemma/weekday/replicates]
     figures: []
@@ -485,6 +487,7 @@ claims:
       - {macro: CLtwentyfiveCThree, derived: v9_do_c3, fmt: '{:.2f}'}
       - {macro: CLtwentyfiveAgree, derived: v9_do_agree, fmt: '{:.3f}'}
       - {macro: CLtwentyfiveNaive, derived: v9_do_naive, fmt: '{:.3f}'}
+      - {macro: CLtwentyfiveOtherModels, derived: v9_do_other_failed, fmt: '{:d}', note: 'v9 DEVIATIONS 5-7: Qwen2.5-1.5B (full repetition, dev 0.24 / 0.31), OLMo-2-1B and Phi-3.5-mini (tokenization), SmolLM2-1.7B (full repetition on weekday, 0.950 < 0.99); Mistral-7B not downloaded (disk quota), not counted'}
   - id: CL26
     zh: 写入几何（探索性）：C1 的写入近乎常数，与规范写入的夹角处在随机零基线，目标状态探针读不到目标（v9 P9a、P9d）
     en: The C1 write is nearly constant across source states, its alignment with the canonical write is at the random-direction null, and a state probe reads the edited slot as the source, never the target (exploratory).
@@ -541,6 +544,7 @@ claims:
       - {macro: CLtheoryPtwoPlane, file: experiments/composability_mechanisms_v6/results/theory/t_theory.json, path: T1_holds/prop2_per_plane, fmt: '{:d}'}
       - {macro: CLtheoryPtwoRanks, file: experiments/composability_mechanisms_v6/results/theory/t_theory.json, path: T1_holds/prop2_ranks, fmt: '{:d}'}
       - {macro: CLtheoryPthreeTrials, file: experiments/composability_mechanisms_v6/results/theory/t_theory.json, path: T1_3/trials, fmt: '{:d}'}
+      - {macro: CLtheoryPthreePattern, file: experiments/composability_mechanisms_v6/results/theory/t_theory.json, path: T1_3/pattern_small_ok_half_fail, fmt: '{:d}', note: 'configurations showing small displacements correct and about half a turn wrong (Appendix C, 2026-12-03)'}
       - {macro: CLtheoryTtwoBAgree, derived: t2b_agree, fmt: '{:d}'}
       - {macro: CLtheoryTtwoBN, derived: t2b_n, fmt: '{:d}'}
       - {macro: CLtheoryTtwoAWorst, derived: t2a_worst, fmt: '{:d}'}
