@@ -1,0 +1,64 @@
+# v10 偏差与操作化记录（composability_mechanisms_v9）
+
+都在锁定前记录。标"需负责人确认"的，锁定前会随预测清单一起交负责人确认。
+
+1. **ORD 的模板（2026-12-03，锁定前）**
+   - PLAN 举的例句（如 "There are {n} apples on the table."）在 n = one 时主谓不一致（"There are one apples"）。BART 复述时可能改正语法，这会把一致性问题和重建闸门混在一起。
+   - 改用五个对所有数词都合语法的模板，统一为 "… {n} of the {noun} …" 的形式：
+     - She counted {n} of the {noun} on the table.
+     - He bought {n} of the {noun} yesterday.
+     - We need {n} of the {noun} for the meeting.
+     - They kept {n} of the {noun} in the garage.
+     - The box holds {n} of the {noun}.
+   - 名词共 64 个（复数形式），按名词划分 train 20 / dev 8 / confirm 36，对应 100 / 40 / 180 个 world。三个集合不共享 world，也不共享名词。
+   - 每个 world 固定一个加一起点（1–6，即状态 0–5）和一个减一起点（7–12，即状态 6–11），两组起点按固定置换均衡分配。
+   - 闸门结果：
+     - 分词：两种分词器下，每个 world 的 12 个变体都只在槽位这一个 token 上不同，没有移除任何模板或名词（`results/ord_audit.json`）。
+     - 重建：dev 上 BART 与 T5Gemma 都是 480/480，train 都是 1200/1200（`results/ord_gate_<bb>.json`）。
+
+2. **TF 的 β 选择与目标函数细节（锁定前；需负责人确认）**
+   - **β 的选择**：每个（目标函数，骨干，领域）组合单独选，只用 seed 50。对 β ∈ {0.1, 1, 10} 各训练一个编辑器，取 dev 第 1 步解码成功率（加一与减一合并）≥ 0.90 的最大 β。选择时不解码多步链。
+     - seed 50 在选中 β 下训练出的编辑器就是它的正式编辑器；seed 51、52 在同一 β 下训练。
+     - 没有任何 β 达到 0.90 时，取 β = 0.1，并报告该组合"没学会目标"。
+   - **闭合项与逆项的归一化**：与 C3 的 L2 相同，用相邻状态规范编码之间的平均一步 token MSE（`l2_scales`）归一化。这只决定 β 的量纲。
+   - **TFcyc**：每次更新交替使用加一或减一（与 C1 相同），损失为该操作的一步 CE 加上 β·closure(该操作)。
+   - **TFinv**：每次更新交替计算一步 CE，逆项按 PLAN 的写法取两项之和：β·(‖T₋(T₊h) − h‖² + ‖T₊(T₋h) − h‖²)。
+   - **TFcycU**：路径的抽样同 C1-U4。闭合项取加一、减一两项的平均。
+   - **更新次数**：TFcyc 与 TFinv 为 600 次，TFcycU 为 1200 次。准入不过时，按 v9 B4 的规则用两倍更新次数重训一次。
+
+3. **RK 的 confirm 集与 RK-world（锁定前；需负责人确认）**
+   - **confirm 集**：模板 0 沿用已有的 confirm 集。weekday 与 month 用 confirm7（与 v9 相同）；hour 与 compass8 没有 v6、v7 的 confirm 集，用 v5 的 confirm5。
+     - 因此 RK-full 在 hour、compass8 上与 v5 L 网格相同秩的结果，是在同一批 world 上重新拟合、重新解码的，不是新 world。
+     - 新的检验对象是 RK-slot 与 RK-world。
+   - **RK-world 的拟合**：在每个 confirm world 自己的 N 个干净槽位编码上拟合（这些编码只做过编码，从未解码）。
+     - 用 fit.solve 的白化 RRR，相对岭参数固定为 1e-6，在该 world 中心化编码张成的子空间内求解。代数上等同于 fit.solve 的解。
+     - 秩 ≥ N−1 时，过 N 个点的仿射映射已经精确，所以 RK-world 只拟合秩 N−3、N−2、N−1。
+   - **RK-full 与 RK-slot**：在每个网格秩上都拟合，用 v4 的程序（内层划分选岭参数，然后在全部 train 上重拟合）。
+
+4. **R_1、R_2、D 在哪条路径上计算（锁定前；需负责人确认）**
+   - CV 与 ORD 的 C1：R_1、R_2、D 取加一路径与减一路径的平均。原因是 CV 的假设说的是"从每个状态"，不只是加一方向。
+   - TF 与 RK：用单向加一路径（与 v9 相同）。
+   - CV 与 ORD 都另外报告每条路径各自的值，CV 还报告按起点分开的 R_1。
+
+5. **RK 的基频预测：ρ 在锁定前就已算出（需负责人确认）**
+   - ρ_k(r) 由 train 上的拟合直接算出，不需要解码，所以 `rk_fit.py` 在锁定前就已写入 `results/rk_stats_<bb>.json`。我没有看过 ρ 的数值。
+   - 锁定后才确定的，只有"哪些格子要判定"（RK-full 的 r* > N−1）。
+   - 两种做法，请负责人选：
+     - 保持确认性，判定格子由锁定后的 RK-full 结果决定；
+     - 把这条预测降为描述性。
+
+6. **seed 50–52 的复用（锁定前；只是知会）**
+   - v8 的自然文本与 9B 编辑器也用过 seed 50–52，但它们属于不同的目标函数、骨干和领域。
+   - seed 登记按数据顺序哈希断言没有冲突（`seed_registry.json`）。PLAN 第 2 节写的"不与 42–49 重合"同样成立。
+
+7. **lib10 的导入修正（锁定前）**
+   - 从 lib9 复制过来的 `files()` 与 `chain_records()` 仍写着 `import lib9`。已改为 `import lib10`。
+   - 修改发生在任何 v10 链解码之前。当时正在运行的训练作业不写分片，不受影响。
+
+8. **PB 的总体与 dev 链（锁定前）**
+   - **P_main**：v5 L 的全部非 CE 格子，CE 格子单独列出。按 v5 的 `l_cells` 重建，使用当时的拟合与编辑器。
+   - **自然文本**：v8 N 的格子（confirm8）。dev 链用 month-nat 的 dev，共 120 个 world。
+   - **9B**：v8 G 的格子（confirm7）。
+   - **dev 链基线**：每格用该领域全部 dev world，模板 0 的领域为 32 个，自然文本为 120 个。
+   - **线性探针**：在 train world 的干净槽位编码上训练，使用 v9 A.5 的 `probe`。
+   - **全序列最近邻**：在全部有效 token 上与同一 world 的干净编码比较，取距离最小的状态。

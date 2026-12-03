@@ -1,0 +1,201 @@
+{
+  "source": {
+    "file": "data/dr_predictions_all.json",
+    "sha256": "47ab0b099f9427d3d1a0300355eb2ff8c0946b134adf2987f7ef2a8d9244c3ff",
+    "rows": 224
+  },
+  "conditions": [
+    {
+      "round": "v7",
+      "id": "U1 (exploratory)",
+      "locked": "（主）F1。逐 world 一致率的提升（U − 只看槽位）CI 下界 > 0，且 U 的类别准确率 ≥ 0.85。",
+      "kind": "demoted to exploratory before the lock",
+      "reason": "dev pre-check: the checked predictor reduces to the slot readout (gain 0.000; precheck_U)",
+      "observed": "gain over the slot readout 0 (U = slot readout)",
+      "meets_locked_threshold": false
+    },
+    {
+      "round": "v7",
+      "id": "U2 (exploratory)",
+      "locked": "（主）F2。同上。",
+      "kind": "demoted to exploratory before the lock",
+      "reason": "dev pre-check: the checked predictor reduces to the slot readout (gain 0.000; precheck_U)",
+      "observed": "gain over the slot readout 0 (U = slot readout)",
+      "meets_locked_threshold": false
+    },
+    {
+      "round": "v7",
+      "id": "K8 (exploratory)",
+      "locked": "（主）Att2L-U8（8 个 seed）删掉第 2 层注意力项后的 R_30（附录 A.8 的 c）。H-layer2-needed：中位数 ≤ 0.50；H-layer2-redundant：中位数 ≥ 0.90。",
+      "kind": "demoted to exploratory before the lock",
+      "reason": "decided by construction (precheck_K)",
+      "observed": "median R_30 0.00 (H-layer2-needed)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v8",
+      "id": "N/bart/N2 (descriptive)",
+      "locked": "（主）S-RRR_syn 零样本的单向 R_2N。H-transfer：≥ 0.80；H-no-transfer：≤ 0.30。dev 上已 ≥ 0.95 或 ≤ 0.05 时降为描述性。",
+      "kind": "descriptive",
+      "reason": "N2/bart: descriptive (dev R_2N 1.000)",
+      "observed": "R_2N 1.000 (H-transfer)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v8",
+      "id": "N/t5/N2 (descriptive)",
+      "locked": "（主）S-RRR_syn 零样本的单向 R_2N。H-transfer：≥ 0.80；H-no-transfer：≤ 0.30。dev 上已 ≥ 0.95 或 ≤ 0.05 时降为描述性。",
+      "kind": "descriptive",
+      "reason": "N2/t5: descriptive (dev R_2N 1.000)",
+      "observed": "R_2N 0.996 (H-transfer)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v8",
+      "id": "N4/t5/month-nat/F1_plus",
+      "locked": "（主）冻结特征（相对阈值）。F{1} 单向 ≤ 0.20；F{1} 交替 ≥ F∅ 交替 − 0.10；F¬1 ≤ 0.10。dev 上模型自己预测落在阈值另一侧的格子剔除。 [condition: F{1} one-way <= 0.20]",
+      "kind": "dropped",
+      "reason": "N4/t5/month-nat/F1_plus: dropped (dev latent prediction 0.592 on the wrong side)",
+      "observed": "F{1} one-way R_2N 0.312",
+      "meets_locked_threshold": false
+    },
+    {
+      "round": "v8",
+      "id": "G3/t5_9b/month/F1_plus",
+      "locked": "冻结特征：同 N4。 [condition: F{1} one-way <= 0.20]",
+      "kind": "dropped",
+      "reason": "G3/t5_9b/month/F1_plus: dropped (dev latent prediction 0.750 on the wrong side)",
+      "observed": "F{1} one-way R_2N 0.481",
+      "meets_locked_threshold": false
+    },
+    {
+      "round": "v9",
+      "id": "B/bart/weekday/B5 (descriptive)",
+      "locked": "解析旋转。H-sufficient：单向 R_2N ≥ 0.95；对立：≤ 0.50。",
+      "kind": "descriptive",
+      "reason": "bart/B5/weekday/R2N: descriptive (dev simulation 1.000)",
+      "observed": "R_2N 1.000 (H-sufficient)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v9",
+      "id": "B/bart/month/B5 (descriptive)",
+      "locked": "解析旋转。H-sufficient：单向 R_2N ≥ 0.95；对立：≤ 0.50。",
+      "kind": "descriptive",
+      "reason": "bart/B5/month/R2N: descriptive (dev simulation 1.000)",
+      "observed": "R_2N 1.000 (H-sufficient)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v9",
+      "id": "B/bart/month-nat/B5 (descriptive)",
+      "locked": "解析旋转。H-sufficient：单向 R_2N ≥ 0.95；对立：≤ 0.50。",
+      "kind": "descriptive",
+      "reason": "bart/B5/month-nat/R2N: descriptive (dev simulation 1.000)",
+      "observed": "R_2N 0.996 (H-sufficient)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v9",
+      "id": "B/t5/weekday/B5 (descriptive)",
+      "locked": "解析旋转。H-sufficient：单向 R_2N ≥ 0.95；对立：≤ 0.50。",
+      "kind": "descriptive",
+      "reason": "t5/B5/weekday/R2N: descriptive (dev simulation 1.000)",
+      "observed": "R_2N 1.000 (H-sufficient)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v9",
+      "id": "B/t5/month/B5 (descriptive)",
+      "locked": "解析旋转。H-sufficient：单向 R_2N ≥ 0.95；对立：≤ 0.50。",
+      "kind": "descriptive",
+      "reason": "t5/B5/month/R2N: descriptive (dev simulation 1.000)",
+      "observed": "R_2N 1.000 (H-sufficient)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v9",
+      "id": "B/t5/month-nat/B5 (descriptive)",
+      "locked": "解析旋转。H-sufficient：单向 R_2N ≥ 0.95；对立：≤ 0.50。",
+      "kind": "descriptive",
+      "reason": "t5/B5/month-nat/R2N: descriptive (dev simulation 1.000)",
+      "observed": "R_2N 0.996 (H-sufficient)",
+      "meets_locked_threshold": true
+    },
+    {
+      "round": "v9",
+      "id": "B/bart/month/B4",
+      "locked": "展开视野。H-counter：U8、U16 的 R_{S_max+2} ≤ 0.50，Urand 的 R_4N ≤ 0.50。对立 H-state：任一编辑器的 R_4N ≥ 0.90。（判定只用通过准入的编辑器；DEVIATIONS 5）",
+      "kind": "descriptive",
+      "reason": "fewer than 2 admitted editors per variant (DEVIATIONS 5)",
+      "observed": "0 admitted editors",
+      "meets_locked_threshold": null
+    },
+    {
+      "round": "v9",
+      "id": "B/t5/weekday/B4",
+      "locked": "展开视野。H-counter：U8、U16 的 R_{S_max+2} ≤ 0.50，Urand 的 R_4N ≤ 0.50。对立 H-state：任一编辑器的 R_4N ≥ 0.90。（判定只用通过准入的编辑器；DEVIATIONS 5）",
+      "kind": "descriptive",
+      "reason": "fewer than 2 admitted editors per variant (DEVIATIONS 5)",
+      "observed": "0 admitted editors",
+      "meets_locked_threshold": null
+    },
+    {
+      "round": "v9",
+      "id": "B/t5/month/B4",
+      "locked": "展开视野。H-counter：U8、U16 的 R_{S_max+2} ≤ 0.50，Urand 的 R_4N ≤ 0.50。对立 H-state：任一编辑器的 R_4N ≥ 0.90。（判定只用通过准入的编辑器；DEVIATIONS 5）",
+      "kind": "descriptive",
+      "reason": "fewer than 2 admitted editors per variant (DEVIATIONS 5)",
+      "observed": "0 admitted editors",
+      "meets_locked_threshold": null
+    },
+    {
+      "round": "v9",
+      "id": "t5/LoReFTC3U4/month/R2N",
+      "locked": "LoReFT。H-objective：LoReFT-C1 的 R_1 ≥ 0.90、R_2 ≤ 0.20、D ≥ 0.80；LoReFT-C3U4 的 R_2N ≥ 0.95。对立 H-param：LoReFT-C1 的 R_2N ≥ 0.90。 [condition: LoReFT-C3U4 R_2N >= 0.95]",
+      "kind": "dropped",
+      "reason": "t5/LoReFTC3U4/month/R2N: dropped (dev simulation 0.000)",
+      "observed": "median R_2N 0.000",
+      "meets_locked_threshold": false
+    }
+  ],
+  "counts": {
+    "demoted": 17,
+    "dropped": 3,
+    "meets": 9,
+    "misses": 5,
+    "not_evaluable": 3
+  },
+  "rate_without": {
+    "k": 155,
+    "n": 224,
+    "rate": 0.6919642857142857,
+    "note": "demoted rows count as not confirmed (the table as published)"
+  },
+  "rate_with": {
+    "k": 164,
+    "n": 224,
+    "rate": 0.7321428571428571,
+    "note": "demoted rows judged by their original thresholds; not evaluable ones count as not confirmed"
+  },
+  "rate_evaluated_only": {
+    "without": {
+      "k": 155,
+      "n": 207,
+      "rate": 0.748792270531401
+    },
+    "with_": {
+      "k": 164,
+      "n": 221,
+      "rate": 0.7420814479638009
+    }
+  },
+  "dropped_dropped_only": [
+    "N4/t5/month-nat/F1_plus",
+    "G3/t5_9b/month/F1_plus",
+    "t5/LoReFTC3U4/month/R2N"
+  ],
+  "exploratory_unit_drop": [
+    "G2/t5_ll/month/hi: dropped (dev latent prediction 0.031 on the wrong side)"
+  ]
+}
