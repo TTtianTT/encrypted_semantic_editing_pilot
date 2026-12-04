@@ -1,12 +1,12 @@
 \section{Decoder-trained edits write instructions}\label{sec:instructions}\label{sec:phenomenon}
 
-\begin{table}[t]\centering\small
+\begin{table*}[t]\centering\small
 \input{generated/tables/table1.tex}
 \caption{Main results, month, template 0 unless stated. Values are pooled over the worlds and seeds of one set of confirmation worlds
 per row, with 95\% world-cluster bootstrap intervals and the number of world--seed records $n$ (decode and re-encode: Wilson interval).
 \emph{Decided}: the hypothesis that won the locked test for the row (codes in Table~\ref{tab:hypotheses}), which may have used other
 worlds or seeds; \emph{gate}: a sanity gate; \emph{reference}: not a prediction.}\label{tab:table1}
-\end{table}
+\end{table*}
 
 \paragraph{One decoded step does not certify composition.}\claim{CL1}\claim{CL24}
 C1 is trained so that the decoder outputs the target sentence after one edit, and it does: on month its one-step success is
@@ -29,13 +29,13 @@ the same order as that of random directions (\CLtwentysixNullLo--\CLtwentysixNul
 decoder executes once, not the next state; a second application adds the instruction to a latent that is no longer a clean encoding, and
 the chain breaks. The probe is a second consumer of the edited latent, and it does not read the edit.
 
-\begin{table}[t]\centering\scriptsize
+\begin{table*}[t]\centering\scriptsize
 \input{generated/tables/instr.tex}
 \caption{Editors trained through the decoder (one-step or unrolled CE, with or without closure and inverse constraints): ranges over
 cells and seeds of per-seed values. C1 (new seeds), LoReFT-C1, full-rank and MLP editors on the plus path, the others on both one-way
 paths. $D$: step-1 disagreement between the readout and the decoded state. CV uses C1's training setting, CV-best the learning rate
 chosen on dev. Target-free rows include admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr}
-\end{table}
+\end{table*}
 
 \paragraph{The form of the editor does not matter.}\claim{CL21}\claim{CL20}\claim{CL29}
 Trained with the same one-step objective, a LoReFT intervention, a full-rank linear map and an MLP all write instructions

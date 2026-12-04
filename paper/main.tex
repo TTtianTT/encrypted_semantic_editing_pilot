@@ -1,23 +1,33 @@
-% Neutral template (PLAN A1): ported to the venue style once the lead decides the venue.
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+% ICML 2027 fit test (LEAD_ROUND6 section 6.1): official icml2027.sty (version of 2027-10-30), anonymous two-column submission.
+% Only the preamble, the title block, float widths and the bibliography style differ from paper/composability; no wording is changed.
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,longtable,graphicx,xcolor,float}
-\usepackage[hidelinks]{hyperref}
-\usepackage[numbers]{natbib}
+\usepackage{amsmath,amssymb,longtable,xcolor,float}
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\claim}[1]{}          % claim-ledger anchor (checked by check.py), prints nothing
 \newcommand{\Rk}[1]{R_{#1}}
 \newcommand{\Dhi}{0.5}\newcommand{\Dlo}{0.2}   % locked D thresholds (v5 protocol, L3a-c)
 \input{generated/numbers.tex}
-
-% title (DECISIONS, after v10): scope kept to encoder representations (PLAN v9 section 7)
-\title{Decodable Is Not Composable: Decoder-Trained Edits of Encoder Representations Write Instructions, Not States}
-\author{Anonymous Authors}
-\date{}
+\icmltitlerunning{Decodable Is Not Composable}
 
 \begin{document}
-\maketitle
+\twocolumn[
+  \icmltitle{Decodable Is Not Composable: Decoder-Trained Edits of Encoder Representations Write Instructions, Not States}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@anon.org}
+  \icmlkeywords{latent editing, composition, encoder-decoder models}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 \begin{abstract}
 Latent edits are usually judged by decoding the edited representation once. Systems that pass representations on without decoding them
 need edits that compose: applying an edit $k$ times should move the represented variable by $k$ steps. We measure composition exactly by
@@ -44,10 +54,12 @@ report the conditions removed before locking.
 \input{sections/07_scope}
 \input{sections/08_conclusion}
 
-\bibliographystyle{plainnat}
+\bibliographystyle{icml2027}
 \bibliography{refs}
 
+\newpage
 \appendix
+\onecolumn
 \input{sections/A_protocol}
 \input{sections/B_deviations}
 \input{sections/C_theory}

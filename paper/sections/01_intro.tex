@@ -1,12 +1,12 @@
 \section{Introduction}\label{sec:intro}
 
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig1.pdf}
+\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig1.pdf}
 \caption{\textbf{Decodable is not composable.} (a) Two rank-16 affine edits of the same encoder states both decode correctly after
 one step. The decoder-trained edit (top) writes an instruction and leaves the slot at the source state, so the second edit fails; the
 state-writing edit (bottom; the closed-form RRR-16 or the unrolled, state-supervised C3-U4) moves the slot and composes. Intermediate
 states are decoded here only to score the chain; a pipeline that passes latents on never decodes them. (b) BART-base, month, one-way
 plus chains: C1 fails from the second step; RRR-16 and C3-U4 compose.}\label{fig:fig1}
-\end{figure}
+\end{figure*}
 
 Methods that edit a model's internal representations are usually judged by a single round trip: apply the edit, decode, and check the
 output~\citep{turner2023actadd,zou2023repe,li2023iti,wu2024reft}. Some systems, however, pass representations on without decoding them:
