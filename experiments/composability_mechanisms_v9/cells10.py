@@ -6,7 +6,9 @@ dev / confirm (new, PLAN v10 ORD).
 Units and members:
 - base (G10-0 gate): RRR-16 (v4 base fit, template 0) on weekday and month;
 - CV: CVc1, CVslot, CVst x seeds 50-52, weekday and month (all trained editors; no admission);
-- TF: TFcyc, TFinv, TFcycU x seeds 50-52, weekday and month (admitted editors; the others are reported as not having learned the objective);
+- CVbest: CVc1 at the configuration chosen on dev (train10 --part CVbest) x seeds 50-52, weekday and month (lead decision 2026-12-04);
+- TF: TFcyc, TFinv, TFcycU x seeds 50-52, weekday and month: every trained editor (the editor kept after a retrain); the editors that were
+  not admitted are run on confirm as well and reported descriptively, outside the judgement (lead decision 2026-12-04, DEVIATIONS 12);
 - RK: RK-full and RK-slot at every grid rank, RK-world at N-3..N-1 (rk_fit.py), weekday, month, hour, compass8;
 - ORD: ORDC1, ORDC3U4 x seeds 50-52 (admitted), RRR-11 and RRR-16 (fit_rrr4 on ORD train pairs x = 1..11, fitted here once).
 Paths: cyclic domains plus / minus / alternating, 2N steps; ORD plus from start_plus and minus from start_minus, 6 steps."""
@@ -57,7 +59,9 @@ def cells10(eng, bb, kind):
     for d in T0: out.append(('base', 'state', d, 'RRR16', lambda d=d: base_ops(bb, d), PATHS))
     for key, st in trained(bb, 'CV', False).items():
         v, d, s = key.split('/'); out.append(('CV', 'CE' if v in CE_V else 'state', d, f'{v}_{s}', lambda p=ROOT / st['path']: ed_ops(eng, p), PATHS))
-    for key, st in trained(bb, 'TF', True).items():
+    for key, st in trained(bb, 'CVbest', False).items():
+        v, d, s = key.split('/'); out.append(('CVbest', 'CE', d, f'{v}_{s}', lambda p=ROOT / st['path']: ed_ops(eng, p), PATHS))
+    for key, st in trained(bb, 'TF', False).items():
         v, d, s = key.split('/'); out.append(('TF', 'TF', d, f'{v}_{s}', lambda p=ROOT / st['path']: ed_ops(eng, p), PATHS))
     for d in RK_DOMAINS:
         f = ROOT / f'local/rk_{bb}_{d}.pt'

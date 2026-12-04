@@ -61,7 +61,7 @@ def main():
                 else: sim = simulate_chain7(bb, d, ops, ol, models[d], split=sp, man=mans[d])
                 key = f'{unit}/{d}/{name}/{path}'; sims[key] = sim
                 summ.setdefault(kind, {})[key] = dict(unit=unit, family=fam, domain=d, method=name, path=path, N=N, **rates(sim, (1, 2, 6, 2 * N)))
-            if unit in ('CV', 'TF', 'ORD') and not name.startswith('RRR'):
+            if unit in ('CV', 'CVbest', 'TF', 'ORD') and not name.startswith('RRR'):
                 if d not in probes: probes[d] = probe(bb, d)
                 geo.setdefault(kind, {})[f'{unit}/{d}/{name}'] = geometry(bb, d, ops, sp, probes[d][1])
             print('sim10', bb, kind, unit, d, name, flush=True)

@@ -1,0 +1,16 @@
+{
+ "confirmed": true,
+ "date": "2026-12-04",
+ "reviewed": "PRELOCK_REVIEW.md (98fa1f3)",
+ "webpage": false,
+ "decisions": {
+  "DEVIATIONS_2_beta": "同意现有规则与选出的 β。补充：锁定前在 dev 上为每个 TF 编辑器计算闭合残差（TFinv 为逆残差），给出两种：按损失的归一化单位，以及相对于一步写入的大小（‖T^N(h) − h‖ / ‖T(h) − h‖ 的中位数），写入锁定记录。相对残差中位数 > 0.5 的格子，判定照常，但标注\"闭合没有达到\"。锁定后在 confirm 上再报告一次残差。只有 1 个 seed 通过准入的格子标为\"单 seed\"。",
+  "DEVIATIONS_3_rk_split": "同意。报告中写明，hour 和 compass8 上 RK-full 的结果是在 v5 同一批 world 上重新拟合、重新解码的。",
+  "DEVIATIONS_5_rk_fund": "选 (a)，保持确认性。lock10.py 把 rk_stats_<bb>.json 的 SHA256 写入锁定记录；在锁定后的分析之前不读取 ρ 的数值。",
+  "DEVIATIONS_10_unadmitted_tf": "选 (b)。8 个编辑器也跑 confirm 链，只作描述性报告，不进入判定。",
+  "DEVIATIONS_4_paths": "改为两条路径分别判定。CV 与 ORD-C1：一个 seed 要在加一和减一两条路径上都满足条件，才算满足 H-const-instr、H-const-weak 或 ORD_C1；两条路径不一致记为 mixed。平均值与各条路径的值都照常报告。TF 与 RK 维持只用加一路径。",
+  "CV_best": "新增条件 CV-best（只做 CVc1，两种骨干 × 两个领域）。配置网格：学习率取 C1 的 10 倍、100 倍，更新次数取 C1 的 1 倍、4 倍，共 4 种。用 seed 50 训练，按 dev 第 1 步解码成功率选配置，取两条路径中较低的那个值；选择时不解码多步链。再在选中的配置上训练 seed 51、52。假设与判定规则与 CV 完全相同。原 CV 照常保留、照常报告。选出的配置写入锁定记录。",
+  "budget": "上限从 32 小时提到 34 小时。到 24 小时在日志里记一笔即可，不用停下等确认；预计会超过 34 小时时再停下报告。"
+ },
+ "recorded_in": "DEVIATIONS 12-14"
+}

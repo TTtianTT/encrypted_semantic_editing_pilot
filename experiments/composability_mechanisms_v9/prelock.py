@@ -10,14 +10,17 @@ BBS = ('bart', 't5')
 
 
 def main():
-    require_slurm(); out = dict(predictions=lock10.PREDICTIONS, operational=lock10.OPERATIONAL, beta={}, ord={}, cells={}, admissions={}, dev_sim={})
+    require_slurm(); out = dict(predictions=lock10.PREDICTIONS, operational=lock10.OPERATIONAL, beta={}, cvbest={}, tf_resid={}, ord={}, cells={}, admissions={}, dev_sim={})
     for bb in BBS:
         tf = read(ROOT / f'results/train10_{bb}_TF.json')
         out['beta'][bb] = {k[len('select/'):]: dict(beta=v['beta'], any_qualifies=v['any_qualifies'], dev_single_seed50={b: round(x['rate'], 4) for b, x in v['dev_single_seed50'].items()})
                            for k, v in tf.items() if k.startswith('select/')}
         out['ord'][bb] = dict(audit=read(ROOT / 'results/ord_audit.json')['worlds'], gate_dev=read(ROOT / f'results/ord_gate_{bb}.json')['dev']['rate'],
                               gate_train=read(ROOT / f'results/ord_gate_{bb}.json')['train']['rate'])
-        for part in ('CV', 'TF', 'ORD'):
+        cb = read(ROOT / f'results/train10_{bb}_CVbest.json')
+        out['cvbest'][bb] = {k[len('select/'):]: v for k, v in cb.items() if k.startswith('select/')}
+        out['tf_resid'][bb] = read(ROOT / f'results/tf_resid_{bb}_dev.json')['cells']
+        for part in ('CV', 'CVbest', 'TF', 'ORD'):
             r = read(ROOT / f'results/train10_{bb}_{part}.json')
             out['admissions'][f'{bb}/{part}'] = {k: dict(admitted=v['admitted'], updates=v['updates'], dev=round(v['dev']['admit_measure']['rate'], 4), note=v.get('note'))
                                                  for k, v in r.items() if not k.startswith(('_', 'select/'))}
@@ -32,7 +35,7 @@ def main():
     out['notes'] = ['RK-world (dev): not simulated, the per-world fits exist for the confirmation worlds only; at r = N-1 its latent readout is exact by '
                     'construction (indistinguishable in the latent model), the decoded outcome is not.',
                     'RK_fund: rho is computed from the train fits before the lock (DEVIATIONS 5); only the set of judged cells depends on the confirmation runs.']
-    out['lead_confirmed'] = False
+    lc = ROOT / 'data/lead_confirmation.json'; out['lead_confirmed'] = bool(lc.exists() and read(lc).get('confirmed') is True)
     dump(ROOT / 'results/prelock_review.json', out); print(json.dumps(dict(beta=out['beta'], cells={bb: {u: (v['cells'], v['chains']) for u, v in c.items()} for bb, c in out['cells'].items()})), flush=True)
 
 

@@ -1,11 +1,12 @@
 {
   "predictions": {
     "G10_0": "锁定后的健全性闸门：基算子 RRR-16（v4 拟合）在模板 0 的 weekday 与 month 上、两种骨干，单向 R_2N ≥ 0.95；不通过即停止排查。",
-    "CV": "每个（骨干，领域，放置方式 CVc1 / CVslot），3 个 seed 中至少 2 个满足才算。H-const-instr：R_1 ≥ 0.90、R_2 ≤ 0.20、D ≥ 0.80。H-const-weak：R_1 ≤ 0.50。其他记为 mixed。CVst 为描述性对照。负责人的预期：H-const-instr。",
-    "TF": "每个（目标函数 TFcyc / TFinv / TFcycU，骨干，领域），以通过准入的 seed 中的多数（超过一半）为准。H-target-needed：单向 R_2N ≤ 0.20。H-closure-suffices：单向 R_2N ≥ 0.90 且 D ≤ 0.20。其他记为 mixed；没有 seed 通过准入记为\"没学会目标\"。负责人的预期：TFcyc 与 TFinv 为 H-target-needed；TFcycU 不登记预期（双侧）。",
+    "CV": "每个（骨干，领域，放置方式 CVc1 / CVslot），3 个 seed 中至少 2 个满足才算。H-const-instr：R_1 ≥ 0.90、R_2 ≤ 0.20、D ≥ 0.80。H-const-weak：R_1 ≤ 0.50。按路径判定（DEVIATIONS 12）：一个 seed 要在加一和减一两条路径上都满足，才算满足；两条路径不一致，该 seed 记为 mixed。其他记为 mixed。CVst 为描述性对照。负责人的预期：H-const-instr。",
+    "CVbest": "（DEVIATIONS 13）CVc1 在 dev 上选出的配置（学习率为 C1 的 10 倍或 100 倍 × 更新次数为 C1 的 1 倍或 4 倍，seed 50 选，标准为两条路径 dev 第 1 步解码成功率中较低的那个）。每个（骨干，领域）的假设与判定规则与 CV 完全相同；原 CV 照常保留、照常报告。",
+    "TF": "每个（目标函数 TFcyc / TFinv / TFcycU，骨干，领域），以通过准入的 seed 中的多数（超过一半）为准。H-target-needed：单向 R_2N ≤ 0.20。H-closure-suffices：单向 R_2N ≥ 0.90 且 D ≤ 0.20。其他记为 mixed；没有 seed 通过准入记为\"没学会目标\"。负责人的预期：TFcyc 与 TFinv 为 H-target-needed；TFcycU 不登记预期（双侧）。标注（DEVIATIONS 12，不改变判定）：只有 1 个 seed 通过准入的格子标为\"单 seed\"；dev 上相对闭合残差（TFinv 为逆残差）中位数 > 0.5 的格子标为\"闭合没有达到\"；锁定后在 confirm 上再报告一次残差。没通过准入的编辑器也跑 confirm 链，只作描述性报告，不进入判定。",
     "RK": "只对 RK-full 的 r* > N−1 的格子判定（r* = 网格中单向 R_2N ≥ 0.95 的最小秩；没有则记为 > 最大秩）。在 r = N−1：H-neither：RK-world ≤ 0.50；否则 H-tokens：RK-slot ≥ 0.95 且 RK-full ≤ 0.50；否则 H-worlds：RK-slot ≤ 0.50 且 RK-world ≥ 0.95；其他 mixed。",
-    "RK_fund": "（确认性，见 DEVIATIONS 5）在判定的格子里，r = N−1 时 RK-full 的 ρ_1 在各平面中最小（加一与减一平均）；至少 2/3 的格子满足记为 H-fund-first-real，否则写出最小的是哪个平面。",
-    "ORD_C1": "（确认性，闸门已通过）C1（seed 中位数）：R_1 ≥ 0.90、R_2 ≤ 0.20、D ≥ 0.80。含义：指令写入不依赖循环结构。",
+    "RK_fund": "（确认性；负责人选 DEVIATIONS 5 的 (a)：ρ 在锁定前由 train 拟合算出，rk_stats_<bb>.json 的 SHA256 写入锁定记录，锁定后的分析之前不读取 ρ 的数值）在判定的格子里，r = N−1 时 RK-full 的 ρ_1 在各平面中最小（加一与减一平均）；至少 2/3 的格子满足记为 H-fund-first-real，否则写出最小的是哪个平面。",
+    "ORD_C1": "（确认性，闸门已通过）C1：R_1 ≥ 0.90、R_2 ≤ 0.20、D ≥ 0.80。按路径判定（DEVIATIONS 12）：一个 seed 要在加一和减一两条路径上都满足才算满足，两条路径不一致记为 mixed；3 个 seed 中至少 2 个满足即成立（即原先\"seed 中位数\"规则的逐 seed 形式）。含义：指令写入不依赖循环结构。",
     "ORD_state": "（确认性）RRR-16 与 C3-U4（seed 中位数）：加一与减一路径的 R_6 都 ≥ 0.90。RRR-11 为描述性。",
     "HP": "描述性：沿单向链的各平面偏差 d_k(t) 的中位数与 90% 分位数。",
     "PB": "预先登记的估计（confirm 早已解码，不是盲预测，不做方向性判定）：七种预测器在三个总体上的一致率、成功与失败方向的精确率与召回率、与主读出的配对差，附 world 簇 bootstrap 95% CI。",
@@ -14,10 +15,13 @@
     "ST": "描述性：表 1 每行的 n、点值与 CI。"
   },
   "operational": {
-    "general": "R_k = 解码后第 1..k 步都成功的 world 比例；路径从 world 起点开始（ORD 从 start_plus / start_minus）。单向 R_2N = 加一路径 2N 步。D = 第 1 步解码可解析的 world 中，锁定读出（循环领域为投票模型，ORD 为最近的干净槽位编码）与解码状态不同的比例。CV 与 ORD-C1 的 R_1、R_2、D 取加一与减一路径的平均；TF 与 RK 用加一路径（DEVIATIONS 4）。confirm 集：weekday、month 为 confirm7；hour、compass8 为 confirm5（RK，DEVIATIONS 3）；ORD 为本轮新建的 confirm。",
+    "general": "R_k = 解码后第 1..k 步都成功的 world 比例；路径从 world 起点开始（ORD 从 start_plus / start_minus）。单向 R_2N = 加一路径 2N 步。D = 第 1 步解码可解析的 world 中，锁定读出（循环领域为投票模型，ORD 为最近的干净槽位编码）与解码状态不同的比例。CV、CV-best 与 ORD-C1 按加一和减一两条路径分别判定（DEVIATIONS 12），平均值与各条路径的值都照常报告；TF 与 RK 用加一路径（DEVIATIONS 4）。confirm 集：weekday、month 为 confirm7；hour、compass8 为 confirm5（RK，DEVIATIONS 3；报告写明 hour 与 compass8 上 RK-full 是在 v5 同一批 world 上重新拟合、重新解码的）；ORD 为本轮新建的 confirm。G10_0 先于其他单元：base 链跑完后 analyze10 --gate 写 results/g10_0.json，不通过则 chains10 拒绝运行其他单元。",
     "design_rule_1": "区分力预检只记录 dev 模拟值；任何条件都不因 dev 模拟被移除或降级（PLAN v10 第 2 节）。",
     "admission": "TFcyc / TFinv / ORD-C1：dev 第 1 步成功率 ≥ 0.90；TFcycU / ORD-C3U4：dev 第 1–4 步 R_4 ≥ 0.90；不过则两倍更新次数重训一次，仍不过记为\"没学会目标\"。CV 不设准入。",
-    "beta": "DEVIATIONS 2：每个（目标函数，骨干，领域）用 seed 50 在 β ∈ {0.1, 1, 10} 上训练，取 dev 第 1 步成功率 ≥ 0.90 的最大 β。"
+    "beta": "DEVIATIONS 2：每个（目标函数，骨干，领域）用 seed 50 在 β ∈ {0.1, 1, 10} 上训练，取 dev 第 1 步成功率 ≥ 0.90 的最大 β。",
+    "tf_residual": "DEVIATIONS 12：每个 TF 编辑器在 dev 上算两种残差。损失单位 = 归一化闭合项（TFcyc、TFcycU：L2(T^N(h), h)；TFinv：L2(T∓(T±(h)), h)；L2 为掩码 token MSE 除以 l2_scales）；相对残差 = ‖残差‖ / ‖T(h) − h‖（掩码 token 上的 Frobenius 范数）的中位数，加一与减一合并。格子级 = 通过准入的编辑器的中位数之中位数；> 0.5 标\"闭合没有达到\"。",
+    "cvbest_selection": "DEVIATIONS 13：选 min(加一 dev 第 1 步成功率, 减一 dev 第 1 步成功率) 最大的配置；并列时取更新次数少的，再取学习率低的。",
+    "budget": "GPU 上限 34 小时（负责人 2026-12-04）；到 24 小时在日志里记一笔，不停下；预计超过 34 小时时停下报告。"
   },
   "beta": {
     "bart": {
@@ -133,6 +137,210 @@
       }
     }
   },
+  "cvbest": {
+    "bart": {
+      "CVbest/weekday": {
+        "grid": {
+          "lr0.01_u600": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.1_u600": {
+            "min_path": 0.5714285714285714,
+            "plus": 0.5714285714285714,
+            "minus": 1.0
+          },
+          "lr0.01_u2400": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.1_u2400": {
+            "min_path": 0.14285714285714285,
+            "plus": 0.14285714285714285,
+            "minus": 1.0
+          }
+        },
+        "lr": 0.01,
+        "updates": 600,
+        "rule": "max min(plus, minus) dev single; ties: fewer updates, then lower lr"
+      },
+      "CVbest/month": {
+        "grid": {
+          "lr0.01_u600": {
+            "min_path": 0.9166666666666666,
+            "plus": 0.9166666666666666,
+            "minus": 1.0
+          },
+          "lr0.1_u600": {
+            "min_path": 0.5833333333333334,
+            "plus": 0.5833333333333334,
+            "minus": 1.0
+          },
+          "lr0.01_u2400": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.1_u2400": {
+            "min_path": 0.4609375,
+            "plus": 0.4609375,
+            "minus": 1.0
+          }
+        },
+        "lr": 0.01,
+        "updates": 2400,
+        "rule": "max min(plus, minus) dev single; ties: fewer updates, then lower lr"
+      }
+    },
+    "t5": {
+      "CVbest/weekday": {
+        "grid": {
+          "lr0.01_u600": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.1_u600": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.01_u2400": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.1_u2400": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          }
+        },
+        "lr": 0.01,
+        "updates": 600,
+        "rule": "max min(plus, minus) dev single; ties: fewer updates, then lower lr"
+      },
+      "CVbest/month": {
+        "grid": {
+          "lr0.01_u600": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.1_u600": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.01_u2400": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "lr0.1_u2400": {
+            "min_path": 1.0,
+            "plus": 1.0,
+            "minus": 1.0
+          }
+        },
+        "lr": 0.01,
+        "updates": 600,
+        "rule": "max min(plus, minus) dev single; ties: fewer updates, then lower lr"
+      }
+    }
+  },
+  "tf_resid": {
+    "bart": {
+      "TFcyc/weekday": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.17416369915008545,
+        "loss_units": 0.028893070461760675,
+        "closure_not_reached": false
+      },
+      "TFinv/weekday": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.03467314504086971,
+        "loss_units": 0.005018437607629624,
+        "closure_not_reached": false
+      },
+      "TFcycU/weekday": {
+        "admitted": 0,
+        "single_seed": false,
+        "rel_median": 0.10341073386371136,
+        "loss_units": 0.011126720133428794,
+        "closure_not_reached": false
+      },
+      "TFcyc/month": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.13741810247302055,
+        "loss_units": 0.08757683072872169,
+        "closure_not_reached": false
+      },
+      "TFinv/month": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.018914662301540375,
+        "loss_units": 0.0012998198394598148,
+        "closure_not_reached": false
+      },
+      "TFcycU/month": {
+        "admitted": 0,
+        "single_seed": false,
+        "rel_median": 0.09970907121896744,
+        "loss_units": 0.018050942538441937,
+        "closure_not_reached": false
+      }
+    },
+    "t5": {
+      "TFcyc/weekday": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.42955268919467926,
+        "loss_units": 0.010105712943186518,
+        "closure_not_reached": false
+      },
+      "TFinv/weekday": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.04241000488400459,
+        "loss_units": 0.0012660791209262762,
+        "closure_not_reached": false
+      },
+      "TFcycU/weekday": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.004069281363626942,
+        "loss_units": 2.243933653246964e-06,
+        "closure_not_reached": false
+      },
+      "TFcyc/month": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.038349724374711514,
+        "loss_units": 0.00028714741004402333,
+        "closure_not_reached": false
+      },
+      "TFinv/month": {
+        "admitted": 3,
+        "single_seed": false,
+        "rel_median": 0.05812972038984299,
+        "loss_units": 0.0015668021930347702,
+        "closure_not_reached": false
+      },
+      "TFcycU/month": {
+        "admitted": 1,
+        "single_seed": true,
+        "rel_median": 0.20174024254083633,
+        "loss_units": 0.0033628514831889333,
+        "closure_not_reached": false
+      }
+    }
+  },
   "ord": {
     "bart": {
       "audit": {
@@ -209,15 +417,26 @@
           "month": 9
         }
       },
-      "TF": {
-        "cells": 12,
-        "chains": 36,
+      "CVbest": {
+        "cells": 6,
+        "chains": 18,
         "worlds_per_chain": [
           160
         ],
         "by_domain": {
-          "weekday": 6,
-          "month": 6
+          "weekday": 3,
+          "month": 3
+        }
+      },
+      "TF": {
+        "cells": 18,
+        "chains": 54,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 9,
+          "month": 9
         }
       },
       "RK": {
@@ -267,15 +486,26 @@
           "month": 9
         }
       },
+      "CVbest": {
+        "cells": 6,
+        "chains": 18,
+        "worlds_per_chain": [
+          160
+        ],
+        "by_domain": {
+          "weekday": 3,
+          "month": 3
+        }
+      },
       "TF": {
-        "cells": 16,
-        "chains": 48,
+        "cells": 18,
+        "chains": 54,
         "worlds_per_chain": [
           160
         ],
         "by_domain": {
           "weekday": 9,
-          "month": 7
+          "month": 9
         }
       },
       "RK": {
@@ -411,6 +641,44 @@
         "admitted": false,
         "updates": 600,
         "dev": 0.0,
+        "note": null
+      }
+    },
+    "bart/CVbest": {
+      "CVbest/weekday/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/weekday/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/weekday/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 0.9888,
+        "note": null
+      },
+      "CVbest/month/s50": {
+        "admitted": true,
+        "updates": 2400,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/month/s51": {
+        "admitted": true,
+        "updates": 2400,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/month/s52": {
+        "admitted": true,
+        "updates": 2400,
+        "dev": 1.0,
         "note": null
       }
     },
@@ -669,6 +937,44 @@
         "admitted": false,
         "updates": 600,
         "dev": 0.0,
+        "note": null
+      }
+    },
+    "t5/CVbest": {
+      "CVbest/weekday/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/weekday/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/weekday/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/month/s50": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/month/s51": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
+        "note": null
+      },
+      "CVbest/month/s52": {
+        "admitted": true,
+        "updates": 600,
+        "dev": 1.0,
         "note": null
       }
     },
@@ -1183,6 +1489,114 @@
         "R6": 0.0,
         "R24": 0.0
       },
+      "CVbest/weekday/CVbest_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/month/CVbest_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
       "TF/weekday/TFcyc_s50/plus": {
         "R1": 0.0,
         "R2": 0.0,
@@ -1291,6 +1705,60 @@
         "R6": 0.0,
         "R14": 0.0
       },
+      "TF/weekday/TFcycU_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "TF/weekday/TFcycU_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
       "TF/month/TFcyc_s50/plus": {
         "R1": 0.0,
         "R2": 0.0,
@@ -1394,6 +1862,60 @@
         "R24": 0.0
       },
       "TF/month/TFinv_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s52/alt": {
         "R1": 0.0,
         "R2": 0.0,
         "R6": 0.0,
@@ -2921,6 +3443,114 @@
         "R6": 0.0,
         "R24": 0.0
       },
+      "CVbest/weekday/CVbest_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/weekday/CVbest_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R14": 0.0
+      },
+      "CVbest/month/CVbest_s50/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s50/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "CVbest/month/CVbest_s52/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
       "TF/weekday/TFcyc_s50/plus": {
         "R1": 0.0,
         "R2": 0.0,
@@ -3204,6 +3834,42 @@
         "R24": 0.0
       },
       "TF/month/TFcycU_s50/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s51/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s51/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s51/alt": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s52/plus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s52/minus": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R6": 0.0,
+        "R24": 0.0
+      },
+      "TF/month/TFcycU_s52/alt": {
         "R1": 0.0,
         "R2": 0.0,
         "R6": 0.0,
@@ -4411,5 +5077,5 @@
     "RK-world (dev): not simulated, the per-world fits exist for the confirmation worlds only; at r = N-1 its latent readout is exact by construction (indistinguishable in the latent model), the decoded outcome is not.",
     "RK_fund: rho is computed from the train fits before the lock (DEVIATIONS 5); only the set of judged cells depends on the confirmation runs."
   ],
-  "lead_confirmed": false
+  "lead_confirmed": true
 }

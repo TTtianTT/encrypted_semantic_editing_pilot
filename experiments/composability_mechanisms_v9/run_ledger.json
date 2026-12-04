@@ -1,5 +1,5 @@
 {
-  "budget_gpu_hours": 32,
+  "budget_gpu_hours": 34,
   "jobs": [
     {
       "unit": "ORD",
@@ -330,7 +330,130 @@
       "node": "node03",
       "start": "2026-12-03T13:12:24",
       "end": "2026-12-03T13:12:51"
+    },
+    {
+      "unit": "CVbest",
+      "lane": "A",
+      "job_id": "76076",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 918,
+      "gpus": 1,
+      "gpu_hours": 0.255,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T11:31:19",
+      "end": "2026-12-04T11:46:37"
+    },
+    {
+      "unit": "CVbest",
+      "lane": "B",
+      "job_id": "76077",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 9512,
+      "gpus": 1,
+      "gpu_hours": 2.6422222222222222,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T11:31:20",
+      "end": "2026-12-04T14:09:52"
+    },
+    {
+      "unit": "resid",
+      "lane": "A",
+      "job_id": "76078",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 33,
+      "gpus": 1,
+      "gpu_hours": 0.009166666666666667,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T11:46:37",
+      "end": "2026-12-04T11:47:10"
+    },
+    {
+      "unit": "resid",
+      "lane": "A",
+      "job_id": "76079",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 27,
+      "gpus": 1,
+      "gpu_hours": 0.0075,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T11:47:10",
+      "end": "2026-12-04T11:47:37"
+    },
+    {
+      "unit": "sim",
+      "lane": "A",
+      "job_id": "76080",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 133,
+      "gpus": 1,
+      "gpu_hours": 0.036944444444444446,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T11:47:37",
+      "end": "2026-12-04T11:49:50"
+    },
+    {
+      "unit": "smoke",
+      "lane": "A",
+      "job_id": "76081",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 37,
+      "gpus": 1,
+      "gpu_hours": 0.010277777777777778,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T11:49:51",
+      "end": "2026-12-04T11:50:28"
+    },
+    {
+      "unit": "sim",
+      "lane": "B",
+      "job_id": "76082",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 280,
+      "gpus": 1,
+      "gpu_hours": 0.07777777777777778,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T14:09:52",
+      "end": "2026-12-04T14:14:32"
+    },
+    {
+      "unit": "smoke",
+      "lane": "B",
+      "job_id": "76083",
+      "name": "compmech9",
+      "state": "COMPLETED",
+      "elapsed_s": 44,
+      "gpus": 1,
+      "gpu_hours": 0.012222222222222223,
+      "alloc_tres": "billing=4,cpu=4,gres/gpu=1,node=1",
+      "partition": "B300q",
+      "node": "node01",
+      "start": "2026-12-04T14:14:32",
+      "end": "2026-12-04T14:15:16"
     }
   ],
-  "total_gpu_hours": 17.39805555555556
+  "total_gpu_hours": 20.449166666666667,
+  "notes": [
+    "2026-12-04: budget raised from 32 to 34 GPU h by the lead (DEVIATIONS 14); at 24 h a note is logged, no stop."
+  ]
 }
