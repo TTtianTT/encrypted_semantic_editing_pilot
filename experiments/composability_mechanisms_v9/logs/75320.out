@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5718.97it/s]
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v9/pb.py", line 58, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v9/pb.py", line 50, in main
+    print('pb', tag, key, round(summ['cells'][f'{key}/plus']['dev_R2N'], 3), flush=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: type dict doesn't define __round__ method
+srun: error: node03: task 0: Exited with exit code 1

@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5192.51it/s]
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v9/train10.py", line 91, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v9/train10.py", line 68, in main
+    if key not in res: res[key] = admitted(eng, bb, v, d, s, 600, admission=False); dump(out, res); log(key, res[key])
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v9/train10.py", line 51, in admitted
+    t1 = time.time(); r = train_one(eng, bb, v, d, s, upd, beta); out = dict(updates=upd, beta=beta, dev=r, admitted=r['admit_measure']['rate'] >= .90)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v9/train10.py", line 34, in train_one
+    f = path10(bb, v, d, s, upd, beta)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v9/train10.py", line 21, in path10
+    return ROOT / f'local/n10_{bb}_{v}_{d}_s{s}_u{upd}' + ('' if beta is None else f'_b{beta:g}') + '.pt'
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'
+srun: error: node02: task 0: Exited with exit code 1

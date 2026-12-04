@@ -1,0 +1,75 @@
+{
+  "source": {
+    "file": "experiments/composability_mechanisms_v4/results/predictions.json",
+    "sha256": "597fd698737c10c9ba0c850d7cf6b8ec378e5b2af6e84ac0b280777e86cd8957"
+  },
+  "families": {
+    "state": 165,
+    "CE": 33
+  },
+  "accept_P_main": {
+    "cells": 165,
+    "accepted": 157,
+    "accepted_not_composable": 92,
+    "false_accept_rate": 0.5859872611464968,
+    "examples": [
+      "L/bart/weekday/F_{1}/plus",
+      "L/bart/weekday/F_not1/plus",
+      "L/bart/weekday/F_{2}/plus",
+      "L/bart/weekday/F_{3}/plus",
+      "L/bart/weekday/RRR3/plus",
+      "L/bart/weekday/RRR4/plus",
+      "L/bart/weekday/RRR5/plus",
+      "L/bart/weekday/FF5/plus",
+      "L/bart/month/F_{1}/plus",
+      "L/bart/month/F_not1/plus",
+      "L/bart/month/F_{4}/plus",
+      "L/bart/month/RRR8/plus"
+    ]
+  },
+  "accept_trained_state": {
+    "cells": 32,
+    "accepted": 32,
+    "accepted_not_composable": 10,
+    "false_accept_rate": 0.3125,
+    "examples": [
+      "L/bart/month/C3v1_s42/plus",
+      "L/bart/month/C3l3v3_s42/plus",
+      "L/bart/month/C3l10v3_s42/plus",
+      "L/bart/month/C3v1_s43/plus",
+      "L/bart/month/C3l3v3_s43/plus",
+      "L/bart/month/C3l10v3_s43/plus",
+      "L/bart/month/C3v1_s44/plus",
+      "L/bart/month/C3l3v3_s44/plus",
+      "L/bart/month/C3l10v3_s44/plus",
+      "L/bart/hour/C3U4n_s43/plus"
+    ]
+  },
+  "detect_CE": {
+    "cells": 33,
+    "flagged": 33,
+    "rate": 1.0,
+    "examples": [
+      "L/bart/weekday/C1v1_s42/plus",
+      "L/bart/month/C1v1_s42/plus",
+      "L/bart/compass/C1v1_s42/plus",
+      "L/bart/weekday/C1v1_s43/plus",
+      "L/bart/month/C1v1_s43/plus",
+      "L/bart/compass/C1v1_s43/plus",
+      "L/bart/weekday/C1v1_s44/plus",
+      "L/bart/month/C1v1_s44/plus",
+      "L/bart/compass/C1v1_s44/plus",
+      "L/bart/weekday/C1U4v4_s42/plus",
+      "L/bart/weekday/C1U4v4_s43/plus",
+      "L/bart/weekday/C1U4v4_s44/plus"
+    ]
+  },
+  "false_alarm_P_main": {
+    "cells": 165,
+    "flagged": 0,
+    "rate": 0.0,
+    "examples": []
+  },
+  "composable_P_main": 65,
+  "composable_CE": 0
+}
