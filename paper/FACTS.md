@@ -234,8 +234,11 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtenCells` = 4
    - `\CLtenRRRMax` = 0.61
    - `\CLtenFFMin` = 1.00
+   - `\CLtenOtherN` = 4 — v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells
+   - `\CLtenOtherFFMax` = 0.45 — largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
+   - Notes: The four Q16 cells were locked because FF-r had reached 1.0 there in the exploratory v4 R1 run (v5 PLAN, unit F). At the other T5Gemma cells of that run with r >= N - 1 where RRR-r fails (hour r11 and r12, compass8 r7 and r8), FF-r reached at most `\CLtenOtherFFMax` = 0.45.
 7. **Relations.** CL32 confirms the fundamental-first sacrifice for full-sequence fits at N - 1.
 
 ## CL11
@@ -263,6 +266,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwelveUp` = 43
    - `\CLtwelveC` = 58
    - `\CLtwelveIdealPct` = 31 — percent of the D1 cells that return the idealized category
+   - `\CLtwelveMirrorHeld` = 6 — v4 V2b (mirror half: every plane but the fundamental frozen) - cells classed H-ms
+   - `\CLtwelveMirrorN` = 8
+   - `\CLtwelveMirrorBartHour` = 0.00 — v4 V2b A(floor(N/2)) - A(1), BART hour; H-ms needs >= 0.25
+   - `\CLtwelveMirrorTfiveHour` = 0.22 — v4 V2b A(floor(N/2)) - A(1), T5Gemma hour; H-ms needs >= 0.25
 5. **Counter-predictions and failed predictions.** v4/V2b (mixed, mixed); v5/D1 (mixed, mixed)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Motivates the simulated predictor of CL8.
@@ -866,6 +873,9 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtysixFalseAcceptN` = 157
    - `\CLthirtysixInstrDMin` = 0.95 — CV-best and admitted TF on 3 paths, ORD-C1 on 2 paths
    - `\CLthirtysixInstrPaths` = 132
+   - `\CLthirtysixTrainedN` = 41 — cells of editors trained with the state target
+   - `\CLthirtysixTrainedAccepted` = 41 — of those, cells with D <= 0.20
+   - `\CLthirtysixTrainedFail` = 13 — accepted (D <= 0.20) but not composable
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Evaluates CL9.

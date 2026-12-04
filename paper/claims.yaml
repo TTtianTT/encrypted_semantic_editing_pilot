@@ -1386,9 +1386,15 @@ claims:
   exploratory_sources: []
   figures:
   - fig4
+  notes:
+  - The four Q16 cells were locked because FF-r had reached 1.0 there in the exploratory
+    v4 R1 run (v5 PLAN, unit F). At the other T5Gemma cells of that run with r >=
+    N - 1 where RRR-r fails (hour r11 and r12, compass8 r7 and r8), FF-r reached at
+    most {CLtenOtherFFMax}.
   lock_commits:
     v5: 8667c907769e475f78d46f593266efa46aac9dd6
   evidence:
+    experiments/composability_mechanisms_v3/results/predictions.json: c886b125f8444626bb183f7e17d90d93a1261fd1e0c19bcb811babfa12ded545
     experiments/composability_mechanisms_v4/results/predictions.json: 597fd698737c10c9ba0c850d7cf6b8ec378e5b2af6e84ac0b280777e86cd8957
   numbers:
   - macro: CLtenCells
@@ -1411,6 +1417,21 @@ claims:
     source: derived:v5_f_ff_min
     path: null
     note: null
+    pending: false
+  - macro: CLtenOtherN
+    value: 4
+    text: '4'
+    source: derived:v4_r1_t5_other_n
+    path: null
+    note: v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other
+      than the four v5 Q16 cells
+    pending: false
+  - macro: CLtenOtherFFMax
+    value: 0.45
+    text: '0.45'
+    source: derived:v4_r1_t5_other_ffmax
+    path: null
+    note: largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)
     pending: false
 - id: CL11
   zh: 对称不是必要条件
@@ -1477,6 +1498,7 @@ claims:
     v4: 51a7579c6634dbfc62c73cfbe3035392db8d4efd
     v5: 8667c907769e475f78d46f593266efa46aac9dd6
   evidence:
+    experiments/composability_mechanisms_v3/results/predictions.json: c886b125f8444626bb183f7e17d90d93a1261fd1e0c19bcb811babfa12ded545
     experiments/composability_mechanisms_v4/results/predictions.json: 597fd698737c10c9ba0c850d7cf6b8ec378e5b2af6e84ac0b280777e86cd8957
   numbers:
   - macro: CLtwelveUp
@@ -1499,6 +1521,35 @@ claims:
     source: experiments/composability_mechanisms_v4/results/predictions.json
     path: D/D1/frac_coupling
     note: percent of the D1 cells that return the idealized category
+    pending: false
+  - macro: CLtwelveMirrorHeld
+    value: 6
+    text: '6'
+    source: derived:v4_v2b_held
+    path: null
+    note: 'v4 V2b (mirror half: every plane but the fundamental frozen) - cells classed
+      H-ms'
+    pending: false
+  - macro: CLtwelveMirrorN
+    value: 8
+    text: '8'
+    source: experiments/composability_mechanisms_v3/results/predictions.json
+    path: V/V2b/n
+    note: null
+    pending: false
+  - macro: CLtwelveMirrorBartHour
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v3/results/predictions.json
+    path: V/V2b/cells/bart~1hour/value
+    note: v4 V2b A(floor(N/2)) - A(1), BART hour; H-ms needs >= 0.25
+    pending: false
+  - macro: CLtwelveMirrorTfiveHour
+    value: 0.21875
+    text: '0.22'
+    source: experiments/composability_mechanisms_v3/results/predictions.json
+    path: V/V2b/cells/t5~1hour/value
+    note: v4 V2b A(floor(N/2)) - A(1), T5Gemma hour; H-ms needs >= 0.25
     pending: false
 - id: CL15
   zh: 预测器错误的结构（v6 的探索性结果；v7 之后按 U、R 的判定改写）
@@ -5181,7 +5232,7 @@ claims:
   figures: []
   lock_commits: {}
   evidence:
-    experiments/composability_mechanisms_v9/results/da.json: f3f735a75f66da7048fd888b53be9dccec537ddcba0a7881249a8c2d82d76dca
+    experiments/composability_mechanisms_v9/results/da.json: f354b8cd546417d5c4255b09c9bb08ec5820cce126f65343622f1f5989f4303b
     experiments/composability_mechanisms_v9/results/predictions.json: 63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce
   numbers:
   - macro: CLthirtysixDetect
@@ -5239,6 +5290,27 @@ claims:
     source: derived:v10_instr_paths
     path: null
     note: null
+    pending: false
+  - macro: CLthirtysixTrainedN
+    value: 41
+    text: '41'
+    source: experiments/composability_mechanisms_v9/results/da.json
+    path: accept_trained_state/cells
+    note: cells of editors trained with the state target
+    pending: false
+  - macro: CLthirtysixTrainedAccepted
+    value: 41
+    text: '41'
+    source: experiments/composability_mechanisms_v9/results/da.json
+    path: accept_trained_state/accepted
+    note: of those, cells with D <= 0.20
+    pending: false
+  - macro: CLthirtysixTrainedFail
+    value: 13
+    text: '13'
+    source: experiments/composability_mechanisms_v9/results/da.json
+    path: accept_trained_state/accepted_not_composable
+    note: accepted (D <= 0.20) but not composable
     pending: false
 - id: CL37
   zh: 被移除或降级的条件（v10 DR）

@@ -48,6 +48,7 @@ def main():
         nums = dict(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}$', (PAPER / 'generated/numbers.tex').read_text(), re.M)); k = 0
         for m, v in re.findall(r'`\\([A-Za-z]+)` = ((?:[+-]?\d{1,3}(?:,\d{3})+)|[^\s;,()\]]+)', facts.read_text()):
             k += 1
+            v = v[:-1] if v.endswith('.') and nums.get(m) != v else v   # a value that ends a sentence
             if nums.get(m) != v: errs.append(f'FACTS.md: \\{m} = {v} but numbers.tex has {nums.get(m)}')
         print('FACTS.md values checked:', k, flush=True)
     print('\n'.join(errs) if errs else 'check passed', flush=True); sys.exit(1 if errs else 0)
