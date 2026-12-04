@@ -114,3 +114,16 @@
 14. **预算（负责人 2026-12-04）**
     - GPU 上限从 32 小时提到 34 小时（`run_ledger.json`）。
     - 到 24 小时时在日志里记一笔，不停下等确认。预计会超过 34 小时时，再停下报告。
+
+15. **锁定后执行中的提交错误（锁定后；不影响任何结果）**
+    - 锁定后提交单元链时，参数通过 `sbatch --export=ALL,PHASE=...,ARGS="--units RK,CV,CVbest,TF,ORD"` 传入。sbatch 的 `--export` 以逗号分隔变量，所以 ARGS 在第一个逗号处被截断：
+      - 作业 76123（BART）只跑了 RK；
+      - 作业 76126（T5）只跑了 CV。
+    - 已跑完的链完整有效，因为每个格子的分片相互独立。
+    - 缺的单元已补跑，这次把 ARGS 放在环境变量里，用 `--export=ALL` 传入：
+      - 作业 76137：BART 的 CV、CV-best、TF、ORD；
+      - 作业 76138：T5 的 CV-best、TF、ORD。
+    - 因此实际的运行顺序是：
+      - BART：base → RK → CV → CV-best → TF → ORD，与锁定的顺序一致；
+      - T5：base → RK 与 CV 同时 → CV-best → TF → ORD。
+    - 闸门 G10_0 先于所有单元。

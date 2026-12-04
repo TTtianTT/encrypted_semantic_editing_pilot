@@ -1,0 +1,1254 @@
+{
+  "main/bart": {
+    "state": {
+      "records": 46080,
+      "worlds": 960,
+      "cells": 288,
+      "naive": {
+        "agreement": 0.6296223958333333,
+        "ci95": [
+          0.6216360116772249,
+          0.6370132505296832
+        ],
+        "precision_success": 0.5889945815773631,
+        "recall_success": 1.0,
+        "precision_failure": 1.0,
+        "recall_failure": 0.21066506336139118,
+        "minus_main": {
+          "diff": -0.3014105902777777,
+          "ci95": [
+            -0.309866988174581,
+            -0.2933110811292883
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 0.9016927083333334,
+        "ci95": [
+          0.8985363954080968,
+          0.9047948793437169
+        ],
+        "precision_success": 0.9070261437908497,
+        "recall_success": 0.907842014882656,
+        "precision_failure": 0.8956481481481482,
+        "recall_failure": 0.8947368421052632,
+        "minus_main": {
+          "diff": -0.0293402777777777,
+          "ci95": [
+            -0.033613878788656966,
+            -0.02519897719617381
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 0.8958767361111111,
+        "ci95": [
+          0.8926514341667748,
+          0.8988836414270798
+        ],
+        "precision_success": 0.8963709677419355,
+        "recall_success": 0.9089050617384905,
+        "precision_failure": 0.8953007518796993,
+        "recall_failure": 0.881139580057349,
+        "minus_main": {
+          "diff": -0.03515625,
+          "ci95": [
+            -0.039085445567758614,
+            -0.031398318049189876
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 0.8719048394097222,
+        "ci95": [
+          0.8689004340058971,
+          0.8748263270797662
+        ],
+        "minus_main": {
+          "diff": -0.059128146701388884,
+          "ci95": [
+            -0.06311052013073036,
+            -0.055350941944228425
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 0.9266276041666667,
+        "ci95": [
+          0.9237279487133794,
+          0.9295163174726967
+        ],
+        "precision_success": 0.906123550040464,
+        "recall_success": 0.9613623354321694,
+        "precision_failure": 0.9530574735482589,
+        "recall_failure": 0.887336971602997,
+        "minus_main": {
+          "diff": -0.004405381944444398,
+          "ci95": [
+            -0.007103229772390326,
+            -0.0018351240010675068
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 0.8978298611111111,
+        "ci95": [
+          0.8934872071574319,
+          0.9021701802765317
+        ],
+        "precision_success": 0.8997004776167733,
+        "recall_success": 0.9088232889034262,
+        "precision_failure": 0.8956676335735005,
+        "recall_failure": 0.8853945055961521,
+        "minus_main": {
+          "diff": -0.033203125,
+          "ci95": [
+            -0.03768340661736799,
+            -0.028747883232027364
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 0.8969184027777778,
+        "ci95": [
+          0.8938940209416094,
+          0.9000592041797031
+        ],
+        "precision_success": 0.8505264655663062,
+        "recall_success": 0.9775942431924115,
+        "precision_failure": 0.9695013357079252,
+        "recall_failure": 0.8056609009342337,
+        "minus_main": {
+          "diff": -0.03411458333333328,
+          "ci95": [
+            -0.036628869462344955,
+            -0.03146257253760537
+          ]
+        }
+      },
+      "main": {
+        "agreement": 0.9310329861111111,
+        "ci95": [
+          0.9281979059929052,
+          0.934033471876967
+        ],
+        "precision_success": 0.9149442321191795,
+        "recall_success": 0.9592362417205005,
+        "precision_failure": 0.9512183188178882,
+        "recall_failure": 0.8991305152159837
+      }
+    },
+    "CE": {
+      "records": 12000,
+      "worlds": 640,
+      "cells": 75,
+      "naive": {
+        "agreement": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "precision_success": 0.0,
+        "recall_success": null,
+        "precision_failure": null,
+        "recall_failure": 0.0,
+        "minus_main": {
+          "diff": -1.0,
+          "ci95": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "main": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0
+      }
+    }
+  },
+  "main/t5": {
+    "state": {
+      "records": 33120,
+      "worlds": 640,
+      "cells": 207,
+      "naive": {
+        "agreement": 0.6405193236714976,
+        "ci95": [
+          0.6259225907285473,
+          0.6542283307881313
+        ],
+        "precision_success": 0.6116257828810021,
+        "recall_success": 1.0,
+        "precision_failure": 1.0,
+        "recall_failure": 0.17146833681280446,
+        "minus_main": {
+          "diff": -0.31856884057971013,
+          "ci95": [
+            -0.33180995280995285,
+            -0.3058100626907897
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 0.9109299516908212,
+        "ci95": [
+          0.9072241825260462,
+          0.9146724262036544
+        ],
+        "precision_success": 0.9220085470085471,
+        "recall_success": 0.9205333333333333,
+        "precision_failure": 0.8965277777777778,
+        "recall_failure": 0.8983994432846207,
+        "minus_main": {
+          "diff": -0.04815821256038644,
+          "ci95": [
+            -0.052061175733694606,
+            -0.04417947024291771
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 0.910024154589372,
+        "ci95": [
+          0.9064157738550215,
+          0.9134611628266838
+        ],
+        "precision_success": 0.9248383620689655,
+        "recall_success": 0.9154666666666667,
+        "precision_failure": 0.8911401098901099,
+        "recall_failure": 0.9029227557411273,
+        "minus_main": {
+          "diff": -0.04906400966183566,
+          "ci95": [
+            -0.052777910341484144,
+            -0.045218517564392206
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 0.8800743508454106,
+        "ci95": [
+          0.8774607296284012,
+          0.882578645324589
+        ],
+        "minus_main": {
+          "diff": -0.07901381340579705,
+          "ci95": [
+            -0.08177905345363091,
+            -0.07621591291074317
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 0.9557367149758454,
+        "ci95": [
+          0.9531112774687907,
+          0.9583373871423342
+        ],
+        "precision_success": 0.9622873649299241,
+        "recall_success": 0.9594133333333333,
+        "precision_failure": 0.9472480244003881,
+        "recall_failure": 0.9509394572025052,
+        "minus_main": {
+          "diff": -0.0033514492753622394,
+          "ci95": [
+            -0.005550027123778334,
+            -0.0010879815570897264
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 0.7771437198067633,
+        "ci95": [
+          0.7679747649342549,
+          0.7856676737463387
+        ],
+        "precision_success": 0.9570636005467557,
+        "recall_success": 0.6348266666666667,
+        "precision_failure": 0.6689551805830876,
+        "recall_failure": 0.962839248434238,
+        "minus_main": {
+          "diff": -0.18194444444444435,
+          "ci95": [
+            -0.19033044080776942,
+            -0.17362559627955015
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 0.9451388888888889,
+        "ci95": [
+          0.9424618773148942,
+          0.947626700688986
+        ],
+        "precision_success": 0.9502260037224143,
+        "recall_success": 0.9530133333333334,
+        "precision_failure": 0.9384561648620329,
+        "recall_failure": 0.9348643006263048,
+        "minus_main": {
+          "diff": -0.013949275362318825,
+          "ci95": [
+            -0.015914635378543384,
+            -0.011957999911437983
+          ]
+        }
+      },
+      "main": {
+        "agreement": 0.9590881642512077,
+        "ci95": [
+          0.9563493816966879,
+          0.9618043426122022
+        ],
+        "precision_success": 0.9605019325461958,
+        "recall_success": 0.96752,
+        "precision_failure": 0.9572121126958477,
+        "recall_failure": 0.9480862908837857
+      }
+    },
+    "CE": {
+      "records": 3840,
+      "worlds": 320,
+      "cells": 24,
+      "naive": {
+        "agreement": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "precision_success": 0.0,
+        "recall_success": null,
+        "precision_failure": null,
+        "recall_failure": 0.0,
+        "minus_main": {
+          "diff": -1.0,
+          "ci95": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "main": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0
+      }
+    }
+  },
+  "nat/bart": {
+    "all": {
+      "records": 10800,
+      "worlds": 240,
+      "cells": 45,
+      "naive": {
+        "agreement": 0.6527777777777778,
+        "ci95": [
+          0.6473148148148148,
+          0.658425925925926
+        ],
+        "precision_success": 0.6202147052866113,
+        "recall_success": 1.0,
+        "precision_failure": 1.0,
+        "recall_failure": 0.19803250641573994,
+        "minus_main": {
+          "diff": -0.3141666666666667,
+          "ci95": [
+            -0.3205555555555555,
+            -0.3079606481481481
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 0.9159259259259259,
+        "ci95": [
+          0.9107384259259259,
+          0.9209259259259259
+        ],
+        "precision_success": 0.9527777777777777,
+        "recall_success": 0.8961463096015676,
+        "precision_failure": 0.8738095238095238,
+        "recall_failure": 0.941830624465355,
+        "minus_main": {
+          "diff": -0.051018518518518574,
+          "ci95": [
+            -0.05574074074074076,
+            -0.04638888888888881
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 0.9118518518518518,
+        "ci95": [
+          0.9059259259259259,
+          0.9175023148148148
+        ],
+        "precision_success": 0.9144230769230769,
+        "recall_success": 0.9317439581972567,
+        "precision_failure": 0.9083333333333333,
+        "recall_failure": 0.8857998289136013,
+        "minus_main": {
+          "diff": -0.05509259259259269,
+          "ci95": [
+            -0.06046527777777776,
+            -0.04962731481481478
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 0.8919444444444373,
+        "ci95": [
+          0.8876111111111111,
+          0.8957582947530862
+        ],
+        "minus_main": {
+          "diff": -0.07500000000000717,
+          "ci95": [
+            -0.07851543209876534,
+            -0.07145621141975282
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 0.965462962962963,
+        "ci95": [
+          0.9599074074074074,
+          0.9708333333333333
+        ],
+        "precision_success": 0.9534773695000789,
+        "recall_success": 0.9872632266492488,
+        "precision_failure": 0.9825072886297376,
+        "recall_failure": 0.9369118905047049,
+        "minus_main": {
+          "diff": -0.001481481481481528,
+          "ci95": [
+            -0.004814814814814827,
+            0.0019444444444444182
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 0.9424074074074074,
+        "ci95": [
+          0.9351805555555556,
+          0.9494444444444444
+        ],
+        "precision_success": 0.9692937563971341,
+        "recall_success": 0.9278249510124101,
+        "precision_failure": 0.9104900769542325,
+        "recall_failure": 0.9615055603079555,
+        "minus_main": {
+          "diff": -0.024537037037037135,
+          "ci95": [
+            -0.03231712962962961,
+            -0.01675925925925925
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 0.9599074074074074,
+        "ci95": [
+          0.9542592592592593,
+          0.9650023148148148
+        ],
+        "precision_success": 0.9459332393041843,
+        "recall_success": 0.9856303069888962,
+        "precision_failure": 0.9800859923059516,
+        "recall_failure": 0.926218990590248,
+        "minus_main": {
+          "diff": -0.007037037037037064,
+          "ci95": [
+            -0.010185185185185186,
+            -0.003981481481481475
+          ]
+        }
+      },
+      "main": {
+        "agreement": 0.9669444444444445,
+        "ci95": [
+          0.961386574074074,
+          0.9719467592592593
+        ],
+        "precision_success": 0.9647058823529412,
+        "recall_success": 0.9774657086871326,
+        "precision_failure": 0.9699673558215451,
+        "recall_failure": 0.9531650983746792
+      }
+    },
+    "ref": {
+      "records": 720,
+      "worlds": 240,
+      "cells": 3,
+      "naive": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "main": {
+        "agreement": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "precision_success": null,
+        "recall_success": null,
+        "precision_failure": 1.0,
+        "recall_failure": 1.0
+      }
+    }
+  },
+  "nat/t5": {
+    "all": {
+      "records": 8640,
+      "worlds": 240,
+      "cells": 36,
+      "naive": {
+        "agreement": 0.6158564814814815,
+        "ci95": [
+          0.6086805555555556,
+          0.6226851851851852
+        ],
+        "precision_success": 0.5797670296277538,
+        "recall_success": 1.0,
+        "precision_failure": 1.0,
+        "recall_failure": 0.18271361733563163,
+        "minus_main": {
+          "diff": -0.3231481481481481,
+          "ci95": [
+            -0.3302083333333333,
+            -0.31608796296296293
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 0.9341435185185185,
+        "ci95": [
+          0.926964699074074,
+          0.9408564814814815
+        ],
+        "precision_success": 0.9396929824561403,
+        "recall_success": 0.9357938414500983,
+        "precision_failure": 0.9279411764705883,
+        "recall_failure": 0.9322826889928589,
+        "minus_main": {
+          "diff": -0.004861111111111094,
+          "ci95": [
+            -0.011924189814814754,
+            0.002777777777777768
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 0.9341435185185185,
+        "ci95": [
+          0.926964699074074,
+          0.9408564814814815
+        ],
+        "precision_success": 0.9396929824561403,
+        "recall_success": 0.9357938414500983,
+        "precision_failure": 0.9279411764705883,
+        "recall_failure": 0.9322826889928589,
+        "minus_main": {
+          "diff": -0.004861111111111094,
+          "ci95": [
+            -0.011924189814814754,
+            0.002777777777777768
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 0.9075597993827107,
+        "ci95": [
+          0.9023065200617283,
+          0.9121007426697533
+        ],
+        "minus_main": {
+          "diff": -0.03144483024691891,
+          "ci95": [
+            -0.03711578896604917,
+            -0.025763888888889242
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 0.9393518518518519,
+        "ci95": [
+          0.9314814814814815,
+          0.9467592592592593
+        ],
+        "precision_success": 0.9115080170489142,
+        "recall_success": 0.980781830093907,
+        "precision_failure": 0.9762994882844062,
+        "recall_failure": 0.892637281457769,
+        "minus_main": {
+          "diff": 0.0003472222222222765,
+          "ci95": [
+            -0.003359375000000006,
+            0.004282407407407374
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 0.5547453703703704,
+        "ci95": [
+          0.537957175925926,
+          0.5711805555555556
+        ],
+        "precision_success": 0.8645418326693227,
+        "recall_success": 0.1895610395282813,
+        "precision_failure": 0.5140125720272394,
+        "recall_failure": 0.9665107116473775,
+        "minus_main": {
+          "diff": -0.3842592592592592,
+          "ci95": [
+            -0.4046325231481482,
+            -0.3637731481481482
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 0.9452546296296296,
+        "ci95": [
+          0.937962962962963,
+          0.9518518518518518
+        ],
+        "precision_success": 0.9386752136752137,
+        "recall_success": 0.9593797772439397,
+        "precision_failure": 0.953030303030303,
+        "recall_failure": 0.9293277517852746,
+        "minus_main": {
+          "diff": 0.006249999999999978,
+          "ci95": [
+            0.0011574074074074403,
+            0.011458333333333348
+          ]
+        }
+      },
+      "main": {
+        "agreement": 0.9390046296296296,
+        "ci95": [
+          0.9309027777777777,
+          0.9465306712962962
+        ],
+        "precision_success": 0.9094583670169766,
+        "recall_success": 0.9827473247433938,
+        "precision_failure": 0.978602383531961,
+        "recall_failure": 0.8896823442501847
+      }
+    },
+    "ref": {
+      "records": 720,
+      "worlds": 240,
+      "cells": 3,
+      "naive": {
+        "agreement": 0.7291666666666666,
+        "ci95": [
+          0.6819097222222222,
+          0.7736458333333331
+        ],
+        "precision_success": 0.05339805825242718,
+        "recall_success": 1.0,
+        "precision_failure": 1.0,
+        "recall_failure": 0.7249647390691114,
+        "minus_main": {
+          "diff": -0.25277777777777777,
+          "ci95": [
+            -0.29999999999999993,
+            -0.20833333333333326
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 0.9847222222222223,
+        "ci95": [
+          0.975,
+          0.9930555555555556
+        ],
+        "precision_success": null,
+        "recall_success": 0.0,
+        "precision_failure": 0.9847222222222223,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.002777777777777879,
+          "ci95": [
+            0.0,
+            0.006944444444444531
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 0.9847222222222223,
+        "ci95": [
+          0.975,
+          0.9930555555555556
+        ],
+        "precision_success": null,
+        "recall_success": 0.0,
+        "precision_failure": 0.9847222222222223,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.002777777777777879,
+          "ci95": [
+            0.0,
+            0.006944444444444531
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 0.9746296296296364,
+        "ci95": [
+          0.9655555555555552,
+          0.9824074074074064
+        ],
+        "minus_main": {
+          "diff": -0.007314814814808002,
+          "ci95": [
+            -0.010370370370370585,
+            -0.0029629629629638276
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 0.9486111111111111,
+        "ci95": [
+          0.9333333333333333,
+          0.9625
+        ],
+        "precision_success": 0.0,
+        "recall_success": 0.0,
+        "precision_failure": 0.984149855907781,
+        "recall_failure": 0.9633286318758815,
+        "minus_main": {
+          "diff": -0.033333333333333326,
+          "ci95": [
+            -0.047222222222222165,
+            -0.02083333333333326
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 0.9847222222222223,
+        "ci95": [
+          0.975,
+          0.9930555555555556
+        ],
+        "precision_success": null,
+        "recall_success": 0.0,
+        "precision_failure": 0.9847222222222223,
+        "recall_failure": 1.0,
+        "minus_main": {
+          "diff": 0.002777777777777879,
+          "ci95": [
+            0.0,
+            0.006944444444444531
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 0.975,
+        "ci95": [
+          0.9625,
+          0.9861111111111112
+        ],
+        "precision_success": 0.1111111111111111,
+        "recall_success": 0.09090909090909091,
+        "precision_failure": 0.9859353023909986,
+        "recall_failure": 0.9887165021156559,
+        "minus_main": {
+          "diff": -0.00694444444444442,
+          "ci95": [
+            -0.015277777777777724,
+            0.0
+          ]
+        }
+      },
+      "main": {
+        "agreement": 0.9819444444444444,
+        "ci95": [
+          0.9722222222222222,
+          0.9902777777777778
+        ],
+        "precision_success": 0.0,
+        "recall_success": 0.0,
+        "precision_failure": 0.9846796657381616,
+        "recall_failure": 0.997179125528914
+      }
+    }
+  },
+  "g9b/t5_9b": {
+    "all": {
+      "records": 19680,
+      "worlds": 320,
+      "cells": 123,
+      "naive": {
+        "agreement": 0.6025914634146341,
+        "ci95": [
+          0.5981495487387308,
+          0.6071538189218081
+        ],
+        "precision_success": 0.5539268807391775,
+        "recall_success": 1.0,
+        "precision_failure": 1.0,
+        "recall_failure": 0.2153892455858748,
+        "minus_main": {
+          "diff": -0.32677845528455285,
+          "ci95": [
+            -0.33405096741125145,
+            -0.3198117135395645
+          ]
+        }
+      },
+      "majority": {
+        "agreement": 0.9078252032520325,
+        "ci95": [
+          0.9039014535535768,
+          0.91179203344546
+        ],
+        "precision_success": 0.9046106557377049,
+        "recall_success": 0.9090815485996705,
+        "precision_failure": 0.9109879032258065,
+        "recall_failure": 0.9066011235955056,
+        "minus_main": {
+          "diff": -0.021544715447154417,
+          "ci95": [
+            -0.026493529700487274,
+            -0.01694782147761254
+          ]
+        }
+      },
+      "dev": {
+        "agreement": 0.9052845528455284,
+        "ci95": [
+          0.8992690377491239,
+          0.910842034643059
+        ],
+        "precision_success": 0.8892857142857142,
+        "recall_success": 0.9229818780889621,
+        "precision_failure": 0.9220833333333334,
+        "recall_failure": 0.8880417335473515,
+        "minus_main": {
+          "diff": -0.024085365853658502,
+          "ci95": [
+            -0.030649271181091755,
+            -0.017903993262200303
+          ]
+        }
+      },
+      "dev_expected": {
+        "agreement": 0.8834190802845528,
+        "ci95": [
+          0.8802592516819372,
+          0.8864959262689175
+        ],
+        "minus_main": {
+          "diff": -0.0459508384146341,
+          "ci95": [
+            -0.05038973608131685,
+            -0.04169193650139949
+          ]
+        }
+      },
+      "probe": {
+        "agreement": 0.9452235772357723,
+        "ci95": [
+          0.9411077235772358,
+          0.949075949194064
+        ],
+        "precision_success": 0.919126213592233,
+        "recall_success": 0.9747734761120264,
+        "precision_failure": 0.9738805970149254,
+        "recall_failure": 0.9164325842696629,
+        "minus_main": {
+          "diff": 0.01585365853658538,
+          "ci95": [
+            0.01156307525454849,
+            0.020026458229848887
+          ]
+        }
+      },
+      "nn_full": {
+        "agreement": 0.922510162601626,
+        "ci95": [
+          0.9169948084751477,
+          0.9281060997623398
+        ],
+        "precision_success": 0.9628038439796495,
+        "recall_success": 0.8768533772652389,
+        "precision_failure": 0.8896169820027688,
+        "recall_failure": 0.9669943820224719,
+        "minus_main": {
+          "diff": -0.006859756097560954,
+          "ci95": [
+            -0.01250041172595516,
+            -0.0011087768362914611
+          ]
+        }
+      },
+      "equal": {
+        "agreement": 0.923119918699187,
+        "ci95": [
+          0.9191046560773873,
+          0.9272220575673261
+        ],
+        "precision_success": 0.8992112182296231,
+        "recall_success": 0.9507825370675453,
+        "precision_failure": 0.9492083731803209,
+        "recall_failure": 0.8961677367576244,
+        "minus_main": {
+          "diff": -0.006249999999999978,
+          "ci95": [
+            -0.011848951038868946,
+            -0.00045359462155206257
+          ]
+        }
+      },
+      "main": {
+        "agreement": 0.929369918699187,
+        "ci95": [
+          0.9241882886516084,
+          0.9345922916250985
+        ],
+        "precision_success": 0.8898257448004497,
+        "recall_success": 0.9779654036243822,
+        "precision_failure": 0.9762380635132134,
+        "recall_failure": 0.8820224719101124
+      }
+    }
+  }
+}
