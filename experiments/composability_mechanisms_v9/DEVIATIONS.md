@@ -127,3 +127,17 @@
       - BART：base → RK → CV → CV-best → TF → ORD，与锁定的顺序一致；
       - T5：base → RK 与 CV 同时 → CV-best → TF → ORD。
     - 闸门 G10_0 先于所有单元。
+
+16. **HP 补算：到源状态编码的距离与 CV-best（锁定后；负责人 2026-12-04，INTEGRATION_v10 第 8 节；描述性）**
+    - 新脚本 `hp_src.py`（GPU，作业 76291、76292，各约 1 分钟），输出 `results/hp_src_<bb>.json`。`hp.py` 与 `results/hp_<bb>.json` 不变。
+    - 链与 hp.py 相同：confirm7、模板 0、weekday 与 month、从 world 起点出发的单向加一链，2N 步。
+    - 新的量 s_k(t) = ‖P_k(h_t − c_w(x0))‖ / a_k，x0 为 world 的起始状态。d_k(t) 的定义同 hp.py。
+    - 对象：C1（v9 S，通过准入）、v10 通过准入的 TF 编辑器（TFcyc、TFcycU、TFinv）、CV-best（seed 50–52，无准入，全部使用）。CV-best 原来不在 HP 里，这次 d_k 与 s_k 都算。
+    - 参照值：槽位停在源状态时与金标编码的弦长 2|sin(πkt/N)|（单位半径平面），在同样的 N、k、t 上取中位数。
+    - 这是锁定后新增的描述性量，不进入任何判定。
+
+17. **ST 补充（锁定后；INTEGRATION_v10 第 3 节；描述性）**
+    - `st.py` 只覆盖表 1 的行（month）。新脚本 `st2.py`（CPU，defq）为论文引用的其他数字补 n 与 world 簇 bootstrap 95% CI（2000 次，seed 3101，与 st.py 相同），输出 `results/st2.json`。
+    - 覆盖：v5 C1 的 R_2（month）；自然文本 C1 的 R_1；9B-9B 的 C1 R_1、R_2、C3-U4 与 F_empty 的 R_2N（两个领域）；v9 S 新 seed 45–49 的 C1 R_2 与 C3-U4 R_2N（3 个组合）；Gemma 2 2B weekday 的 SRRR16、C1、C3-U4。
+    - v5 L3 的 D 只按格子存了比例（每格 160 个 world），所以 CE 格子 D 的最小值与状态编辑器格子 D 的最大值给 Wilson 区间，并注明不是 bootstrap。
+    - 不覆盖：CL2 的写入余弦与探针准确率，v2 只存了中位数，没有逐 world 记录。
