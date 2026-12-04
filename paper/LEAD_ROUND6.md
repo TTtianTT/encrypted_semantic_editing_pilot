@@ -1,10 +1,12 @@
 # 负责人第 6 轮：正文按论断重写（分支 `lead/round6`）
 
 - **日期**：2026-12-05
-- **基线**：`paper/composability` b926d1d。本分支只多一个提交。
+- **基线**：`paper/composability` b926d1d。本分支有两个提交：
+  - f9dc113：重写本身，见第 1–4 节；
+  - 第二个提交：回应 Claude Code 的第一次核对，见第 5 节。
 - **依据**：DECISIONS 的"v10 之后"、PLAN_v10 第 5 节、INTEGRATION_v10，以及 FACTS.md（所有数字都通过宏引用）。
 - **负责人已做的检查**：
-  - 用 latexmk（pdflatex）编译：53 页，没有未定义的引用或文献。正文占第 1–13 页，结论在第 13 页上半页结束。
+  - 用 latexmk（pdflatex）编译，没有未定义的引用或文献。第一个提交是 53 页，第二个提交后是 54 页；正文都到第 13 页结束。
   - 按 check.py 的规则 1、2、4 自查通过。规则 3、5 需要 slurm，未跑。
   - 重写的节里没有 overfull 盒子。剩下 5 个都在附录表格和 D\_implementation 里，本轮没有动它们。
   - 正文不含图表约 5600 词，在 6000 词目标以内。
@@ -46,7 +48,7 @@
 - 引用跨格子的极值时，写明格子集合。
 - **失败的预测和被移除的条件**：对正文用到的每个论断，负责人都对照了 FACTS 第 5、6 项。凡涉及正文内容的，都在对应段落当场写出，或指向附录 A。本轮新增三处：
   - 第 4 节："a locked prediction that on BART-base it would reach R\_N ≥ 70% on every weekday and month seed failed on one of the three month seeds"。对应 v1 P5：C3 在 month 上 seed 43 为 0.444，低于 0.70。
-  - 第 5 节："a locked prediction that the natural order would compose more often than a maximally scrambled one at rank N−2 failed"。对应 v2 R3：weekday 与 month 的差都是 0。
+  - 第 5 节：v2 R3 的失败。weekday 与 month 的差都是 0。第一个提交把它误写成组合，第二个提交已改正，见 5.1。
   - 第 7 节：9B 的冻结特征后面注明 "with one month condition removed before the lock"。对应 v8 G3 被移除的 F{1} 条件。
 - **摘要与标题**：摘要只用已确认或已判定的结果，并写明两个保留：增益主要在格子层面，以及有被移除的条件。decoder-only 只有 Gemma 2 2B 一个家族可评估（CL25 为 partial），按 PLAN v9 第 7 节"部分复现"一行处理：
   - 摘要不写 decoder-only；
@@ -88,9 +90,52 @@
 2. **数学核对**：只给附录 C（第 4 轮修订后的版本）；逐行检查引理 1、命题 1–3、"When the signature appears" 一段与 Remark 1。
 3. **论断审计**：给 PDF、FACTS.md 与 claims.yaml。对摘要、引言、结论以及第 3–7 节中每个带数字或带比较的句子，判为 SUPPORTED、SCOPE、STATUS 或 UNSUPPORTED。
 
-子代理不得安装任何软件包；读 PDF 用 pdftotext 或 tectonic 自带的工具。
+子代理不得安装任何软件包。集群上没有 pdftotext，读 PDF 用 `.venv` 里现成的 pypdf。
 
-## 4. 之后
+## 5. 第二个提交：回应第一次核对
+
+Claude Code 的第一次核对（本地提交 ea4d118，未推送）找出第 5 节两处与台账冲突，另有四条提醒。负责人逐条核对了台账，全部采纳。
+
+### 5.1 改了什么
+
+| 位置 | 问题 | 改法 |
+| --- | --- | --- |
+| 第 5 节，v2 R3 | "single" 是单步成功率，不是组合 | 改为："at rank N−2 the natural order would give higher single-step success than a maximally scrambled one; it failed, as single-step success was the same under both orders" |
+| 第 5 节，冻结段 | "held in all 8 locked cells" 把镜像也算了进去；括号里的数来自 ST，不是 V1 | 拆成两半：冻结基频的一半在 V1 的 8 格、BART 自然文本、9B weekday 上成立；T5 自然文本与 9B month 的单向条件被移除，按失败计；镜像一半为 mixed，6/8，hour 在两个骨干上都不成立。month 的数值改为 "Table 1 shows it on month"，不再说它们就是锁定格子。原来段末关于被移除条件的一句移到这里 |
+| 表 1 标题 | 数值与判定可能来自不同的 world | 写明每行的数值来自一组确认 world；"decided" 列是该行锁定检验的结论，那次检验可能用了别的 world 或 seed |
+| 摘要 | "almost no chain survives the second" 不适用于展开训练 | 改为 "their chains break by the first step past the training horizon, which for one-step training is the second step"；结论第一段的 "executes once" 改为 "carries out ... over one step or several" |
+| 第 5 节，FF | BART 与 9B 的秩都低于 N−1，容易和 T5 的 4 格混淆 | 改为 "The other ranks we tried were below N−1, where Proposition 1 rules out an exact map for an ideal code: there, ... helps only partly on BART-base ... and does not repair the operator at 9B--9B" |
+| 引言、结论 | "before their lock" 与第 3 节和 CL37 的 "before or at" 不一致 | 统一为 "before or at their lock" |
+| 第 5 节，CL7 | 13 = 6 + 7，9B 在 13 之外 | 改为 "13 of 13 ... on the two main backbones (6 of 6 ... and 7 of 7 ...), and in both domains of a second locked test at 9B--9B" |
+| 第 6 节，D 的误放 | 45 + 34 个是构造出来的算子，审稿人可能说它们抬高了误放率 | 补上训练编辑器的数：所有用状态目标训练的格子都满足 D ≤ 0.2，其中 10 个不组合（da.json 的 `accept_trained_state`） |
+
+### 5.2 新增的 7 个宏
+
+宏写在 `claim_map.yaml`。`v4_v2b_held` 是新的派生量，加在 `build_claims.py` 的 DERIVED 里。负责人在 `generated/numbers.tex` 末尾手工追加了这 7 行，只是为了本地编译；请用脚本重新生成。
+
+| 宏 | 论断 | 来源 | 本地算得的值 |
+| --- | --- | --- | --- |
+| `\CLtwelveMirrorHeld` | CL12 | derived `v4_v2b_held`：v4 V2b 中 cls 为 H-ms 的格子数 | 6 |
+| `\CLtwelveMirrorN` | CL12 | v4 predictions.json `V/V2b/n` | 8 |
+| `\CLtwelveMirrorBartHour` | CL12 | `V/V2b/cells/bart~1hour/value` | 0.00 |
+| `\CLtwelveMirrorTfiveHour` | CL12 | `V/V2b/cells/t5~1hour/value` | 0.22 |
+| `\CLthirtysixTrainedN` | CL36 | v10 da.json `accept_trained_state/cells` | 32 |
+| `\CLthirtysixTrainedAccepted` | CL36 | `accept_trained_state/accepted` | 32 |
+| `\CLthirtysixTrainedFail` | CL36 | `accept_trained_state/accepted_not_composable` | 10 |
+
+正文只用了 `MirrorHeld`、`MirrorN`、`TrainedN` 和 `TrainedFail`。另外三个只进 FACTS.md，供论断审计核对。
+
+### 5.3 Claude Code 要做的（取代 3.1 的第 1–2 条，3.1 第 4 条与 3.2 不变）
+
+1. 把本地的 ea4d118 rebase 到新的 `origin/lead/round6` 上。两边改的文件不重叠。如果 `generated/numbers.tex` 或 `claims.yaml` 冲突，取负责人的版本，下一步会重新生成。
+2. 用 srun 在 defq 上重新生成 `claims.yaml`、`generated/numbers.tex` 与 `FACTS.md`（build\_claims.py 与 facts.py）。确认上表 7 个宏的值一致，然后跑 check.py，再用 tectonic 编译。负责人本地编译的结果是 54 页，正文到第 13 页。
+3. 核对 5.1 表里每一行的新措辞，对照台账和 FACTS.md。还有冲突就停下报告。特别请确认三点：
+   - `accept_trained_state` 的 32 个格子确实都是用状态目标训练的编辑器；
+   - 这 32 格是 165 格的子集；
+   - "Most of these are closed-form operators below their rank threshold or with a plane frozen by construction" 与你重算的 45 + 34 个一致。
+4. 第三轮审稿的子代理用 `.venv` 里现成的 pypdf 读 PDF，不要安装任何东西。
+
+## 6. 之后
 
 负责人回应第三轮审稿之后，依次做三件事：
 

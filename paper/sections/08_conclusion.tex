@@ -2,8 +2,8 @@
 
 \paragraph{Summary.}
 An edit of encoder representations that decodes correctly after one step need not compose. Editors trained through the decoder write
-an instruction that the decoder executes once, in every form we tested, from a single constant vector to an MLP, and with every
-constraint we added short of a target encoding; the edited slot does not move to the next state. In our experiments, every editor that composed
+an instruction that the decoder carries out, in every form we tested, from a single constant vector to an MLP, over one step or several,
+and with every constraint we added short of a target encoding; the edited slot does not move to the next state. In our experiments, every editor that composed
 was fitted on clean encodings or trained towards them. What such editors must get right is the code of the states: on the slot, an exact
 closed-form step needs rank $N-1$, as predicted for an ideal harmonic code; fitted on all tokens, an operator can need more rank because it
 also fits the context, and then gives up the fundamental, the slowest plane, which only long chains test.
@@ -28,7 +28,7 @@ developer can compute when testing an editor.
 \paragraph{Limitations.}
 Section~\ref{sec:scope} lists the limits of the evidence: single-token cyclic and ordinal attributes, two encoder--decoder families and
 one decoder-only model on one domain, binding edits that we could not make compose, and \CLthirtysevenNotMet{} locked conditions
-removed or demoted before their lock that would not have been met.
+removed or demoted before or at their lock that would not have been met.
 
 \paragraph{Conclusion.}
 Whether an edit can be decoded and whether it can be composed are different properties, and the usual test measures only the first.

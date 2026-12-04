@@ -10,7 +10,9 @@ Section~\ref{sec:instructions} that was added later, from the constant vector to
 \CLthirtysixInstrDMin{} on all \CLthirtysixInstrPaths{} (cell, path) pairs. Used as a rule (descriptive), $D\ge\Dhi$ flags
 \CLthirtysixDetect{} of \CLthirtysixDetectN{} decoder-trained cells and \CLthirtysixFalseAlarm{} of \CLthirtysixFalseAlarmN{} other
 cells. $D$ is not a certificate of composition: of the \CLthirtysixFalseAcceptN{} cells with $D\le\Dlo$, \CLthirtysixFalseAccept{} do not
-compose, for instance closed-form operators below their rank threshold, whose first step already reads as a state write. $D$ tells whether the
+compose. Most of these are closed-form operators below their rank threshold or with a plane frozen by construction, but the gap is not
+confined to them: all \CLthirtysixTrainedN{} cells of editors trained with the state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{}
+of them do not compose. $D$ tells whether the
 first step moved the slot, not whether the chain will hold.
 
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}

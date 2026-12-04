@@ -288,6 +288,10 @@ claims:
       - {macro: CLtwelveUp, derived: v5_d_up, fmt: '{:d}'}
       - {macro: CLtwelveC, derived: v5_d_c, fmt: '{:d}'}
       - {macro: CLtwelveIdealPct, file: experiments/composability_mechanisms_v4/results/predictions.json, path: D/D1/frac_coupling, fmt: '{:.0f}', scale: 100, note: 'percent of the D1 cells that return the idealized category'}
+      - {macro: CLtwelveMirrorHeld, derived: v4_v2b_held, fmt: '{:d}', note: 'v4 V2b (mirror half: every plane but the fundamental frozen) - cells classed H-ms'}
+      - {macro: CLtwelveMirrorN, file: experiments/composability_mechanisms_v3/results/predictions.json, path: V/V2b/n, fmt: '{:d}'}
+      - {macro: CLtwelveMirrorBartHour, file: experiments/composability_mechanisms_v3/results/predictions.json, path: V/V2b/cells/bart~1hour/value, fmt: '{:.2f}', note: 'v4 V2b A(floor(N/2)) - A(1), BART hour; H-ms needs >= 0.25'}
+      - {macro: CLtwelveMirrorTfiveHour, file: experiments/composability_mechanisms_v3/results/predictions.json, path: V/V2b/cells/t5~1hour/value, fmt: '{:.2f}', note: 'v4 V2b A(floor(N/2)) - A(1), T5Gemma hour; H-ms needs >= 0.25'}
   - id: CL15
     zh: 预测器错误的结构（v6 的探索性结果；v7 之后按 U、R 的判定改写）
     en: Where the latent predictor errs - a predicted failure is reliable, errors are mostly over-estimates of three kinds, and the decoder reads the state from the slot only.
@@ -938,6 +942,9 @@ claims:
       - {macro: CLthirtysixFalseAcceptN, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_P_main/accepted, fmt: '{:d}'}
       - {macro: CLthirtysixInstrDMin, derived: v10_instr_d_min, fmt: '{:.2f}', note: 'CV-best and admitted TF on 3 paths, ORD-C1 on 2 paths'}
       - {macro: CLthirtysixInstrPaths, derived: v10_instr_paths, fmt: '{:d}'}
+      - {macro: CLthirtysixTrainedN, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_trained_state/cells, fmt: '{:d}', note: 'cells of editors trained with the state target'}
+      - {macro: CLthirtysixTrainedAccepted, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_trained_state/accepted, fmt: '{:d}', note: 'of those, cells with D <= 0.20'}
+      - {macro: CLthirtysixTrainedFail, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_trained_state/accepted_not_composable, fmt: '{:d}', note: 'accepted (D <= 0.20) but not composable'}
   - id: CL37
     zh: 被移除或降级的条件（v10 DR）
     en: Seventeen locked conditions were removed or demoted before or at the lock; judged by their original thresholds, nine are met, five are not and three cannot be evaluated.

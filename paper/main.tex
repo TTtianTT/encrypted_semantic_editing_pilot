@@ -23,9 +23,10 @@ Latent edits are usually judged by decoding the edited representation once. Syst
 need edits that compose: applying an edit $k$ times should move the represented variable by $k$ steps. We measure composition exactly by
 editing the encoder states of frozen encoder--decoder models (BART-base and T5Gemma up to 9B--9B, on templated and natural sentences) so
 as to move an attribute such as a weekday, a month or a number by one step. Editors trained through the decoder decode correctly after one
-step, yet almost no chain survives the second. This holds for low-rank, full-rank, MLP and LoReFT editors, for a single optimised constant
-vector, for unrolled training, and for objectives that add closure or inverse constraints without a target encoding: they all write an
-instruction that the decoder executes once, and the edited slot does not move to the next state. In our experiments, every editor that
+step, yet their chains break by the first step past the training horizon, which for one-step training is the second step. This holds for
+low-rank, full-rank, MLP and LoReFT editors, for a single optimised constant vector, and for objectives that add closure or inverse
+constraints without a target encoding: they all write an instruction that the decoder carries out, and the edited slot does not move to
+the next state. In our experiments, every editor that
 composed was fitted on clean encodings or trained towards them. Closed-form operators fitted on all tokens can need more rank than our
 analysis of ideal harmonic codes predicts, because they also fit the context; fitted on the slot alone they compose at the predicted rank,
 and the plane the full-sequence fits give up is the fundamental, as preregistered. A one-step comparison between a latent readout and the
