@@ -18,7 +18,7 @@ def main():
     fam = {}
     for k, c in plus.items(): fam.setdefault(c['family'], []).append((k, c))
     ce = fam.get('CE', []); main_ = [x for f, v in fam.items() if f != 'CE' for x in v]
-    trained = [x for x in main_ if not x[0].split('/')[3].startswith(('F', 'RRR', 'FF', 'P2'))]
+    trained = [x for x in main_ if not x[0].split('/')[3].startswith(('F', 'RRR', 'FF'))]
     def accept(group):
         acc = [(k, c) for k, c in group if c['D'] <= .20]; bad = [k for k, c in acc if c['obs_rate'] < .90]
         return dict(cells=len(group), accepted=len(acc), accepted_not_composable=len(bad), false_accept_rate=len(bad) / len(acc) if acc else None, examples=bad[:12])
