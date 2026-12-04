@@ -1,0 +1,83 @@
+\section{What composable edits preserve: the slot's state code}\label{sec:fourier}
+
+\paragraph{Harmonic planes.}
+Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projecting them on the
+discrete Fourier modes of the cycle yields orthogonal \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which the code of
+state $x$ sits at angle $2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}.
+Appendix~\ref{app:theory} analyses an ideal version of this code. The \emph{fundamental} ($k=1$) fixes the position on the whole cycle;
+higher harmonics separate neighbouring states.
+
+\paragraph{The fundamental changes least per step.}\claim{CL7}
+Per plane we measure the amplitude $a_k$ and the one-step change $s_k$ of the code (Figure~\ref{fig:fig3}). $s_1$ is the smallest in
+\CLsevenSoneSmallestAll{} of \CLsevenCellsAll{} (backbone, domain) cells: \CLsevenSoneSmallest{} of \CLsevenCells{} in a locked test,
+\CLsevenSoneSmallestVthree{} of \CLsevenCellsVthree{} in an exploratory analysis, and both domains at 9B--9B. The amplitude ordering is
+weaker: $a_1$ is the largest in \CLsevenAoneLargestAll{} of \CLsevenACellsAll{} cells, and the locked test failed on this condition; every
+exception is a parity mode of a domain with $N=4$ or $N=8$. The symmetry argument of \citet{karkada2026symmetries} offers an
+explanation for this spectrum; when the symmetry is broken, as with a scrambled order, the ordering can change.
+
+\paragraph{On the slot, rank $N-1$ suffices.}\claim{CL5}\claim{CL31}
+For an ideal code, an affine map that sends every state exactly to the next needs rank at least the dimension of the centred code,
+$N-1$ when all harmonics are present (Proposition~1). Fitted on the slot alone, closed-form operators compose at rank $N-1$ and fail one
+rank below in all \CLthirtyoneSlotCells{} backbone--domain combinations we tested (one-way $\Rk{2N}$ at rank $N-2$ at most
+\CLthirtyoneSlotNminusTwoMax; Figure~\ref{fig:fig4}, Table~\ref{tab:rank}; descriptive). Fitted on all tokens, they often need more:
+$r^\star$ is 12 for hour and 8 for compass8 on BART-base, and 13, 32 and 16 for month, hour and compass8 on T5Gemma, and no operator up
+to rank 16 composes on month with T5Gemma L--L (exploratory, Section~\ref{sec:scope}). The extra rank goes to the context tokens: in
+\CLthirtyoneTokens{} of the \CLthirtyoneJudged{} combinations where the full-sequence operator needs more than $N-1$, the slot-only
+operator composes at $N-1$ while the full-sequence one fails there (decided); on T5Gemma month the full-sequence operator reaches
+\CLthirtyoneTfiveMonthFull{} at $N-1$, above the 50\% bound of the locked rule, so that test is mixed. A slot operator fitted on a single world
+is exact at $N-1$ by construction and serves only as a reference.
+
+\paragraph{Competing for rank, the fit gives up the fundamental.}\claim{CL32}\claim{CL10}
+For ideal codes, a least-squares fit of limited rank keeps directions in order of their one-step energy, so it drops the fundamental
+first (Proposition~2). We preregistered the analogous prediction for real full-sequence fits: at rank $N-1$, among the slot's planes,
+the one whose one-step change the fit retains least is the fundamental. It held in all \CLthirtytwoCells{} combinations where the
+full-sequence operator needs more rank (retained fraction \CLthirtytwoRhoOneLo--\CLthirtytwoRhoOneHi{} for the fundamental, at least
+\CLthirtytwoRhoOtherMin{} for every other plane; computed from training fits before the lock and sealed by hash). Reserving two of the
+$r$ directions for the fundamental (FF-$r$) repairs the full-sequence operator at ranks where it fails on T5Gemma 2B--2B: in the
+\CLtenCells{} locked cells one-way $\Rk{2N}$ rises from at most \CLtenRRRMax{} to \CLtenFFMin{}. These ranks are at or above $N-1$; the
+operators fall short of what a full-sequence fit needs, not of Proposition~1's bound. On BART-base the repair is partial (exploratory)
+and at 9B--9B it does not occur (descriptive; Section~\ref{sec:scope}).
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig4.pdf}
+\caption{One-way $\Rk{2N}$ against the rank for closed-form operators fitted on all tokens (RK-full) and on the slot only (RK-slot), on
+the same confirmation worlds; dash-dotted line: $N-1$. FF-$r$ (earlier fits) is drawn where it was evaluated on the same worlds.}
+\label{fig:fig4}\end{figure}
+
+\paragraph{Freezing the fundamental.}\claim{CL5}\claim{CL17}\claim{CL18}
+If the fundamental carries the state's position around the cycle, an operator that leaves it unchanged should fail in a specific way.
+We keep the slot's coordinates in plane $j$ at those of the start state while the operator moves the others. With the fundamental
+frozen, one-way chains fail as the displacement grows, alternating chains survive, and one-way chains recover at $t=N$, when the frozen
+plane is correct again; freezing every other plane gives the mirror image (Figure~\ref{fig:fig2}). We specified this signature before
+the confirmation runs, and it held in all \CLfiveVoneN{} locked cells (on month, one-way $\Rk{2N}$ \CLfiveFonePlusBartVal{} and
+\CLfiveFonePlusTfiveVal{} and alternating \CLfiveFoneAltBartVal{} and \CLfiveFoneAltTfiveVal; Table~\ref{tab:table1}), on natural text
+with BART-base and at 9B--9B.
+Proposition~3 shows that the signature is conditional: one-way chains fail only if the readout gives the frozen plane enough weight at
+large displacements. With equal weights, equal amplitudes and all harmonics present, a chain with the fundamental frozen never fails once $N\ge9$
+(odd $N$); with the calibrated weights, the fundamental carries most of the readout distance near half a turn (Figure~\ref{fig:fig3}b), and success at small with failure
+at large displacements appears in only \CLtheoryPthreePattern{} of \CLtheoryPthreeTrials{} random ideal configurations. In two conditions the latent
+simulation put the outcome on the other side of the prediction before the lock, and they were removed; observed one-way $\Rk{2N}$ was
+\CLfiveDroppedNat{} (T5Gemma, natural text) and \CLfiveDroppedNineB{} (9B--9B month), failures of the original prediction that we count
+as such (Table~\ref{tab:removed}).
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig2.pdf}
+\caption{(a) RRR at ranks 8, 9 and 10, below $r^\star=11$, on BART month: one-way chains fail and recover at $t=N$, alternating chains
+survive. (b) Freezing the fundamental and freezing every other plane give mirror-image curves on both backbones.}\label{fig:fig2}
+\end{figure}
+
+\paragraph{Editors that compose stay on the code.}\claim{CL35}\claim{CL23}
+Along one-way chains, RRR-16 and C3-U4 keep the slot close to the gold code on every plane (median deviation at most
+\CLthirtyfiveStateMax{} of the plane's amplitude; descriptive, Figure~\ref{fig:figHP}). LoReFT with the state target illustrates what
+matters: on BART-base month it composes while keeping the fundamental and the second plane close (at most \CLthirtyfiveLoReFTBartLow)
+and letting the higher harmonics drift (up to \CLthirtyfiveLoReFTBartHigh); on T5Gemma month it fails, and the plane that drifts most is
+the fundamental (\CLthirtyfiveLoReFTTfiveFund). An edit that only rotates the slot inside each harmonic plane, using the world's clean
+codes, composes when decoded (one-way $\Rk{2N}$ \CLtwentythreeRotTzero{} on templates and \CLtwentythreeRotNat{} on natural text;
+descriptive, since the latent readout is exact by construction while decoding is not).
+
+\paragraph{What the account claims.}\claim{CL11}
+Any $N$ centred points decompose into harmonic planes; the content of the account is which planes carry the state and how edits treat
+them. A symmetric layout is not necessary for composition: scrambling the order of the state words still gives composable closed-form
+operators in \CLelevenScrComposable{} of \CLelevenScrTotal{} cells, at a different rank (\CLelevenRstarScrMonth{} for scrambled month),
+and a locked prediction that the natural order would compose more often than a maximally scrambled one at rank $N-2$ failed
+(Appendix~\ref{app:protocol}).
+What a composable edit must do in general is move the slot along the code of the states; in these domains that code is harmonic, and its
+slowest plane is the one a short chain does not test and a rank-limited fit gives up first.

@@ -1,8 +1,4 @@
 \section{Introduction}\label{sec:intro}
-% Revision 3 (lead + Claude, 2026-12-02). Adds the ninth round: steering vectors (CL20), objective rather than form or capacity (CL21),
-% longer horizons (CL22), eight seeds (CL24), the rotation edit (CL23, descriptive and labelled so in its sentence) and the decoder-only
-% Gemma weekday replication (CL25). Rules: numbers only through macros; every claim maps to a confirmed or decided locked prediction;
-% exploratory results appear only as caveats or pointers.
 
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig1.pdf}
 \caption{\textbf{Decodable is not composable.} (a) Two rank-16 affine edits of the same encoder states both decode correctly after
@@ -12,108 +8,49 @@ states are decoded here only to score the chain; a pipeline that passes latents 
 plus chains: C1 fails from the second step; RRR-16 and C3-U4 compose.}\label{fig:fig1}
 \end{figure}
 
-Methods that edit a model's internal representations, rather than its inputs or weights, are usually judged by a single round trip:
-apply the edit once, decode, and check that the output changed as intended~\citep{turner2023actadd,zou2023repe,li2023iti,wu2024reft}.
-A growing number of systems, however, pass latent states on without decoding them: a server that computes on encrypted
-representations cannot read the states it transforms~\citep{chen2022thex}, models exchange key--value caches instead of
-text~\citep{fu2026c2c}, and reasoning can be carried out in a continuous latent space~\citep{hao2024coconut}. In such pipelines an
-edited state is edited again or handed to another component, and no one inspects the states in between. What matters there is not
-whether one edit decodes correctly but whether edits \emph{compose}: applying an edit $k$ times should move the underlying variable by
-$k$ steps.
+Methods that edit a model's internal representations are usually judged by a single round trip: apply the edit, decode, and check the
+output~\citep{turner2023actadd,zou2023repe,li2023iti,wu2024reft}. Some systems, however, pass representations on without decoding them:
+a server that computes on encrypted representations cannot read the states it transforms~\citep{chen2022thex}, models can exchange
+key--value caches instead of text~\citep{fu2026c2c}, and reasoning can run in a continuous latent space~\citep{hao2024coconut}. An edit
+made inside such a pipeline may be edited again, and nobody inspects the states in between. What matters there is whether edits
+\emph{compose}: applying an edit $k$ times should move the represented variable by $k$ steps. These systems motivate the question; we
+study it in a controlled setting where composition can be measured exactly.
 
-We study when latent edits compose in a setting where composition can be measured exactly. Each input sentence to a frozen
-encoder--decoder model contains a \emph{slot}, a word that takes one of $N$ cyclically ordered states such as a weekday or a month.
-An edit maps the encoder states so that the decoder produces the same sentence with the state moved by one; a \emph{chain} applies the
-edit repeatedly, and we decode after every step only to score it. Our main backbones are BART-base and T5Gemma 2B--2B on templated
-sentences; we also test natural sentences, T5Gemma 9B--9B and the decoder-only Gemma~2~2B~\citep{gemmateam2024gemma2}. The main
-editors are low-rank affine maps of the encoder states, so differences between them come from how they are fitted rather than from what
-they can represent; controls add full-rank, MLP and LoReFT editors and steering vectors.
+Each input to a frozen encoder--decoder model contains a \emph{slot}, a single word that takes one of $N$ states, such as a weekday or a
+month. An edit maps the encoder states so that the decoder produces the same sentence with the state moved by one; a \emph{chain}
+applies the edit repeatedly, and we decode after every step only to score it. We compare editors of the same form that differ in how
+they are obtained: fitted in closed form on pairs of clean encodings, or trained through the frozen decoder (Section~\ref{sec:setup}).
+The experiments use BART-base and T5Gemma 2B--2B on templated sentences, with natural sentences, T5Gemma 9B--9B and the decoder-only
+Gemma~2~2B as checks.
 
-\paragraph{Decodable is not composable.}
-\claim{CL1}\claim{CL17}\claim{CL18}\claim{CL24}%
-An editor trained through the decoder to produce the target sentence after one step (C1) is correct on every BART-base confirmation
-world after that step (step-1 success \CLoneVfiveCOneRoneMin), yet no chain survives the second step ($\Rk{2}=\CLoneVfiveCOneRtwoMax$).
-The same happens over eight seeds, on natural text with both backbones and at 9B--9B ($\Rk{2}$ at most \CLtwentyfourCOneRtwoMax,
-\CLseventeenCOneRtwoMax{} and \CLeighteenCOneRtwoMax). A closed-form operator of the same form, fitted only to pairs of encoder states,
-composes: its one-way $\Rk{2N}$ is \CLoneVfiveBaseMin{} in every single-template domain on both main backbones (rank 16, or 32 for hour
-on T5Gemma; Figure~\ref{fig:fig1}). C1's objective asks only for the right output after one step, so its failure is permitted; the
-point is that the usual one-step check cannot tell it apart from an operator that composes.
-% CL1; CL24 (S); CL17 (N3); CL18 (G1)
+\paragraph{Decoder-trained edits write instructions.}\claim{CL1}\claim{CL2}\claim{CL21}\claim{CL29}\claim{CL30}\claim{CL33}
+An editor trained so that the decoder outputs the target sentence after one step does so in every world, yet fails at the second step in
+every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwoBartN$ each), while a closed-form operator of the same form
+composes (Figure~\ref{fig:fig1}). The edited slot still reads as the source state: the editor writes an \emph{instruction} that the
+decoder executes once, not the next state (Section~\ref{sec:instructions}). This does not depend on the editor's form: low-rank,
+full-rank, MLP and LoReFT editors behave alike, and a single constant vector, optimised through the decoder, takes the decoded step from
+every state and fails at the second. Nor does it depend on the horizon, the attribute or added algebra: unrolled training learns a step
+counter, the same happens on number words, which have no cycle, and objectives that add closure or inverse constraints without a target
+encoding meet those constraints in latent space while their chains still fail. In our experiments, every editor that composed was fitted
+on clean encodings or trained towards them.
 
-\paragraph{What composable edits write.}
-\claim{CL2}\claim{CL3}\claim{CL4}\claim{CL20}\claim{CL21}\claim{CL22}%
-The difference lies in what the edits write. C1 writes an \emph{instruction} that the decoder executes once, rather than a state that a
-later edit can act on: its writes are highly similar across source states (median cosine \CLtwoWriteCosSource), almost unaligned with
-the change between the canonical encodings (median cosine \CLtwoWriteCosCanon), and a linear probe still reads the source state from
-the edited latent (\CLtwoProbeSource). The instruction comes from the one-step objective, not from the editor's form or capacity: a
-LoReFT intervention~\citep{wu2024reft} and full-rank and MLP editors trained with the same objective also write instructions
-($\Rk{2}\le\CLtwentyoneLConeRtwo$ and $\le\CLtwentyoneCapRtwo$). Constant steering vectors~\citep{turner2023actadd,zou2023repe} fare
-worse: the mean difference between consecutive states cancels around the cycle and never decodes the target
-($\Rk{1}=\CLtwentyBoneaMax$), and the difference of a single pair of states works only from that pair's source state. Adding instead
-the difference that belongs to the state read from the slot composes (one-way $\Rk{2N}=\CLtwentyBonecMin$). Training through longer
-chains with the decoder objective alone does not produce state writes either: it yields a step counter that fails one or two steps past
-the training horizon, even when the horizon spans a full cycle, and with longer or random horizons most such editors do not even learn
-their own horizon (\CLtwentytwoAdmitted{} of \CLtwentytwoTrained{} did). Adding a target for the state itself makes the unrolled affine
-editor (C3-U4) compose (one-way $\Rk{2N}$ \CLfourTfiveCThreeUfour{} on T5Gemma 2B--2B, \CLeighteenCThreeMin{} at 9B--9B, and at least
-\CLtwentyfourCThreeMin{} on each of eight seeds; Section~\ref{sec:instructions}).
-% CL2; CL21 (B2, B3); CL20 (B1a-c); CL3 (compass: horizon = one turn); CL22 (B4, decided on BART weekday); CL4; CL18 (G6); CL24 (S)
+\paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
+The slot's states lie on harmonic planes, and the slowest of them, the fundamental, changes least from one state to the next
+(Section~\ref{sec:fourier}). For an ideal harmonic code an exact step needs rank $N-1$ (Appendix~\ref{app:theory}); fitted on the slot
+alone, closed-form operators compose at exactly that rank in all eight backbone--domain combinations we tested (descriptive). Fitted on
+all tokens they often need more, because they also fit the context (decided in four of five tests), and the plane they then give up is
+the fundamental, as we preregistered (five of five). Freezing the fundamental makes one-way chains fail as the displacement grows while
+alternating chains survive, a signature we prove for ideal codes and confirmed in locked tests; it depends on how much the readout relies
+on the fundamental, and two conditions removed before their lock did not show it.
 
-\paragraph{What composable edits preserve.}
-\claim{CL5}\claim{CL7}\claim{CL10}\claim{CL23}%
-Decomposing the centred slot representations into harmonic planes, as found for cyclic features in language
-models~\citep{engels2025notall,karkada2026symmetries}, turns composition into testable predictions. The slowest plane, the fundamental,
-fixes the state's global position but changes least from one state to the next: its one-step energy was the smallest of all planes in
-every backbone--domain combination we measured, and a locked test confirmed this at 9B--9B. On ideal codes a least-squares fit of
-limited rank therefore drops the fundamental first (Proposition~2). Freezing the fundamental produces a signature we specified before
-the confirmation runs: one-way chains fail as the displacement grows, alternating chains survive, and chains recover after $N$ steps.
-It held in all \CLfiveVoneN{} locked single-template cells, on natural text and at 9B--9B; on held-out templates one alternating test
-missed its threshold because the unfrozen operator itself is weaker there. Reserving rank for the fundamental repairs rank-deficient
-operators on T5Gemma 2B--2B (one-way $\Rk{2N}$ from at most \CLtenRRRMax{} to \CLtenFFMin{} in all \CLtenCells{} cells), only partly
-on BART-base, and not at 9B--9B. In a descriptive check, an edit that only rotates the slot inside each harmonic plane, using the
-world's clean codes, composes when decoded (one-way $\Rk{2N}$ \CLtwentythreeRotTzero{} on templates and \CLtwentythreeRotNat{} on
-natural text; Section~\ref{sec:fourier}).
-% CL5 (V1, V2a; N4; G3); CL7 (G4); CL10 (Q16); CL23 (B5: descriptive, the latent readout is exact by construction, decoding is not)
+\paragraph{One decoded step reveals instruction writes.}\claim{CL9}\claim{CL8}\claim{CL34}
+Comparing a readout of the edited slot with the decoded output after one step flags every decoder-trained editor we tested and no
+editor that writes states, although it cannot certify composition (Section~\ref{sec:prediction}). The same readout predicts decoded chain
+outcomes without decoding the chains, but a linear probe does as well, and most of its gain over predicting from the first decoded step
+is at the level of whole cells.
 
-\paragraph{Predicting composability without decoding the chains.}
-\claim{CL8}\claim{CL9}%
-Because composability is a property of the latent trajectory, it can be predicted without decoding the chains. We apply the edit to
-encoder states only and, after every step, read the slot by comparing its harmonic coordinates with those of the clean encodings of
-each candidate state; the plane weights of this readout are calibrated once on decoded development probes. On fresh worlds the readout
-agrees with the decoded outcome of \CLeightAgreeBart{} (BART-base) and \CLeightAgreeTfive{} (T5Gemma) of chains, over all editors not
-trained through the decoder, against \CLeightNaiveBart{} and \CLeightNaiveTfive{} for the naive rule that a chain succeeds whenever
-its first step decodes. It reaches \CLseventeenAgreeBart{} and \CLseventeenAgreeTfive{} on natural text and \CLeighteenAgree{} at
-9B--9B. Most of this gain is at the level of cells: an oracle that gives every chain the majority outcome of its cell already reaches
-\CLeightMajBart{} and \CLeightMajTfive{}, and Section~\ref{sec:prediction} analyses where the readout errs. One decoded step suffices to
-tell the two kinds of editor apart: the step-1 disagreement between the readout and the decoded state separates the decoder-trained from
-the state-supervised editors in all \CLnineCE{} and \CLnineState{} cells, and in all \CLeighteenDsepCells{} cells at 9B--9B.
-% CL8 (L1, L2; N5; G5); CL9 (L3a-c; G5); caveat: majority reference (exploratory)
-
-\paragraph{Scope.}
-\claim{CL13}\claim{CL14}\claim{CL17}\claim{CL18}\claim{CL25}%
-Slot-centred operators fitted on one set of templates also compose on held-out templates (one-way $\Rk{2N}$ between
-\CLfourteenBaseHour{} and \CLfourteenBaseMonth{}), although alternating chains, and on T5Gemma the readout, are less reliable there. On
-\CLseventeenWorlds{} natural sentences that mention a month, the slot operator composes on both backbones, and the instruction writes,
-the freeze signature and the readout all carry over. At 9B--9B every locked prediction holds except one: on month, not every operator
-below the predicted rank of \CLeighteenRstarMonth{} fails (RRR-9 one-way $\Rk{2N}=\CLeighteenRnineMonth$). In the residual stream of
-the decoder-only Gemma~2~2B, from which T5Gemma 2B--2B was adapted~\citep{zhang2025t5gemma}, the preregistered tests hold on weekday
-(readout agreement \CLtwentyfiveAgree{} against \CLtwentyfiveNaive{} for the naive rule); four models from other decoder-only families
-failed our tokenization or exact-repetition gates, so this evidence rests on one model and one domain. The findings do not extend to
-edits that must look content up elsewhere in the sentence. For binding edits, which move a pointer to the next listed participant, the
-best editor we trained survives 30 steps on \CLthirteenSurvivors{} of eight seeds but has decayed by 100 steps on all of them
-($\Rk{100}\le\CLthirteenHundredMax$); an editor given oracle routing has decayed by 30 steps (median $\Rk{30}=\CLthirteenOrEightThirty$).
-% CL13 (K5, K7); CL14 (M1); CL17 (N1, N3-N5); CL18 (G1-G6; G2 lower side fails on month); CL25 (DO: Gemma weekday only, partial)
-
-\paragraph{Contributions.}
-\begin{itemize}
-\item We show that one correct decoding step does not imply composability: editors trained with a one-step objective write
-instructions for the decoder rather than states, across the parameterizations and capacities we tested, and no constant steering
-vector implements the step from every state (Sections~\ref{sec:phenomenon}--\ref{sec:instructions}).
-\item We identify what composable low-rank edits preserve in these domains---the harmonic planes of the slot code, including the
-fundamental, which changes least per step---and prove for ideal codes the rank bound, the order in which a rank-limited fit drops planes
-(the fundamental first) and the freeze signatures (Section~\ref{sec:fourier}, Appendix~\ref{app:theory}).
-\item We predict composability without decoding the chains, and give a one-step test that tells decoder-trained from state-supervised
-editors apart (Section~\ref{sec:prediction}).
-\item All confirmatory results come from \CLmetaRounds{} preregistered rounds, on templated and natural text, up to T5Gemma 9B--9B and on
-one decoder-only model; exploratory and descriptive analyses are marked as such, and Appendix~\ref{app:protocol} lists every locked
-prediction, including those that failed.
-\end{itemize}
+\paragraph{Protocol and scope.}\claim{CL37}\claim{CL13}
+All confirmatory results come from \CLmetaRounds{} preregistered rounds, and we report every locked prediction, including the
+\CLthirtysevenConditions{} removed or demoted before their lock (Appendix~\ref{app:protocol}). The findings hold on natural text and
+largely at 9B--9B, and the main ones replicate in one decoder-only model; they do not extend to binding edits, which must look content up
+elsewhere in the sentence (Section~\ref{sec:scope}).

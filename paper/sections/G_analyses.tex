@@ -1,0 +1,121 @@
+\section{Supplementary analyses}\label{app:analyses}
+
+This appendix collects analyses that the main text summarises. Round numbers refer to Table~\ref{tab:rounds}.
+
+\paragraph{The readout model.}\claim{CL6}
+The decoder reads the state as a nearest neighbour that weighs the planes: a vote model fitted on plane-substitution probes agrees
+with the decoded state on \CLsixFullBart{} (BART) and \CLsixFullTfive{} (T5Gemma) of the steps of the fourth round's chains; equal
+plane weights give \CLsixEqualBart{} and \CLsixEqualTfive{}, the fundamental alone only \CLsixFundBart{} and \CLsixFundTfive{}. The
+multi-scale reading of these weights is exploratory.
+
+\paragraph{An equal-weight readout (exploratory).}\claim{CL8b}
+Replacing the fitted plane weights by equal weights barely changes the agreement (\CLeightbEqualBart{} and \CLeightbEqualTfive{}), so the
+predictor does not need decoder calibration.
+
+\paragraph{Against the majority reference and a learned baseline (exploratory).}\claim{CL27}
+With world-cluster bootstrap intervals, the readout beats the per-cell majority reference by \CLtwentysevenVfiveBart{} (BART-base) and
+\CLtwentysevenVfiveTfive{} (T5Gemma) of (world, cell) pairs in the fifth round (lower bounds at least \CLtwentysevenVfiveLo{}), but on
+natural text with T5Gemma by only \CLtwentysevenNatTfive{} (lower bound \CLtwentysevenNatTfiveLo{}). A logistic regression on the latent
+margin and off-manifold distance stored by the locked simulations reaches \CLtwentysevenLbLo{}--\CLtwentysevenLbHi{}, below the readout. Section~\ref{sec:prediction} reports the preregistered comparison with six predictors that supersedes this analysis.
+
+\paragraph{Relative or absolute instructions (exploratory).}\claim{CL2b}
+Exploratory analyses suggest that where the decoder natively performs the operation (weekday and month on BART; all three tested
+domains on T5Gemma) the instruction is relative, and otherwise (scrambled maps, skip-two) it pushes towards a target token.
+In a transplant analysis (fourth round) the write of a BART C1 editor, moved to another source state, still produced the relative
+target in \CLtwobRelWeekday{} (weekday) and \CLtwobRelMonth{} (month) of the cases, but at most \CLtwobRelOtherMax{} on compass,
+egoside and days-ago; on T5Gemma at least \CLtwobRelTfiveMin{} on every domain.
+
+\paragraph{Idealized predictions.}\claim{CL12}
+Predictions from idealized slot codes fail where chains drift. Decoupling the frozen plane from the dynamics by an oracle raises
+one-way success in \CLtwelveUp{} of the \CLtwelveC{} cells where the standard freeze departs from the idealized prediction, but returns
+the idealized category in only \CLtwelveIdealPct{}\% of them; the explanation by accumulated drift and readout margin is exploratory.
+
+\paragraph{Where the latent predictor errs (exploratory).}\claim{CL15}
+A post-hoc analysis of all state-supervised cells of the fifth and sixth rounds shows a clear structure in the errors. A predicted failure
+is reliable: given that the predictor says a chain will fail, it fails in \CLfifteenPrecFailMin{}--\CLfifteenPrecFailMax{} of the worlds,
+depending on backbone and domain. The errors are mostly over-estimates (\CLfifteenOver{} worlds predicted to compose that did not,
+against \CLfifteenUnder{} the other way round); the imbalance is largest on unseen templates with T5Gemma (\CLfifteenTfiveOver{} against
+\CLfifteenTfiveUnder{}). Where the slot still reads correctly but decoding fails, the first failure takes one of three forms. With
+state-supervised editors trained for few updates, the decoder stays at the previous state (\CLfifteenPrevMin{}--\CLfifteenPrevMax{}\%
+of such failures on one-way paths, BART month). With the fundamental frozen on unseen templates, it falls back to the start state
+(\CLfifteenStartMin{}--\CLfifteenStartMax{}\%). With T5Gemma's alternating chains on unseen templates, the output is corrupted
+(\CLfifteenUnparsable{}\% unparsable). We also asked whether clean state information in the context could explain the misses. In all
+\CLfifteenProbes{} dev probes that put one state in the slot and another in the context, the decoder followed the slot, so a context
+term calibrated on these probes receives weight zero and cannot change any prediction; in these probes the decoder reads the state
+from the slot only. On the cells of editors trained for few updates the slot readout agrees with the observed outcome for
+\CLfifteenCtOneAgree{} of the worlds (category accuracy \CLfifteenCtOneCat{}, \CLfifteenCtOneCells{} cells), against
+\CLfifteenCtTwoAgree{} on a reference set of closed-form operators, surgeries and longer-trained editors. We do not use ``unconverged''
+as a category: the preregistered criterion (dev canonical $L_2$ more than 20\% above that of RRR-16) does not separate composable from
+non-composable editors; C3 with 600 updates composes on weekday (median one-way $\Rk{2N} = \CLfifteenWeekdaySixHundred{}$) while C3 with
+900 updates does not on month ($\CLfifteenMonthNineHundred{}$), and both are ``unconverged'' by the criterion. The drift of the context
+away from the canonical states separates the failures only weakly (AUC \CLfifteenDriftAucCtOne{}; \CLfifteenDriftAucCtTwo{} on the
+reference set).
+
+\paragraph{Why the predictor over-estimates.}\claim{CL15}
+We tested two explanations prospectively. First, adding margin and off-manifold checks to the readout does not help: on dev chains no
+threshold in the preregistered grid raised agreement on either backbone, so the checked predictor reduces to the slot readout (its
+tests became exploratory before the lock; on unseen templates with T5Gemma the agreement stays at \CLfifteenUFtwoAgree{}). Second, we
+repaired the latent at the first failing step and decoded once. For editors trained for few updates, placing the slot at the correct
+in-plane position while keeping its off-manifold part (PUSH) restores decoding in \CLfifteenRBPush{} of the cases taken from the sixth
+round and \CLfifteenRFourBPush{} of new cases from new seeds; removing only the off-manifold part (PROJ) restores
+\CLfifteenRBProj{} and \CLfifteenRFourBProj{}, and restoring only the context (CTX) restores \CLfifteenRBCtx{} and
+\CLfifteenRFourBCtx{}. This is consistent with under-writing the state, but because the context repair helps much more on the new cases, the
+preregistered rule classifies the result as unstable. An exploratory reading: when the slot is written ambiguously, the context sways
+the decoder; when the slot is clean, the decoder reads it alone (in all \CLfifteenProbes{} context-swap probes on dev). These repairs are
+diagnostics that use the gold state; they do not yield a better predictor. On T5Gemma's alternating chains on
+unseen templates both components matter (PROJ \CLfifteenRAProj{} and \CLfifteenRFourAProj{}, PUSH \CLfifteenRAPush{} and
+\CLfifteenRFourAPush{} on the original and the replication cases), and this mixed verdict replicated. The repairs leave normal steps
+almost intact, but the context repair keeps \CLfifteenRThreeCtx{} of them, just below the preregistered bound.
+
+\paragraph{Alternating chains on unseen templates.}\claim{CL16}
+The seventh round asked why alternating chains are weaker on unseen templates. On BART-base the failures of the unfrozen operator are
+in-plane: restoring the slot's in-plane position alone repairs \CLfifteenRAbartPush{} of them (secondary prediction). The latent
+trajectories show where the error goes: on all \CLsixteenCombos{} (backbone, domain) combinations the off-manifold part of the slot falls
+within one one-way cycle ($\rho(N)/\rho(1)$ between \CLsixteenNOneMin{} and \CLsixteenNOneMax{}), whereas on alternating chains it
+accumulates to \CLsixteenAltMin{}--\CLsixteenAltMax{} times the one-way value after $2N$ steps. A first-order account in which one-way
+errors cancel over a cycle (Remark~1, Appendix~\ref{app:theory}) fits the training templates (cycle-sum ratio
+\CLsixteenCycDevMin{}--\CLsixteenCycDevMax{}, exploratory) but not the held-out ones (\CLsixteenCycMin{}--\CLsixteenCycMax{}), so we
+keep it as an unconfirmed explanation. Pairing the operator with its exact inverse does not help: used as the minus operator, the
+inverse fails from the first steps ($\Rk{2N} = \CLsixteenInvMax{}$ on every combination).
+An exploratory analysis of the operators' linear parts (eighth round, before its lock; no decoding) points to why. Along the chains, the
+fitted plus and minus operators shrink the off-manifold part of the slot at every step (median gain \CLeoneSlotPLo{}--\CLeoneSlotPHi{}
+for plus, \CLeoneSlotMLo{}--\CLeoneSlotMHi{} for minus, on all four combinations and both path types), while the exact inverse
+enlarges it (\CLeoneSlotPinvLo{}--\CLeoneSlotPinvHi{}). Least squares thus fits a slightly contracting map, which is consistent with
+the one-way decrease of $\rho$ above; inverting it turns the contraction into expansion, which is consistent with the failure of the
+exact inverse. For the template-0 RRR-16 control the plus and minus gains are close to one (\CLeoneCtlPLo{}--\CLeoneCtlPHi{} and
+\CLeoneCtlMLo{}--\CLeoneCtlMHi{}). This is an explanation, not a tested prediction.
+
+\paragraph{Shape of the planes and the rotation edit.}\claim{CL23}
+The harmonic description is not only a decomposition. Each plane is close to a circle (ellipticity at least \CLtwentythreeEllLo{}; the
+angle between successive states departs from $2\pi k/N$ by at most \CLtwentythreeAngHi{} rad in the fundamental), whereas under the
+scrambled order the angular steps are irregular (at least \CLtwentythreeScrAngLo{} rad); the fundamental carries
+\CLtwentythreeFundLo{}--\CLtwentythreeFundHi{} of the centred energy (exploratory). An editor that only rotates the slot inside every
+plane, after whitening each plane with the world's clean codes, and leaves everything else unchanged, composes for $2N$ steps
+(\CLtwentythreeRotTzero{} on templates, \CLtwentythreeRotNat{} on natural text; descriptive, since the readout is exact by construction;
+the decoder's success is not).
+
+\paragraph{Binding in detail.}\claim{CL13}
+Binding domains, where the slot must point to the next of three listed participants, were the hardest case in earlier rounds: the best
+attention editor reached $\Rk{6} = \CLthirteenBtwo{}$ and a token-wise editor \CLthirteenTokU{}. A two-layer attention editor trained
+with multi-step canonical supervision on unrolls of up to eight steps survives 30 steps on \CLthirteenSurvivors{} of eight seeds
+(at least 90\% of worlds correct through step 30), but every seed decays by 100 steps ($\Rk{100} \le \CLthirteenHundredMax{}$; Figure~\ref{fig:figS2}). The result we
+reported after the sixth round, three seeds at $\Rk{30}$ of \CLthirteenSeedA{}, \CLthirteenSeedB{} and \CLthirteenSeedC{}, did not
+replicate on new seeds (Appendix~\ref{app:protocol}). An oracle-routing editor trained on the same eight-step horizon also decays
+(median $\Rk{30} = \CLthirteenOrEightThirty{}$), so the failure is not only a matter of learning the route. The write error grows
+steadily: the distance between the slot and the clean encoding of the gold state is about \CLthirteenDistTen{} slot radii after 10
+steps, \CLthirteenDistThirtyLo{}--\CLthirteenDistThirtyHi{} after 30 and \CLthirteenDistHundredLo{}--\CLthirteenDistHundredHi{} after
+100 for the seeds that survive 30 steps (exploratory). The lookup itself happens in the first layer: in \CLthirteenLayerOneCount{} of
+eight seeds the slot attends to the next listed name with weight \CLthirteenLayerOneLo{}--\CLthirteenLayerOneHi{} (exploratory). Raising the oracle editor's write rank from 32 to
+128 or full rank does not help (eighth round, exploratory): median $\Rk{30}$ stays at most \CLthirteenEtwoRthirtyMax{}, and after 100
+steps the slot is further from the gold encoding at full rank (\CLthirteenEtwoDistFullLo{}--\CLthirteenEtwoDistFullHi{} slot radii)
+than at rank 32 (\CLthirteenEtwoDistLo{}--\CLthirteenEtwoDistHi{}). At every rank the write keeps where the chain came from: on chains
+whose direction is random, a linear probe reads the last step's direction from the slot with accuracy at least \CLthirteenEtwoDirMin{}
+within the training horizon (chance one half). We therefore cannot attribute the decay to the write rank; its cause remains unexplained. Stability also varies across domains: on
+name3 one sixth-round seed reaches only \CLthirteenNameSeedB{}.
+
+\paragraph{Decoder-only details.}\claim{CL19}
+The eighth round's exploratory month pilot gave the same picture (rank \CLnineteenRstar{}; freeze
+\CLnineteenFonePlus{} one-way, \CLnineteenFoneAlt{} alternating). The second decoder-only family could not be tested: Qwen2.5,
+OLMo-2, Phi-{3.5} and SmolLM2 either split the state words into several tokens or do not repeat the clean sentences exactly (they
+paraphrase digits and words), and Gemma itself does not repeat the natural sentences exactly often enough, so the decoder-only evidence
+rests on one model and one domain.

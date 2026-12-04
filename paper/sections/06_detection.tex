@@ -1,0 +1,37 @@
+\section{Detecting instruction writes and predicting composition}\label{sec:prediction}
+
+\paragraph{One decoded step detects instruction writes.}\claim{CL9}\claim{CL36}
+Because an instruction leaves the slot at the source while the decoder outputs the target, the step-1 disagreement $D$ between the
+readout and the decoded state exposes it. In the locked tests every decoder-trained cell had $D\ge\Dhi$ and failed, and every
+state-supervised cell had $D\le\Dlo$ (Figure~\ref{fig:fig5}b): the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is
+\CLnineCEDMin{} [\CLnineCEDLo, \CLnineCEDHi], the largest over the \CLnineStateDCells{} state-supervised cells \CLnineStateDMax{}
+[\CLnineStateDLo, \CLnineStateDHi]; the separation held in all \CLeighteenDsepCells{} editor cells at 9B--9B. Every instruction writer of
+Section~\ref{sec:instructions} that was added later, from the constant vector to the closure editors and number words, has $D$ at least
+\CLthirtysixInstrDMin{} on all \CLthirtysixInstrPaths{} (cell, path) pairs. Used as a rule (descriptive), $D\ge\Dhi$ flags
+\CLthirtysixDetect{} of \CLthirtysixDetectN{} decoder-trained cells and \CLthirtysixFalseAlarm{} of \CLthirtysixFalseAlarmN{} other
+cells. $D$ is not a certificate of composition: of the \CLthirtysixFalseAcceptN{} cells with $D\le\Dlo$, \CLthirtysixFalseAccept{} do not
+compose, for instance closed-form operators below their rank threshold, whose first step already reads as a state write. $D$ tells whether the
+first step moved the slot, not whether the chain will hold.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}
+\caption{(a) Unrolled CE editors are exact inside their training horizon and fail after it. (b) Step-1 disagreement $D$ against one-way
+$\Rk{2N}$: decoder-trained and state-supervised editors are completely separated.}\label{fig:fig5}\end{figure}
+
+\paragraph{Chains can be predicted without decoding them, mostly at the level of cells.}\claim{CL8}\claim{CL34}
+Running a chain on encoder states only and reading the slot after every step also predicts its decoded outcome: a world is predicted to
+succeed if the readout returns the gold state at every step. Over all closed-form and state-supervised cells, the prediction agrees with
+the decoded chain for \CLeightLatentBartVal{} [\CLeightLatentBartLo, \CLeightLatentBartHi] of (world, cell) pairs on BART-base
+($n=\CLeightLatentBartN$) and \CLeightLatentTfiveVal{} [\CLeightLatentTfiveLo, \CLeightLatentTfiveHi] on T5Gemma
+($n=\CLeightLatentTfiveN$), against \CLeightNaiveBartVal{} and \CLeightNaiveTfiveVal{} for predicting success from the first decoded step
+(Figure~\ref{fig:fig6}); it reaches \CLseventeenAgreeBart{} and \CLseventeenAgreeTfive{} on natural text and \CLeighteenAgree{} at
+9B--9B. Two preregistered comparisons qualify this (Table~\ref{tab:readout}; descriptive). A linear probe on clean slot encodings does as
+well (within \CLthirtyfourProbeAbsMax{} on four populations; at 9B--9B the difference is \CLthirtyfourProbeNineB{} in the probe's favour), so the harmonic plane weights are not
+what makes the readout work. And a baseline that decodes dev chains of the same cell and predicts from their success rate comes within
+\CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi{} of the readout, so most of its gain over the step-1 rule is at the level of whole cells;
+on T5Gemma natural text it adds essentially nothing beyond that. The readout's errors are mostly over-estimates
+(\CLfifteenOver{} worlds predicted to compose that did not, against \CLfifteenUnder{} the other way; exploratory, Appendix~\ref{app:analyses}).
+
+\paragraph{Using the two checks.}
+The two checks answer different questions. $D$ needs one decoded step and tells whether an editor writes instructions; such an editor
+should not be chained. An editor that passes it can still fail later, so a chain over a full cycle has to be checked, by decoding or by
+the latent readout, which uses only the clean encodings of the candidate states.

@@ -11,37 +11,37 @@
 \newcommand{\Dhi}{0.5}\newcommand{\Dlo}{0.2}   % locked D thresholds (v5 protocol, L3a-c)
 \input{generated/numbers.tex}
 
-% title (DECISIONS 2026-12-02): "Must" removed (review M4); "in Encoder--Decoder Models" kept (PLAN v9 section 7)
-\title{Decodable Is Not Composable: What Composable Latent Edits Write and Preserve in Encoder--Decoder Models}
+% title (DECISIONS, after v10): scope kept to encoder representations (PLAN v9 section 7)
+\title{Decodable Is Not Composable: Decoder-Trained Edits of Encoder Representations Write Instructions, Not States}
 \author{Anonymous Authors}
 \date{}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Latent edits, maps applied to a model's internal representations, are usually judged by decoding the edited representation once.
-Systems that pass representations on without decoding them, such as encrypted inference, cache exchange between models and reasoning in
-latent space, need edits that compose: applying an edit $k$ times should move the underlying variable by $k$ steps. We measure
-composition exactly by editing the encoder states of frozen encoder--decoder models (BART-base and T5Gemma up to 9B--9B, on templated
-and natural sentences) so as to move a cyclic attribute such as a weekday or a month. Editors trained through the decoder to be correct
-after one step decode correctly at that step, yet no chain survives the second step; LoReFT, full-rank and MLP editors trained with the
-same objective behave alike, and no constant steering vector implements the step from every state. These editors write an instruction
-that the decoder executes once, not the next state. Editors that compose write the next state instead, and they preserve the harmonic code of the
-slot: the fundamental plane changes least per step, so on ideal codes a rank-limited least-squares fit drops it first, and freezing it
-produces failure signatures that we prove for ideal codes and confirmed in preregistered tests. A readout of the slot's harmonic
-coordinates predicts which chains succeed without decoding them, and a single decoded step tells the two kinds of editor apart. All
-confirmatory results come from \CLmetaRounds{} preregistered rounds.
+Latent edits are usually judged by decoding the edited representation once. Systems that pass representations on without decoding them
+need edits that compose: applying an edit $k$ times should move the represented variable by $k$ steps. We measure composition exactly by
+editing the encoder states of frozen encoder--decoder models (BART-base and T5Gemma up to 9B--9B, on templated and natural sentences) so
+as to move an attribute such as a weekday, a month or a number by one step. Editors trained through the decoder decode correctly after one
+step, yet almost no chain survives the second. This holds for low-rank, full-rank, MLP and LoReFT editors, for a single optimised constant
+vector, for unrolled training, and for objectives that add closure or inverse constraints without a target encoding: they all write an
+instruction that the decoder executes once, and the edited slot does not move to the next state. In our experiments, every editor that
+composed was fitted on clean encodings or trained towards them. Closed-form operators fitted on all tokens can need more rank than our
+analysis of ideal harmonic codes predicts, because they also fit the context; fitted on the slot alone they compose at the predicted rank,
+and the plane the full-sequence fits give up is the fundamental, as preregistered. A one-step comparison between a latent readout and the
+decoded output flags every decoder-trained editor we tested but cannot certify composition; latent readouts also predict chain outcomes
+without decoding, mostly at the level of whole cells. All confirmatory results come from \CLmetaRounds{} preregistered rounds, and we
+report the conditions removed before locking.
 \end{abstract}
 
 \input{sections/01_intro}
 \input{sections/02_related}
 \input{sections/03_setup}
-\input{sections/04_decodable_not_composable}
-\input{sections/05_instructions_vs_states}
-\input{sections/06_fourier_slot_code}
-\input{sections/07_prediction}
-\input{sections/08_scope}
-\input{sections/09_conclusion}
+\input{sections/04_instructions}
+\input{sections/05_state_code}
+\input{sections/06_detection}
+\input{sections/07_scope}
+\input{sections/08_conclusion}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
@@ -50,6 +50,7 @@ confirmatory results come from \CLmetaRounds{} preregistered rounds.
 \input{sections/A_protocol}
 \input{sections/B_deviations}
 \input{sections/C_theory}
+\input{sections/G_analyses}
 \input{sections/C_figures}
 \input{sections/D_implementation}
 \input{sections/E_data}
