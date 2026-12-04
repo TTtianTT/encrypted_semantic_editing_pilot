@@ -86,6 +86,17 @@ def _do9_other_failed():
     return len(failed)
 
 
+def _v4_r1_t5_other():
+    """FF-r one-way R_2N on the T5Gemma cells of v4 R1 (exploratory, not evaluable) with r >= N - 1 where RRR-r fails (< 0.90),
+    excluding the four cells that v5 Q16 then locked (v5 PLAN: chosen because FF-r reached 1.0 there in v4)."""
+    n_of = {'weekday': 7, 'month': 12, 'hour': 12, 'compass8': 8}; locked = set(get(read(P['v5']), 'F/cells'))
+    out = []
+    for k, v in get(read(P['v4']), 'R/R1/cells').items():
+        bb, dom, r = k.split('/'); r = int(r[1:])
+        if bb == 't5' and r >= n_of[dom] - 1 and v['RRR_plus'] < .90 and f'{dom}/r{r}' not in locked: out.append(v['FF_plus'])
+    return out
+
+
 DERIVED = {
     'v9_do_other_failed': (_do9_other_failed, DO9_FILES),
     'v1_c1_r2_max': (lambda: max(v['rate'] for v in get(read(P['v1']), 'predictions/P5/observed/C1_R2').values()), [P['v1']]),
@@ -247,6 +258,8 @@ DERIVED = {
     'v2_a2_scrambled_composable': (lambda: sum(1 for k, v in get(read(P['v2']), 'A2/observed').items() if '/scr' in k and v['R_2N'] >= .90), [P['v2']]),
     'v2_a2_scrambled_total': (lambda: sum(1 for k in get(read(P['v2']), 'A2/observed') if '/scr' in k), [P['v2']]),
     'v4_v2b_held': (lambda: sum(1 for v in get(read(P['v4']), 'V/V2b/cells').values() if v['cls'] == 'H-ms'), [P['v4']]),
+    'v4_r1_t5_other_n': (lambda: len(_v4_r1_t5_other()), [P['v4'], P['v5']]),
+    'v4_r1_t5_other_ffmax': (lambda: max(_v4_r1_t5_other()), [P['v4'], P['v5']]),
     'v5_d_up': (lambda: sum(1 for v in get(read(P['v5']), 'D/cells').values() if v['std'] != v['ideal'] and v['dcp_R'] > v['std_R'] + .05), [P['v5']]),
     'v5_d_c': (lambda: sum(1 for v in get(read(P['v5']), 'D/cells').values() if v['std'] != v['ideal']), [P['v5']]),
 }

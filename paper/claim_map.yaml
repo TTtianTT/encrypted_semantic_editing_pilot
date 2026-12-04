@@ -263,10 +263,13 @@ claims:
     nature: confirmed (T5Gemma)
     predictions: [v5/Q16]
     figures: [fig4]
+    notes: ['The four Q16 cells were locked because FF-r had reached 1.0 there in the exploratory v4 R1 run (v5 PLAN, unit F). At the other T5Gemma cells of that run with r >= N - 1 where RRR-r fails (hour r11 and r12, compass8 r7 and r8), FF-r reached at most {CLtenOtherFFMax}.']
     numbers:
       - {macro: CLtenCells, file: experiments/composability_mechanisms_v4/results/predictions.json, path: F/Q16/n, fmt: '{:d}'}
       - {macro: CLtenRRRMax, derived: v5_f_rrr_max, fmt: '{:.2f}'}
       - {macro: CLtenFFMin, derived: v5_f_ff_min, fmt: '{:.2f}'}
+      - {macro: CLtenOtherN, derived: v4_r1_t5_other_n, fmt: '{:d}', note: 'v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells'}
+      - {macro: CLtenOtherFFMax, derived: v4_r1_t5_other_ffmax, fmt: '{:.2f}', note: 'largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)'}
   - id: CL11
     zh: 对称不是必要条件
     en: Symmetry is not necessary.

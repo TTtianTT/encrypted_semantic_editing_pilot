@@ -177,3 +177,52 @@ Claude Code 的第一次核对（本地提交 ea4d118，未推送）找出第 5 
 2. 在 ICML 模板上压到 8 页，补上 Impact Statement 与 AI Disclosure Statement；
 3. 第四轮审稿；
 4. 复现审计、匿名代码包与匿名性检查。
+
+## 8. 第三个提交：回应第二次核对
+
+Claude Code 第二次核对找出 A、B、C 三处冲突。负责人对过台账，全部采纳。其中 B 牵出一处更要紧的披露，见 8.1 表中"第 5 节，FF"一行。
+
+### 8.1 改了什么
+
+| 位置 | 问题 | 改法 |
+| --- | --- | --- |
+| 摘要 | C1-U4 第 5 步仍有链存活（weekday plus 的三个 seed 为 0.975、0.725、0.744），第 7 步才全部为 0；C1-UN 第 8 步仍有 0.23–0.76 | "their chains break within a few steps past the training horizon, at the second step for one-step training" |
+| 第 4 节 | 同一个问题："fail just past it" 说得太紧，TFcycU 那句也是 | 改为 "fail within a few steps past it"；"TFcycU past its horizon" |
+| 第 5 节，FF | 一是 T5 上做过 r = 13 的探索性 FF，这个秩不低于 N−1，所以 "The other ranks we tried were below N−1" 不对。二是负责人核对 v4 R1 时发现：Q16 的 4 个锁定格子正是按 v4 探索性结果挑的（composability\_mechanisms\_v4/PLAN.md 第 223 行："这四格在 v4 中 FF-r = 1.0"）；而 v4 R1 里 T5 上另外 4 个 r ≥ N−1、RRR 失败的格子（hour r11、r12；compass8 r7、r8），FF 最多只到 0.45。v4 与 v5 的 FF 代码相同（lib4.py 与 lib5.py 的 `solve_ff`、`fit_rrr4` 只差训练 world），所以这是同一方法的反例，必须写 | 改为：FF 在 4 个锁定格子修复了全序列算子；写明这 4 格是按早先的探索性结果挑的，其余 4 格最多 0.45；"On BART-base and at 9B--9B the ranks we tried were below N−1" |
+| 第 6 节，D | `da.py` 第 21 行按前缀过滤，把 P2a、P2b、P2c 也排除了。composability\_mechanisms\_v5/PLAN.md 第 215 行明确把它们列为状态监督编辑器，数据里它们的 family 也是 state | 措辞不变，在源头改数据，见 8.2 |
+
+Claude Code 说 v4 的 FF 构造与 v5 不同。负责人比对了两份代码，只有训练 world 不同。如果还有别的差别（例如平面的估计方式），请指出。
+
+### 8.2 C 的处理：在源头改 `da.py`
+
+1. `experiments/composability_mechanisms_v9/da.py`：trained-state 的过滤只排除 F、RRR、FF 开头的闭式算子与手术，不再排除 P2。
+2. 用 srun 在 defq 上重跑 DA（CPU），然后对比新旧 `da.json`：
+   - 只允许 `accept_trained_state` 变化，预期从 32 格变为 41 格，不组合的从 10 格变为 13 格；
+   - 其他字段有任何变化，就停下报告。
+3. 在 `experiments/composability_mechanisms_v9/DEVIATIONS.md` 记一条：日期；原因（前缀过滤误排了 P2a–c）；影响（只有 `accept_trained_state`，描述性结果，不涉及任何锁定判定）。
+4. 正文措辞不变。`\CLthirtysixTrained*` 三个宏由 build\_claims.py 更新为 41、41、13。
+
+### 8.3 新宏
+
+| 宏 | 论断 | 来源 | 本地算得的值 |
+| --- | --- | --- | --- |
+| `\CLtenOtherN` | CL10 | derived `v4_r1_t5_other_n` | 4 |
+| `\CLtenOtherFFMax` | CL10 | derived `v4_r1_t5_other_ffmax` | 0.45 |
+
+- 派生函数 `_v4_r1_t5_other()` 加在 `build_claims.py` 里。它取 v4 R1 中 T5 上 r ≥ N−1、RRR 的单向 R\_2N < 0.90、且不属于 v5 Q16 四格的格子。
+- CL10 在 `claim_map.yaml` 里加了一条 note，说明锁定格子是怎么挑出来的。
+- 负责人在 `numbers.tex` 末尾手工追加了这 2 行，只为本地编译。
+
+### 8.4 Claude Code 要做的（取代 5.3）
+
+1. 本地的两个未推送提交：
+   - 保留 f38808b（翻译），把它 rebase 到新的 `origin/lead/round6` 上；
+   - 丢掉 86f23e1。它只含生成文件，下一步会重新生成。
+2. 按 8.2 改 `da.py`、重跑 DA、对比 `da.json`、记 DEVIATIONS，提交到 `lead/round6`。
+3. 用 srun 在 defq 上重新生成 `claims.yaml`、`numbers.tex` 与 `FACTS.md`。确认以下宏的值：
+   - 5.2 表的 7 个宏，其中 `\CLthirtysixTrained*` 现在应为 41、41、13；
+   - 8.3 表的 2 个宏。
+
+   然后跑 check.py，再用 tectonic 编译。负责人本地是 54 页，正文到第 13 页。
+4. 核对 8.1 表的每一行。还有冲突就停下报告。
+5. 之后照旧：推送并快进合并（3.1 第 4 条）；第三轮审稿（3.2 节）；ICML 试排与两份笔记（第 6 节）。

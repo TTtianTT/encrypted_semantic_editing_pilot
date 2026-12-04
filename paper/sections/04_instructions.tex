@@ -54,7 +54,7 @@ vector chosen by the state read from the slot, by contrast, is a state write and
 
 \paragraph{Longer horizons learn a counter.}\claim{CL3}\claim{CL22}
 Training through chains of four steps with the decoder objective alone yields editors that are exact inside the training horizon and fail
-just past it (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal; Figure~\ref{fig:fig5}a), even for compass, where four
+within a few steps past it (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal; Figure~\ref{fig:fig5}a), even for compass, where four
 steps make a full turn. With horizons of eight, sixteen or a random number of steps, most such editors do not even learn their own horizon
 (\CLtwentytwoAdmitted{} of \CLtwentytwoTrained{} admitted, exploratory), and those that do fail past it (decided on BART weekday only).
 
@@ -64,7 +64,7 @@ should cancel. We therefore trained editors whose objective adds such constraint
 $\|T^N(h)-h\|$ (TFcyc, and TFcycU along four-step chains), or inversion, $\|T_-(T_+(h))-h\|$ for a jointly trained pair (TFinv). The
 constraints are met in latent space (relative residual at most \CLthirtyResidMax), yet in none of the \CLthirtyCells{} combinations with an
 admitted editor do the chains compose (one-way $\Rk{2N}=\CLthirtyRtwoNMax$): TFcyc and TFinv fail at the second step
-($\Rk{2}=\CLthirtyRTwoMax$, $D\ge\CLthirtyDMin$) and TFcycU just past its horizon. TFinv makes the
+($\Rk{2}=\CLthirtyRTwoMax$, $D\ge\CLthirtyDMin$) and TFcycU past its horizon. TFinv makes the
 write-then-undo pattern work on alternating chains (\CLthirtyInvAltTfiveLo--\CLthirtyInvAltTfiveHi{} on T5Gemma,
 \CLthirtyInvAltBartLo--\CLthirtyInvAltBartHi{} on BART-base) without making one-way chains compose. TFcycU learns a counter again on
 T5Gemma ($\Rk{2}=\CLthirtyCycUTfiveRTwo$ inside the horizon) and does not learn its objective on BART-base (\CLthirtyCycUBartAdmitted{} of
