@@ -65,7 +65,7 @@ v3 & T3 & per evaluable domain: r* = smallest grid rank with one-way R\_2N $\geq
 v3 & T4 & single-step success $\geq$ 0.95 at r = N-2 (weekday 5, month 10) (v2 S5: R2) \\
 v3 & T5 & weekday and month: sigma\_max max(RRR-16, RRR-32) one-way R\_2N $\geq$ 0.95 and RRR-16 R\_10N(natural) - R\_10N(sigma\_max) $\leq$ 0.05 (v2 S5: A1-A3) \\
 v3 & T6 & on T5Gemma with its own calibration: HS1 and HS2 hold, HV1 passes, and the HS4 winner equals BART's HS4 winner \\
-v3 & S5\_\allowbreak{}original & "A1-A3, R1-R2, B3 的方向与 BART 一致" (v2 PLAN section 9), concretised as T1, T3-T5 \\
+v3 & S5\_\allowbreak{}original & ``A1--A3, R1--R2, B3 in the same direction as on BART'' (v2 PLAN section 9), concretised as T1, T3--T5 \\
 v3 & A\_\allowbreak{}H\_\allowbreak{}weight & lambda = 10: seed-median month one-way R\_24 $\geq$ 0.90 and seed-median daysago one-way R\_7 $\geq$ 0.90 \\
 v3 & A\_\allowbreak{}H\_\allowbreak{}conflict & H-weight fails AND the RRR-initialised C3 drifts: its seed-median DRIFT > DRIFT of v2 RRR-16 and its seed-median one-way R (month R\_24, daysago R\_7) $\leq$ 0.90 in at least one domain \\
 v3 & A3 & 12 month C3 editors (v1 lambda=1 x3, lambda=3 x3, lambda=10 x3, RRR-init x3): count where (one-way R\_12 $\geq$ 0.90) == (k=1 in the unit block); pass if $\geq$ 10/12 \\

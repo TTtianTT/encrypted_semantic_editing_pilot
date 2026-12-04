@@ -89,7 +89,7 @@ def thresholds():
     n = 0
     for r, d in ROUNDS:
         for k, v in read(f'experiments/{d}/protocol.json')['predictions'].items():
-            if int(r[1:]) <= 3: txt = tex(v.get('text') or v.get('rule') or json.dumps(v) if isinstance(v, dict) else v)
+            if int(r[1:]) <= 3 and (r, k) not in LOCKED_EN: txt = tex(v.get('text') or v.get('rule') or json.dumps(v) if isinstance(v, dict) else v)
             else: txt = LOCKED_EN[r, k]
             kid = tex(k).replace('\\_', '\\_\\allowbreak{}'); L.append(f'{r} & {kid} & {txt} \\\\'); n += 1
         L.append('\\addlinespace')

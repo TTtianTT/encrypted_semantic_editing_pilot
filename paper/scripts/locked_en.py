@@ -1,8 +1,10 @@
 """English renderings of the locked prediction texts of v4-v10 (the protocol files of these rounds store them in Chinese; v1-v3 are
-English in the protocol files and are read from there). Keyed by (round, prediction id) exactly as in each protocol.json; used by
+English in the protocol files and are read from there, except for the entries keyed here, which override a v1-v3 text that quotes
+Chinese). Keyed by (round, prediction id) exactly as in each protocol.json; used by
 appendix_tables.py for the table of all locked thresholds. Wording follows the locked text; references to internal notes are generic."""
 
 LOCKED_EN = {
+    ('v3', 'S5_original'): '``A1--A3, R1--R2, B3 in the same direction as on BART\'\' (v2 PLAN section 9), concretised as T1, T3--T5',
     ('v4', 'G4_0'): 'Gate: for every kept (backbone, V domain), the base operator has one-way $\\Rk{2N} \\geq 0.95$ on confirm4; v1 C1 has $R_2 \\leq 0.20$ on weekday, month and compass. A new domain that fails leaves the round; an old one that fails stops the round.',
     ('v4', 'V0'): 'New domains, both backbones: $s_1$ smallest (all new domains); $a_1$ largest in the new domains with $N \\geq 7$. Passes if all hold.',
     ('v4', 'V1'): 'F\\{1\\}, domains with $N \\geq 7$ $\\times$ both backbones (at most 8 cells). H-ms: one-way plus $\\Rk{2N} \\leq 0.20$ and alternating $\\Rk{2N} \\geq 0.80$; H-fund and H-flat: one-way and alternating both $\\leq 0.20$. A hypothesis wins if all but at most one cell fit it.',
