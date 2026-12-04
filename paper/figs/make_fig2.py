@@ -15,7 +15,7 @@ def main():
         for m, ls in (('F_{1}', '-'), ('F_not1', '--')):
             x = curve(ch, (bb, 'month', m, 'plus'), 'A')
             if x: axs[1].plot(*x, c=BB_COL[bb], ls=ls, label=f'{BB_NAME[bb]}, {"freeze fundamental $F_{\\{1\\}}$" if m == "F_{1}" else "freeze all others $F_{\\neg 1}$"}')
-    axs[1].set_xlabel('step $t$'); axs[1].set_ylabel('$A_t$'); axs[1].set_title('(b) month, one-way plus'); axs[1].legend(fontsize=5.5)
+    axs[1].set_xlabel('step $t$'); axs[1].set_ylabel('$A_t$'); axs[1].set_title("(b) month, one-way plus"); axs[1].legend(fontsize=7.5)
     finish(fig, 'fig2', [V5])
 
 

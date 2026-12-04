@@ -1,8 +1,7 @@
 \section{Deviations}\label{app:deviations}
-% per round, from DEVIATIONS.md, AMENDMENT_*.md and ERRATUM_*.md of each experiment directory
-Each experiment directory holds a \texttt{DEVIATIONS.md} with every difference from its plan (dated, with reason and impact, and marked
-as before or after the lock), and, where needed, an \texttt{AMENDMENT} (a change of what is run, decided by the project lead) or an
-\texttt{ERRATUM} (a correction of a report statement). None changes a locked verdict. We summarise those that matter for interpretation.
+Each round keeps a deviations log with every difference from its plan (dated, with reason and impact, and marked as before or after
+the lock), and, where needed, an AMENDMENT (a change of what is run, decided by the authors) or an ERRATUM (a correction of a report
+statement). None changes a locked verdict. We summarise those that matter for interpretation.
 
 \paragraph{v1.}
 AMENDMENT~01 changed the opening geometry gate after its results were seen (data-driven): the time-domain geometry was confounded by the
@@ -50,21 +49,51 @@ confirmation set was reused for template-0 domains (text reused, recorded); the 
 replaced by the sixth round's list. No change after the lock affected a verdict.
 
 \paragraph{v8.}
-Before the lock: two exploratory units were added by the project lead (the operator-gain analysis of Section~\ref{sec:scope} and the
+Before the lock: two exploratory units were added by the authors (the operator-gain analysis of Section~\ref{sec:scope} and the
 binding write-rank test); the template-0 sets of the sixth round were reused for the new models (first evaluation for these models);
 missing chat templates were added at the pinned model revisions; one attention kernel was switched off for the two smallest T5Gemma sizes
-because it had no execution plan on our GPUs; the decoder-only layer rule was changed by the lead from the shallowest to the median of the
+because it had no execution plan on our GPUs; the decoder-only layer rule was changed from the shallowest to the median of the
 layers that tie on the single-step check (layer 2 sits just above the token embedding). After the lock: AMENDMENT~01 (exploratory parts
 are run in full; no part was in fact skipped), AMENDMENT~02 (the binding residue was re-measured on random-direction chains, because the
 first probe could not separate the previous from the current name), AMENDMENT~03 (the post-lock sanity gate G8-0, not run as a separate
 step, was computed from the same chains; it passes).
 
 \paragraph{v9.}
-Before the lock: template-0 texts reused (first evaluation for every new editor); the discriminability pre-check was operationalised by the
-lead as a latent simulation on development worlds (a condition the simulation puts on the wrong side is dropped; the harmonic rotation,
+Before the lock: template-0 texts reused (first evaluation for every new editor); the discriminability pre-check was operationalised as a
+latent simulation on development worlds (a condition the simulation puts on the wrong side is dropped; the harmonic rotation,
 whose readout is exact by construction, is descriptive); unrolled editors trained with the decoder objective alone that never reached their
 own horizon are excluded from the horizon test, which is decided on admitted editors only; T5Gemma weekday confirmation encodings were made
 in this round; one attention kernel was switched off for the decoder-only candidates. The second decoder-only family was replaced in turn
 (Qwen2.5 paraphrases when repeating; OLMo-2 and Phi-{3.5} split the state words; SmolLM2 failed the full reconstruction gate), so the
-decoder-only unit was evaluated on Gemma 2 2B weekday only. After the lock: AMENDMENT~01 (the lead approved the compute beyond the cap;
+decoder-only unit was evaluated on Gemma 2 2B weekday only. After the lock: AMENDMENT~01 (compute beyond the cap approved;
 unused weights deleted) and AMENDMENT~02 (the analysis skips a model without an evaluable combination).
+
+\paragraph{v10.}
+Before the lock (fifteen entries in all; the ones that matter for interpretation):
+\begin{itemize}
+\item Ordinal domain: the planned example templates were ungrammatical for ``one'' (``There are one apples''), so five templates of the
+form ``\ldots\ \{n\} of the \{noun\} \ldots'' were used; 64 plural nouns are split by noun into train, dev and confirmation sets (20, 8
+and 36 nouns; 100, 40 and 180 worlds) that share neither worlds nor nouns. The tokenization and reconstruction gates removed nothing.
+\item Target-free objectives: $\beta$ was chosen per (objective, backbone, domain) on one seed and dev only, as the largest value in
+$\{10^{-1}, 1, 10\}$ with dev step-1 success $\geq 90\%$; the closure and inverse terms are normalised like the $L_2$ term of C3; editors that
+failed admission were retrained once with twice the updates.
+\item Rank split: template-0 weekday and month use the confirmation worlds of the seventh round; hour and compass8 have no newer
+confirmation set and use the fifth round's, so RK-full there is a refit and redecode of the same worlds as the fifth-round grid. RK-world
+is fitted per world on its own $N$ clean slot codes, only at ranks $N-3$ to $N-1$ (the fit is exact from $N-1$ on).
+\item Which path: CV and ORD-C1 are judged per path (a seed satisfies a hypothesis only if both the plus and the minus path do; paths that
+disagree make the seed mixed), and ORD-C1 holds if at least two of three seeds satisfy it (the per-seed form of the seed-median rule);
+TF and RK use the one-way plus path as in the ninth round.
+\item The plane ratios $\rho_k$ of the rank-split fundamental test are computed from train fits without decoding, so they existed before
+the lock; their file was sealed by SHA256 in the lock record and not read before the post-lock analysis, and the test stayed confirmatory.
+\item Target-free editors that failed admission (eight in all) were run on the confirmation chains as a descriptive report outside the
+verdicts. Each cell reports the relative closure (or inverse) residual on dev and on the confirmation worlds and is flagged when the dev
+median exceeds one half or when only one seed was admitted; the flags do not change the verdict.
+\item A tuned constant vector (CV-best) was added: learning rate $10\times$ or $100\times$ that of C1 and $1\times$ or $4\times$ the updates,
+chosen on one seed by the smaller of the two paths' dev step-1 success (ties: fewer updates, then the lower rate); the original CV is
+kept and reported. The compute cap was raised from 32 to 34 GPU hours.
+\item Development simulations of the instruction writers (CV, TF, ORD-C1) give latent success 0, as expected for editors whose readout
+differs from the decoded state; no condition was removed or demoted on development simulations.
+\end{itemize}
+After the lock: a submission error truncated the unit list of two jobs, and the missing units were rerun in separate jobs (every cell is
+an independent shard; no result changed); two descriptive additions were made for this paper, the distance $s_k$ to the source code with
+CV-best added to the plane-deviation analysis, and $n$ with world-cluster intervals for numbers outside Table~\ref{tab:table1}.

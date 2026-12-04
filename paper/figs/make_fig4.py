@@ -1,19 +1,31 @@
-"""Figure 4: one-way plus R_2N of ordinary RRR-r and fundamental-first FF-r against the rank (v5 L grid; T5Gemma confirmatory F cells,
-BART exploratory)."""
+"""Figure 4 (redrawn after v10, INTEGRATION_v10 section 4): one-way plus R_2N against the rank, 2 backbones x 4 domains. Lines: v10 RK-full
+(full-sequence reduced-rank fit) and RK-slot (fit on the slot only), same confirmation worlds per panel; vertical line at N - 1. The v5
+fundamental-first FF-r is overlaid only in hour and compass8, where the v10 worlds are the v5 worlds (v10 refit and redecoded them); in
+weekday and month the worlds differ and FF-r is not drawn."""
 from _style import *
-P5 = 'experiments/composability_mechanisms_v4/results/predictions.json'
+P10 = 'experiments/composability_mechanisms_v9/results/predictions.json'; P5 = 'experiments/composability_mechanisms_v4/results/predictions.json'
+DOMS = ('weekday', 'month', 'hour', 'compass8')
 
 
 def main():
-    require_slurm(); L = read(P5)['L']['cells']; doms = ('weekday', 'month', 'hour', 'compass8'); fig, axs = plt.subplots(1, 4, figsize=(8, 2.3), sharey=True)
-    for ax, d in zip(axs, doms):
-        for bb in ('bart', 't5'):
-            for kind, ls, mk in (('RRR', '-', 'o'), ('FF', '--', 's')):
-                pts = sorted((int(k.split('/')[3][len(kind):]), v['obs_rate']) for k, v in L.items() if k.startswith(f'L/{bb}/{d}/{kind}') and k.endswith('/plus') and k.split('/')[3][len(kind):].isdigit())
-                if pts: ax.plot(*zip(*pts), c=BB_COL[bb], ls=ls, marker=mk, ms=3, label=f'{BB_NAME[bb]} {kind}-r')
-        ax.set_title(d); ax.set_xlabel('rank $r$')
-    axs[0].set_ylabel('one-way plus $R_{2N}$'); axs[0].legend(fontsize=5.5)
-    finish(fig, 'fig4', [P5])
+    require_slurm(); rk = read(P10)['RK']; L = read(P5)['L']['cells']
+    fig, axs = plt.subplots(2, 4, figsize=(8, 4.2), sharey=True)
+    for i, bb in enumerate(('bart', 't5')):
+        for j, d in enumerate(DOMS):
+            ax = axs[i, j]; v = rk[f'{bb}/{d}']; N = v['N']; c = v['cells']
+            for fit, ls, mk, lab in (('full', '-', 'o', 'RK-full'), ('slot', '--', 's', 'RK-slot')):
+                pts = sorted((int(k[len('RK' + fit):]), x['R2N']) for k, x in c.items() if k.startswith('RK' + fit))
+                ax.plot(*zip(*pts), c=BB_COL[bb], ls=ls, marker=mk, ms=3, label=lab)
+            if d in ('hour', 'compass8'):
+                ff = sorted((int(k.split('/')[3][2:]), x['obs_rate']) for k, x in L.items() if k.startswith(f'L/{bb}/{d}/FF') and k.endswith('/plus') and k.split('/')[3][2:].isdigit())
+                if ff: ax.plot(*zip(*ff), c='grey', ls=':', marker='^', ms=3, label='FF-$r$ (v5, same worlds)')
+            else:
+                ax.text(.97, .5, 'FF-$r$ not drawn:\nother worlds', transform=ax.transAxes, ha='right', va='center', fontsize=5.5, color='grey')
+            ax.axvline(N - 1, c='k', lw=.6, ls='-.'); ax.set_title(f'{BB_NAME[bb]}, {d} ($N={N}$)')
+            if i == 1: ax.set_xlabel('rank $r$')
+            if j == 0: ax.set_ylabel('one-way plus $R_{2N}$')
+        axs[i, 2].legend(fontsize=5.5, loc='lower right')
+    finish(fig, 'fig4', [P10, P5])
 
 
 if __name__ == '__main__':

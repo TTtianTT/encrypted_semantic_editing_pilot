@@ -10,7 +10,7 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v3', 'composability_mechanisms_v2', 'results/predictions.json'), ('v4', 'composability_mechanisms_v3', 'results/predictions.json'),
           ('v5', 'composability_mechanisms_v4', 'results/predictions.json'), ('v6', 'composability_mechanisms_v5', 'results/predictions.json'),
           ('v7', 'composability_mechanisms_v6', 'results/predictions.json'), ('v8', 'composability_mechanisms_v7', 'results/predictions.json'),
-          ('v9', 'composability_mechanisms_v8', 'results/predictions.json')]
+          ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json')]
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
 NOTES = {('v6', 'K/K2'): '(not replicated in v7)', ('v6', 'K/Q17prime'): '(K2 not replicated in v7)'}
 SKIP = {'cells', 'table', 'observed', 'S2_table', 'S3_cells', 'verdicts', 'per_seed', 'exploratory', 'lock', 'admission', 'confirm_geometry', 'consistency', 'g60'}
@@ -102,6 +102,33 @@ def v9_rows(d):
     return out
 
 
+
+def v10_rows(d):
+    """v10: G10_0 (post-lock gate); CV per (backbone, domain, placement CVc1 / CVslot) and CV-best per (backbone, domain) against the
+    lead's expectation H-const-instr; TF per (objective, backbone, domain): TFcyc and TFinv against H-target-needed, TFcycU two-sided
+    (a named hypothesis = decided), 'not learned' (no admitted seed) = not evaluable; RK only in the judged combinations (r* of RK-full
+    > N - 1; the prediction is not defined elsewhere), a named hypothesis = decided; RK_fund; ORD_C1 per backbone and ORD_state per
+    (backbone, editor). Descriptive units (CVst, HP, PB, DA, DR, ST) and the non-admitted TF editors carry no verdict and are not rows."""
+    p = read(f"experiments/{d}/results/predictions.json"); out = []
+    tf = lambda v: 'confirmed' if v is True else 'failed' if v is False else 'not evaluable'
+    dec = lambda v, good: 'confirmed' if v == good else 'mixed' if str(v).startswith('mixed') else 'not evaluable' if v in (None, 'not learned') else 'failed'
+    out.append(dict(id='G10_0 (post-lock gate)', verdict=p['G10_0']['holds'], outcome=tf(p['G10_0']['holds'])))
+    for k, r in p['CV'].items():
+        if not k.endswith('CVst'): out.append(dict(id=f'CV/{k}', verdict=r['verdict'], outcome=dec(r['verdict'], 'H-const-instr')))
+    for k, r in p['CVbest'].items(): out.append(dict(id=f'CVbest/{k.rsplit("/", 1)[0]}', verdict=r['verdict'], outcome=dec(r['verdict'], 'H-const-instr')))
+    for k, r in p['TF'].items():
+        v = r['verdict']
+        cls = dec(v, 'H-target-needed') if not k.endswith('TFcycU') else ('not evaluable' if v == 'not learned' else 'mixed' if str(v).startswith('mixed') else 'decided')
+        out.append(dict(id=f'TF/{k}' + (' (single seed)' if r.get('single_seed') else ''), verdict=v, outcome=cls))
+    for k, r in p['RK'].items():
+        if r['judged']: out.append(dict(id=f'RK/{k}', verdict=r['verdict'], outcome='mixed' if str(r['verdict']).startswith('mixed') else 'decided'))
+    rf = p['RK_fund']; out.append(dict(id='RK_fund', verdict=f"{rf['verdict']} ({rf['fund_smallest']}/{rf['judged_cells']})", outcome=dec(rf['verdict'], 'H-fund-first-real')))
+    for bb, r in p['ORD'].items():
+        out.append(dict(id=f'ORD/{bb}/ORD_C1', verdict=r['ORD_C1']['holds'], outcome=tf(r['ORD_C1']['holds'])))
+        for e, v in r['ORD_state'].items(): out.append(dict(id=f'ORD/{bb}/ORD_state/{e}', verdict=v, outcome=tf(v)))
+    return out
+
+
 def walk(node, path, out):
     if isinstance(node, dict):
         if path and (any(k in node for k in ("verdict", "pass_", "holds")) or isinstance(node.get("frozen"), bool) or "winner" in node): out.append((path, node))
@@ -111,6 +138,7 @@ def walk(node, path, out):
 
 
 def tex_escape(s):
+    if isinstance(s, dict): s = ', '.join(f"{k} {'yes' if v is True else 'no' if v is False else v}" for k, v in s.items())   # no raw dictionaries in the table
     return str(s).replace('\\', '/').replace('_', '\\_').replace('&', '\\&').replace('%', '\\%').replace('#', '\\#').replace('{', '\\{').replace('}', '\\}')
 
 
@@ -120,8 +148,8 @@ def main():
         p = REPO / 'experiments' / d / f
         if not p.exists(): continue
         lock = read(f"experiments/{d}/protocol_lock.json")["lock_commit"][:7]
-        if r in ("v7", "v8", "v9"):                     # one entry per locked prediction, with its kind
-            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
+        if r in ("v7", "v8", "v9", "v10"):                     # one entry per locked prediction, with its kind
+            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
             continue
         found = []; walk(read(p), "", found)
         for path, node in found:
@@ -132,12 +160,13 @@ def main():
     for x in rows_:
         if (x["round"], x["id"]) in NOTES: x["id"] = x["id"] + " " + NOTES[x["round"], x["id"]]
     (PAPER / 'generated').mkdir(exist_ok=True); (PAPER / 'generated/predictions_all.json').write_text(json.dumps(rows_, indent=1, ensure_ascii=False, default=str))
-    L = ['% generated by paper/scripts/predictions_table.py', '\\begin{longtable}{llllll}', '\\caption{Every locked prediction of every round with its verdict (generated from the results file of each round). Outcome classes: confirmed (pass), failed, decided (one of the named hypotheses won), mixed, not evaluable, demoted (made exploratory before the lock by a discriminability pre-check, v7 on). Secondary predictions are marked.}\\label{tab:predictions-all} \\\\', '\\toprule round & experiment & prediction & verdict & outcome & lock \\\\ \\midrule \\endfirsthead', '\\toprule round & experiment & prediction & verdict & outcome & lock \\\\ \\midrule \\endhead']
-    for x in rows_: L.append(' & '.join(tex_escape(x[k]) for k in ('round', 'experiment', 'id', 'verdict', 'outcome', 'lock')) + ' \\\\')
+    L = ['% generated by paper/scripts/predictions_table.py', '\\begin{longtable}{lp{0.35\\linewidth}p{0.26\\linewidth}ll}', '\\caption{Every locked prediction of every round with its verdict (generated from the results file of each round). Outcome classes: confirmed (pass), failed, decided (one of the named hypotheses won), mixed, not evaluable, demoted (made exploratory or descriptive before the lock). Secondary predictions are marked. Lock: short hash of the lock commit (Table~\\ref{tab:rounds}).}\\label{tab:predictions-all} \\\\', '\\toprule round & prediction & verdict & outcome & lock \\\\ \\midrule \\endfirsthead', '\\toprule round & prediction & verdict & outcome & lock \\\\ \\midrule \\endhead']
+    brk = lambda k, v: v.replace('/', '/\\allowbreak{}') if k in ('id', 'verdict') else v
+    for x in rows_: L.append(' & '.join(brk(k, tex_escape(x[k])) for k in ('round', 'id', 'verdict', 'outcome', 'lock')) + ' \\\\')
     L += ['\\bottomrule', '\\end{longtable}']; (PAPER / 'generated/tables').mkdir(parents=True, exist_ok=True); (PAPER / 'generated/tables/predictions_all.tex').write_text('\n'.join(L) + '\n')
     cls = ['confirmed', 'decided', 'failed', 'mixed', 'not evaluable', 'demoted']; T = ['% generated by paper/scripts/predictions_table.py', '\\begin{tabular}{l' + 'r' * (len(cls) + 1) + '}',
                                                                         '\\toprule round & ' + ' & '.join(cls) + ' & total \\\\ \\midrule']
-    for r in sorted({x['round'] for x in rows_}):
+    for r in sorted({x['round'] for x in rows_}, key=lambda r: int(r[1:])):
         c = [sum(1 for x in rows_ if x['round'] == r and x['outcome'] == k) for k in cls]; T.append(f'{r} & ' + ' & '.join(map(str, c)) + f' & {sum(c)} \\\\')
     T += ['\\bottomrule', '\\end{tabular}']; (PAPER / 'generated/tables/table2.tex').write_text('\n'.join(T) + '\n')
     print('predictions', len(rows_), {k: sum(1 for x in rows_ if x['outcome'] == k) for k in cls}, flush=True)

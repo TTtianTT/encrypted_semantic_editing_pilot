@@ -1140,3 +1140,9 @@ Every macro value in the text matches the claim that lists it. No VALUE errors w
 - 按负责人要求（PLAN v10 第 7 节第 4 条），两个目录已删除。仓库内没有受影响的文件。
 - 页面图像与抽取的文本（`pages/`、`text.txt`）留在 scratchpad，不是安装的软件，不入库。
 - 以后的规则（PLAN v10 第 2 节）：子代理不得安装软件包；需要渲染 PDF 时，先由主会话请负责人批准。
+
+## 2026-12-04，第二轮审稿意见的处理
+
+- 第二轮审稿意见的处理见 `paper/PLAN_v10.md` 与 `paper/INTEGRATION_v10.md`（含第 8 节负责人补充决定）。
+- 本轮（v10 并入）做了 M8（附录的匿名与清理）、M9（ST：带 n 与 CI 的数值宏）、m15（图 2b 图例字号）、m16（图 3a 按 N 分面）。
+- 正文 01–09 节留给负责人的整体重写；本轮只把作者改为 "Anonymous Authors"。

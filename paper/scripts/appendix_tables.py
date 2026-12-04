@@ -1,0 +1,108 @@
+"""Appendix A tables (CPU; INTEGRATION_v10 section 5): generated/tables/rounds.tex (round, lock date, lock commit, units),
+hypotheses.tex (hypothesis codes that won a locked decision, with the rounds and the meaning) and thresholds.tex (every locked prediction
+text with its threshold; v1-v3 from the protocol files, v4-v10 in the English rendering of locked_en.py). Reads protocol.json /
+protocol_lock.json of every round, generated/predictions_all.json and the git history (lock dates)."""
+import re
+import subprocess
+from common import *
+from locked_en import LOCKED_EN
+
+ROUNDS = [('v1', 'symmetry_composability_v1'), ('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
+          ('v5', 'composability_mechanisms_v4'), ('v6', 'composability_mechanisms_v5'), ('v7', 'composability_mechanisms_v6'), ('v8', 'composability_mechanisms_v7'),
+          ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9')]
+UNITS = {  # one line per round: the units of the plan (from each round's protocol predictions and plan)
+    'v1': 'rank threshold, symmetry, write geometry (P1--P8)', 'v2': 'gate, scrambled cycles (A), binding (B), write geometry (M), rank (R), questions Q1--Q4',
+    'v3': 'gate, harmonic freezes (H), binding (B), native operations (N), token writes (T)', 'v4': 'gate, spectrum and multi-scale readout (V), allocation (R), unrolled CE (U), attention editors (X), long chains (S)',
+    'v5': 'gate, latent prediction and D (L), oracle decoupling (D), fundamental-first fits (F), binding (B), multi-template (N)',
+    'v6': 'gate, unseen templates (M), context readout (C), binding closure (K)', 'v7': 'gate, repairs (R), predictor fix (U), cycle accumulation (A), binding (K)',
+    'v8': 'natural text (N), 9B-9B (G); exploratory: size ladder, decoder-only Gemma (D), E1, E2', 'v9': 'baselines (B1--B6), seeds (S), decoder-only (DO), gate',
+    'v10': 'gate, constant vectors (CV, CV-best), target-free constraints (TF), rank split (RK, RK\\_fund), ordinal attribute (ORD); descriptive: HP, PB, DA, DR, ST'}
+MEANING = {  # code: (question, meaning of the winning hypothesis)
+    'H-slot': 'v2: is symmetry necessary? On a single-token slot every cyclic permutation is implemented and composed by a linear edit. v4: no long-range symmetry effect at a composable rank. v6: a context term does not repair the readout.',
+    'H-bind': 'Failures come from binding: the target token depends on other positions, which a per-token shared linear map cannot read.',
+    'H-instr': 'A one-step CE editor writes a state-independent instruction that the decoder executes; the edited state still encodes the source.',
+    'H-approx': '(rival of H-instr) the CE write is an approximate target plus an off-manifold residual.',
+    'H-token': 'A CE editor always finds a write the decoder executes (e.g. naming the output token) without changing the state.',
+    'H-ms': 'The readout is a weighted multi-scale vote over harmonic planes; the fundamental\'s share grows with the displacement.',
+    'H-deep': 'Reading across tokens is not enough to compose binding edits.',
+    'H-shortcut': 'Unrolled CE training succeeds only inside its horizon or still writes instructions.',
+    'H-latent': 'The latent dynamics plus the locked readout predict each chain\'s outcome, clearly better than the step-1 rule.',
+    'H-detector': 'A high step-1 disagreement $D$ identifies instruction writers, whose chains cannot compose.',
+    'H-alloc': 'The rank threshold comes from least-squares rank allocation: keeping the fundamental makes lower ranks compose.',
+    'H-readout': 'After decoupling, results still differ from the idealized prediction: the discrepancy is in the readout.',
+    'H-general': 'The mechanisms hold on unseen templates.',
+    'H-closure': 'A two-layer attention editor learns the two-hop pointer and composes past its horizon (v6 K2; not replicated in v7).',
+    'H-unrepresentable': 'Even oracle routing does not compose binding past its horizon.',
+    'H-inspan': 'The predictor over-estimates because the slot is not far enough along in its plane (under-written).',
+    'H-nofix': 'Adding margin and off-manifold checks does not fix the predictor.',
+    'H-slow-decay': 'The binding editor decays slowly: median $R_{100} \\leq 0.50$.',
+    'H-layer2-needed': 'Removing the second attention layer breaks the binding editor.',
+    'H-natural': 'On natural sentences the slot operator composes and the instruction shortcut, freeze signatures and latent prediction hold.',
+    'H-transfer': 'A slot operator fitted on templates transfers zero-shot to natural text.',
+    'H-cancel': 'A global mean-difference steering vector cancels over a cycle and cannot take one step.',
+    'H-state-aware': 'A readout-indexed mean difference composes.',
+    'H-objective': 'Instruction writes come from the one-step objective, not from the editor family or its capacity.',
+    'H-counter': 'CE-only unrolled editors learn a step counter and fail past the horizon.',
+    'H-sufficient': 'Rotating the slot inside its harmonic planes alone composes.',
+    'H-const-instr': 'A single constant vector takes one step from every state but cannot write the next state.',
+    'H-const-weak': 'A single constant vector cannot take even one step.',
+    'H-target-needed': 'Closure or inverse constraints without a target code do not produce state writes: one-way $\\Rk{2N} \\leq 0.20$.',
+    'H-tokens': 'The extra rank a full-sequence operator needs is used by the context tokens (the slot-only fit composes at $N-1$).',
+    'H-fund-first-real': 'At rank $N-1$ the full-sequence operator sacrifices the fundamental plane.',
+}
+
+
+def tex(s):
+    s = str(s).replace('\\', '/').replace('_', '\\_').replace('&', '\\&').replace('%', '\\%').replace('#', '\\#').replace('{', '\\{').replace('}', '\\}')
+    return s.replace('>=', '$\\geq$').replace('<=', '$\\leq$').replace('~', '$\\sim$').replace('^', '\\^{}')
+
+
+def git_date(h):
+    return subprocess.run(['git', '-C', str(REPO), 'show', '-s', '--format=%cs', h], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def rounds():
+    L = ['% generated by paper/scripts/appendix_tables.py; do not edit', '\\begin{tabular}{llp{0.62\\linewidth}}', '\\toprule round & lock (date) & units \\\\ \\midrule']
+    for r, d in ROUNDS:
+        h = read(f'experiments/{d}/protocol_lock.json')['lock_commit']; L.append(f'{r} & {h[:7]} ({git_date(h)}) & {UNITS[r]} \\\\')
+    L += ['\\bottomrule', '\\end{tabular}']; return L
+
+
+def hypotheses():
+    rows = json.loads((PAPER / 'generated/predictions_all.json').read_text()); won = {}
+    for x in rows:
+        if x['outcome'] not in ('decided', 'confirmed'): continue
+        for h in re.findall(r'H-[A-Za-z0-9\-]+', str(x['verdict'])): won.setdefault(h, set()).add(x['round'])
+    missing = sorted(set(won) - set(MEANING)); assert not missing, missing
+    L = ['% generated by paper/scripts/appendix_tables.py; do not edit', '\\begin{longtable}{lp{0.10\\linewidth}p{0.62\\linewidth}}',
+         '\\caption{Hypothesis codes that won a locked decision (named in the verdicts of Table~\\ref{tab:predictions-all}), the rounds in which they won, and their meaning. Rival hypotheses are named in Table~\\ref{tab:thresholds}.}\\label{tab:hypotheses} \\\\',
+         '\\toprule code & rounds & meaning \\\\ \\midrule \\endfirsthead', '\\toprule code & rounds & meaning \\\\ \\midrule \\endhead']
+    for h in sorted(won, key=lambda h: (min(int(r[1:]) for r in won[h]), h)):
+        L.append(f"{h} & {', '.join(sorted(won[h], key=lambda r: int(r[1:])))} & {MEANING[h]} \\\\")
+    L += ['\\bottomrule', '\\end{longtable}']; return L
+
+
+def thresholds():
+    L = ['% generated by paper/scripts/appendix_tables.py; do not edit', '\\begin{longtable}{lp{0.09\\linewidth}p{0.72\\linewidth}}',
+         '\\caption{Every locked prediction with its threshold and decision rule, as written into each round\'s protocol at the lock (v4--v10 rendered in English).}\\label{tab:thresholds} \\\\',
+         '\\toprule round & id & locked rule \\\\ \\midrule \\endfirsthead', '\\toprule round & id & locked rule \\\\ \\midrule \\endhead']
+    n = 0
+    for r, d in ROUNDS:
+        for k, v in read(f'experiments/{d}/protocol.json')['predictions'].items():
+            if int(r[1:]) <= 3: txt = tex(v.get('text') or v.get('rule') or json.dumps(v) if isinstance(v, dict) else v)
+            else: txt = LOCKED_EN[r, k]
+            kid = tex(k).replace('\\_', '\\_\\allowbreak{}'); L.append(f'{r} & {kid} & {txt} \\\\'); n += 1
+        L.append('\\addlinespace')
+    L += ['\\bottomrule', '\\end{longtable}']; return L, n
+
+
+def main():
+    require_slurm(); out = PAPER / 'generated/tables'
+    (out / 'rounds.tex').write_text('\n'.join(rounds()) + '\n'); (out / 'hypotheses.tex').write_text('\n'.join(hypotheses()) + '\n')
+    th, n = thresholds(); (out / 'thresholds.tex').write_text('\n'.join(th) + '\n'); print('thresholds', n, flush=True)
+    m = out / 'manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
+    man['appendix_tables'] = dict(script='paper/scripts/appendix_tables.py', inputs={f'experiments/{d}/protocol.json': sha(f'experiments/{d}/protocol.json') for _, d in ROUNDS}); m.write_text(json.dumps(man, indent=1))
+
+
+if __name__ == '__main__':
+    main()

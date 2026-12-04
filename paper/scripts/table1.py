@@ -1,4 +1,6 @@
-"""Table 1 (CPU): main results on both backbones, from locked results only. Editor rows: month, v5's confirm5 worlds (v5 L cells,
+"""Table 1 (CPU): main results on both backbones, from locked results only. Since v10 (INTEGRATION_v10 section 4): values, n and 95% CIs
+from the v10 ST unit (experiments/composability_mechanisms_v9/results/st.json; pooled over worlds and seeds, world-cluster bootstrap), and the
+decided hypothesis per row. Earlier description: Editor rows: month, v5's confirm5 worlds (v5 L cells,
 experiments/composability_mechanisms_v4/results/chains.csv), seed medians; one-way plus R_2N unless stated. Prediction row: v5 L1
 per-world agreement. Held-out templates: v6 M1 (S-RRR-16, month-mt). Natural text: v8 N1, N3 (confirm8). Binding: v7 K (bind3, Att2L-U8 over 8 seeds: median R_30, max R_100; BART only).
 Writes generated/tables/table1.tex and records the inputs (SHA256) in generated/tables/manifest.json."""
@@ -9,6 +11,7 @@ from common import *
 
 V5C = 'experiments/composability_mechanisms_v4/results/chains.csv'; V5P = 'experiments/composability_mechanisms_v4/results/predictions.json'
 V6P = 'experiments/composability_mechanisms_v5/results/predictions.json'; V7P = 'experiments/composability_mechanisms_v6/results/predictions.json'; V8P = 'experiments/composability_mechanisms_v7/results/predictions.json'; V9P = 'experiments/composability_mechanisms_v8/results/predictions.json'
+ST = 'experiments/composability_mechanisms_v9/results/st.json'
 
 
 def main():
@@ -20,35 +23,41 @@ def main():
         v = [d[t] for (b, m, p), d in R.items() if b == bb and p == path and any(m == s or m.startswith(s + '_s') for s in stems) and t in d]
         return float(np.median(v)) if v else None
     p5 = read(V5P)['L']['per_backbone']; p6 = read(V6P); p7 = read(V7P); p8 = read(V8P)['N']['per_backbone']; p9 = read(V9P)
-    rows = [
-        ('Closed-form RRR-16, one-step $R_1$', lambda bb: med(bb, ['F_empty'], 'plus', 1)),
-        ('Closed-form RRR-16, one-way $\\Rk{2N}$', lambda bb: med(bb, ['F_empty'], 'plus', 24)),
-        ('CE editor C1, one-step $R_1$', lambda bb: med(bb, ['C1v1' if bb == 'bart' else 'C1v3'], 'plus', 1)),
-        ('CE editor C1, one-way $\\Rk{2N}$', lambda bb: med(bb, ['C1v1' if bb == 'bart' else 'C1v3'], 'plus', 24)),
-        ('Unrolled CE C1-U4, one-way $\\Rk{2N}$', lambda bb: med(bb, ['C1U4v4' if bb == 'bart' else 'C1U4n'], 'plus', 24)),
-        ('Unrolled CE + $L_2$ C3-U4, one-way $\\Rk{2N}$', lambda bb: med(bb, ['C3U4v4' if bb == 'bart' else 'C3U4n'], 'plus', 24)),
-        ('Fundamental frozen $F\\{1\\}$, one-way $\\Rk{2N}$', lambda bb: med(bb, ['F_{1}'], 'plus', 24)),
-        ('Fundamental frozen $F\\{1\\}$, alternating $\\Rk{2N}$', lambda bb: med(bb, ['F_{1}'], 'alt', 24)),
-        ('Latent prediction, per-world agreement', lambda bb: p5[bb]['L1']['latent']),
-        ('Naive step-1 prediction, agreement', lambda bb: p5[bb]['L1']['naive']),
-        ('Unseen templates, slot-only S-RRR-16, one-way $\\Rk{2N}$', lambda bb: p6['M']['M1'].get(f'{bb}/month-mt')),
-        ('Natural text (WikiText), slot-only S-RRR-16, one-way $\\Rk{2N}$', lambda bb: p8[bb]['N1']['R2N']),
-        ('Natural text, CE editor C1, $\\Rk{2}$ (seed median)', lambda bb: p8[bb]['N3']['R2']),
-        ('Constant steering vector (mean difference), $R_1$', lambda bb: p9['B'][bb]['month']['B1a']['R1']),
-        ('Readout-indexed steering, one-way $\\Rk{2N}$', lambda bb: p9['B'][bb]['month']['B1c']['R2N']),
-        ('LoReFT, one-step CE, $\\Rk{2}$ (seed median)', lambda bb: p9['B'][bb]['month']['B2']['LoReFTC1']['median']['R2']),
-        ('Decode and re-encode every step (reference), one-way $\\Rk{2N}$', lambda bb: p9['B6'][bb]['month']['reencode']['R2N']),
-        ('Binding (bind3), two-layer editor, median $\\Rk{30}$ (8 seeds)', lambda bb: float(np.median(list(p7['K']['table']['bind3/Att2LU8/R30'].values()))) if bb == 'bart' else None),
-        ('Binding (bind3), two-layer editor, min $\\Rk{30}$ (8 seeds)', lambda bb: min(p7['K']['table']['bind3/Att2LU8/R30'].values()) if bb == 'bart' else None),
-        ('Binding (bind3), two-layer editor, max $\\Rk{100}$ (8 seeds)', lambda bb: max(p7['K']['table']['bind3/Att2LU8/R100'].values()) if bb == 'bart' else None),
+    st = read(ST)
+    rows = [  # (label, ST key, decided hypothesis or outcome; codes as in the hypothesis table of Appendix A)
+        ('Closed-form RRR-16, one-step $R_1$', 'RRR16_R1', 'gate'),
+        ('Closed-form RRR-16, one-way $\\Rk{2N}$', 'RRR16_R2N', 'gate'),
+        ('CE editor C1, one-step $R_1$', 'C1_R1', 'H-instr'),
+        ('CE editor C1, one-way $\\Rk{2N}$', 'C1_R2N', 'H-instr'),
+        ('Unrolled CE C1-U4, one-way $\\Rk{2N}$', 'C1U4_R2N', 'H-shortcut'),
+        ('Unrolled CE + $L_2$ C3-U4, one-way $\\Rk{2N}$', 'C3U4_R2N', 'confirmed'),
+        ('Fundamental frozen $F\\{1\\}$, one-way $\\Rk{2N}$', 'F1_plus_R2N', 'H-ms'),
+        ('Fundamental frozen $F\\{1\\}$, alternating $\\Rk{2N}$', 'F1_alt_R2N', 'H-ms'),
+        ('Latent prediction, per-(world, cell) agreement', 'latent_agreement', 'H-latent'),
+        ('Naive step-1 prediction, agreement', 'naive_agreement', 'reference'),
+        ('Unseen templates, slot-only S-RRR-16, one-way $\\Rk{2N}$', 'unseen_SRRR16_R2N', 'H-general'),
+        ('Natural text (WikiText), slot-only S-RRR-16, one-way $\\Rk{2N}$', 'nat_SRRR_R2N', 'H-natural'),
+        ('Natural text, CE editor C1, $\\Rk{2}$', 'nat_C1_R2', 'H-natural'),
+        ('Constant steering vector (mean difference), $R_1$', 'B1a_R1', 'H-cancel'),
+        ('Readout-indexed steering, one-way $\\Rk{2N}$', 'B1c_R2N', 'H-state-aware'),
+        ('LoReFT, one-step CE, $\\Rk{2}$', 'LoReFTC1_R2', 'H-objective'),
+        ('Decode and re-encode every step (reference), one-way $\\Rk{2N}$', 'reencode_R2N', 'reference'),
+        ('Binding (bind3), two-layer editor, $\\Rk{30}$ (8 seeds)', 'bind_R30', 'H-slow-decay'),
+        ('Binding (bind3), two-layer editor, $\\Rk{100}$ (8 seeds)', 'bind_R100', 'H-slow-decay'),
     ]
-    L = ['% generated by paper/scripts/table1.py from locked results; do not edit', '\\begin{tabular}{lrr}', '\\toprule & BART-base & T5Gemma \\\\ \\midrule']
-    for name, fn in rows:
-        L.append(name + ' & ' + ' & '.join('--' if (v := fn(bb)) is None else f'{v:.2f}' for bb in ('bart', 't5')) + ' \\\\')
-    L += ['\\bottomrule', '\\end{tabular}']
+    f = lambda k: '{:.3f}' if 'agreement' in k else '{:.2f}'
+    def cell(bb, k):
+        x = st.get(bb, {}).get(k)
+        if not x: return '--'
+        return f"{f(k).format(x['value'])} [{f(k).format(x['ci95'][0])}, {f(k).format(x['ci95'][1])}] ({x['n']:,})"
+    L = ['% generated by paper/scripts/table1.py from locked results; do not edit', '\\resizebox{\\linewidth}{!}{%', '\\begin{tabular}{llll}',
+         '\\toprule & BART-base & T5Gemma & decided \\\\', '& value [95\\% CI] ($n$) & value [95\\% CI] ($n$) & \\\\ \\midrule']
+    for name, k, dec in rows:
+        L.append(name + ' & ' + ' & '.join(cell(bb, k) for bb in ('bart', 't5')) + f' & {dec} \\\\')
+    L += ['\\bottomrule', '\\multicolumn{4}{p{1.3\\linewidth}}{\\footnotesize Values pooled over worlds and seeds; 95\\% world-cluster bootstrap intervals (decode and re-encode: Wilson, aggregate only); $n$ = world $\\times$ seed records. ``gate'': sanity gate of every round; ``reference'': not a prediction.}\\\\', '\\end{tabular}}']
     (PAPER / 'generated/tables/table1.tex').write_text('\n'.join(L) + '\n')
     m = PAPER / 'generated/tables/manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
-    man["table1"] = dict(script="paper/scripts/table1.py", inputs={f: sha(f) for f in (V5C, V5P, V6P, V7P, V8P, V9P)}); m.write_text(json.dumps(man, indent=1))
+    man["table1"] = dict(script="paper/scripts/table1.py", inputs={f: sha(f) for f in (ST,)}); m.write_text(json.dumps(man, indent=1))
     print('\n'.join(L), flush=True)
 
 

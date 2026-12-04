@@ -5,7 +5,8 @@
 3b. every cited prediction resolves to a row of the predictions table (generated/predictions_all.json); a prediction cited as support is
     confirmed or decided (failed, mixed, not evaluable or demoted ones go to counter_predictions); a claim marked confirmed or decided has
     at least one confirmed or decided supporting prediction;
-4. no bare decimal numbers in the section text outside macros (numbers come from numbers.tex), except in comments.
+4. no bare decimal numbers in the section text outside macros (numbers come from numbers.tex), except in comments;
+5. every "`\\macro` = value" in paper/FACTS.md equals the macro in generated/numbers.tex.
 Exit status 1 on failure."""
 import re
 import sys
@@ -42,6 +43,13 @@ def main():
                 if kind == "predictions" and x["outcome"] in ("failed", "mixed", "not evaluable", "demoted"): errs.append(f"{cid}: {pid} is {x['outcome']} but cited as support (move it to counter_predictions)")
                 if kind == "predictions": sup.append(x["outcome"])
         if str(c["nature"]).startswith(("confirmed", "decided")) and not any(o in ("confirmed", "decided") for o in sup): errs.append(f"{cid}: nature {c['nature'][:20]} without a confirmed or decided supporting prediction")
+    facts = PAPER / 'FACTS.md'                          # 5. every "`\\macro` = value" of the fact table equals numbers.tex
+    if facts.exists():
+        nums = dict(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}$', (PAPER / 'generated/numbers.tex').read_text(), re.M)); k = 0
+        for m, v in re.findall(r'`\\([A-Za-z]+)` = ((?:[+-]?\d{1,3}(?:,\d{3})+)|[^\s;,()\]]+)', facts.read_text()):
+            k += 1
+            if nums.get(m) != v: errs.append(f'FACTS.md: \\{m} = {v} but numbers.tex has {nums.get(m)}')
+        print('FACTS.md values checked:', k, flush=True)
     print('\n'.join(errs) if errs else 'check passed', flush=True); sys.exit(1 if errs else 0)
 
 

@@ -1,5 +1,5 @@
 \section{Implementation details}\label{app:implementation}
-% definitions for CL1-CL14; constants are design choices fixed in the plans, not results
+% constants are design choices fixed in the plans, not results
 \paragraph{Backbones.}
 BART-base and T5Gemma 2B--2B (UL2, instruction-tuned), both loaded from pinned revisions whose file hashes are checked at the start of
 every job; T5Gemma runs in bf16, editors in float32. Encoder and decoder are frozen; decoding is greedy.
@@ -55,7 +55,60 @@ $\ell$ at the month token of the prompt; an edit replaces that vector during the
 $\ell+1$; generation is greedy and success is an exact repeat of the target sentence. Layer $\ell$ is the median of the layers whose
 single-step success with S-RRR-16 is maximal on dev (layers 2--18 tie; later layers degrade and the last two fail). The decoder-trained
 slot editor is trained through the upper layers with teacher-forced generation (600 updates, seeds 50--52).
+\paragraph{Tenth round: constant vectors.}
+A constant-vector editor is a bias only, $h \mapsto h + b$ with $b$ initialised at zero, one per operation, trained with the one-step
+decoder objective of C1 (same data and optimizer). CV-c1 adds $b$ at the positions C1 edits; CV-slot adds it at the slot only; CV-st, a
+descriptive control, trains the same bias with the one-step objective of C3. CV uses the C1 setting (learning rate
+\CLtwentynineCOneLr{}, 600 updates). CV-best uses the configuration chosen on dev from the grid of learning rates $10\times$ and $100\times$
+that of C1 and $1\times$ and $4\times$ the updates: each configuration is trained on seed 50, the one whose smaller dev step-1 success
+over the plus and the minus path is largest is chosen (ties: fewer updates, then the lower learning rate), and seeds 51 and 52 are
+trained at it; no multi-step chain is decoded for the choice. The chosen learning rate was \CLtwentynineBestLr{} in every combination.
+Seeds 50--52.
+
+\paragraph{Tenth round: target-free objectives.}
+Rank-16 token-wise editors parameterised and placed as C1, trained without the canonical code of any other state. TFcyc: the one-step
+cross-entropy plus $\beta\,\lVert T^N(h) - h\rVert^2$ (closure: $N$ applications return the input). TFinv: plus and minus editors trained
+together on their one-step cross-entropies plus $\beta\,(\lVert T_-(T_+(h)) - h\rVert^2 + \lVert T_+(T_-(h)) - h\rVert^2)$. TFcycU: the
+cross-entropy over unrolls of one to four steps (as C1-U4) plus the closure term. The squared norms are masked token mean squared errors
+divided by the mean one-step distance between canonical codes of neighbouring states (as the $L_2$ term of C3). $\beta \in \{10^{-1}, 1, 10\}$
+is chosen per (objective, backbone, domain) on one seed and dev only: the largest $\beta$ with dev step-1 success $\geq 90\%$. Admission:
+dev step-1 success $\geq 90\%$ (TFcycU: steps 1--4); an editor that fails is retrained once with twice the updates (600 updates; TFcycU
+1200). The relative residual of an editor is the median over worlds, states and both operations of $\lVert r\rVert / \lVert T(h) - h\rVert$,
+with $r = T^N(h) - h$ (closure) or $r = T_\mp(T_\pm(h)) - h$ (inverse) and norms over the non-pad tokens; a cell is flagged when the median
+over its admitted editors exceeds one half.
+
+\paragraph{Tenth round: rank split.}
+Three closed-form reduced-rank fits: RK-full is the full-sequence fit of the fifth round (all tokens); RK-slot is fitted on the slot
+position only and applied there only; RK-world is fitted per confirmation world on that world's own $N$ clean slot codes (the setting of
+proposition~1; descriptive, ranks $N-3$ to $N-1$). Ranks $N-3, \dots, N+2$, $N+4$ and 16 (T5Gemma hour also 32). $r^*$ is the smallest grid
+rank whose one-way $\Rk{2N}$ is at least $95\%$. The plane ratio $\rho_k(r) = \lVert P_U Y_k\rVert^2 / \lVert Y_k\rVert^2$, with $Y_k$ the one-step
+change in plane $k$ (planes from the DFT of each world's clean codes) and $P_U$ the projection on the fit's output subspace, is computed
+from the train fits.
+
+\paragraph{Tenth round: ordinal attribute.}
+The state is an English number word from one to twelve; plus does not wrap. Five templates of the form ``\ldots\ \{n\} of the \{noun\}
+\ldots''; 64 plural nouns split by noun into train, dev and confirmation (20, 8 and 36 nouns; 100, 40 and 180 worlds). Gates before the
+lock: every number word is a single token in both tokenizers and the twelve variants of a world differ only at the slot; reconstruction
+of the clean sentences on dev $\geq 99\%$. Plus chains start at one to six and minus chains at seven to twelve, at most six steps. Editors:
+C1, C3-U4 (four-step unrolls inside the range), RRR-11 and RRR-16 fitted on the pairs $x = 1, \dots, 11$; seeds 50--52. Without a
+harmonic code, $D$ uses the nearest clean state of the centred slot code.
+
+\paragraph{Tenth round: readout baselines.}
+Seven predictors of the decoded outcome at $2N$ for each (world, cell): the step-1 rule (decoded success at step 1); the cell's majority
+outcome (reference; uses the outcomes); the dev-chain rate of the cell is at least one half; a linear state probe trained on clean train slot codes
+that must equal the gold state at every step; the nearest clean full-sequence encoding of the same world, which must equal the gold state
+at every step; the equal-weight harmonic readout; and the locked readout of the original round. Intervals are world-cluster bootstraps
+(2000 resamples).
+
+\paragraph{Tenth round: plane deviations.}
+Along one-way plus chains ($2N$ steps from each world's start), $d_k(t) = \lVert P_k(h_t - c_w(g_t))\rVert / a_k$ on the slot, with $P_k$
+the train harmonic planes, $a_k$ the train amplitude of plane $k$, $c_w$ the world's clean slot code and $g_t$ the gold state at step $t$;
+medians and 90\% quantiles over worlds, seeds pooled. Added after the lock (descriptive): the distance to the source code
+$s_k(t) = \lVert P_k(h_t - c_w(x_0))\rVert / a_k$, with $x_0$ the start state, for C1, TFcyc, TFcycU, TFinv and CV-best (CV-best also
+receives $d_k$), and its reference, the normalised chord $2\lvert\sin(\pi k t / N)\rvert$ between the source and the gold code of a slot that
+stays at the source.
+
 \paragraph{Compute.}
 All jobs ran on single NVIDIA B300 GPUs through Slurm, at most two at a time. GPU hours per round (run ledgers): \CLmetaGpuVone{},
-\CLmetaGpuVtwo{}, \CLmetaGpuVthree{}, \CLmetaGpuVfour{}, \CLmetaGpuVfive{}, \CLmetaGpuVsix{}, \CLmetaGpuVseven{}, \CLmetaGpuVeight{} and \CLmetaGpuVnine{} for the first to the ninth round, \CLmetaGpuTotal{} in
+\CLmetaGpuVtwo{}, \CLmetaGpuVthree{}, \CLmetaGpuVfour{}, \CLmetaGpuVfive{}, \CLmetaGpuVsix{}, \CLmetaGpuVseven{}, \CLmetaGpuVeight{}, \CLmetaGpuVnine{} and \CLmetaGpuVten{} for the first to the tenth round, \CLmetaGpuTotal{} in
 total.

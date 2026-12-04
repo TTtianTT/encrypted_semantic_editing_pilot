@@ -318,3 +318,44 @@
    - 新表与新图；
    - 事实表的位置；
    - 任何与本规格不一致的地方。
+
+---
+
+## 8. 负责人补充决定（2026-12-04）
+
+Claude Code 核对第 2 节的宏值时发现，`\CLthirtyfiveRandomPhase` 的"约 2"与 JSON 不符：按不同定义得到的值在 0.07 到 5.85 之间，没有一种落在 2 附近，因为 TF 编辑器在 t 为 N 的倍数时回到起点附近。规格里的"约 2"是负责人的错，没有按 JSON 核对。决定如下。
+
+1. **CL35 按编辑器分开给宏**，取消 `\CLthirtyfiveRandomPhase`。
+   - 数值都是 d\_k(t) 的中位数，在骨干、领域、平面、步上合并取中位数。值以 JSON 为准，括号内是负责人的复算。
+
+     | 宏 | 编辑器 | 步 | 负责人的复算 |
+     | --- | --- | --- | --- |
+     | `\CLthirtyfiveCOneMed` | C1 | t ≥ 2 | 2.61 |
+     | `\CLthirtyfiveCOneEnd` | C1 | t = 2N | 5.85 |
+     | `\CLthirtyfiveCycOther` | TFcyc 与 TFcycU | t ≥ 2 且 t 不是 N 的倍数 | 约 1.56 |
+     | `\CLthirtyfiveCycMult` | TFcyc 与 TFcycU | t 为 N 的倍数 | 约 0.01 |
+     | `\CLthirtyfiveInvMed` | TFinv | t ≥ 2 | 1.98 |
+     | `\CLthirtyfiveInvEnd` | TFinv | t = 2N | 3.22 |
+
+2. **新增一个描述性的量：到源状态编码的距离**。它是锁定后添加的，FACTS.md 与附录 D 中要注明这一点。
+   - 定义：s\_k(t) = ‖P\_k(h\_t − c(x0))‖ / a\_k。
+   - 计算对象：C1、TFcyc、TFcycU、TFinv、CV-best。CV-best 原来不在 HP 里，这次 d\_k 与 s\_k 都要补算。
+   - 参照值：槽位停在源状态不动时，它与金标编码的弦长 2|sin(πkt/N)|，在同样的 N、k、t 上取中位数。
+   - 宏：
+     - `\CLthirtyfiveSrcCOne`、`\CLthirtyfiveSrcCyc`、`\CLthirtyfiveSrcInv`、`\CLthirtyfiveSrcCVbest`：各自 s\_k 在 t ≥ 1 上的中位数；
+     - `\CLthirtyfiveChordRef`：参照值。
+   - 负责人的预期：
+     - TFcyc 与 TFcycU 的 s\_k 接近 0，即槽位不动；
+     - C1 与 CV-best 的 s\_k 随 t 增大，即常量写入在累加。
+     - 按实际结果写，不符合预期也照实报告。
+   - HP 图加一行，画 s\_k(t)。
+3. **CL31 的两个值都保留**，FACTS.md 中写明各自的定义：
+   - `\CLthirtyoneSlotNminusTwoMax`：只看 r = N−2（0.17）；
+   - `\CLthirtyoneSlotBelowMax`：r ≤ N−2 的最大值（0.29，来自 T5 month 的 r = N−3）。
+4. **准备工作**：都同意，按 v7–v9 的做法进行。
+   - 合并提交 019a7b5；
+   - 在实验分支补 v10 的 `protocol_lock.json`（锁定提交 b7fc359）；
+   - 在 `predictions_table.py` 中加 `v10_rows`。
+5. **之后的工作**：按规格继续台账、ST 宏、表与图、附录、FACTS.md。
+   - check.py 与 build\_claims.py 用 srun 在 defq 上运行，用 tectonic 编译。
+   - 通过后推送到 `paper/composability`，用中文报告。

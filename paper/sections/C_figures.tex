@@ -15,3 +15,30 @@ eight-step horizon and is a diagnostic, not a usable editor.}\label{fig:figS2}\e
 \caption{Binding (seventh round, exploratory): distance between the slot and the clean encoding of the gold state, in slot radii, along
 100 one-way steps on bind3 for each seed of Att2L-U8 (solid: seeds that survive 30 steps). The write error grows steadily rather than
 contracting.}\label{fig:figS3}\end{figure}
+
+% Tenth-round figure and tables (candidates for the main text; placement decided in the rewrite)
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figs/figHP.pdf}
+\caption{Plane deviations along one-way plus chains (tenth round, month; medians over worlds; colour: harmonic $k$; grey line at $t=N$).
+Rows 1--2: deviation $d_k(t)$ from the gold code for the closed-form RRR-16, the state-supervised C3-U4, the one-step CE editor C1 and
+LoReFT-C3U4. Rows 3--4 (added after the lock): distance $s_k(t)$ to the code of the source state for C1, the target-free closure editors
+(TFcyc solid, TFcycU dashed), the inverse-constrained TFinv and the tuned constant vector CV-best; dotted: the chord
+$2\lvert\sin(\pi k t/N)\rvert$ of a slot that stays at the source. Pooled medians: $s_k$ is \CLthirtyfiveSrcCyc{} for the closure editors,
+\CLthirtyfiveSrcCOne{} for C1, \CLthirtyfiveSrcInv{} for TFinv and \CLthirtyfiveSrcCVbest{} for CV-best, against a chord reference of
+\CLthirtyfiveChordRef{}.}\label{fig:figHP}\end{figure}
+
+\begin{table}[H]\centering\scriptsize
+\input{generated/tables/instr.tex}
+\caption{Evidence of instruction writes (ninth and tenth rounds). Ranges over cells and seeds of per-seed values; ninth-round editors
+(C1 new seeds, LoReFT-C1, full-rank, MLP) on the plus path, tenth-round editors on both one-way paths; target-free rows use admitted
+seeds only; ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\input{generated/tables/rank.tex}
+\caption{Rank split (tenth round). $r^*$: smallest grid rank with one-way $\Rk{2N}$ of at least $95\%$; one-way $\Rk{2N}$ of RK-full and
+RK-slot at $r = N-1$ and of RK-slot at $r = N-2$; in the judged combinations ($r^*$ of RK-full above $N-1$), the plane ratio $\rho_1$ of
+the fundamental and the smallest ratio of the other planes at $r = N-1$, and the verdict. Hour and compass8 are refit and redecoded on
+the fifth round's worlds.}\label{tab:rank}
+\end{table}
+
+\begin{scriptsize}\input{generated/tables/readout.tex}\end{scriptsize}
