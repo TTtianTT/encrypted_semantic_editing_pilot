@@ -1,7 +1,8 @@
 """v11 lock (CPU; PLAN v11 section 3 item 3). Run only after the lead has confirmed the pre-lock report (data/lead_confirmation.json with
 confirmed: true). Writes protocol.json: every prediction, threshold, decision rule and the lead's expectation (verbatim from PLAN v11
 section 2), the operational choices (DEVIATIONS as confirmed), the seed registry, the beta grids, the training admissions, the CONS gate,
-the PC probes, the FA fits, and the SHA-256 of data and sources. Asserts: no confirmation decoded output exists before the lock (no chain
+the PC probes, the FA fits, the pre-check (latent, and the lead-requested dev decoding of PC and TFbeta,
+DEVIATIONS 7), and the SHA-256 of data and sources. Asserts: no confirmation decoded output exists before the lock (no chain
 shard, no DS / DX run output, no WL confirm output); new seeds disjoint from the historical ones; the lead's confirmation recorded."""
 import time
 from symutil import *
@@ -34,21 +35,33 @@ OPERATIONAL = {
     'design_rule_1': '区分力预检只记录 dev 上的值；任何条件都不因 dev 模拟被移除或降级；两个假设在 dev 上预测相同的检验标为"不可区分"，照样运行并报告。',
     'admission': 'PC1、TFβ、CONS C1：dev 第 1 步成功率 ≥ 0.90；PC-U4、CONS C3-U4：dev 上 plus 路径 R_4 ≥ 0.90；不通过的用两倍更新次数重训一次（TFβ 为 1200 次）。PC-only-U4 不设准入。',
     'confirm_sets': 'DEVIATIONS 3：模板 0 单槽位单元沿用各自原来的 confirm 集；CONS 为 confirm11。',
+    'paths_and_D': ('R_k：路径上第 1..k 步每一步解码都成功的 world 比例（从 world 起点出发；ORD 从 start_plus / start_minus）。单向 R_2N：plus（或 minus）路径 2N 步。'
+                    'D：第 1 步解码可解析的 world 中，锁定读出（投票模型 full）与解码状态不同的比例；PC 与 TFβ 取 plus 与 minus 两条路径 D 的平均（两条路径的 R_2N 都要判，口径同 v10 的 CV）。'
+                    'G11-0 按 v10 的 G10-0 判 plus 路径，minus 路径照样报告。'),
+    'seed_rules': ('PC：每个（分支，组合，β）以通过准入的 seed 为准（PC-only-U4 为全部 seed，描述性），不足 2 个记为"没学会"；至少 2 个 seed 满足 H-label-state（或 H-label-instr）才成立。'
+                   'TFβ：在 β 网格上只用通过准入的 seed，一个 β 至少 2 个通过准入的 seed 才参与判定。CONS 训练的族：至少 2 个 seed。'),
+    'DS_reference': 'DS 的"贪心解码下 R_2N ≥ 0.90 的地方"用 ds.py --run 在同一 world、同一代码路径上的贪心解码；C1 的 R_2 ≤ 0.20 要求每个 C1 seed、两条路径都满足。',
+    'analysis_code': 'analyze11.py 的文档字符串与代码即操作化定义；cells11.py 事先列出全部格子（规则 6、7）。',
+    'DEVIATIONS_7': 'PC 与 TFβ 的 dev 解码链是负责人看过潜空间预检后要求补跑的（results/devdec11.json）；除此之外没有任何改动，假设、阈值、β 网格、seed、准入结果与负责人的预期都不变。',
 }
 LOCKED11 = ['symutil.py', 'sym5_semantics.py', 'sym5_evaluator.py', 'lib11.py', 'train11.py', 'pc_probes.py', 'prep_wm.py', 'wm_gate.py', 'wm_finalize.py',
-            'cons_prep.py', 'fa.py', 'ds.py', 'dx.py', 'wl.py', 'prelock11.py', 'seed_registry11.py', 'lock11.py', 'job_gpu.slurm', 'job_cpu.slurm', 'ledger.sh']
+            'cons_prep.py', 'fa.py', 'ds.py', 'dx.py', 'wl.py', 'prelock11.py', 'prelock_review11.py', 'seed_registry11.py', 'cells11.py', 'chains11.py',
+            'cons11.py', 'analyze11.py', 'tfb_resid11.py', 'lock11.py', 'job_gpu.slurm', 'job_cpu.slurm', 'ledger.sh']
 
 
 def main():
     require_slurm(); t0 = time.time(); lc = ROOT / 'data/lead_confirmation.json'
     assert lc.exists() and read(lc).get('confirmed') is True, 'the lead has not confirmed the pre-lock report (data/lead_confirmation.json)'
-    sh = ROOT / 'results/shards'; assert not sh.exists() or not any(sh.glob('chain_*')), 'confirm decoded output exists before the lock'
-    for pat in ('ds_*_complete.json', 'ds_bart.json', 'ds_t5.json', 'dx_a.json', 'dx_b_*.json', 'wl_*_confirm*.json', 'predictions.json'): assert not list((ROOT / 'results').glob(pat)), pat
+    for d in ('results/shards', 'results/cons_shards', 'results/ds_shards'): sh = ROOT / d; assert not sh.exists() or not any(sh.iterdir()), f'confirm decoded output exists before the lock: {d}'
+    for pat in ('chains11_*.json', 'g11_0.json', 'cons_bart.json', 'cons_t5.json', 'ds_bart.json', 'ds_t5.json', 'dx_a.json', 'dx_b_*.json', 'wl_*_confirm*.json', 'tfb_resid_*_confirm.json', 'predictions.json'):
+        assert not list((ROOT / 'results').glob(pat)), pat
     reg = read(ROOT / 'seed_registry.json'); assert reg['pass_'] and set(reg['v11_seeds']) <= {53, 54, 55}
     tr = {f.stem: read(f) for f in sorted((ROOT / 'results').glob('train11_*.json'))}
     sec = dict(seed_registry=reg, wm_gate=read(ROOT / 'results/wm_gate.json'), pc_probes=read(ROOT / 'results/pc_probes.json'), tfb_timing=read(ROOT / 'results/tfb_timing_t5.json'),
                train11=tr, betas=dict(PC=[0.1, 1, 10], TFB=[0.1, 1, 10, 100, 1000]), lead_confirmation=read(lc),
-               prelock={f.stem: sha(f) for f in sorted((ROOT / 'results').glob('prelock11_*.json'))})
+               prelock={f.stem: sha(f) for f in sorted((ROOT / 'results').glob('prelock*.json'))}, devdec11_sha256=sha(ROOT / 'results/devdec11.json'),
+               devdec11_verdicts=dict(PC={k: c['verdict'] for k, c in read(ROOT / 'results/devdec11.json')['PC']['cells'].items()},
+                                      TFB={k: c['verdict'] for k, c in read(ROOT / 'results/devdec11.json')['TFB'].items()}))
     data = {str(f.relative_to(REPO)): sha(f) for f in sorted((ROOT / 'data').rglob('*')) if f.is_file()}
     for f in sorted((ROOT / 'local').glob('*.pt')): data[str(f.relative_to(REPO))] = sha(f)
     p = dict(experiment='composability_mechanisms_v10 (v11)', plan='PLAN.md', plan_sha256=sha(ROOT / 'PLAN.md'), deviations_sha256=sha(ROOT / 'DEVIATIONS.md'),
