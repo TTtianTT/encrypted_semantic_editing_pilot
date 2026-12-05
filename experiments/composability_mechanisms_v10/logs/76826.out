@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 4489.17it/s]
+dx b L/bart/weekday/F_empty/plus {'ce': False, 'excluded': 0.0, 'evaluable': True, 'D_re': 0.0, 'ratio_median': 0.07617712020874023, 'split': 'confirm5'}
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v10/dx.py", line 95, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v10/dx.py", line 91, in main
+    else: part_b(sys.argv[sys.argv.index('--backbone') + 1], '--smoke' in sys.argv)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v10/dx.py", line 79, in part_b
+    r = d_re(eng, bb, d, ops, ws, split, texts, starts); ok = [x for x in r if x is not None]; exc = 1 - len(ok) / len(r)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v10/dx.py", line 57, in d_re
+    h1 = ops['plus'](h, m).float(); he, me = eng.encode([texts[j] for j in idx])
+         ^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v10/lib11.py", line 317, in __call__
+    ar = torch.arange(len(h), device=h.device); h1 = h1.clone(); hs1 = h1[ar, self.pos]; hs0 = h[ar, self.pos]
+                                                                       ~~^^^^^^^^^^^^^^
+IndexError: shape mismatch: indexing tensors could not be broadcast together with shapes [32], [160]
+srun: error: node03: task 0: Exited with exit code 1

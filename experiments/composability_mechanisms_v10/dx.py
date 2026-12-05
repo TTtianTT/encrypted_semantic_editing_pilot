@@ -52,8 +52,8 @@ def part_a(selftest):
 def d_re(eng, bb, d, ops, ws, split, texts, starts):
     """Per world: the D_re ratio, or None when the state word cannot be located in the re-encoded decoded text."""
     pos = slots(bb, d, split); C = {s: cache5(bb, d, split, s) for s in S.states(d)}; words = {S.word(d, s).lower() for s in S.states(d)}; out = []
-    for i in range(0, len(ws), 32):
-        idx = list(range(i, min(i + 32, len(ws)))); h = torch.stack([C[starts[j]]['h'][j] for j in idx]).cuda(); m = torch.stack([C[starts[j]]['m'][j] for j in idx]).cuda()
+    for i in (0,):                                                              # one batch: slot editors hold the split's slot positions (DEVIATIONS 10)
+        idx = list(range(len(ws))); h = torch.stack([C[starts[j]]['h'][j] for j in idx]).cuda(); m = torch.stack([C[starts[j]]['m'][j] for j in idx]).cuda()
         h1 = ops['plus'](h, m).float(); he, me = eng.encode([texts[j] for j in idx])
         for a, j in enumerate(idx):
             ids = eng.tok(eng.wrap(texts[j]), add_special_tokens=not eng.chat)['input_ids']; hit = [q for q, t in enumerate(ids) if eng.tok.decode([t]).strip().lower() in words]
