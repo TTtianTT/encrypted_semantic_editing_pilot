@@ -48,3 +48,7 @@
    - DS 的贪心参照：H-ds-same 中"贪心解码下 R_2N ≥ 0.90 的地方"，用 ds.py --run 在同一 world、同一代码路径上解码的贪心结果（原来 --run 只解码 beam 4 与采样）。
    - 这些定义逐条写在 protocol.json 的 operational 中。
 
+9. **2026-12-06，analyze11.py 的一处名字错误（锁定后，代码修正，不改任何定义）**
+   - **问题**：锁定后第一次运行 analyze11.py --gate 时报 NameError：main() 里写的是 lock_ok()，但这个文件只以 `import lib11` 引入 lib11，名字没有导入。锁定前只跑过 --dev 分支，它在这一行之前就返回了，所以没有暴露。
+   - **做法**：把 `assert lock_ok()` 改为 `assert lib11.lock_ok()`，只改这一处。判定代码、阈值与口径都不变。protocol.json 记录的是锁定时的 analyze11.py 的 SHA-256；修正后的文件与锁定版只差这一行（git diff 可查）。
+   - 这一错误在解码之前就终止了分析，没有产生任何判定；G11-0 的链（作业 76816、76817）在修正前已解码，不受影响。

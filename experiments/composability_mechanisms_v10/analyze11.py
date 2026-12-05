@@ -243,7 +243,7 @@ def main():
         for k, c in o['PC']['cells'].items(): print('dev PC', k, c['verdict'], c['n_admitted'], flush=True)
         for k, c in o['TFB'].items(): print('dev TFB', k, c['verdict'], c['judged_betas'], flush=True)
         print('dev PC decision', o['PC']['decision'], flush=True); return
-    assert lock_ok()
+    assert lib11.lock_ok()
     if '--gate' in sys.argv:
         g = g11(); dump(ROOT / 'results/g11_0.json', g); print('G11_0', json.dumps(g), flush=True); return
     o = dict(G11_0=g11(), PC=dict(cells=pc_unit(BBS)), TFB=tfb_unit(BBS), FA=fa_unit(), CONS=cons_unit(), DS=ds_unit(), DX=dx_unit(),
