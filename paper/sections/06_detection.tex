@@ -3,7 +3,7 @@
 \paragraph{One decoded step detects instruction writes.}\claim{CL9}\claim{CL36}
 Because an instruction leaves the slot at the source while the decoder outputs the target, the step-1 disagreement $D$ between the
 readout and the decoded state exposes it. In the locked tests of all rounds, every decoder-trained cell had $D\ge\Dhi$ and failed, and
-every state-supervised cell had $D\le\Dlo$ (Figure~\ref{fig:fig5}b): the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is
+every state-supervised cell had $D\le\Dlo$ (Figure~\ref{fig:fig5}): the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is
 \CLnineCEDMin{} [\CLnineCEDLo, \CLnineCEDHi], the largest over the \CLnineStateDCells{} state-supervised cells \CLnineStateDMax{}
 [\CLnineStateDLo, \CLnineStateDHi], and the separation held in all \CLeighteenDsepCells{} editor cells at 9B--9B. The instruction writers
 added later (the optimised vector, the admitted target-free editors and C1 on number words) have $D\ge\CLthirtysixInstrDMin$ on all
@@ -16,9 +16,9 @@ state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{} of them do not compo
 weights, and without any readout ($D_{\mathrm{re}}$, the distance between the edited slot and the re-encoded decoded sentence).} $D$
 tells whether the first step moved the slot, not whether the chain will hold.
 
-\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}
-\caption{(a) Unrolled CE editors are exact inside their training horizon and fail after it. (b) Step-1 disagreement $D$ against one-way
-$\Rk{2N}$ in the locked tests: decoder-trained and state-supervised editors are completely separated.}\label{fig:fig5}\end{figure*}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig5b.pdf}
+\caption{Step-1 disagreement $D$ against one-way $\Rk{2N}$ in the locked tests: decoder-trained and state-supervised editors are
+completely separated. Unrolled CE editors: Figure~\ref{fig:fig5full}a.}\label{fig:fig5}\end{figure}
 
 \paragraph{Chains can be screened without decoding them, mostly at the level of cells.}\claim{CL8}\claim{CL34}\claim{CL15}
 Running a chain on encoder states only and reading the slot after every step predicts its decoded outcome: a world is predicted to

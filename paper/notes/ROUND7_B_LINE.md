@@ -124,3 +124,27 @@
 ## B1 样本（表 8 的 10 行）
 
 见报告正文。
+
+## B14–B17（2026-12-05，分支 `cc/round7b`）
+
+- **B14 图的压缩**：
+  - 正文图 2：`figs/fig4_main.pdf`（`make_fig4_main.py`）。一行四个面板，通栏，高度约为原来的一半：BART month、BART hour、T5Gemma month、T5Gemma hour。
+  - 正文图 3：`figs/fig2b.pdf`（`make_fig2b.py`）。原图 2 的 (b) 面板，单栏；图例移到坐标轴下方，否则会盖住曲线。
+  - 正文图 4：`figs/fig5b.pdf`（`make_fig5b.py`）。原图 5 的 (b) 面板，单栏。
+  - 旧文件 `fig2.pdf`、`fig4.pdf`、`fig5.pdf` 不变，放进附录"Supplementary figures"的开头，标签为 `fig:fig2full`、`fig:fig4full`、`fig:fig5full`，标题为原标题。
+  - 绘图脚本只把面板拆成函数。重画的 fig2、fig4、fig5 与原文件内容逐字节相同（fig5 只差 PDF 元数据，原文件仍沿用）。
+  - **正文改动（请负责人过目）**：
+    - 05_state_code：fig4 改用 `fig4_main.pdf`，标题末尾加一句 "Month and hour; all eight panels in Figure~\ref{fig:fig4full}."；fig2 改为单栏 `figure`，标题只留 (b) 的一句，加 "RRR below $r^\star$: Figure~\ref{fig:fig2full}a."。
+    - 06_detection：fig5 改为单栏 `figure`，标题只留 (b) 的一句，加 "Unrolled CE editors: Figure~\ref{fig:fig5full}a."；正文 "Figure~\ref{fig:fig5}b" 改为 "Figure~\ref{fig:fig5}"。
+    - G_analyses："Figure~\ref{fig:fig5}a" 改为 "Figure~\ref{fig:fig5full}a"。
+- **B15 边界区间**：`scripts/common.py` 新增 `fmt_ci`，由 `table1.py`（表 1）与 `v10_tables.py`（表 2）调用。
+  - Clopper–Pearson 区间在 0 或 1 处：平凡端印 0 或 1，非平凡端印三位小数，如 [0.998, 1]、[0, 0.002]。
+  - 其他区间若两端按两位小数相同，改用三位（必要时四位）小数。
+  - 全部生成的表中已没有两端相同的区间（脚本核对过）。
+- **B16**：表 1 去掉表内脚注行；其内容已在标题里。
+- **B17 匿名处理**：新增 `scripts/supplement_anon.py`。
+  - (i) 本机绝对路径替换为 `<ROOT>`：仓库根 → `<ROOT>`，本机模型与环境目录 → `<ROOT>/models`、`<ROOT>/envs`。
+    - 脚本断言替换可逆，还原后逐字节等于原文件，因而可以核对锁定时记下的 SHA-256。
+    - 包内文件有 14 个被替换，清单与两套哈希见 `generated/supplement/anonymisation.md`。
+  - (ii) `lock_commit`：`generated/supplement/protocol_sha256.md` 对每轮列出三套哈希：原文件、`<ROOT>` 替换后、lock 文件去掉 `lock_commit` 后。
+  - 是否删去 `lock_commit` 等作者决定；`--write DIR` 默认删去，加 `--keep-lock-commit` 保留。

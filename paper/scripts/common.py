@@ -38,3 +38,15 @@ def macro_name(s):
     """LaTeX macro names: letters only."""
     assert s.isalpha(), s
     return s
+
+
+def fmt_ci(lo, hi, value=None, cp=False, nd=2):
+    """Round 7 B15: interval text. A Clopper-Pearson interval at a boundary proportion prints its trivial end as 0 or 1 and its non-trivial
+    end with three decimals ([0.998, 1], [0, 0.002]); any other interval whose ends would print equal at nd decimals gets more decimals
+    (3, then 4), and an end that is exactly 0 or 1 is then printed as 0 or 1. No table prints [1.00, 1.00] or [0.00, 0.00]."""
+    if cp and value in (0.0, 1.0): return f'[{lo:.3f}, 1]' if value == 1.0 else f'[0, {hi:.3f}]'
+    for k in (nd, 3, 4):
+        a, b = f'{lo:.{k}f}', f'{hi:.{k}f}'
+        if a != b: break
+    if k > nd: a, b = ('0' if lo == 0 else '1' if lo == 1 else a), ('0' if hi == 0 else '1' if hi == 1 else b)
+    return f'[{a}, {b}]'
