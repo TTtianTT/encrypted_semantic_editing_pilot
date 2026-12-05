@@ -4,15 +4,18 @@
 A \emph{world} fixes a template and its content; only the slot word varies, taking the states $x\in\mathbb{Z}_N$ with $N\ge3$. The
 \emph{slot encoding} $c(x)\in\mathbb{R}^n$ is the encoder output at the slot position. For $k=1,\dots,\lfloor N/2\rfloor$, plane $k$ is
 spanned by orthonormal vectors $u_k,v_k$; for even $N$ the Nyquist ``plane'' $k=N/2$ is the line spanned by $u_k$ alone. The planes are
-mutually orthogonal, and $d_k\in\{1,2\}$ is the dimension of plane $k$. An ideal harmonic code places state $x$ at
+mutually orthogonal (so $n\ge N-1$), they are defined for every $k$ whether or not the code uses them, and $d_k\in\{1,2\}$ is the
+dimension of plane $k$. An ideal harmonic code places state $x$ at
 \[
 c(x)=\mu+\sum_{k}a_k\bigl(\cos(\theta_k x)\,u_k+\sin(\theta_k x)\,v_k\bigr),\qquad \theta_k=2\pi k/N,
 \]
-with amplitudes $a_k\ge0$; $K=\{k:a_k>0\}$ lists the harmonics present, and for the Nyquist plane the sine term vanishes. The code is
-noiseless; Remark~1 adds first-order errors. Write $\tilde c(x)=c(x)-\mu$, let $S$ be the direct sum of the planes in $K$, let $P_S$ and
-$P_k$ be the orthogonal projectors onto $S$ and onto plane $k$, and let $\Omega$ be the linear map on $S$ that rotates every plane
-$k<N/2$ by $\theta_k$, from $u_k$ towards $v_k$, and negates the Nyquist direction, so that $\tilde c(x+1)=\Omega\,\tilde c(x)$. Finally
-let $\delta_k(m)=4a_k^2\sin^2(\pi km/N)$, which is zero for $k\notin K$.
+with amplitudes $a_k\ge0$; since $N\theta_k\in2\pi\mathbb{Z}$, the right-hand side is well defined for $x\in\mathbb{Z}_N$. The set
+$K=\{k:a_k>0\}$ lists the harmonics present, and for the Nyquist plane the sine term vanishes. The code is noiseless; Remark~1 adds
+first-order errors. Write $\tilde c(x)=c(x)-\mu$, let $S$ be the direct sum of the planes in $K$, let $P_S$ and $P_k$ be the orthogonal
+projectors onto $S$ and onto plane $k$, and let $\Omega$ be the linear map on $S$ that rotates every plane $k<N/2$ by $\theta_k$, from
+$u_k$ towards $v_k$, and negates the Nyquist direction, so that $\tilde c(x+1)=\Omega\,\tilde c(x)$. Maps written with $P_S$, such as
+$(\Omega-I)P_S$, are read as maps on $\mathbb{R}^n$ that are zero on the orthogonal complement of $S$. Finally let
+$\delta_k(m)=4a_k^2\sin^2(\pi km/N)$ for every $k\le\lfloor N/2\rfloor$; it is zero for $k\notin K$.
 
 \paragraph{Lemma 1.}
 (a) The centred codes span $S$, whose dimension is $\sum_{k\in K}d_k$ ($N-1$ when every harmonic is present), and
@@ -21,14 +24,15 @@ $\sum_x\tilde c(x)=0$. (b) $\Omega-I$ is invertible on $S$. (c) For any states $
 \emph{Proof.} Stack the centred codes as columns: $\tilde C=[\tilde c(0),\dots,\tilde c(N-1)]=\sum_{k\in K}a_kQ_kF_k$, where
 $Q_k=[u_k\;v_k]$ (or $[u_k]$ for the Nyquist plane) and $F_k$ has the rows $(\cos\theta_kx)_x$ and $(\sin\theta_kx)_x$ (or only the
 cosine row). By the orthogonality of the discrete Fourier basis, the rows of all the $F_k$ are nonzero, mutually orthogonal and sum to
-zero over $x$ (because $k\not\equiv0\pmod N$), with squared norm $N/2$ for $k<N/2$ and $N$ for $k=N/2$. Since the columns of the $Q_k$
-are orthonormal and span $S$, the column space of $\tilde C$ is $S$; with every harmonic present, $\dim S$ is $2\cdot\frac{N-1}{2}$ for
-odd $N$ and $2(\frac N2-1)+1$ for even $N$. The rows summing to zero give $\sum_x\tilde c(x)=0$. This is (a). For (b), on a plane with
-$k<N/2$, $\Omega-I$ acts as $\mathrm{Rot}(\theta_k)-I$, which is $2\sin(\theta_k/2)$ times a rotation and hence invertible, because
-$0<\theta_k<\pi$; on the Nyquist direction it acts as $-2$. For (c), on a plane with $k<N/2$,
-$a_k^2\|(\cos\theta_kx,\sin\theta_kx)-(\cos\theta_ky,\sin\theta_ky)\|^2=2a_k^2(1-\cos\theta_k(x-y))=\delta_k(x-y)$; on the Nyquist
-direction, $a_k^2(\cos\pi x-\cos\pi y)^2=2a_k^2(1-\cos\pi(x-y))=\delta_k(x-y)$, because $\cos\pi x\cos\pi y=\cos\pi(x-y)$ for integers;
-for $k\notin K$ both sides are zero. $\square$
+zero over $x$ (because $k\not\equiv0\pmod N$), with squared norm $N/2$ for $k<N/2$ and $N$ for $k=N/2$. Hence $\tilde C=\hat QF$, where
+$\hat Q=[a_kQ_k]_{k\in K}$ has orthogonal nonzero columns and so full column rank, and $F$, the $F_k$ ($k\in K$) stacked, has nonzero
+orthogonal rows and so full row rank. Therefore the column space of $\tilde C$ is that of $\hat Q$, which is $S$; with every harmonic
+present, $\dim S$ is $2\cdot\frac{N-1}{2}$ for odd $N$ and $2(\frac N2-1)+1$ for even $N$. The rows summing to zero give
+$\sum_x\tilde c(x)=0$. This is (a). For (b), on a plane with $k<N/2$, $\Omega-I$ acts as $\mathrm{Rot}(\theta_k)-I$, which is
+$2\sin(\theta_k/2)$ times a rotation and hence invertible, because $0<\theta_k<\pi$; on the Nyquist direction it acts as $-2$. For (c),
+on a plane with $k<N/2$, $a_k^2\|(\cos\theta_kx,\sin\theta_kx)-(\cos\theta_ky,\sin\theta_ky)\|^2=2a_k^2(1-\cos\theta_k(x-y))=\delta_k(x-y)$;
+on the Nyquist direction, $a_k^2(\cos\pi x-\cos\pi y)^2=2a_k^2(1-\cos\pi(x-y))=\delta_k(x-y)$, because $\cos\pi x\cos\pi y=\cos\pi(x-y)$
+for integers; for $k\notin K$ both sides are zero. $\square$
 
 \paragraph{Proposition 1 (rank threshold).}
 Let $T(h)=h+\Delta h+b$ with $\operatorname{rank}\Delta=r$. If $T(c(x))=c(x+1)$ for every $x$, then $r\ge\dim S$, which is $N-1$ when
@@ -39,32 +43,37 @@ $\Delta\tilde c(x)=\tilde c(x+1)-\tilde c(x)=(\Omega-I)\tilde c(x)$ for every $x
 $\Omega-I$ on $S$ and, by Lemma~1(b), maps $S$ onto $S$; hence $\operatorname{rank}\Delta\ge\dim S$. The pair $(\Delta^\star,b^\star)$
 satisfies every equation, since $T(c(x))=\mu+\Omega\tilde c(x)=c(x+1)$, and has rank $\dim S$. $\square$
 
-On ideal codes the minimal exact rank of closed-form RRR equals $\dim S$ in \CLtheoryPoneHolds{} of \CLtheoryPoneCases{} settings,
-including codes with missing harmonics. The bound concerns exact maps on one world. Under a nearest-state readout a chain can compose
-at a lower rank when the dropped plane carries little readout weight (Proposition~3(d)), and on real encodings the operators we fit can
-need more than $N-1$ directions (Section~\ref{sec:fourier}).
+The bound concerns exact maps on one ideal code. As a check of our implementation, the closed-form fit on ideal codes first becomes exact
+at rank $\dim S$ in all \CLtheoryPoneCases{} codes tried (\CLtheoryPoneHolds{} of \CLtheoryPoneCases; $N\in\{4,7,8,12\}$, including a
+decaying amplitude profile and codes with missing harmonics). Under a nearest-state readout a chain can compose at a lower rank: if a gap
+in Proposition~2(b) drops exactly one plane $j$, the chain is correct at every step when $\lambda_j\max_t\delta_j(t)$ stays below the
+weakest separation $\min_{m\not\equiv0}\Lambda_{\neg j}(m)$ that the other planes provide (Proposition~3(d)). Real encodings are not
+ideal codes: fitted on all tokens, our operators can need more than $N-1$ directions (Section~\ref{sec:fourier}).
 
 \paragraph{Proposition 2 (reduced-rank regression keeps directions by one-step energy).}
 Suppose the training pairs are $(c_w(x),c_w(x+1))$ for every state $x$ and every world $w=1,\dots,W$, where all worlds share $u_k$, $v_k$
-and $a_k$ (hence $\tilde c$) and differ only by offsets $\mu_w$ whose differences are orthogonal to $S$. Let $r<\dim S$ and consider the
-rank-limited least-squares fit (reduced-rank regression)
+and $a_k$, hence the same centred code $\tilde c$, and differ only by offsets $\mu_w$ whose differences are orthogonal to $S$. Let
+$1\le r<\dim S$ and consider the rank-limited least-squares fit (reduced-rank regression)
 \[
 \min_{\Delta,\,b:\ \operatorname{rank}\Delta\le r}\ \sum_{w,x}\bigl\|c_w(x+1)-c_w(x)-\Delta c_w(x)-b\bigr\|^2 .
 \]
-Let $e_k=4a_k^2\sin^2(\pi k/N)/d_k$ be the one-step energy of plane $k$ per dimension, and list the values $e_k$ ($k\in K$), each
-repeated $d_k$ times, in decreasing order as $e_{(1)}\ge\dots\ge e_{(\dim S)}$. Let $\bar\mu$ be the mean offset.
+For $k\in K$ let $e_k=4a_k^2\sin^2(\pi k/N)/d_k$ be the one-step energy of plane $k$ per dimension, and list the values $e_k$ ($k\in K$),
+each repeated $d_k$ times, in decreasing order as $e_{(1)}\ge\dots\ge e_{(\dim S)}$. Let $\bar\mu$ be the mean offset.
 \begin{enumerate}
 \item[(a)] A pair $(\Delta,b)$ is a minimizer if and only if $\operatorname{rank}\Delta\le r$, $b=-\Delta\bar\mu$,
 $\Delta(\mu_w-\bar\mu)=0$ for every $w$, and $\Delta=P_U(\Omega-I)$ on $S$, where $P_U$ projects onto an $r$-dimensional subspace
-$U\subseteq S$ that contains every plane with $e_k>e_{(r)}$ and lies in the sum of the planes with $e_k\ge e_{(r)}$.
-\item[(b)] If $e_{(r)}>e_{(r+1)}$, then $U$ is unique and is the sum of the planes with $e_k\ge e_{(r)}$. On the affine subspaces
+$U\subseteq S$ that contains every plane of $K$ with $e_k>e_{(r)}$ and lies in the sum of the planes of $K$ with $e_k\ge e_{(r)}$.
+\item[(b)] If $e_{(r)}>e_{(r+1)}$, then $U$ is unique and is the sum of the planes of $K$ with $e_k\ge e_{(r)}$. On the affine subspaces
 $\mu_w+S$ that chains visit, every minimizer then rotates these planes exactly and leaves the other planes of $K$ unchanged. If
-$e_{(r)}=e_{(r+1)}$, a minimizer can cut a plane, which it then neither rotates nor leaves unchanged.
-\item[(c)] Suppose $1\in K$ and $|K|\ge2$. At $r=\dim S-1$, every minimizer retains all planes except one direction of the
-fundamental if and only if $e_1<e_k$ for every other $k\in K$, that is, $a_1\sin(\pi/N)<a_k\sin(\pi k/N)$ for $1<k<N/2$ and
-$a_1^2\sin^2(\pi/N)<2a_{N/2}^2$. In that case, at $r=\dim S-2$ the fundamental is the plane that every minimizer leaves unchanged. With
-equal amplitudes the condition always holds.
+$e_{(r)}=e_{(r+1)}$, a minimizer need not preserve the plane decomposition: $U$ may contain a single line of a tied plane, or mix two
+tied planes, in which case $P_U(\Omega-I)$ maps part of one plane into another.
+\item[(c)] Suppose $1\in K$ and $|K|\ge2$. At $r=\dim S-1$, every minimizer retains all planes except one direction of the fundamental
+if and only if $e_1<e_k$ for every other $k\in K$, that is, $a_1\sin(\pi/N)<a_k\sin(\pi k/N)$ for every $k\in K$ with $1<k<N/2$, and,
+if $N$ is even and $N/2\in K$, $a_1^2\sin^2(\pi/N)<2a_{N/2}^2$. In that case, at $r=\dim S-2\ge1$ the fundamental is the plane that every
+minimizer leaves unchanged. With equal amplitudes on $K$ the condition always holds.
 \end{enumerate}
+The off-manifold action of a minimizer, that is, its action on directions orthogonal to $S$ other than the offset differences, is not
+determined by the fit; Remark~1 returns to this.
 
 \emph{Proof.} (i) For a fixed $\Delta$ the optimal bias is unique, $b=-\Delta\bar\mu$. Substituting it, writing $Y=(\Omega-I)\tilde C$ and
 using $\sum_x\tilde c(x)=0$ to remove the cross terms, the objective becomes
@@ -78,45 +87,53 @@ $\operatorname{rank}\Delta\le r$ are exactly the matrices of rank at most $r$ wh
 $M$, take $\Delta=M\tilde C^+$). If the column space of $M$ lies in an $r$-dimensional subspace $U$, then
 $\|Y-M\|_F^2\ge\|Y-P_UY\|_F^2=\|Y\|_F^2-\operatorname{tr}(P_UYY^\top)$, with equality only for $M=P_UY$, which is feasible because the
 row space of $Y$ lies in that of $\tilde C$. By Ky Fan's maximum principle, $\operatorname{tr}(P_UYY^\top)\le\sum_{i\le r}\sigma_i^2$,
-where $\sigma_1\ge\sigma_2\ge\cdots$ are the singular values of $Y$, with equality if and only if $U$ contains every left singular vector
-with $\sigma_i>\sigma_r$ and lies in the span of those with $\sigma_i\ge\sigma_r$. The minimizers therefore satisfy $\Delta\tilde
-C=P_UY=P_U(\Omega-I)\tilde C$ for such a $U$, and since the columns of $\tilde C$ span $S$, $\Delta=P_U(\Omega-I)$ on $S$; conversely
-every such pair attains the minimum. (iii) In the notation of Lemma~1, $Y=\sum_ka_kQ_k(\Omega_k-I)F_k$, where $\Omega_k$ is the action of
-$\Omega$ in the coordinates of plane $k$. For $k<N/2$, $\Omega_k-I=2\sin(\pi k/N)\,O_k$ with $O_k$ orthogonal, and
-$F_k=\sqrt{N/2}\,G_k$ with $G_k$ having orthonormal rows, so the plane contributes the singular value $2a_k\sin(\pi k/N)\sqrt{N/2}$
-twice, with left singular vectors the columns of $Q_kO_k$, which span plane $k$, and right singular vectors the rows of $G_k$. The
-Nyquist direction contributes $2a_{N/2}\sqrt N$ once. Different planes contribute orthogonal left and right singular vectors, so these
-are the singular values of $Y$, each squared singular value is $Ne_k$, and the left singular vectors with a given value span the sum of
-the planes with that $e_k$. This turns the condition of (ii) into the one in (a). Under the gap of (b), $U$ is the sum of whole planes,
-so $h\mapsto h+\Delta h+b$ acts on $\mu_w+S$ as $\Omega_k$ on every retained plane and as the identity on every other plane; under a tie,
-$U$ may contain a single line of a plane, on which $P_U(\Omega_k-I)$ is neither zero nor $\Omega_k-I$. (iv) For (c), the two copies of
-$e_1$ occupy the last two positions of the list exactly when $e_1<e_k$ for every other $k\in K$; then, at $r=\dim S-1$, (a) forces $U$ to
-contain every other plane and one line of the fundamental, and at $r=\dim S-2$ the gap $e_{(r)}>e_{(r+1)}=e_1$ holds, so by (b) the
-fundamental is left unchanged. If instead $e_k<e_1$ for some other $k$, the direction lost at $r=\dim S-1$ lies in plane $k$; if
-$e_k=e_1$, some minimizers keep the whole fundamental and cut plane $k$. The inequalities follow from $e_1=2a_1^2\sin^2(\pi/N)$,
-$e_k=2a_k^2\sin^2(\pi k/N)$ for $1<k<N/2$ and $e_{N/2}=4a_{N/2}^2$. With equal amplitudes, $\sin(\pi/N)<\sin(\pi k/N)$ for $1<k<N/2$,
-and $\sin^2(\pi/N)<2$. $\square$
+where $\sigma_1\ge\sigma_2\ge\cdots$ are the singular values of $Y$, with equality if and only if $U$ contains the eigenspaces of
+$YY^\top$ for eigenvalues above $\sigma_r^2$ and lies in the sum of the eigenspaces for eigenvalues at least $\sigma_r^2$. Since
+$\operatorname{rank}Y=\dim S>r$, $\sigma_r>0$ and $U\subseteq S$. The minimizers therefore satisfy $\Delta\tilde C=P_UY=P_U(\Omega-I)\tilde
+C$ for such a $U$, and since the columns of $\tilde C$ span $S$, $\Delta=P_U(\Omega-I)$ on $S$; conversely every such pair attains the
+minimum. (iii) In the notation of Lemma~1, $Y=\sum_ka_kQ_k(\Omega_k-I)F_k$, where $\Omega_k$ is the action of $\Omega$ in the
+coordinates of plane $k$. For $k<N/2$, $\Omega_k-I=2\sin(\pi k/N)\,O_k$ with $O_k$ orthogonal, and $F_k=\sqrt{N/2}\,G_k$ with $G_k$
+having orthonormal rows, so the plane contributes the singular value $2a_k\sin(\pi k/N)\sqrt{N/2}$ twice, with left singular vectors
+spanning plane $k$ and right singular vectors the rows of $G_k$. The Nyquist direction contributes $2a_{N/2}\sqrt N$ once. Different
+planes contribute orthogonal left and right singular vectors, so these are the singular values of $Y$, each squared singular value is
+$Ne_k$, and the eigenspace of $YY^\top$ for a given value is the sum of the planes with that $e_k$. This turns the condition of (ii) into
+the one in (a). Under the gap of (b), $U$ is the sum of whole planes, so $h\mapsto h+\Delta h+b$ acts on $\mu_w+S$ as $\Omega_k$ on every
+retained plane and as the identity on every other plane of $K$. Under a tie, $U$ need only meet the tied eigenspace in the right
+dimension, so it may contain a single line of a plane, on which $P_U(\Omega_k-I)$ is neither zero nor $\Omega_k-I$, or a subspace that
+mixes two tied planes. (iv) For (c), the two copies of $e_1$ occupy the last two positions of the list exactly when $e_1<e_k$ for every
+other $k\in K$; then, at $r=\dim S-1$, (a) forces $U$ to contain every other plane and one line of the fundamental, and at $r=\dim S-2$
+the gap $e_{(r)}>e_{(r+1)}=e_1$ holds, so by (b) the fundamental is left unchanged; $\dim S-2\ge1$ because $1\in K$ and $|K|\ge2$ give
+$\dim S\ge3$. If instead $e_k<e_1$ for some other $k\in K$, the direction lost at $r=\dim S-1$ lies in the plane, or the sum of planes,
+with the smallest $e$, not in the fundamental; if the smallest value is shared with the fundamental, some minimizers keep the whole
+fundamental. The inequalities follow from $e_1=2a_1^2\sin^2(\pi/N)$, $e_k=2a_k^2\sin^2(\pi k/N)$ for $k\in K$ with $1<k<N/2$, and
+$e_{N/2}=4a_{N/2}^2$. With equal amplitudes, $\sin(\pi/N)<\sin(\pi k/N)$ for $1<k<N/2$, and $\sin^2(\pi/N)<2$. $\square$
 
 Under the gap of (b), a plane that the fit does not retain stays at its initial coordinates along a chain while the retained planes
-rotate exactly: it is the frozen plane of Proposition~3. At ranks that cut a plane the proposition gives no frozen plane, and
-Proposition~3 does not apply.
+rotate exactly. When exactly one plane $j$ of $K$ is dropped, that is, $r=\dim S-d_j$ and plane $j$ alone has the smallest $e$, it is the
+frozen plane of Proposition~3. When several planes are dropped, Proposition~3 would need a frozen set, which we do not treat, and at ranks
+that cut a plane the proposition gives no frozen plane.
 
-As a numerical check on ideal codes, the planes retained by the fitted operator match the per-dimension ranking at
-\CLtheoryPtwoDim{} of the \CLtheoryPtwoRanks{} ranks compared, none of which cuts a plane. Ranking per plane, as first stated in the
-plan, matches \CLtheoryPtwoPlane, and every difference involves the one-dimensional Nyquist line. On real encodings (exploratory), the
-most degraded plane of a rank-limited RRR is the fundamental in \CLtheoryTtwoAWorst{} of \CLtheoryTtwoARanks{} (backbone, domain, rank)
-cells. Real codes meet the assumptions only approximately; Section~\ref{sec:fourier} examines where they depart.
+As a numerical check on ideal codes, the planes retained by the fitted operator match the per-dimension ranking at \CLtheoryPtwoDim{} of
+the \CLtheoryPtwoRanks{} ranks compared, none of which cuts a plane. A ranking per plane instead of per dimension matches
+\CLtheoryPtwoPlane, and every difference involves the one-dimensional Nyquist line, whose energy per plane and per dimension differ. On
+real encodings (exploratory) we measure, for each plane of a rank-limited RRR, the rotation error
+$\varepsilon_k=\max_{1\le t\le2N}|\rho_k^t e^{it\phi_k}-1|$, where $\rho_k e^{i\phi_k}$ is the operator's action on plane $k$ relative to
+the ideal rotation (a frozen plane gives $\varepsilon_k=2$). The plane with the largest $\varepsilon_k$ is the plane predicted to be
+dropped first, the one with the smallest measured per-dimension one-step energy, in \CLtheoryTtwoAWorst{} of \CLtheoryTtwoARanks{}
+(backbone, domain, rank) cells. Real codes meet the assumptions only approximately; Section~\ref{sec:fourier} examines where they depart.
 
 \paragraph{Proposition 3 (freeze signatures).}
 Let the readout score a candidate state $y$ by $\mathrm{score}(y)=-\sum_{k\in K}\lambda_k\|P_k(h-c(y))\|^2$ with weights $\lambda_k\ge0$,
-and return the unique maximizer; ties count as errors. This is the most probable state under the vote model
-$p(y\mid h)\propto\exp(\mathrm{score}(y))$ used in Section~\ref{sec:fourier} (Appendix~\ref{app:implementation}), and equal weights give
-the nearest clean state in $S$. Assume the code is injective under the readout, $\sum_k\lambda_k\delta_k(m)>0$ for $m\not\equiv0$, which
-holds, for example, whenever some $k\in K$ coprime to $N$ has $\lambda_k>0$. Fix $j\in K$ and consider an exact one-way chain from $x_0$
-in which plane $j$ stays at its initial coordinates and every other plane is rotated exactly. Let
-$\Lambda_{\neg j}(m)=\sum_{k\in K,\,k\ne j}\lambda_k\delta_k(m)$ be the weighted distance of the other planes. Then:
+and return the unique maximizer; ties count as errors. With several worlds, the candidates are the codes $c_w(y)$ of the chain's own
+world. This is the most probable state under the vote model $p(y\mid h)\propto\exp(\mathrm{score}(y))$ used in Section~\ref{sec:fourier}
+(Appendix~\ref{app:implementation}), and equal weights give the state whose code is nearest after projection onto $S$. Assume the code is
+injective under the readout, $\sum_k\lambda_k\delta_k(m)>0$ for $m\not\equiv0$, which holds, for example, whenever some $k\in K$ coprime
+to $N$ has $\lambda_k>0$. Fix $j\in K$ and consider an exact one-way chain from $x_0$ in which plane $j$ stays at its initial coordinates
+and every other plane is rotated exactly. Let $\Lambda_{\neg j}(m)=\sum_{k\in K,\,k\ne j}\lambda_k\delta_k(m)$ be the weighted distance
+of the other planes, and call $\min_{m\not\equiv0}\bigl[\Lambda_{\neg j}(m)+\lambda_j\delta_j(t+m)\bigr]-\lambda_j\delta_j(t)$ the
+\emph{margin} at step $t$. Then:
 \begin{enumerate}
-\item[(a)] at step $t$ the readout returns the gold state $x_0+t$ if and only if
+\item[(a)] at step $t$ the readout returns the gold state $x_0+t$ if and only if the margin is positive, that is,
 $\lambda_j\delta_j(t)<\Lambda_{\neg j}(m)+\lambda_j\delta_j(t+m)$ for every $m\not\equiv0\pmod N$;
 \item[(b)] (revival) it is correct whenever $t$ is a multiple of $N/\gcd(j,N)$;
 \item[(c)] (failure) it is wrong at step $t$ whenever $\lambda_j\delta_j(t)>\Lambda_{\neg j}(t)$, because the start state then outscores
@@ -136,42 +153,53 @@ Lemma~1(c) gives $\|P_k(h-c(y))\|^2=\delta_k(m)$ for $k\ne j$ and $\delta_j(t+m)
 $\mathrm{score}(y)=-\Lambda_{\neg j}(m)-\lambda_j\delta_j(t+m)$, and the gold state scores $-\lambda_j\delta_j(t)$. This is (a).
 (b) If $N/\gcd(j,N)$ divides $t$, then $N$ divides $jt$, so $\delta_j(t)=0$ and $\delta_j(t+m)=\delta_j(m)$: the gold state attains the
 largest possible score, $0$, and every other candidate scores $-\sum_k\lambda_k\delta_k(m)<0$ by injectivity.
-(c) Take $m=-t$ (with $t\not\equiv0$): the start state scores $-\Lambda_{\neg j}(t)$, which exceeds $-\lambda_j\delta_j(t)$.
+(c) Take $m=-t$; the hypothesis forces $t\not\equiv0$. The start state scores $-\Lambda_{\neg j}(t)$, which exceeds $-\lambda_j\delta_j(t)$.
 (d) Use $\delta_j(t+m)\ge0$ in (a).
 (e) The moving planes are at $x_0+1$ after odd steps and at $x_0$ after even steps, while plane $j$ stays at $x_0$. After an even step
-the latent equals $c(x_0)$ and the gold state is $x_0$, which the readout returns by injectivity. After an odd step the latent and the
-gold state equal those of step 1.
+the latent has the same projections onto the planes of $K$ as $c(x_0)$, and since the score depends only on these projections, the
+readout returns the gold state $x_0$ by injectivity. After an odd step the projections and the gold state equal those of step 1.
 (f) With only plane $j$ at $x_0+1$, the start state scores $-\lambda_j\delta_j(1)$ and the gold state $-\Lambda_{\neg j}(1)$. $\square$
 
 \paragraph{When the signature appears.}
-The proposition makes the freeze signature conditional on how much weight the readout gives the frozen plane. For the fundamental,
-revival at $t=N$ is automatic, since every plane returns to $x_0$; the informative revival is at $t=N/\gcd(j,N)<N$ for a plane $j$ not
-coprime to $N$, for example at every even $t$ for a frozen Nyquist line. One-way chains with the fundamental frozen fail at step $t$ when
-$\lambda_1\delta_1(t)>\Lambda_{\neg1}(t)$ (c), and they succeed when $\lambda_1\delta_1(t)<\min_m\Lambda_{\neg1}(m)$ (d); between the two
-bounds the outcome is decided by (a). Since $\delta_1(t)$ takes its smallest nonzero value at $t\equiv\pm1$ and its largest near
-$t=N/2$, the pattern ``small displacements succeed, about half a turn fails'' requires the fundamental to carry a large share of the
-readout weight at large displacements. It is not generic. With all harmonics present, equal amplitudes, equal weights and odd $N$,
-$\sum_k\delta_k(t)=Na^2$ for $t\not\equiv0$, so the margin in (a) is at least $\lambda(N-8)a^2$, where $\lambda$ is the common weight, and the frozen chain never fails for
-$N\ge9$.
-For $N=4$ with $K=\{1,2\}$, freezing the fundamental makes the gold state and $x_0+3$ tie at step 1 for any weights, so by (e) neither
-one-way nor alternating chains survive. In \CLtheoryPthreeTrials{} random configurations, the closed-form scores equal those of the
-vector readout, and revival and alternation hold as stated; the pattern above appears in \CLtheoryPthreePattern{} of them. The locked
-weights of Section~\ref{sec:fourier} give the fundamental most of the readout distance near half a turn, which is the condition under
-which the signature is predicted. With the measured amplitudes and the locked weights, the predicted success by displacement matches the
+The proposition makes the freeze signature conditional on the readout weights. For the fundamental, revival at $t=N$ is automatic, since
+every plane returns to $x_0$; the informative revival is at $t=N/\gcd(j,N)<N$ for a plane $j$ not coprime to $N$, for example at every
+even $t$ for a frozen Nyquist line. One-way chains with the fundamental frozen fail at step $t$ when $\lambda_1\delta_1(t)>\Lambda_{\neg
+1}(t)$ (c), that is, when the fundamental carries more than half of the weighted distance between the start and the gold state, and they
+succeed when $\lambda_1\delta_1(t)<\min_m\Lambda_{\neg1}(m)$ (d); in between, (a) decides. Condition (c) is sufficient for failure but
+not necessary: by (a) a chain also fails when some other candidate is poorly separated from the gold state by the other planes, for
+example where those planes alias, whatever share the fundamental carries. With all harmonics present, equal amplitudes $a$ and equal
+weights $\lambda$, $\sum_k\delta_k(m)$ is $Na^2$ for odd $N$ and $Na^2$ or $(N+2)a^2$ for even $N$ when $m\not\equiv0$; since
+$\delta_1\le4a^2$, the margin is at least $\lambda(N-8)a^2$, and the frozen chain never fails for $N\ge9$. The bound is sharp: $N=5$
+and $N=7$ fail, and $N=8$ fails by a tie, which counts as an error. For $N=4$ with $K=\{1,2\}$, freezing the fundamental makes the gold
+state and $x_0+3$ tie at step 1 for any weights and amplitudes, so both chains, which begin with a $+1$ step, fail at step 1.
+
+We drew \CLtheoryPthreeTrials{} random configurations: $N$ uniform on $\{7,8,12\}$, every harmonic present with amplitudes uniform on
+$[\tfrac{3}{10},2]$, weights uniform on $[0,3]$, and a uniform start state. In all of them the closed-form scores equal those of the vector
+readout, and revival and alternation hold as stated. The pattern ``correct at step 1, wrong at step $\lfloor N/2\rfloor$'' appears in
+\CLtheoryPthreePattern{} of them. The locked weights of Section~\ref{sec:fourier} give the fundamental most of the readout distance near
+half a turn, which satisfies the sufficient condition (c) for the failure half of the signature; the success half at small displacements
+needs (d) or (a) separately. With the measured amplitudes and the locked weights, the predicted success by displacement matches the
 observed frozen-fundamental chains at \CLtheoryTtwoBAgree{} of \CLtheoryTtwoBN{} points (exploratory).
 
 \paragraph{Remark 1 (one-cycle cancellation).}
-Suppose each step adds an off-manifold error that is linear in the centred code, $\epsilon_+(x)=B_+\tilde c(x)$ for the plus operator and
-$\epsilon_-(x)=B_-\tilde c(x)$ for the minus operator, treat the errors to first order, and assume that later steps carry an earlier error
-forward unchanged. The exact operator $\Delta^\star=(\Omega-I)P_S$ does so for errors orthogonal to $S$. Under these assumptions:
+Let the plus and minus operators be the exact maps $\Delta_+=(\Omega-I)P_S$ and $\Delta_-=(\Omega^{-1}-I)P_S$ (with the biases of
+Proposition~1). Suppose each step adds an off-manifold error that is linear in the centred code, $\epsilon_+(x)=B_+\tilde c(x)$ for the
+plus step and $\epsilon_-(x)=B_-\tilde c(x)$ for the minus step, with the ranges of $B_\pm$ orthogonal to $S$; treat the errors to first
+order, and assume that later steps carry an earlier error forward unchanged. The exact operators do so, because they vanish on the
+orthogonal complement of $S$; for the fitted operators of Proposition~2 this is an assumption, since the fit leaves their action there
+undetermined. Under these assumptions:
 \begin{itemize}
 \item \emph{One-way chains.} After $t$ steps the error is $B_+\sum_{s<t}\Omega^s\tilde c(x_0)$. In plane $k$ the partial sums of the
-rotating vectors are bounded by $a_k/\sin(\pi k/N)$, and over a full cycle the error vanishes, since $\sum_x\tilde c(x)=0$.
+rotating vectors are bounded by $a_k/\sin(\pi k/N)$, and the error vanishes after every full cycle, since $\sum_x\tilde c(x)=0$ (in
+plane $k$ already at every multiple of $N/\gcd(k,N)$).
 \item \emph{Alternating chains.} Each pair adds $\epsilon_+(x_0)+\epsilon_-(x_0+1)=(B_++B_-\Omega)\tilde c(x_0)$, so after $p$ pairs the
-error is $p$ times this vector. It vanishes for every $x_0$ if and only if $B_-\Omega=-B_+$ on $S$; otherwise it grows linearly.
+error is $p$ times this vector. It vanishes for every $x_0$ if and only if $B_-\Omega=-B_+$ on $S$; otherwise it grows linearly for every
+start state with $(B_++B_-\Omega)\tilde c(x_0)\ne0$.
 \end{itemize}
-This predicts that alternating chains drift off the manifold more than one-way chains. Under its assumptions the cancellation is an
-identity, not a result. The assumption that errors are carried forward unchanged is itself in question: fitted operators contract the
-off-manifold part, and exact inverses enlarge it (exploratory; Section~\ref{sec:scope}). Of the preregistered tests on held-out templates,
-the drift asymmetry was confirmed, while first-order cancellation and the pairing with exact inverses were not (Section~\ref{sec:scope}).
-The remark therefore remains an unconfirmed explanation.
+For long chains, and unless $B_-\Omega\approx-B_+$, this predicts that alternating chains drift further off the manifold than one-way
+chains, whose error stays bounded; the bound can be large (about $\|B_+\|a_1N/\pi$ from the fundamental), so at short horizons the
+one-way error can be the larger. Under its assumptions the cancellation is an identity, not a result. The assumption that errors are
+carried forward unchanged is itself in question: fitted operators contract the off-manifold part, and exact inverses enlarge it
+(exploratory; Section~\ref{sec:scope}). Of the preregistered tests on held-out templates, the drift asymmetry was confirmed, while
+first-order cancellation and the pairing with exact inverses were not (Section~\ref{sec:scope}). The remark therefore remains an
+unconfirmed explanation.
