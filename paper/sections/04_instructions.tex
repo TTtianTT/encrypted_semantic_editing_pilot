@@ -3,18 +3,20 @@
 \begin{table*}[t]\centering\small
 \input{generated/tables/table1.tex}
 \caption{Main results, month, template 0 unless stated. Values are pooled over the worlds and seeds of one set of confirmation worlds
-per row, with the number of world--seed records $n$ and 95\% intervals: world-cluster bootstrap, or Clopper--Pearson where every or no
-world succeeds. \emph{Decided}: the hypothesis that won the locked test for the row (codes in Table~\ref{tab:hypotheses}), which may
-have used other worlds or seeds.}\label{tab:table1}
+per row, with 95\% world-cluster bootstrap intervals ($^\dagger$: Clopper--Pearson, the value being exactly 0 or 1) and the number $n$
+of world--seed records. \emph{Status}: confirmed (a directional prediction held),
+decided (the named hypothesis won the locked test; codes in Table~\ref{tab:hypotheses}), gate, or reference; the locked test behind a
+row may have used other worlds or seeds.}\label{tab:table1}
 \end{table*}
 
 \paragraph{One decoded step does not certify composition.}\claim{CL1}\claim{CL24}
 C1 is trained so that the decoder outputs the target sentence after one edit, and it does: on month its one-step success is
 \CLoneCOneRoneBartVal{} on BART-base and \CLoneCOneRoneTfiveVal{} on T5Gemma ($n=\CLoneCOneRoneBartN$ each; Table~\ref{tab:table1}).
-Applied a second time it fails in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ and \CLoneCOneRtwoTfiveVal). RRR-16, of the same form but
-fitted on clean encodings, composes for $2N$ steps (\CLoneRRRRtwoNBartVal{} and \CLoneRRRRtwoNTfiveVal), as does the base operator in all
-ten single-template backbone--domain combinations tested (minimum \CLoneVfiveBaseMin). The C1 result holds on five further seeds in each
-of \CLtwentyfourCells{} combinations ($\Rk{2}=\CLtwentyfourSCOneRtwoMax$ in the worst cell). Nothing in C1's objective asks for more than
+Applied a second time it fails in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ and \CLoneCOneRtwoTfiveVal,
+$n=\CLoneCOneRtwoBartN$ and \CLoneCOneRtwoTfiveN). RRR-16, of the same form but
+fitted on clean encodings, composes for $2N$ steps (\CLoneRRRRtwoNBartVal{} and \CLoneRRRRtwoNTfiveVal), as does the base operator in each of
+the ten single-template backbone--domain combinations tested (one-way $\Rk{2N}=\CLoneVfiveBaseMin$). The C1 result holds on five further seeds in each
+of \CLtwentyfourCells{} combinations ($\Rk{2}=\CLtwentyfourSCOneRtwoMax$ in every cell). Nothing in C1's objective asks for more than
 one step, so its failure is permitted; the point is that the usual one-step check cannot tell it apart from an operator that composes.
 
 \paragraph{The edited slot reads as the source state.}\claim{CL2}\claim{CL26}
@@ -28,8 +30,9 @@ application adds the instruction to a latent that is no longer a clean encoding,
 \begin{table*}[t]\centering\scriptsize
 \input{generated/tables/instr.tex}
 \caption{Editors trained through the decoder (one-step or unrolled CE, with or without closure and inverse constraints), month unless
-stated. \vXI{B7: pooled value, $n$ and interval per row; per-seed ranges in Appendix~\ref{app:analyses}.} $D$: step-1 disagreement
-between the readout and the decoded state. CV uses C1's training setting, CV-best the learning rate chosen on dev. Target-free rows
+stated. Values are pooled over worlds, seeds and cells, with 95\% intervals ($^\dagger$: Clopper--Pearson, the value being exactly 0
+or 1) and, in parentheses, the range over cells where it is not a single value. $D$: step-1 disagreement between the readout and the
+decoded state. CV uses C1's training setting, CV-best the learning rate chosen on dev. Target-free rows
 include admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr}
 \end{table*}
 
@@ -37,17 +40,18 @@ include admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}
 Trained with C1's objective, a LoReFT intervention, a full-rank linear map and an MLP all write instructions (Table~\ref{tab:instr}; on
 month, $\Rk{2}$ pooled over seeds is \CLtwentyoneLoReFTRtwoBartVal{} and \CLtwentyoneLoReFTRtwoTfiveVal{} for LoReFT). So does a single
 vector added to the encoder states. The mean difference between consecutive states, the usual steering
-vector~\citep{turner2023actadd,zou2023repe}, never decodes the target ($R_1\le\CLtwentyBoneaMax$ in all four combinations), but a
+vector~\citep{turner2023actadd,zou2023repe}, never decodes the target ($R_1=\CLtwentyBoneaMax$ in all four combinations), but a
 constant vector optimised through the decoder, with the learning rate chosen on dev, takes the decoded step from every state on both paths
 and fails at the second (\CLtwentynineBestCells{} of \CLtwentynineBestCells{} combinations, \CLtwentynineBestSeeds{} of
 \CLtwentynineBestSeeds{} seeds: $R_1\ge\CLtwentynineBestROneMin$, $\Rk{2}=\CLtwentynineBestRTwoMax$, $D=\CLtwentynineBestDMin$; at C1's
 own setting it learns less, Appendix~\ref{app:analyses}). No constant vector can write states exactly: the increments $c(x+1)-c(x)$ of a
 state code sum to zero over a cycle, while a constant $b\ne0$ sums to $Nb$. A vector chosen by the state read from the slot is a state write and composes (one-way
-$\Rk{2N}\ge\CLtwentyBonecMin$ in all four combinations).
+$\Rk{2N}=\CLtwentyBonecMin$ in all four combinations).
 
 \paragraph{Longer horizons and algebraic constraints.}\claim{CL3}\claim{CL22}\claim{CL30}\claim{CL35}
 Training along chains of four steps with the decoder objective alone yields editors that are exact inside the horizon and fail within a
-few steps past it (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal), a step counter; with longer
+few steps past it (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal, $n=\CLthreeCOneUfourBartN$ and
+\CLthreeCOneUfourTfiveN), a step counter; with longer
 horizons most such editors do not learn their own horizon (\CLtwentytwoAdmitted{} of \CLtwentytwoTrained{} admitted; exploratory,
 decided on BART weekday only). A one-step instruction also violates simple algebra, so we added constraints that use no target encoding:
 closure, $\|T^N(h)-h\|$ (TFcyc, and TFcycU along four-step chains), or inversion, $\|T_-(T_+(h))-h\|$ for a jointly trained pair

@@ -15,8 +15,9 @@ of \CLsevenCellsVthree{} exploratory) and in both domains of a second locked tes
 For an ideal code, an affine map that sends every state exactly to the next needs rank at least the dimension of the centred code,
 $N-1$ when all harmonics are present (Proposition~1, Appendix~\ref{app:theory}). Fitted on the slot alone, closed-form operators compose
 at rank $N-1$ and fail one rank below in all \CLthirtyoneSlotCells{} backbone--domain combinations tested (one-way $\Rk{2N}$ at rank $N-2$
-at most \CLthirtyoneSlotNminusTwoMax; Figure~\ref{fig:fig4}; descriptive). Fitted on all tokens they often need more: $r^\star$ is 12 for
-hour and 8 for compass8 on BART-base, and 13, 32 and 16 for month, hour and compass8 on T5Gemma. In \CLthirtyoneTokens{} of the
+at most \CLthirtyoneSlotNminusTwoMax; Figure~\ref{fig:fig4}; descriptive). Fitted on all tokens they often need more: $r^\star$ is \CLthirtyoneRstarBartHour{} for
+hour and \CLthirtyoneRstarBartCompass{} for compass8 on BART-base, and \CLthirtyoneRstarTfiveMonth, \CLthirtyoneRstarTfiveHour{} and
+\CLthirtyoneRstarTfiveCompass{} for month, hour and compass8 on T5Gemma. In \CLthirtyoneTokens{} of the
 \CLthirtyoneJudged{} combinations where the full-sequence operator needs more than $N-1$, the slot-only operator composes at $N-1$ while
 the full-sequence one fails there (decided; on T5Gemma month the full-sequence operator reaches \CLthirtyoneTfiveMonthFull, so that test
 is mixed). \vXI{FA: whether the extra rank is spent on fitting the context or lost by applying the map to every context token.} When rank
