@@ -55,6 +55,40 @@ $\ell$ at the month token of the prompt; an edit replaces that vector during the
 $\ell+1$; generation is greedy and success is an exact repeat of the target sentence. Layer $\ell$ is the median of the layers whose
 single-step success with S-RRR-16 is maximal on dev (layers 2--18 tie; later layers degrade and the last two fail). The decoder-trained
 slot editor is trained through the upper layers with teacher-forced generation (600 updates, seeds 50--52).
+\paragraph{Ninth round: baselines.}
+All baselines act on the frozen encoder output of BART-base or T5Gemma 2B--2B, template 0, weekday and month (the decode-and-re-encode
+and analytic-rotation diagnostics also on natural text); they are trained on train worlds, admitted on dev worlds and confirmed on the
+seventh round's confirmation worlds (natural text: the eighth round's), which are the sixth round's confirmation worlds relabelled (the template-0 text space was exhausted;
+the content of every world is identical, only the identifier and split name differ). Trained baselines use AdamW with learning rate
+\CLmetaLR{}, no weight decay, gradient clipping at $1$, batches of $8$ items in micro-batches of $2$, and seeds 45--47; the admission
+rule is the one introduced in the third round: dev single-step success of at least $90\%$ (unrolled editors: in-horizon success on the
+plus path), otherwise one retrain with twice the updates, otherwise the editor is recorded as unable to learn.
+\begin{itemize}
+\item \emph{Mean-difference steering (B1).} B1a adds the same vector at every non-pad position: the mean over all train worlds and states
+of $E_w(x+1) - E_w(x)$, position by position (template 0 aligns the tokens of a world's states); the minus edit subtracts it. B1b uses
+only the mean difference of the step from state 0 (Monday, January) to state 1. B1c is readout-indexed: at each step the locked readout
+gives $\hat y$, the plus edit adds the mean difference $\Delta(\hat y)$ of the step from $\hat y$, the minus edit adds $-\Delta(\hat y - 1)$,
+the reversed difference of the step that ends at $\hat y - 1$. None is trained.
+\item \emph{LoReFT (B2).} $h \leftarrow h + R^\top(Wh + b - Rh)$ with $R \in \mathbb{R}^{16\times d}$ kept row-orthonormal by the orthogonal
+parametrisation; $W$ is initialised to $R$ and $b$ to $0$, so training starts at the identity. Unlike the original ReFT, which edits
+selected positions of an intermediate layer, it edits every non-pad position of the encoder output, the positions and the layer that
+C1 edits; the plan states no reason for this choice, and with it only the parameterisation differs from C1. LoReFT-C1 is trained with C1's objective (\CLmetaUpdatesOneStep{} updates),
+LoReFT-C3U4 with C3-U4's (\CLmetaUpdatesUnrolled{} updates).
+\item \emph{Capacity (B3).} A full-rank residual linear map $h \leftarrow h + Ah + b$ ($A \in \mathbb{R}^{d\times d}$ and $b$ initialised at
+zero) and a one-hidden-layer MLP $h \leftarrow h + W_2\,\mathrm{GELU}(W_1h + b_1) + b_2$ with hidden width $d$, $W_2$ and $b_2$ initialised
+at zero and $W_1$, $b_1$ at the PyTorch default; both with C1's one-step objective and \CLmetaUpdatesOneStep{} updates.
+\item \emph{Unroll horizon (B4).} The rank-16 editor of C1 (same parameterisation and initialisation) trained with the unrolled
+cross-entropy only: U8 draws $S$ uniformly from $1..8$, U16 from $1..16$, Urand from $1..2N$. The plan set \CLmetaUpdatesUnrolled{}
+updates; no editor passed admission at that length, so every one was retrained with \CLmetaUpdatesBfour{} updates, the length of
+all reported B4 editors.
+\item \emph{Analytic rotation (B5).} On the slot only: in each train harmonic plane $k$, the world's clean coordinates are whitened with
+their covariance, rotated by $\pm 2\pi k/N$ (the sense set by the world's own orientation) and de-whitened; one-dimensional planes flip
+sign; the off-plane part is unchanged. The centre and the covariance come from the clean codes of the same world in the confirmation
+split, so B5 is a per-instance oracle construction, not a held-out evaluation, and it is reported as a diagnostic.
+\item \emph{Decode and re-encode (B6).} RRR-16 at every step, followed by decoding and re-encoding the decoded sentence (padded to the
+same length). Times are wall-clock seconds per step for one batch of the \CLmetaBsixBatch{} confirmation worlds of a domain on one GPU.
+\end{itemize}
+
 \paragraph{Tenth round: constant vectors.}
 A constant-vector editor is a bias only, $h \mapsto h + b$ with $b$ initialised at zero, one per operation, trained with the one-step
 decoder objective of C1 (same data and optimizer). CV-c1 adds $b$ at the positions C1 edits; CV-slot adds it at the slot only; CV-st, a
@@ -107,6 +141,41 @@ medians and 90\% quantiles over worlds, seeds pooled. Added after the lock (desc
 $s_k(t) = \lVert P_k(h_t - c_w(x_0))\rVert / a_k$, with $x_0$ the start state, for C1, TFcyc, TFcycU, TFinv and CV-best (CV-best also
 receives $d_k$), and its reference, the normalised chord $2\lvert\sin(\pi k t / N)\rvert$ between the source and the gold code of a slot that
 stays at the source.
+
+\paragraph{Summary of the trained editors.}
+Table~\ref{tab:impl} lists, for every trained editor family, where it acts, its rank, objective, number of updates, learning rate and
+seeds. Every family acts on the encoder output of the frozen backbone; ``all tokens'' means every non-pad position.
+\begin{table}[H]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.17\linewidth}p{0.1\linewidth}p{0.13\linewidth}p{0.07\linewidth}p{0.2\linewidth}p{0.11\linewidth}p{0.1\linewidth}}
+\toprule family & backbones & positions & rank & objective & updates & seeds \\ \midrule
+C1 & both & all tokens & 16 & one-step CE & \CLmetaUpdatesOneStep{} & 42--44; 45--49; 50--52 \\
+C3 & BART & all tokens & 16 & one-step CE $+$ $L_2$ & \CLmetaUpdatesOneStep{} & 42--44 \\
+C1-U4, C1-UN & both & all tokens & 16 & unrolled CE, $S \le 4$ or $S \le N$ & \CLmetaUpdatesUnrolled{} & 42--44 \\
+C3-U4 & both & all tokens & 16 & unrolled CE $+$ $L_2$, $S \le 4$ & \CLmetaUpdatesUnrolled{} & 42--44; 45--49; 50--52 \\
+U8, U16, Urand & both & all tokens & 16 & unrolled CE, $S \le 8$, $16$, $2N$ & \CLmetaUpdatesBfour{} & 45--47 \\
+LoReFT-C1, -C3U4 & both & all tokens & 16 & as C1, as C3-U4 & \CLmetaUpdatesOneStep{}, \CLmetaUpdatesUnrolled{} & 45--47 \\
+full-rank linear & both & all tokens & $d$ & one-step CE & \CLmetaUpdatesOneStep{} & 45--47 \\
+MLP & both & all tokens & hidden $d$ & one-step CE & \CLmetaUpdatesOneStep{} & 45--47 \\
+CV, CV-best & both & all tokens or slot & bias & one-step CE & \CLmetaUpdatesOneStep{} (CV-best: chosen on dev) & 50--52 \\
+TFcyc, TFinv, TFcycU & both & all tokens & 16 & CE $+\ \beta\,$closure or inverse & \CLmetaUpdatesOneStep{} (TFcycU \CLmetaUpdatesUnrolled{}) & 50--52 \\
+ORD C1, C3-U4 & both & all tokens & 16 & as C1, as C3-U4 & \CLmetaUpdatesOneStep{}, \CLmetaUpdatesUnrolled{} & 50--52 \\
+binding editors & BART & all tokens & 32 & unrolled $L_2$ & 4000--8000 & 42--44; 45--49 \\
+\bottomrule
+\end{tabular}
+\caption{Trained editor families. All use AdamW with learning rate \CLmetaLR{} (CV-best: $10\times$ or $100\times$, chosen on dev),
+no weight decay, gradient clipping at $1$ and batches of 8 in micro-batches of 2 (binding editors: batch 16). An editor that failed
+admission was retrained once with twice the updates.}\label{tab:impl}
+\end{table}
+
+\paragraph{Two estimates of the readout's gain over the per-cell majority.}
+The ninth round's exploratory comparison found a gain of \CLtwentysevenVfiveBart{} (BART-base) and \CLtwentysevenVfiveTfive{} (T5Gemma),
+Table~\ref{tab:readout} of the tenth round finds \CLtwentysevenPBBartGain{} and \CLtwentysevenPBTfiveGain{}. The two use different
+populations of fifth-round cells: the ninth round used the \CLtwentysevenVfiveBartCells{} and \CLtwentysevenVfiveTfiveCells{} cells
+(\CLtwentysevenVfiveBartRecords{} and \CLtwentysevenVfiveTfiveRecords{} (world, cell) records) for which its predictor was defined, the
+tenth round fixed the population once as every closed-form and state-supervised cell, \CLtwentysevenPBBartCells{} and
+\CLtwentysevenPBTfiveCells{} cells (\CLtwentysevenPBBartRecords{} and \CLtwentysevenPBTfiveRecords{} records). The tenth-round values are
+the ones of record.
 
 \paragraph{Compute.}
 All jobs ran on single NVIDIA B300 GPUs through Slurm, at most two at a time. GPU hours per round (run ledgers): \CLmetaGpuVone{},

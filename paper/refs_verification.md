@@ -59,3 +59,6 @@
 | almog2025reed | 检索核实（第 7 轮） | Computer Graphics Forum（Eurographics 2025），DOI 10.1111/cgf.70020；arXiv:2504.18989；作者 Almog, Shamir, Fried |
 | alharthi2026idempotent | 检索核实（第 7 轮） | arXiv:2606.22304，PDF 上的作者为 Alharthi, Aldarmaki, Waheed, Semenov, Raj；neurips.cc 有 2026 年的条目，但会议或工作坊身份未核实，故按预印本引 |
 | zhu2017cyclegan | 常识核实（第 7 轮） | ICCV 2017，pp. 2223–2232 |
+| wurgaft2026manifold | 作者补全（第 7 轮 B10） | arXiv:2605.05115 摘要页（v1，2026-05-06）：16 位作者，Wurgaft … Lubana。页面没有 journal-ref；ICML 2026 的出处沿用此前的核实 |
+| tan2024steering | 作者补全（第 7 轮 B10） | arXiv:2407.12404 摘要页（v8，2025-05-04）：7 位作者，Tan, Chanin, Lynch, Kanoulas, Paige, Garriga-Alonso, Kirk。arXiv 现标题用美式拼写 "Analyzing the Generalization …"，bib 保留 NeurIPS 版的英式拼写，待负责人定 |
+| zou2023repe | 作者补全（第 7 轮 B10） | arXiv:2310.01405 摘要页（v4，2025-03-03）：21 位作者，Zou … Hendrycks |
