@@ -2,6 +2,77 @@
 
 This appendix collects analyses that the main text summarises. Round numbers refer to Table~\ref{tab:rounds}.
 
+\subsection{Details of Sections 4--7}
+
+\paragraph{Constant vectors.}\claim{CL20}\claim{CL29}
+The difference of one pair of states, used as a steering vector, works only from that pair's source. With C1's own training setting
+(learning rate \CLtwentynineCOneLr) the optimised vector learns only the minus direction on BART-base (plus-path $R_1$ at most
+\CLtwentynineDefPlusMax, minus-path $R_1=\CLtwentynineDefMinusMin$ in every cell) and little on T5Gemma ($R_1$ at most
+\CLtwentynineDefTfiveMax); the two settings differ only in learning rate and number of updates.
+
+\paragraph{Longer horizons.}\claim{CL3}\claim{CL22}
+Figure~\ref{fig:fig5}a shows unrolled CE editors exact inside their four-step horizon and failing within a few steps past it, even for
+compass, where four steps make a full turn. With horizons of eight, sixteen or a random number of steps, \CLtwentytwoAdmitted{} of
+\CLtwentytwoTrained{} editors were admitted after retraining (exploratory), and those failed past their horizon (decided on BART weekday
+only).
+
+\paragraph{Target-free objectives.}\claim{CL30}\claim{CL35}
+TFinv makes the write-then-undo pattern work on alternating chains (\CLthirtyInvAltTfiveLo--\CLthirtyInvAltTfiveHi{} on T5Gemma,
+\CLthirtyInvAltBartLo--\CLthirtyInvAltBartHi{} on BART-base) without making one-way chains compose. TFcycU learns a counter again on
+T5Gemma ($\Rk{2}=\CLthirtyCycUTfiveRTwo$ inside the horizon; one admitted seed on month) and does not learn its objective on BART-base
+(\CLthirtyCycUBartAdmitted{} of \CLthirtyCycUBartTried{} seeds admitted). The closure editors' slot matches the gold code only when the
+gold state returns to the source, at multiples of $N$ (Figure~\ref{fig:figHP}).
+
+\paragraph{One-step C3 and the training length.}\claim{CL4}\claim{CL1}
+One-step C3 composes only once trained long enough (on weekday, seed-median one-way $\Rk{2N}$ \CLfourWeekSixHundred{} after 600 updates
+against \CLfourWeekFourFifty{} after 450; exploratory). A locked prediction that on BART-base it would reach $\Rk{N}\ge70\%$ on every
+weekday and month seed failed on one of the three month seeds (Appendix~\ref{app:protocol}).
+
+\paragraph{Number words.}\claim{CL33}
+RRR-16 composes on BART-base ($R_6\ge\CLthirtythreeRRRBart$) but not on T5Gemma ($R_6=\CLthirtythreeRRRTfive$), although its first step
+is correct and reads as a state write ($R_1=\CLthirtythreeRRRTfiveROne$, $D=\CLthirtythreeRRRTfiveD$). \vXI{FA: the slot-only fit on
+number words.}
+
+\paragraph{Fundamental-first repair.}\claim{CL10}\claim{CL18}
+FF-$r$ reserves two of its $r$ output directions for the slot plane of the fundamental (Appendix~\ref{app:implementation}). In the
+\CLtenCells{} locked cells on T5Gemma 2B--2B (month at ranks 11 and 12, hour at 14, compass8 at 10) it repairs the full-sequence
+operator: one-way $\Rk{2N}$ rises from at most \CLtenRRRMax{} to \CLtenFFMin. We locked these cells because an earlier exploratory run had
+shown the repair there; at the other \CLtenOtherN{} cells of that run where the full-sequence operator fails at rank $N-1$ or above (hour
+at ranks 11 and 12, compass8 at 7 and 8), FF-$r$ reached at most \CLtenOtherFFMax. All these ranks are at or above $N-1$, so the operators
+fall short of what a full-sequence fit needs, not of Proposition~1's bound. On BART-base and at 9B--9B the ranks we tried were below
+$N-1$, where Proposition~1 rules out an exact map for an ideal code: there, reserving the fundamental helps only partly on BART-base
+(exploratory) and does not repair the operator at 9B--9B (FF-9 \CLeighteenFFnineMonth, FF-10 \CLeighteenFFtenMonth; descriptive).
+
+\paragraph{Editors that compose stay on the code.}\claim{CL35}
+Along one-way chains, RRR-16 and C3-U4 keep the slot close to the gold code on every plane (median deviation at most
+\CLthirtyfiveStateMax{} of the plane's amplitude; descriptive, Figure~\ref{fig:figHP}). LoReFT with the state target composes on BART-base
+month while keeping the fundamental and the second plane close (at most \CLthirtyfiveLoReFTBartLow) and letting the higher harmonics
+drift (up to \CLthirtyfiveLoReFTBartHigh); on T5Gemma month it fails, and the plane that drifts most is the fundamental
+(\CLthirtyfiveLoReFTTfiveFund). Its rank of 16 exceeds the 13 that the closed-form full-sequence operator needs there, and it is a
+rank-16 affine map like C3-U4, with its bias confined to its output subspace, so the failure is not one of capacity; we did not test
+the optimisation further.
+
+\paragraph{Scrambled order.}\claim{CL11}
+We had also locked a prediction that at rank $N-2$ the natural order would give higher single-step success than a maximally scrambled one;
+it failed, as single-step success was the same under both orders (Appendix~\ref{app:protocol}).
+
+\paragraph{Unseen templates and smaller sizes.}\claim{CL14}\claim{CL18}
+On unseen templates the slot-only operator composes (one-way $\Rk{2N}$ \CLfourteenBaseWeekday, \CLfourteenBaseMonth{} and
+\CLfourteenBaseHour{} on BART-base for weekday, month and hour; \CLfourteenBaseTfive{} on T5Gemma month), while C1 transfers less
+(step-1 success \CLfourteenConeRoneWeekday--\CLfourteenConeRoneHour{} on BART-base, failing at the second step). The latent prediction
+holds on BART-base (\CLfourteenAgreeBart{} against \CLfourteenNaiveBart). The frozen-fundamental test passed on month
+(\CLfourteenFoneAltMonth) and missed its alternating threshold on weekday (\CLfourteenFoneAltWeekday), where alternating chains are
+weaker even for the unfrozen operator. Deduplication against earlier renders exhausted the templates with few fields, so these results
+speak for templates with several fields (Appendix~\ref{app:data}). Among the smaller T5Gemma sizes (exploratory, closed form only), no
+operator up to rank 16 composes on L--L month (RRR-16 \CLeighteenLLmonth), and B--B month failed the reconstruction gate
+(Table~\ref{tab:scale}).
+
+\paragraph{Decoding and re-encoding.}\claim{CL28}
+When the states can be decoded, decoding and re-encoding after every step composes trivially (one-way
+$\Rk{2N}=\CLtwentyeightReencodeBartVal$ on BART-base), since every step starts again from a clean encoding.
+
+\subsection{Further analyses}
+
 \paragraph{The readout model.}\claim{CL6}
 The decoder reads the state as a nearest neighbour that weighs the planes: a vote model fitted on plane-substitution probes agrees
 with the decoded state on \CLsixFullBart{} (BART) and \CLsixFullTfive{} (T5Gemma) of the steps of the fourth round's chains; equal
@@ -92,7 +163,8 @@ scrambled order the angular steps are irregular (at least \CLtwentythreeScrAngLo
 \CLtwentythreeFundLo{}--\CLtwentythreeFundHi{} of the centred energy (exploratory). An editor that only rotates the slot inside every
 plane, after whitening each plane with the world's clean codes, and leaves everything else unchanged, composes for $2N$ steps
 (\CLtwentythreeRotTzero{} on templates, \CLtwentythreeRotNat{} on natural text; descriptive, since the readout is exact by construction;
-the decoder's success is not).
+the decoder's success is not). It uses the clean codes of the confirmation world it is applied to, so it is an oracle construction that shows what the
+decoder does with an exact in-plane rotation, not a held-out evaluation.
 
 \paragraph{Binding in detail.}\claim{CL13}
 Binding domains, where the slot must point to the next of three listed participants, were the hardest case in earlier rounds: the best

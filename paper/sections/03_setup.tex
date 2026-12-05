@@ -1,51 +1,46 @@
 \section{Setting and protocol}\label{sec:setup}
 
-\paragraph{Backbones and edits.}
-Our backbones are BART-base~\citep{lewis2020bart} and T5Gemma 2B--2B in bf16~\citep{zhang2025t5gemma},
-both frozen encoder--decoder models, with T5Gemma 9B--9B and smaller sizes as scale checks. A sentence $x$ is encoded into encoder states $h=E(x)$; an edit is a map $T:h\mapsto h'$ of
-these states, after which the frozen decoder generates text from $h'$. Neither model is ever updated; only the editors are fitted or
-trained.
-
-\paragraph{Domains.}
-A \emph{world} fixes a template sentence and its content (participants, an object, its colour, quantity and status). Exactly one word,
-the \emph{slot}, takes one of $N$ states: weekday ($N=7$), month and hour ($N=12$), compass8 ($N=8$), compass, season and egoside
-(front, right, back, left; $N=4$). The operations \emph{plus} and \emph{minus} move the state by $\pm1 \bmod N$. Two further domains are
-not cyclic: days-ago (``two'' to ``nine days ago'') and number words (``one'' to ``twelve'', called ORD below), where chains stop at the
-ends of the range. The state word is a single token in every template, and the encoder position holding it is the slot. We also use
-\CLseventeenWorlds{} natural sentences from WikiText-103 that mention one month, and binding domains in which the slot points to one of
-three listed participants (Appendix~\ref{app:data}).
+\paragraph{Backbones, domains and edits.}
+The backbones are BART-base~\citep{lewis2020bart} and T5Gemma 2B--2B in bf16~\citep{zhang2025t5gemma}, with T5Gemma 9B--9B and smaller
+sizes as checks; neither is ever updated. A sentence $x$ is encoded into states $h=E(x)$, an edit maps $h$ to $h'$, and the frozen
+decoder generates from $h'$. A \emph{world} fixes a template and its content; one single-token word, the \emph{slot}, takes one of $N$
+states: weekday ($N=7$), month and hour ($N=12$), compass8 ($N=8$), or compass, season and egoside ($N=4$). The operations \emph{plus}
+and \emph{minus} move the state by $\pm1\bmod N$. Two domains have no cycle: days-ago and number words (``one'' to ``twelve'', ORD),
+where chains stop at the ends. We also use \CLseventeenWorlds{} WikiText-103 sentences that mention one month, and binding domains in
+which the slot points to one of three listed participants (Appendix~\ref{app:data}).
 
 \paragraph{Editors.}
 \emph{Closed-form operators} are fitted on pairs of clean encodings $(E(x),E(x\pm1))$ of training worlds by reduced-rank regression:
-RRR-$r$ on all tokens, S-RRR-$r$ on the slot only, and FF-$r$, which reserves two of its $r$ directions for the fundamental plane of the
-slot code (Section~\ref{sec:fourier}). \emph{Trained editors} are low-rank affine maps $h_i\mapsto h_i+UVh_i+b$ applied to every token
-and trained through the frozen decoder: C1 minimises the cross-entropy (CE) of the target sentence after one step; C3 adds an $L_2$ term
-that pulls $T(E(x))$ towards the clean encoding $E(x\pm1)$, the \emph{state target}; U4 variants are trained along chains of up to four
-steps (AdamW, learning rate $10^{-3}$; 600 updates for one-step and 1200 for unrolled editors). C1, C3 and RRR-$r$ thus have the same
-form and differ only in how they are fitted. Section~\ref{sec:instructions} adds controls that vary the form (LoReFT~\citep{wu2024reft},
-full-rank, MLP, a single constant vector) and the objective (longer horizons; closure and inverse constraints without a state target).
+RRR-$r$ on all tokens and S-RRR-$r$ on the slot only. \emph{Trained editors} are rank-16 affine maps $h_i\mapsto h_i+UVh_i+b$ applied to
+every token and trained through the frozen decoder: C1 minimises the cross-entropy (CE) of the target sentence after one step; C3 adds an
+$L_2$ term that pulls $T(E(x))$ towards $E(x\pm1)$, the \emph{state target}; U4 variants are trained along chains of up to four steps
+(AdamW, learning rate $10^{-3}$; 600 updates for one-step and 1200 for unrolled editors unless stated). The state target is the encoder's
+own encoding of the target sentence that C1's cross-entropy already uses, so C3 needs no label that C1 lacks. C1, C3 and RRR-$r$ have the
+same form and differ only in how they are obtained; Section~\ref{sec:instructions} varies the form and the objective.
 
 \paragraph{Metrics.}
-A chain applies $k$ operations from the world's start state, one-way (plus or minus) or alternating (plus, minus, \dots), and decodes
-after every step only to score it. $\Rk{k}$ is the fraction of worlds whose decoded sentence is correct at every step $1,\dots,k$. A cell
-(editor, backbone, domain, path) is \emph{composable} if its one-way $\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%;
-$r^\star$ is the smallest rank at which a closed-form operator reaches 95\%. Individual tests use the locked thresholds listed in
-Table~\ref{tab:thresholds}. Values are pooled over worlds and seeds; $n$ counts world--seed records, and intervals are 95\% world-cluster
-bootstraps (2000 resamples).
+A chain applies $k$ operations from the world's start state, one-way (plus or minus) or alternating, and decodes after every step only to
+score it. $\Rk{k}$ is the fraction of worlds whose decoded sentence is correct at every step $1,\dots,k$; $n$ counts world--seed records.
+A cell (editor, backbone, domain, path) \emph{composes} if its one-way $\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%;
+$r^\star$ is the smallest rank at which a closed-form operator reaches 95\%. Intervals are 95\% world-cluster bootstraps, exact
+(Clopper--Pearson) intervals where every or no world succeeds. Individual tests use the locked thresholds of
+Appendix~\ref{app:protocol}.
 
-\paragraph{Reading the slot without decoding.}
-To ask what an edit wrote, we read the edited slot against the clean encodings $E(x)$ of the same world. The \emph{readout} is a vote
-model over the harmonic planes of the slot code (Section~\ref{sec:fourier}), with plane weights calibrated once on decoded dev probes;
-a linear probe on clean slot encodings serves as an alternative. The \emph{step-1 disagreement} $D$ is the fraction of worlds whose
-readout after one step differs from the decoded state; the locked tests call $D\ge\Dhi$ an instruction write and $D\le\Dlo$ a state
-write.
+\paragraph{Reading the slot.}
+To ask what an edit wrote, we read the edited slot against the clean encodings $E(x)$ of the same world's candidate states. The
+\emph{readout} is a vote model over the harmonic planes of the slot code (Section~\ref{sec:fourier}), with plane weights calibrated once
+on decoded dev probes; a linear probe on clean slot encodings is the alternative. The \emph{step-1 disagreement} $D$ is the fraction of
+worlds whose readout after one step differs from the decoded state; the locked tests call $D\ge\Dhi$ an instruction write and
+$D\le\Dlo$ a state write.
 
 \paragraph{Protocol.}
-The work ran in \CLmetaRounds{} preregistered rounds, each planned after the previous round's results. In every round the predictions,
-thresholds and decision rules were committed before any confirmation world was decoded; confirmation worlds were freshly generated and
-deduplicated against earlier renders, and sanity gates had to pass first (Appendix~\ref{app:protocol}). Of the
-\CLthirtysevenPredictions{} predictions locked in the first nine rounds, \CLthirtysevenConditions{} were removed or demoted before or at
-their lock, \CLthirtysevenRemoved{} of them removed outright where the latent simulation put the outcome on the wrong side of the
-hypothesis. We report all of them with their outcomes (Table~\ref{tab:removed}): judged by their original thresholds,
-\CLthirtysevenMet{} are met, \CLthirtysevenNotMet{} are not, including all three removed ones, and \CLthirtysevenNotEval{} cannot be
-evaluated. The tenth round removed no condition. Results we did not lock are labelled exploratory or descriptive where they appear.
+The work ran in \CLmetaRounds{} rounds. In each, predictions, thresholds and decision rules were committed before any confirmation world
+was decoded; confirmation worlds were freshly generated and deduplicated against earlier renders, and sanity gates had to pass first. Of
+the \CLthirtysevenPredictions{} predictions locked in the first nine rounds, \CLthirtysevenConditions{} were removed or demoted before or
+at their lock, \CLthirtysevenRemoved{} of them removed outright after a latent simulation on dev put the outcome on the wrong side of the
+hypothesis. Judged by their original thresholds, \CLthirtysevenMet{} are met, \CLthirtysevenNotMet{} are not, including all three removed
+ones, and \CLthirtysevenNotEval{} cannot be evaluated; later rounds removed none. Each round was planned after the previous round's report.
+Preregistration therefore protects each round's tests from thresholds chosen after the fact, but not the choice of what to test next or
+what to report in the main text. To limit the latter, the appendix lists every locked prediction with its outcome and, where the plan
+recorded one, whether the outcome was the expected one \vXI{B5: counts}, and every cell we ran appears in the paper. Results that were
+not locked are labelled exploratory or descriptive.

@@ -1,36 +1,20 @@
-\section{Discussion and conclusion}\label{sec:conclusion}
+\section{Conclusion}\label{sec:conclusion}
 
-\paragraph{Summary.}
-An edit of encoder representations that decodes correctly after one step need not compose. Editors trained through the decoder write
-an instruction that the decoder carries out, in every form we tested, from a single constant vector to an MLP, over one step or several,
-and with every constraint we added short of a target encoding; the edited slot does not move to the next state. In our experiments, every editor that composed
-was fitted on clean encodings or trained towards them. What such editors must get right is the code of the states: on the slot, an exact
-closed-form step needs rank $N-1$, as predicted for an ideal harmonic code; fitted on all tokens, an operator can need more rank because it
-also fits the context, and then gives up the fundamental, the slowest plane, which only long chains test.
+An edit of encoder representations that decodes correctly after one step need not compose. In every form we tested, editors trained
+through the decoder write an instruction that the decoder carries out, over one step or several and with closure or inverse constraints;
+the edited slot does not move to the next state. \vXI{one sentence on PC and CONS.} Editors that compose move the slot along its code: on
+the slot an exact closed-form step needs rank $N-1$, as for an ideal harmonic code, and operators fitted on all tokens often need more
+rank and, short of it, retain least the fundamental, the plane that only long chains test.
 
-\paragraph{What this means for latent edits.}
-First, decoding one step is the wrong acceptance test for an edit that will be applied repeatedly. One decoded step does reveal
-instruction writes when it is compared with a readout of the slot, and chains of a full cycle, one-way and alternating, reveal the
-rest. Second, the objective decides what is written. No decoder objective we tried, over one step or several, with closure or inverse
-constraints, produced state writes; a target for the state, or a fit to clean encodings, did. Pipelines that cannot supply such targets
-at inference time could still use them in training, for instance by decoding and re-encoding during training only. Third, a constant
-steering vector can move the decoded output by one step but cannot move the state, so steering a variable that will be edited again needs
-a write that depends on the current state. Fourth, when rank is scarce, the fundamental is the plane to check: its loss shows up only at
-large displacements, which short evaluations do not reach.
+Four consequences follow for latent edits. First, decoding one step is the wrong acceptance test for an edit that will be applied again;
+compared with a readout of the slot, one decoded step reveals instruction writes, but only chains over a full cycle, one-way and
+alternating, show composition. Second, the objective decides what is written \vXI{PC}; pipelines that cannot supply state targets at
+inference time can still use them in training. Third, no constant steering vector writes states, so steering a variable that will be
+edited again needs a write that depends on the current state. Fourth, when rank is scarce, check the fundamental: its loss shows only at
+large displacements.
 
-\paragraph{Pipelines that never decode.}
-The systems that motivate this work transform representations without decoding them: a server computing on encrypted representations
-cannot read the text~\citep{chen2022thex}, and cache exchange~\citep{fu2026c2c} and latent reasoning~\citep{hao2024coconut} avoid text
-by design. Our results do not transfer to them directly, but they identify the property such systems need from any edit applied inside
-them, and the tests above check it without decoding a chain: the readout needs only the clean encodings of the candidate states, which a
-developer can compute when testing an editor.
-
-\paragraph{Limitations.}
-Section~\ref{sec:scope} lists the limits of the evidence: single-token cyclic and ordinal attributes, two encoder--decoder families and
-one decoder-only model on one domain, binding edits that we could not make compose, and \CLthirtysevenNotMet{} locked conditions
-removed or demoted before or at their lock that would not have been met.
-
-\paragraph{Conclusion.}
-Whether an edit can be decoded and whether it can be composed are different properties, and the usual test measures only the first.
-In the settings we studied, a composable edit writes the next state rather than an instruction and keeps the slot on its code,
-fundamental included; both properties can be checked without decoding a chain.
+The systems that motivate this work transform representations without decoding them. Our results do not transfer to them directly, but
+they name the property such systems need from any edit applied inside them, and the latent readout can screen editors for it during
+development, when the clean encodings of the candidate states can be computed. Section~\ref{sec:scope} lists the limits of the evidence,
+and Appendix~\ref{app:protocol} lists every locked prediction, including the \CLthirtysevenNotMet{} removed or demoted conditions that
+would not have been met.

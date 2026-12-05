@@ -1,0 +1,46 @@
+\section{Related work in detail}\label{app:related}
+
+\paragraph{Editing representations.}
+Activation steering adds a fixed vector, for example the activation difference between two contrasting prompts~\citep{turner2023actadd};
+representation engineering reads and controls concepts through directions estimated from such differences~\citep{zou2023repe};
+inference-time intervention shifts selected attention heads~\citep{li2023iti}; distributed alignment search learns a rotation under which
+a subspace of the hidden states aligns with a causal variable~\citep{geiger2024das}; and LoReFT trains a low-rank intervention on hidden
+states for downstream tasks~\citep{wu2024reft}. These methods are judged by the effect of one intervention, and even by that measure
+steering vectors are unreliable across inputs~\citep{tan2024steering}. Two of our results bear on them directly: a constant vector can
+move the decoded output by one step but does not move the state, and a LoReFT intervention trained to be correct after one step writes an
+instruction. Function vectors, compact representations of a task that trigger its execution when added to the hidden
+states~\citep{todd2024function}, are instructions by design; decoder-trained editors learn writes of this kind without being asked to. An
+interchange intervention of distributed alignment search copies the aligned subspace from a counterfactual run; used as an edit, it needs
+the encoding of the target state at every step and therefore writes the state by construction, which places it with the editors that are
+given clean encodings in our comparison.
+
+\paragraph{Editing weights and composing edits.}
+Model editing changes stored associations by editing weights~\citep{meng2022rome,meng2023memit}, and long sequences of such edits degrade
+the model~\citep{gupta2024editing}. Task vectors can be negated and added~\citep{ilharco2023task}, and function vectors can to some extent
+be summed into vectors for composite tasks~\citep{todd2024function}. There, composition combines different edits and its failures are
+interference between them. Here the same edit is applied to its own output, and a failure need not be accumulated damage: after one step
+of a decoder-trained edit the model is untouched and the output is correct, yet the representation does not encode the new state.
+
+\paragraph{Idempotence and repeated encoding.}
+An idempotent generative network is trained so that applying it again changes nothing~\citep{shocher2024ign}. In iterative image editing,
+repeated transitions between pixel and latent space accumulate artefacts, which can be reduced by training the autoencoder on repeated
+encode--decode cycles~\citep{almog2025reed} or by aligning the manifolds that encoder and decoder learn~\citep{alharthi2026idempotent}.
+Cycle-consistency losses ask that an edit followed by its inverse return the input~\citep{zhu2017cyclegan}, as our inverse-constrained
+editors do. Our edits never re-encode, but the link is direct: an instruction write is a latent $h'$ that the decoder maps to the target
+sentence $y$ although $E(y)\ne h'$, a point that decoding followed by encoding does not fix. Decoding and re-encoding after every step
+therefore composes trivially when decoding is allowed (Table~\ref{tab:table1}).
+
+\paragraph{Circular and harmonic representations.}
+Networks trained on modular addition compute with Fourier features~\citep{nanda2023grokking,zhong2023clock}. Language models represent
+space and time along linear directions~\citep{gurnee2024space,park2024linear}, but the days of the week and the months lie on circles,
+which intervention experiments indicate models use for modular arithmetic~\citep{engels2025notall}. Recent theory traces such geometry to
+symmetries of the training statistics~\citep{karkada2026symmetries,storan2026group} and to the geometry of the features
+represented~\citep{modell2025origins}, and manifold steering has been used to show that representations and behaviour share
+it~\citep{wurgaft2026manifold}. Engels et al.\ intervene once on a low-dimensional circular subspace; we apply edits repeatedly and find
+that composition depends on the whole multi-plane code, and that when rank is short a fit retains the fundamental least.
+
+\paragraph{Shortcuts and multi-scale codes.}
+Instruction writes and step counters are shortcuts in the sense of \citet{geirhos2020shortcut}: they satisfy the training objective and
+fail once a chain runs longer than the objective looked. The slot code divides labour like the multi-period code of grid
+cells~\citep{fiete2008grid,sreenivasan2011grid}, with higher harmonics separating neighbouring states and the fundamental fixing the
+position on the whole cycle; we use this only as an analogy.

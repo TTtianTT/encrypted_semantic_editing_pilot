@@ -55,3 +55,7 @@
 | todd2024function | 检索核实 | ICLR 2024；arXiv:2310.15213 |
 | ilharco2023task | 检索核实 | ICLR 2023；arXiv:2212.04089 |
 | meng2023memit | 作者写法 | "Sharma, Arnab Sen" 改为 "Sen Sharma, Arnab"（姓为 Sen Sharma），与 todd2024function 一致 |
+| shocher2024ign | 检索核实（第 7 轮） | ICLR 2024 论文集页面，作者 Shocher, Dravid, Gandelsman, Mosseri, Rubinstein, Efros |
+| almog2025reed | 检索核实（第 7 轮） | Computer Graphics Forum（Eurographics 2025），DOI 10.1111/cgf.70020；arXiv:2504.18989；作者 Almog, Shamir, Fried |
+| alharthi2026idempotent | 检索核实（第 7 轮） | arXiv:2606.22304，PDF 上的作者为 Alharthi, Aldarmaki, Waheed, Semenov, Raj；neurips.cc 有 2026 年的条目，但会议或工作坊身份未核实，故按预印本引 |
+| zhu2017cyclegan | 常识核实（第 7 轮） | ICCV 2017，pp. 2223–2232 |

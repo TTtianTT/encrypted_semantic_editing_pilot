@@ -1,38 +1,47 @@
-% Neutral template (PLAN A1): ported to the venue style once the lead decides the venue.
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+% ICML 2027 submission (round 7). Style: official icml2027.sty, version of 2027-10-30 (see ICML_FIT_TEST.md).
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,longtable,graphicx,xcolor,float}
-\usepackage[hidelinks]{hyperref}
-\usepackage[numbers]{natbib}
+\usepackage{amsmath,amssymb,longtable,xcolor,float}
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\vXI}[1]{\textcolor{blue}{[v11: #1]}}   % placeholder for v11 and B-line results; none may remain at submission
 \newcommand{\claim}[1]{}          % claim-ledger anchor (checked by check.py), prints nothing
 \newcommand{\Rk}[1]{R_{#1}}
 \newcommand{\Dhi}{0.5}\newcommand{\Dlo}{0.2}   % locked D thresholds (v5 protocol, L3a-c)
 \input{generated/numbers.tex}
-
-% title (DECISIONS, after v10): scope kept to encoder representations (PLAN v9 section 7)
-\title{Decodable Is Not Composable: Decoder-Trained Edits of Encoder Representations Write Instructions, Not States}
-\author{Anonymous Authors}
-\date{}
+\icmltitlerunning{Decodable Is Not Composable}
 
 \begin{document}
-\maketitle
+\twocolumn[
+  \icmltitle{Decodable Is Not Composable: Decoder-Trained Edits of Encoder Representations Write Instructions, Not States}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@anon.org}
+  \icmlkeywords{representation editing, activation steering, composition, encoder-decoder models}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
 \begin{abstract}
-Latent edits are usually judged by decoding the edited representation once. Systems that pass representations on without decoding them
-need edits that compose: applying an edit $k$ times should move the represented variable by $k$ steps. We measure composition exactly by
-editing the encoder states of frozen encoder--decoder models (BART-base and T5Gemma up to 9B--9B, on templated and natural sentences) so
-as to move an attribute such as a weekday, a month or a number by one step. Editors trained through the decoder decode correctly after one
-step, yet their chains break within a few steps past the training horizon, at the second step for one-step training. This holds for
-low-rank, full-rank, MLP and LoReFT editors, for a single optimised constant vector, and for objectives that add closure or inverse
-constraints without a target encoding: they all write an instruction that the decoder carries out, and the edited slot does not move to
-the next state. In our experiments, every editor that
-composed was fitted on clean encodings or trained towards them. Closed-form operators fitted on all tokens can need more rank than our
-analysis of ideal harmonic codes predicts, because they also fit the context; fitted on the slot alone they compose at the predicted rank,
-and the plane the full-sequence fits give up is the fundamental, as preregistered. A one-step comparison between a latent readout and the
-decoded output flags every decoder-trained editor we tested but cannot certify composition; latent readouts also predict chain outcomes
-without decoding, mostly at the level of whole cells. All confirmatory results come from \CLmetaRounds{} preregistered rounds, and we
-report the conditions removed before locking.
+Edits of a model's internal representations are usually accepted when the edited representation decodes correctly once, but pipelines
+that pass representations on without decoding them need edits that compose, moving a variable by $k$ steps when applied $k$ times.
+Studying single-token attributes (weekdays, months, number words) of sentences that frozen encoder--decoder models reconstruct from their
+encoder states (BART-base; T5Gemma up to 9B--9B), we find that editors trained through the decoder pass the one-step test yet write an
+instruction that the decoder carries out rather than the next state, so their chains break within a few steps past the training horizon;
+this holds for low-rank, full-rank, MLP and LoReFT editors, for a single optimised vector, and for objectives with closure or inverse
+constraints. \vXI{one sentence on the label-only state target (PC) and on stacking a second editor (CONS).} Composable edits instead move
+the slot along its harmonic state code: on the slot an exact step needs rank $N-1$, as for an ideal code, while operators fitted on all
+tokens often need more rank and, when short of it, retain the slowest plane, the fundamental, least, as preregistered. Comparing a latent
+readout of the slot with the decoded output after one step flags every decoder-trained editor that takes the step, though it cannot
+certify composition. All confirmatory tests were preregistered in \CLmetaRounds{} sequential rounds, and we report every locked
+prediction, including the conditions removed before locking.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -43,15 +52,19 @@ report the conditions removed before locking.
 \input{sections/06_detection}
 \input{sections/07_scope}
 \input{sections/08_conclusion}
+\input{sections/09_statements}
 
-\bibliographystyle{plainnat}
+\bibliographystyle{icml2027}
 \bibliography{refs}
 
+\newpage
 \appendix
+\onecolumn
 \input{sections/A_protocol}
 \input{sections/B_deviations}
 \input{sections/C_theory}
 \input{sections/G_analyses}
+\input{sections/H_related}
 \input{sections/C_figures}
 \input{sections/D_implementation}
 \input{sections/E_data}

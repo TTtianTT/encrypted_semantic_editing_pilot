@@ -2,55 +2,43 @@
 
 \paragraph{Natural text.}\claim{CL17}
 On \CLseventeenWorlds{} WikiText-103 sentences that mention one month, each reconstructed exactly by both backbones with every month
-substituted, the slot-only operator composes (one-way $\Rk{2N}$ \CLseventeenSRRRBartVal{} [\CLseventeenSRRRBartLo, \CLseventeenSRRRBartHi]
-on BART-base and \CLseventeenSRRRTfiveVal{} on T5Gemma), C1 again writes instructions (step-1 success \CLseventeenCOneRoneBartVal{} and
-\CLseventeenCOneRoneTfiveVal, $\Rk{2}$ \CLseventeenCOneRtwoBartVal{} on both, $D$ at least \CLseventeenDMin), the freeze signature holds
-on BART-base (Section~\ref{sec:fourier}), and the latent prediction holds (Section~\ref{sec:prediction}). The locked verdict is that the
-findings carry over on both backbones; the T5Gemma freeze condition was removed before the lock and is counted as a failure.
+substituted, the slot-only operator composes (one-way $\Rk{2N}$ \CLseventeenSRRRBartVal{} [\CLseventeenSRRRBartLo,
+\CLseventeenSRRRBartHi] on BART-base, \CLseventeenSRRRTfiveVal{} [\CLseventeenSRRRTfiveLo, \CLseventeenSRRRTfiveHi] on T5Gemma), C1 again
+writes instructions (step-1 success \CLseventeenCOneRoneBartVal{} and \CLseventeenCOneRoneTfiveVal, $\Rk{2}=\CLseventeenCOneRtwoBartVal$
+on both, $n=\CLseventeenCOneRtwoBartN$, $D\ge\CLseventeenDMin$), and the latent prediction holds. Under its original threshold the freeze
+test holds on BART-base and fails on T5Gemma (Section~\ref{sec:fourier}).
 
 \paragraph{Scale.}\claim{CL18}
-On T5Gemma 9B--9B five of six locked tests hold on weekday and month: instruction writes ($\Rk{2}=\CLeighteenNineBCOneRtwoMax$, $D$
-separating all \CLeighteenDsepCells{} editor cells), the freeze signature (with one month condition removed before the lock;
-Section~\ref{sec:fourier}), the spectrum, the latent prediction (\CLeighteenAgree{} against
-\CLeighteenNaive{} for the step-1 rule) and composition of the state-supervised unrolled editor (\CLeighteenNineBCThreeMin). The rank
-test fails on month: rank \CLeighteenRstarMonth{} composes, as Proposition~1 predicts, but operators below it do not all fail (RRR-9
-\CLeighteenRnineMonth, RRR-10 \CLeighteenRtenMonth), and reserving the fundamental does not repair them (FF-9 \CLeighteenFFnineMonth,
-FF-10 \CLeighteenFFtenMonth; descriptive). The smaller sizes (exploratory, closed form only) repeat the weekday picture; on L--L month no
-operator up to rank 16 composes (RRR-16 \CLeighteenLLmonth), and B--B month failed the reconstruction gate (Table~\ref{tab:scale}).
+On T5Gemma 9B--9B, four of six locked tests hold on weekday and month under the original thresholds, five of six after the removal of one
+condition: instruction writes ($\Rk{2}=\CLeighteenNineBCOneRtwoMax$; $D$ separating all \CLeighteenDsepCells{} editor cells), the
+spectrum, the latent prediction (\CLeighteenAgree{} against \CLeighteenNaive{} for the step-1 rule) and composition of C3-U4
+(\CLeighteenNineBCThreeMin). The freeze test fails on month under its original threshold (\CLfiveDroppedNineB), and so does the rank
+test: rank \CLeighteenRstarMonth{} composes, as Proposition~1 predicts, but operators below it do not all fail (RRR-9
+\CLeighteenRnineMonth, RRR-10 \CLeighteenRtenMonth). Smaller sizes repeat the weekday picture (exploratory, Table~\ref{tab:scale}).
 
 \paragraph{Unseen templates.}\claim{CL14}\claim{CL16}
-On templates never seen when fitting or training, the slot-only operator composes (one-way $\Rk{2N}$ \CLfourteenBaseWeekday,
-\CLfourteenBaseMonth{} and \CLfourteenBaseHour{} on BART-base for weekday, month and hour; \CLfourteenBaseTfive{} on T5Gemma month),
-while C1 transfers less (step-1 success \CLfourteenConeRoneWeekday--\CLfourteenConeRoneHour{} on BART-base, failing at the second step).
-The locked verdict is mixed. The latent prediction holds on BART-base (\CLfourteenAgreeBart{} against \CLfourteenNaiveBart) but
-over-estimates on T5Gemma (category accuracy \CLfourteenCatTfive); and alternating chains are weaker than one-way chains even for the
-unfrozen operator, so the frozen-fundamental test missed its absolute alternating threshold on weekday (\CLfourteenFoneAltWeekday) while
-passing on month (\CLfourteenFoneAltMonth). This weakness comes with drift off the clean manifold: one-way chains shed their off-manifold
-part within a cycle, while alternating chains accumulate \CLsixteenAltMin--\CLsixteenAltMax{} times the one-way value after $2N$ steps
-(confirmed); the first-order account of Remark~1 failed its locked tests (Appendix~\ref{app:analyses}). Deduplication against earlier
-renders exhausted the templates with few fields, so these results speak for templates with several fields (Appendix~\ref{app:data}).
+On templates never seen when fitting or training, the slot-only operator composes and C1 transfers less (Appendix~\ref{app:analyses}).
+The locked verdict is mixed: the latent prediction over-estimates on T5Gemma (category accuracy \CLfourteenCatTfive) and the
+frozen-fundamental test missed its alternating threshold on weekday. Alternating chains accumulate more drift off the clean manifold than
+one-way chains (confirmed), but the first-order account of Remark~1 failed its locked tests.
 
 \paragraph{A decoder-only model.}\claim{CL25}
-In the residual stream of Gemma~2~2B~\citep{gemmateam2024gemma2}, from which T5Gemma 2B--2B was adapted, with the model asked to repeat
-the sentence and the slot replaced after one intermediate layer (Appendix~\ref{app:implementation}), every locked test held on weekday:
-the operator of the predicted rank \CLtwentyfiveRstar{} composes (\CLtwentyfiveSRRRRtwoNVal), freezing the fundamental breaks one-way
-chains (\CLtwentyfiveFonePlus) but not alternating ones (\CLtwentyfiveFoneAlt), a decoder-trained slot editor writes an instruction
-($\Rk{2}=\CLtwentyfiveCOneRtwoVal$, $D=\CLtwentyfiveCOneD$), the state-supervised one composes (\CLtwentyfiveCThreeVal), and the readout
-agrees with decoding for \CLtwentyfiveAgree{} of chains against \CLtwentyfiveNaive{} for the step-1 rule. \CLtwentyfiveOtherModels{}
-models of other decoder-only families failed our tokenization or exact-repetition gates, so this evidence rests on one model and one
-domain.
+In the residual stream of Gemma~2~2B~\citep{gemmateam2024gemma2}, with the model asked to repeat the sentence and the slot replaced after
+one intermediate layer, every locked test held on weekday: the operator of the predicted rank \CLtwentyfiveRstar{} composes
+(\CLtwentyfiveSRRRRtwoNVal), freezing the fundamental breaks one-way chains (\CLtwentyfiveFonePlus) but not alternating ones
+(\CLtwentyfiveFoneAlt), a decoder-trained editor writes an instruction ($\Rk{2}=\CLtwentyfiveCOneRtwoVal$, $D=\CLtwentyfiveCOneD$), the
+state-supervised one composes (\CLtwentyfiveCThreeVal), and the readout agrees with decoding for \CLtwentyfiveAgree{} of chains against
+\CLtwentyfiveNaive{} for the step-1 rule. \CLtwentyfiveOtherModels{} models of other families failed our tokenization or exact-repetition
+gates \vXI{B12: why not Llama or Mistral}, so this evidence rests on one model and one domain.
 
 \paragraph{Binding.}\claim{CL13}
-Edits that must look content up elsewhere in the sentence are outside this account. In the binding edits we tested, the slot points to
-the next of three listed participants. A two-layer attention editor trained with multi-step state targets survives 30 steps on
+Edits that must look content up elsewhere in the sentence did not compose. In the binding edits we tested, the slot points to the next
+of three listed participants; a two-layer attention editor trained with multi-step state targets survives 30 steps on
 \CLthirteenSurvivors{} of eight seeds but decays by 100 steps on all of them ($\Rk{100}=\CLthirteenBindRhundredVal$
-[\CLthirteenBindRhundredLo, \CLthirteenBindRhundredHi], $n=\CLthirteenBindRhundredN$), and an editor given oracle routing decays by 30
-steps (median $\Rk{30}=\CLthirteenOrEightThirty$). Raising its write rank does not help (exploratory); the cause of the decay remains
-unexplained (Appendix~\ref{app:analyses}).
+[\CLthirteenBindRhundredLo, \CLthirteenBindRhundredHi], $n=\CLthirteenBindRhundredN$). An editor given oracle routing also decays by 30
+steps (median $\Rk{30}=\CLthirteenOrEightThirty$), so the decay is not only a routing error (Appendix~\ref{app:analyses}).
 
 \paragraph{Other limits.}\claim{CL28}
-States are single tokens; natural text covers months only; decoding is greedy. The main trained-editor results rest on eight seeds in
-\CLtwentyfourCells{} combinations, the binding results on eight seeds, and the rest on three seeds. When the states can be decoded, decoding and re-encoding after every step
-composes trivially (one-way $\Rk{2N}=\CLtwentyeightReencodeBartVal$) but costs more: \CLtwentyeightBartRe{}\,s against
-\CLtwentyeightBartLat{}\,s per step on BART-base and \CLtwentyeightTfiveRe{}\,s against \CLtwentyeightTfiveLat{}\,s on T5Gemma, where
-the latent figure includes the decode used to score the step; we did not time the latent operator alone (descriptive).
+States are single tokens and the decoder reconstructs the sentence; natural text covers months only; decoding is greedy \vXI{DS}. The
+main trained-editor results rest on eight seeds in \CLtwentyfourCells{} combinations and the binding results on eight seeds; the rest use
+three seeds, except T5Gemma TFcycU on month (one admitted seed) and the slot readouts of Section~\ref{sec:instructions} (one seed).
