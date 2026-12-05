@@ -115,6 +115,7 @@ claims:
     en: Adding state supervision makes the editors compose.
     nature: confirmed (C3-U4); exploratory (training length)
     predictions: [v5/L4]
+    counter_predictions: [v1/P5]
     numbers:
       - {macro: CLfourTfiveCThreeUfour, derived: v5_l4_c3u4_min, fmt: '{:.2f}', note: 'v5 L4, T5Gemma C3-U4 R_2N (min of seeds)'}
       - {macro: CLfourWeekFourFifty, file: experiments/composability_mechanisms_v5/results/predictions.json, path: C/exploratory/new_C3_plus_R2N_by_updates/weekday~1C3n450, fmt: '{:.2f}', note: 'v6 C exploratory: one-step C3, seed-median one-way plus R_2N by training length'}
@@ -270,6 +271,7 @@ claims:
       - {macro: CLtenFFMin, derived: v5_f_ff_min, fmt: '{:.2f}'}
       - {macro: CLtenOtherN, derived: v4_r1_t5_other_n, fmt: '{:d}', note: 'v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells'}
       - {macro: CLtenOtherFFMax, derived: v4_r1_t5_other_ffmax, fmt: '{:.2f}', note: 'largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)'}
+      - {macro: CLtenBartFFMax, derived: v5_f_bart_ff_max, fmt: '{:.2f}', note: 'v5 F exploratory BART grid: largest FF-r one-way R_2N (all below N - 1 on BART; FF helps only partly there)'}
   - id: CL11
     zh: 对称不是必要条件
     en: Symmetry is not necessary.
@@ -281,6 +283,8 @@ claims:
       - {macro: CLelevenScrTotal, derived: v2_a2_scrambled_total, fmt: '{:d}'}
       - {macro: CLelevenMonthDiff, file: experiments/composability_mechanisms_v3/results/predictions.json, path: S/month/diff, fmt: '{:.2f}'}
       - {macro: CLelevenRstarScrMonth, file: experiments/composability_mechanisms_v1/results/predictions.json, path: R3/r_star_scrmax/month, fmt: '{:d}'}
+      - {macro: CLelevenRthreeWeekday, file: experiments/composability_mechanisms_v1/results/predictions.json, path: R3/observed/weekday, fmt: '{:.2f}', note: 'v2 R3: single-step success (natural) minus (scrambled) at r = N - 2, weekday (r = 5); locked bound 0.20'}
+      - {macro: CLelevenRthreeMonth, file: experiments/composability_mechanisms_v1/results/predictions.json, path: R3/observed/month, fmt: '{:.2f}', note: 'v2 R3, month (r = 10)'}
   - id: CL12
     zh: 理想化预测会失败，必须模拟真实动力学
     en: Predictions from idealized slot codes fail; the predictor must simulate the actual latent dynamics.
@@ -388,9 +392,9 @@ claims:
   - id: CL14
     zh: 多句式语境：以槽位为中心的算子在未见句式上可组合（Q18′ 按规则为混合）
     en: Slot-centred operators compose on unseen templates; the prediction and freeze tests hold only in part.
-    nature: mixed (v6 Q18'); M1 H-general, M5 holds, M3 and M4 not met
-    predictions: [v6/M1, v6/M5]
-    counter_predictions: [v6/M2, v6/M3, v6/M4]
+    nature: mixed (v6 Q18'); M1 H-general, M5 holds; M2 neither; M3 holds on month-mt and fails on weekday-mt; M4 holds on BART and fails on T5Gemma
+    predictions: [v6/M1, v6/M5, v6/M3/bart/month-mt, v6/M4/bart]
+    counter_predictions: [v6/M2, v6/M3/bart/weekday-mt, v6/M4/t5]
     figures: [figS1]
     numbers:
       - {macro: CLfourteenBaseWeekday, file: experiments/composability_mechanisms_v5/results/predictions.json, path: M/M1/bart~1weekday-mt, fmt: '{:.2f}'}
@@ -441,6 +445,14 @@ claims:
       - {macro: CLmetaGpuTotal, derived: gpu_total, fmt: '{:.1f}'}
       - {macro: CLmetaRounds, derived: rounds_locked, fmt: '{:d}', note: 'preregistered rounds with a lock commit; regenerate after v8'}
       - {macro: CLmetaGpuVten, file: experiments/composability_mechanisms_v9/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
+      - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
+      - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
+      - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
+      - {macro: CLmetaRank, file: experiments/symmetry_composability_v1/protocol.json, path: training/rank, fmt: '{:d}', note: 'rank of the C1 / C3 affine editors (v1 protocol; item 19)'}
+      - {macro: CLmetaBsixBatch, derived: v7_confirm7_worlds, fmt: '{:d}', note: 'v9 B6 timing: one batch = all confirmation worlds of a domain (seventh-round confirmation set)'}
+      - {macro: CLmetaLR, file: experiments/symmetry_composability_v1/protocol.json, path: training/lr, fmt: '{:g}', note: 'AdamW learning rate of the trained editors'}
+      - {macro: CLmetaSeedFirst, file: experiments/symmetry_composability_v1/protocol.json, path: training/seeds/0, fmt: '{:d}', note: 'first-round seeds 42-44; later rounds used new seeds (v9 45-49, v10 50-52), checked by a seed registry'}
+      - {macro: CLmetaSeedLast, file: experiments/symmetry_composability_v1/protocol.json, path: training/seeds/2, fmt: '{:d}'}
   - id: CL16
     zh: 未见句式上交替链离开干净流形；一阶抵消（命题 4）未获确认
     en: On held-out templates alternating chains drift off the clean manifold while one-way chains do not; first-order one-cycle cancellation (proposition 4) is not confirmed and the exact inverse is not a usable minus operator.
@@ -630,7 +642,8 @@ claims:
     predictions: [v9/B/bart/weekday/B2, v9/B/bart/month/B2, v9/B/t5/weekday/B2, v9/B/t5/month/B2, v9/B/bart/weekday/B3, v9/B/bart/month/B3, v9/B/t5/weekday/B3, v9/B/t5/month/B3]
     exploratory_sources: [v9 T5Gemma month LoReFT-C3U4 (dropped by the pre-lock check)]
     figures: []
-    notes: ['The T5Gemma month LoReFT-C3U4 condition (dropped before the lock, observed {CLtwentyoneLCthreeTfive}) is also listed in the removed-conditions table (CL37).']
+    notes: ['The T5Gemma month LoReFT-C3U4 condition was dropped before the lock because the pre-lock latent simulation on dev (sim9.py) gave 0.000; observed {CLtwentyoneLCthreeTfive}. It is also listed in the removed-conditions table (CL37).',
+            'Two statistics of LoReFT-C1 R_2 (round 7, item 18): CLtwentyoneLConeRtwo is the largest seed median over the four (backbone, domain) combinations, the statistic of the locked rule (BART weekday, seeds 0.00 / 0.21 / 0.01); CLtwentyoneLoReFTRtwoBartVal is the pooled mean on BART month only (seeds 0.00 / 0.13 / 0.00). They differ in statistic and in cells, not by an error. Table 2 now gives the pooled value over both domains (CLtwentyoneLoReFTRtwoBartPooled) with the per-(seed, domain) range.']
     numbers:
       - {macro: CLtwentyoneLConeRone, derived: v9_lc1_r1_min, fmt: '{:.2f}'}
       - {macro: CLtwentyoneLConeRtwo, derived: v9_lc1_r2_max, fmt: '{:.2f}'}
@@ -649,6 +662,42 @@ claims:
       - {macro: CLtwentyoneLoReFTRtwoTfiveN, file: experiments/composability_mechanisms_v9/results/st.json, path: t5/LoReFTC1_R2/n, fmt: '{:,d}'}
       - {macro: CLtwentyoneLoReFTRtwoTfiveLo, file: experiments/composability_mechanisms_v9/results/st.json, path: t5/LoReFTC1_R2/ci95/0, fmt: '{:.2f}'}
       - {macro: CLtwentyoneLoReFTRtwoTfiveHi, file: experiments/composability_mechanisms_v9/results/st.json, path: t5/LoReFTC1_R2/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoBartPooled, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1LoReFTC1/R2/value, fmt: '{:.2f}', note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'}
+      - {macro: CLtwentyoneLoReFTRtwoBartPooledN, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1LoReFTC1/R2/n, fmt: '{:,d}'}
+      - {macro: CLtwentyoneLoReFTRtwoBartPooledLo, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1LoReFTC1/R2/ci95/0, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoBartPooledHi, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1LoReFTC1/R2/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoBartMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1LoReFTC1/R2/unit_min, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoBartMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1LoReFTC1/R2/unit_max, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDBartPooled, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1FullC1/D/value, fmt: '{:.2f}', note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'}
+      - {macro: CLtwentyoneFullDBartPooledN, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1FullC1/D/n, fmt: '{:,d}'}
+      - {macro: CLtwentyoneFullDBartPooledLo, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1FullC1/D/ci95/0, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDBartPooledHi, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1FullC1/D/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDBartMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1FullC1/D/unit_min, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDBartMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1FullC1/D/unit_max, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDBartPooled, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1MLPC1/D/value, fmt: '{:.2f}', note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'}
+      - {macro: CLtwentyoneMLPDBartPooledN, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1MLPC1/D/n, fmt: '{:,d}'}
+      - {macro: CLtwentyoneMLPDBartPooledLo, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1MLPC1/D/ci95/0, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDBartPooledHi, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1MLPC1/D/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDBartMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1MLPC1/D/unit_min, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDBartMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1MLPC1/D/unit_max, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoTfivePooled, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1LoReFTC1/R2/value, fmt: '{:.2f}', note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'}
+      - {macro: CLtwentyoneLoReFTRtwoTfivePooledN, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1LoReFTC1/R2/n, fmt: '{:,d}'}
+      - {macro: CLtwentyoneLoReFTRtwoTfivePooledLo, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1LoReFTC1/R2/ci95/0, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoTfivePooledHi, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1LoReFTC1/R2/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoTfiveMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1LoReFTC1/R2/unit_min, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneLoReFTRtwoTfiveMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1LoReFTC1/R2/unit_max, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDTfivePooled, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1FullC1/D/value, fmt: '{:.2f}', note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'}
+      - {macro: CLtwentyoneFullDTfivePooledN, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1FullC1/D/n, fmt: '{:,d}'}
+      - {macro: CLtwentyoneFullDTfivePooledLo, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1FullC1/D/ci95/0, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDTfivePooledHi, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1FullC1/D/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDTfiveMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1FullC1/D/unit_min, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneFullDTfiveMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1FullC1/D/unit_max, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDTfivePooled, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1MLPC1/D/value, fmt: '{:.2f}', note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'}
+      - {macro: CLtwentyoneMLPDTfivePooledN, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1MLPC1/D/n, fmt: '{:,d}'}
+      - {macro: CLtwentyoneMLPDTfivePooledLo, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1MLPC1/D/ci95/0, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDTfivePooledHi, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1MLPC1/D/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDTfiveMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1MLPC1/D/unit_min, fmt: '{:.2f}'}
+      - {macro: CLtwentyoneMLPDTfiveMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1MLPC1/D/unit_max, fmt: '{:.2f}'}
   - id: CL22
     zh: 只用 CE 的长视野展开大多学不会；学会的过了视野即失败（v9 B4）
     en: CE-only unrolled training with longer or random horizons mostly fails to learn its own horizon, and the editors that learn it fail past it.
@@ -781,6 +830,16 @@ claims:
       - {macro: CLtwentysevenNatTfiveLo, derived: v9_p9c_nat_t5_lo, fmt: '{:.3f}'}
       - {macro: CLtwentysevenLbLo, derived: v9_p9c_lb_lo, fmt: '{:.2f}'}
       - {macro: CLtwentysevenLbHi, derived: v9_p9c_lb_hi, fmt: '{:.2f}'}
+      - {macro: CLtwentysevenVfiveBartRecords, file: experiments/composability_mechanisms_v8/results/p9c.json, path: v5_L~1bart/records, fmt: '{:,d}', note: 'v9 P9c population: (world, cell) records of the v5 L cells it used'}
+      - {macro: CLtwentysevenVfiveBartCells, file: experiments/composability_mechanisms_v8/results/p9c.json, path: v5_L~1bart/cells, fmt: '{:d}'}
+      - {macro: CLtwentysevenPBBartRecords, file: experiments/composability_mechanisms_v9/results/pb_analysis.json, path: main~1bart/state/records, fmt: '{:,d}', note: 'v10 PB P_main (closed-form and state-supervised cells): records'}
+      - {macro: CLtwentysevenPBBartCells, file: experiments/composability_mechanisms_v9/results/pb_analysis.json, path: main~1bart/state/cells, fmt: '{:d}'}
+      - {macro: CLtwentysevenPBBartGain, file: experiments/composability_mechanisms_v9/results/pb_analysis.json, path: main~1bart/state/majority/minus_main/diff, scale: -1, fmt: '{:.3f}', note: 'locked readout minus cell majority on P_main (Table 12)'}
+      - {macro: CLtwentysevenVfiveTfiveRecords, file: experiments/composability_mechanisms_v8/results/p9c.json, path: v5_L~1t5/records, fmt: '{:,d}', note: 'v9 P9c population: (world, cell) records of the v5 L cells it used'}
+      - {macro: CLtwentysevenVfiveTfiveCells, file: experiments/composability_mechanisms_v8/results/p9c.json, path: v5_L~1t5/cells, fmt: '{:d}'}
+      - {macro: CLtwentysevenPBTfiveRecords, file: experiments/composability_mechanisms_v9/results/pb_analysis.json, path: main~1t5/state/records, fmt: '{:,d}', note: 'v10 PB P_main (closed-form and state-supervised cells): records'}
+      - {macro: CLtwentysevenPBTfiveCells, file: experiments/composability_mechanisms_v9/results/pb_analysis.json, path: main~1t5/state/cells, fmt: '{:d}'}
+      - {macro: CLtwentysevenPBTfiveGain, file: experiments/composability_mechanisms_v9/results/pb_analysis.json, path: main~1t5/state/majority/minus_main/diff, scale: -1, fmt: '{:.3f}', note: 'locked readout minus cell majority on P_main (Table 12)'}
   - id: CL28
     zh: 解码后重编码（参照）
     en: Decode-and-re-encode reference (not a prediction).
@@ -823,6 +882,10 @@ claims:
       - {macro: CLtwentynineDefMinusMin, derived: v10_def_minus_min, fmt: '{:.2f}'}
       - {macro: CLtwentynineDefTfiveMax, derived: v10_def_t5_max, fmt: '{:.2f}', note: 'T5Gemma, C1 setting, R_1 max over seeds and both paths'}
       - {macro: CLtwentynineStMax, derived: v10_st_max, fmt: '{:.2f}', note: 'CVst R_1 max'}
+      - {macro: CLtwentynineCVDBartMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1CV/D/unit_min, fmt: '{:.2f}', note: 'Table 2 (st3): range of D over the CV (seed, cell, path) units'}
+      - {macro: CLtwentynineCVDTfiveMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1CV/D/unit_min, fmt: '{:.2f}', note: 'Table 2 (st3): range of D over the CV (seed, cell, path) units'}
+      - {macro: CLtwentynineCVDBartMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1CV/D/unit_max, fmt: '{:.2f}'}
+      - {macro: CLtwentynineCVDTfiveMax, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1CV/D/unit_max, fmt: '{:.2f}'}
   - id: CL30
     zh: 没有目标编码的闭合约束与逆约束，不产生状态写入（v10 TF）
     en: Closure and inverse constraints without a target code do not produce state writes - the constraints are met in latent space, yet the chains fail at step 2.
@@ -845,6 +908,8 @@ claims:
       - {macro: CLthirtyCycUTfiveRTwo, derived: v10_cycu_t5_r2, fmt: '{:.2f}', note: 'T5Gemma TFcycU admitted seeds, plus R_2 (inside the training horizon)'}
       - {macro: CLthirtyCycUBartAdmitted, derived: v10_cycu_bart_adm, fmt: '{:d}'}
       - {macro: CLthirtyCycUBartTried, derived: v10_cycu_bart_tried, fmt: '{:d}'}
+      - {macro: CLthirtyTFcycURoneMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1TFcycU/R1/unit_min, fmt: '{:.2f}', note: 'Table 2 (st3): T5Gemma TFcycU, admitted seeds, smallest per-(seed, cell, path) R_1'}
+      - {macro: CLthirtyTFcycURtwoMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1TFcycU/R2/unit_min, fmt: '{:.2f}', note: 'smallest R_2 (the editor takes two steps but not 2N)'}
   - id: CL31
     zh: 在槽位上，命题 1 的阈值精确；全序列算子多用的秩来自上下文 token（v10 RK）
     en: On the slot the proposition-1 threshold is exact (r* = N - 1), and the extra rank a full-sequence operator needs comes from the context tokens.
@@ -860,6 +925,13 @@ claims:
       - {macro: CLthirtyoneJudged, derived: v10_rk_judged, fmt: '{:d}'}
       - {macro: CLthirtyoneTokens, derived: v10_rk_tokens, fmt: '{:d}'}
       - {macro: CLthirtyoneTfiveMonthFull, derived: v10_rk_t5_month_full, fmt: '{:.2f}', note: 'T5Gemma month RK-full r = N - 1 one-way R_2N'}
+      - {macro: CLthirtyoneRstarBartHour, file: experiments/composability_mechanisms_v9/results/predictions.json, path: RK/bart~1hour/rstar_full, fmt: '{:d}', note: 'r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)'}
+      - {macro: CLthirtyoneRstarBartCompass, file: experiments/composability_mechanisms_v9/results/predictions.json, path: RK/bart~1compass8/rstar_full, fmt: '{:d}', note: 'r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)'}
+      - {macro: CLthirtyoneRstarTfiveMonth, file: experiments/composability_mechanisms_v9/results/predictions.json, path: RK/t5~1month/rstar_full, fmt: '{:d}', note: 'r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)'}
+      - {macro: CLthirtyoneRstarTfiveHour, file: experiments/composability_mechanisms_v9/results/predictions.json, path: RK/t5~1hour/rstar_full, fmt: '{:d}', note: 'r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)'}
+      - {macro: CLthirtyoneRstarTfiveCompass, file: experiments/composability_mechanisms_v9/results/predictions.json, path: RK/t5~1compass8/rstar_full, fmt: '{:d}', note: 'r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)'}
+      - {macro: CLthirtyoneRstarLLMonth, derived: v8_ll_month_rstar, fmt: '{}', note: 'v8 ladder (exploratory), T5Gemma L-L month: r* of RRR-r on the grid up to 16 (as Table 10)'}
+      - {macro: CLthirtyoneRuleBound, derived: v10_rk_rule_bound, fmt: '{:.2f}', note: 'the bound of the locked RK rule: RK-full one-way R_2N <= 0.50 at r = N - 1'}
   - id: CL32
     zh: 全序列算子牺牲的是基频（v10 RK_fund）
     en: A full-sequence operator at rank N - 1 sacrifices the fundamental plane.
@@ -953,6 +1025,7 @@ claims:
     en: Seventeen locked conditions were removed or demoted before or at the lock; judged by their original thresholds, nine are met, five are not and three cannot be evaluated.
     nature: descriptive (v10 DR)
     predictions: []
+    notes: ['CLthirtysevenPredictions counts the locked predictions of v1-v9 only (the tenth round removed or demoted no condition); the rate over all ten rounds with the decided entries split by expectation is in CL38.']
     exploratory_sources: [v10 DR]
     figures: []
     numbers:
@@ -964,6 +1037,24 @@ claims:
       - {macro: CLthirtysevenRateTable, file: experiments/composability_mechanisms_v9/results/dr.json, path: rate_without/rate, fmt: '{:.3f}'}
       - {macro: CLthirtysevenRateAll, file: experiments/composability_mechanisms_v9/results/dr.json, path: rate_with/rate, fmt: '{:.3f}'}
       - {macro: CLthirtysevenPredictions, file: experiments/composability_mechanisms_v9/results/dr.json, path: rate_with/n, fmt: '{:d}'}
+  - id: CL38
+    zh: 决定类预测按锁定时 PLAN 写明的预期拆分（第 7 轮 B5）
+    en: Of the locked entries decided between named hypotheses, the plan at the lock named the winner as its prediction in some, the loser in others, and no favourite in most.
+    nature: descriptive (round 7 B5; expectations extracted from each round's plan at its lock commit)
+    predictions: []
+    notes: ['Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.']
+    numbers:
+      - {macro: CLthirtyeightTotal, file: paper/generated/expectations.json, path: all/total, fmt: '{:d}'}
+      - {macro: CLthirtyeightDecided, derived: r7_decided_total, fmt: '{:d}'}
+      - {macro: CLthirtyeightAsExpected, file: paper/generated/expectations.json, path: all/decided_as_expected, fmt: '{:d}'}
+      - {macro: CLthirtyeightAgainst, file: paper/generated/expectations.json, path: all/decided_against_expectation, fmt: '{:d}'}
+      - {macro: CLthirtyeightNone, file: paper/generated/expectations.json, path: all/decided_no_expectation, fmt: '{:d}'}
+      - {macro: CLthirtyeightConfirmed, file: paper/generated/expectations.json, path: all/confirmed, fmt: '{:d}'}
+      - {macro: CLthirtyeightWritten, file: paper/generated/expectations.json, path: all/written, fmt: '{:d}', note: 'entries whose plan named a hypothesis (any outcome)'}
+      - {macro: CLthirtyeightStrict, file: paper/generated/expectations.json, path: all/strict_written, fmt: '{:d}'}
+      - {macro: CLthirtyeightRatePublished, file: paper/generated/expectations.json, path: all/rate_published, fmt: '{:.2f}', note: '(confirmed + decided) / all'}
+      - {macro: CLthirtyeightRateExpected, file: paper/generated/expectations.json, path: all/rate_expected, fmt: '{:.2f}', note: '(confirmed + decided as expected) / all'}
+      - {macro: CLthirtyeightRateExpectedExcl, file: paper/generated/expectations.json, path: all/rate_expected_excl_none, fmt: '{:.2f}', note: 'as above, without the decided entries that had no expectation'}
   - id: THEORY
     zh: 命题 1–4 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of propositions 1-4 (v7 unit T).

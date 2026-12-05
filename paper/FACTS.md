@@ -93,7 +93,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfourMonthTwelveHundred` = 1.00
    - `\CLfourCThreeUfourBartVal` = 1.00 (n: `\CLfourCThreeUfourBartN` = 480; 95% CI [`\CLfourCThreeUfourBartLo` = 1.00, `\CLfourCThreeUfourBartHi` = 1.00]) — ST: v5 L month C3-U4 one-way R_2N
    - `\CLfourCThreeUfourTfiveVal` = 1.00 (n: `\CLfourCThreeUfourTfiveN` = 320; 95% CI [`\CLfourCThreeUfourTfiveLo` = 1.00, `\CLfourCThreeUfourTfiveHi` = 1.00]) — ST: v5 L month C3-U4 one-way R_2N
-5. **Counter-predictions and failed predictions.** none listed
+5. **Counter-predictions and failed predictions.** v1/P5 (failed, fail)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Counterpart of CL2/CL3; replicated in CL18, CL24, CL25, CL33 (C3-U4).
 
@@ -236,6 +236,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtenFFMin` = 1.00
    - `\CLtenOtherN` = 4 — v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells
    - `\CLtenOtherFFMax` = 0.45 — largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)
+   - `\CLtenBartFFMax` = 0.54 — v5 F exploratory BART grid: largest FF-r one-way R_2N (all below N - 1 on BART; FF helps only partly there)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
    - Notes: The four Q16 cells were locked because FF-r had reached 1.0 there in the exploratory v4 R1 run (v5 PLAN, unit F). At the other T5Gemma cells of that run with r >= N - 1 where RRR-r fails (hour r11 and r12, compass8 r7 and r8), FF-r reached at most `\CLtenOtherFFMax` = 0.45.
@@ -252,6 +253,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLelevenScrTotal` = 10
    - `\CLelevenMonthDiff` = -0.13
    - `\CLelevenRstarScrMonth` = 16
+   - `\CLelevenRthreeWeekday` = 0.00 — v2 R3: single-step success (natural) minus (scrambled) at r = N - 2, weekday (r = 5); locked bound 0.20
+   - `\CLelevenRthreeMonth` = 0.00 — v2 R3, month (r = 10)
 5. **Counter-predictions and failed predictions.** v2/R3 (failed, False)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Scope condition for CL5.
@@ -368,8 +371,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL14
 
 1. **Statement.** Slot-centred operators compose on unseen templates; the prediction and freeze tests hold only in part.
-2. **Status.** mixed (v6 Q18'); M1 H-general, M5 holds, M3 and M4 not met
-   - Supporting predictions: v6/M1 (decided, H-general); v6/M5 (confirmed)
+2. **Status.** mixed (v6 Q18'); M1 H-general, M5 holds; M2 neither; M3 holds on month-mt and fails on weekday-mt; M4 holds on BART and fails on T5Gemma
+   - Supporting predictions: v6/M1 (decided, H-general); v6/M5 (confirmed); v6/M3/bart/month-mt (confirmed); v6/M4/bart (confirmed)
 3. **Cells and n.** v6 M (held-out templates, multi-template domains); ST: v6 M1 month-mt. n per ST cell: `\CLfourteenUnseenBartN` = 160; `\CLfourteenUnseenTfiveN` = 160
 4. **Key numbers.**
    - `\CLfourteenBaseWeekday` = 1.00
@@ -394,7 +397,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfourteenTmplSparseMax` = 2
    - `\CLfourteenUnseenBartVal` = 1.00 (n: `\CLfourteenUnseenBartN` = 160; 95% CI [`\CLfourteenUnseenBartLo` = 1.00, `\CLfourteenUnseenBartHi` = 1.00]) — ST: v6 M1 month-mt S-RRR-16 one-way R_2N
    - `\CLfourteenUnseenTfiveVal` = 1.00 (n: `\CLfourteenUnseenTfiveN` = 160; 95% CI [`\CLfourteenUnseenTfiveLo` = 1.00, `\CLfourteenUnseenTfiveHi` = 1.00]) — ST: v6 M1 month-mt S-RRR-16 one-way R_2N
-5. **Counter-predictions and failed predictions.** v6/M2 (mixed, neither); v6/M3 (confirmed, True); v6/M4 (failed, False)
+5. **Counter-predictions and failed predictions.** v6/M2 (mixed, neither); v6/M3/bart/weekday-mt (failed, False); v6/M4/t5 (failed, False)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Generalisation of CL4/CL5/CL8 to unseen templates (partial).
 
@@ -563,9 +566,45 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentyoneCapRtwoN` = 0.00
    - `\CLtwentyoneLoReFTRtwoBartVal` = 0.04 (n: `\CLtwentyoneLoReFTRtwoBartN` = 480; 95% CI [`\CLtwentyoneLoReFTRtwoBartLo` = 0.03, `\CLtwentyoneLoReFTRtwoBartHi` = 0.06]) — ST: v9 B2 LoReFT-C1 month R_2, 3 seeds pooled
    - `\CLtwentyoneLoReFTRtwoTfiveVal` = 0.00 (n: `\CLtwentyoneLoReFTRtwoTfiveN` = 480; 95% CI [`\CLtwentyoneLoReFTRtwoTfiveLo` = 0.00, `\CLtwentyoneLoReFTRtwoTfiveHi` = 0.00]) — ST: v9 B2 LoReFT-C1 month R_2, 3 seeds pooled
+   - `\CLtwentyoneLoReFTRtwoBartPooled` = 0.06 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
+   - `\CLtwentyoneLoReFTRtwoBartPooledN` = 960
+   - `\CLtwentyoneLoReFTRtwoBartPooledLo` = 0.04
+   - `\CLtwentyoneLoReFTRtwoBartPooledHi` = 0.07
+   - `\CLtwentyoneLoReFTRtwoBartMin` = 0.00
+   - `\CLtwentyoneLoReFTRtwoBartMax` = 0.21
+   - `\CLtwentyoneFullDBartPooled` = 0.97 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
+   - `\CLtwentyoneFullDBartPooledN` = 960
+   - `\CLtwentyoneFullDBartPooledLo` = 0.96
+   - `\CLtwentyoneFullDBartPooledHi` = 0.98
+   - `\CLtwentyoneFullDBartMin` = 0.89
+   - `\CLtwentyoneFullDBartMax` = 1.00
+   - `\CLtwentyoneMLPDBartPooled` = 1.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
+   - `\CLtwentyoneMLPDBartPooledN` = 960
+   - `\CLtwentyoneMLPDBartPooledLo` = 1.00
+   - `\CLtwentyoneMLPDBartPooledHi` = 1.00
+   - `\CLtwentyoneMLPDBartMin` = 1.00
+   - `\CLtwentyoneMLPDBartMax` = 1.00
+   - `\CLtwentyoneLoReFTRtwoTfivePooled` = 0.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
+   - `\CLtwentyoneLoReFTRtwoTfivePooledN` = 960
+   - `\CLtwentyoneLoReFTRtwoTfivePooledLo` = 0.00
+   - `\CLtwentyoneLoReFTRtwoTfivePooledHi` = 0.00
+   - `\CLtwentyoneLoReFTRtwoTfiveMin` = 0.00
+   - `\CLtwentyoneLoReFTRtwoTfiveMax` = 0.00
+   - `\CLtwentyoneFullDTfivePooled` = 1.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
+   - `\CLtwentyoneFullDTfivePooledN` = 960
+   - `\CLtwentyoneFullDTfivePooledLo` = 1.00
+   - `\CLtwentyoneFullDTfivePooledHi` = 1.00
+   - `\CLtwentyoneFullDTfiveMin` = 1.00
+   - `\CLtwentyoneFullDTfiveMax` = 1.00
+   - `\CLtwentyoneMLPDTfivePooled` = 1.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
+   - `\CLtwentyoneMLPDTfivePooledN` = 960
+   - `\CLtwentyoneMLPDTfivePooledLo` = 1.00
+   - `\CLtwentyoneMLPDTfivePooledHi` = 1.00
+   - `\CLtwentyoneMLPDTfiveMin` = 1.00
+   - `\CLtwentyoneMLPDTfiveMax` = 1.00
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** v9 t5/LoReFTC3U4/month/R2N (dropped; observed value in the removed-conditions table; original rule: not met)
-   - Notes: The T5Gemma month LoReFT-C3U4 condition (dropped before the lock, observed `\CLtwentyoneLCthreeTfive` = 0.00) is also listed in the removed-conditions table (CL37).
+   - Notes: The T5Gemma month LoReFT-C3U4 condition was dropped before the lock because the pre-lock latent simulation on dev (sim9.py) gave 0.000; observed `\CLtwentyoneLCthreeTfive` = 0.00. It is also listed in the removed-conditions table (CL37). Two statistics of LoReFT-C1 R_2 (round 7, item 18): CLtwentyoneLConeRtwo is the largest seed median over the four (backbone, domain) combinations, the statistic of the locked rule (BART weekday, seeds 0.00 / 0.21 / 0.01); CLtwentyoneLoReFTRtwoBartVal is the pooled mean on BART month only (seeds 0.00 / 0.13 / 0.00). They differ in statistic and in cells, not by an error. Table 2 now gives the pooled value over both domains (CLtwentyoneLoReFTRtwoBartPooled) with the per-(seed, domain) range.
 7. **Relations.** CL29 and CL30 extend "the objective, not the family" to constant vectors and target-free objectives.
 
 ## CL22
@@ -687,6 +726,16 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentysevenNatTfiveLo` = -0.003
    - `\CLtwentysevenLbLo` = 0.87
    - `\CLtwentysevenLbHi` = 0.90
+   - `\CLtwentysevenVfiveBartRecords` = 38,880 — v9 P9c population: (world, cell) records of the v5 L cells it used
+   - `\CLtwentysevenVfiveBartCells` = 243
+   - `\CLtwentysevenPBBartRecords` = 46,080 — v10 PB P_main (closed-form and state-supervised cells): records
+   - `\CLtwentysevenPBBartCells` = 288
+   - `\CLtwentysevenPBBartGain` = 0.029 — locked readout minus cell majority on P_main (Table 12)
+   - `\CLtwentysevenVfiveTfiveRecords` = 32,160 — v9 P9c population: (world, cell) records of the v5 L cells it used
+   - `\CLtwentysevenVfiveTfiveCells` = 201
+   - `\CLtwentysevenPBTfiveRecords` = 33,120 — v10 PB P_main (closed-form and state-supervised cells): records
+   - `\CLtwentysevenPBTfiveCells` = 207
+   - `\CLtwentysevenPBTfiveGain` = 0.048 — locked readout minus cell majority on P_main (Table 12)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Superseded in scope by CL34 (seven predictors, five populations).
@@ -728,6 +777,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentynineDefMinusMin` = 1.00
    - `\CLtwentynineDefTfiveMax` = 0.38 — T5Gemma, C1 setting, R_1 max over seeds and both paths
    - `\CLtwentynineStMax` = 0.00 — CVst R_1 max
+   - `\CLtwentynineCVDBartMin` = 0.00 — Table 2 (st3): range of D over the CV (seed, cell, path) units
+   - `\CLtwentynineCVDTfiveMin` = 0.00 — Table 2 (st3): range of D over the CV (seed, cell, path) units
+   - `\CLtwentynineCVDBartMax` = 1.00
+   - `\CLtwentynineCVDTfiveMax` = 0.39
 5. **Counter-predictions and failed predictions.** v10/CV/bart/weekday/CVc1 (mixed, mixed); v10/CV/bart/weekday/CVslot (mixed, mixed); v10/CV/bart/month/CVc1 (mixed, mixed); v10/CV/bart/month/CVslot (mixed, mixed); v10/CV/t5/weekday/CVc1 (failed, H-const-weak); v10/CV/t5/weekday/CVslot (failed, H-const-weak); v10/CV/t5/month/CVc1 (failed, H-const-weak); v10/CV/t5/month/CVslot (failed, H-const-weak)
 6. **Removed or demoted conditions.** none
    - Notes: CV-best and CV differ only in the learning rate and the number of updates (DEVIATIONS 13 of v10).
@@ -754,6 +807,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyCycUTfiveRTwo` = 1.00 — T5Gemma TFcycU admitted seeds, plus R_2 (inside the training horizon)
    - `\CLthirtyCycUBartAdmitted` = 0
    - `\CLthirtyCycUBartTried` = 6
+   - `\CLthirtyTFcycURoneMin` = 0.95 — Table 2 (st3): T5Gemma TFcycU, admitted seeds, smallest per-(seed, cell, path) R_1
+   - `\CLthirtyTFcycURtwoMin` = 0.95 — smallest R_2 (the editor takes two steps but not 2N)
 5. **Counter-predictions and failed predictions.** v10/TF/bart/weekday/TFcycU (not evaluable, not learned); v10/TF/bart/month/TFcycU (not evaluable, not learned)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Shows that the constraints of an algebra without a target code do not yield state writes; complements CL4 (state supervision does).
@@ -771,6 +826,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyoneJudged` = 5
    - `\CLthirtyoneTokens` = 4
    - `\CLthirtyoneTfiveMonthFull` = 0.55 — T5Gemma month RK-full r = N - 1 one-way R_2N
+   - `\CLthirtyoneRstarBartHour` = 12 — r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+   - `\CLthirtyoneRstarBartCompass` = 8 — r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+   - `\CLthirtyoneRstarTfiveMonth` = 13 — r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+   - `\CLthirtyoneRstarTfiveHour` = 32 — r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+   - `\CLthirtyoneRstarTfiveCompass` = 16 — r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+   - `\CLthirtyoneRstarLLMonth` = $>16$ — v8 ladder (exploratory), T5Gemma L-L month: r* of RRR-r on the grid up to 16 (as Table 10)
+   - `\CLthirtyoneRuleBound` = 0.50 — the bound of the locked RK rule: RK-full one-way R_2N <= 0.50 at r = N - 1
 5. **Counter-predictions and failed predictions.** v10/RK/t5/month (mixed, mixed)
 6. **Removed or demoted conditions.** none
    - Notes: hour and compass8 were refit and redecoded on the v5 worlds. CLthirtyoneSlotNminusTwoMax is the largest RK-slot one-way R_2N at r = N - 2 only; CLthirtyoneSlotBelowMax is the largest at any grid rank r <= N - 2 (T5Gemma month, r = N - 3).
@@ -897,7 +959,30 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtysevenPredictions` = 224
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
+   - Notes: CLthirtysevenPredictions counts the locked predictions of v1-v9 only (the tenth round removed or demoted no condition); the rate over all ten rounds with the decided entries split by expectation is in CL38.
 7. **Relations.** Accounting for the predictions table (Appendix A).
+
+## CL38
+
+1. **Statement.** Of the locked entries decided between named hypotheses, the plan at the lock named the winner as its prediction in some, the loser in others, and no favourite in most.
+2. **Status.** descriptive (round 7 B5; expectations extracted from each round's plan at its lock commit)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLthirtyeightTotal` = 261
+   - `\CLthirtyeightDecided` = 65
+   - `\CLthirtyeightAsExpected` = 19
+   - `\CLthirtyeightAgainst` = 5
+   - `\CLthirtyeightNone` = 41
+   - `\CLthirtyeightConfirmed` = 115
+   - `\CLthirtyeightWritten` = 44 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 17
+   - `\CLthirtyeightRatePublished` = 0.69 — (confirmed + decided) / all
+   - `\CLthirtyeightRateExpected` = 0.51 — (confirmed + decided as expected) / all
+   - `\CLthirtyeightRateExpectedExcl` = 0.61 — as above, without the decided entries that had no expectation
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+   - Notes: Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.
+7. **Relations.** 
 
 ## THEORY
 
@@ -940,6 +1025,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuTotal` = 88.6
    - `\CLmetaRounds` = 10 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
+   - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
+   - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
+   - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)
+   - `\CLmetaRank` = 16 — rank of the C1 / C3 affine editors (v1 protocol; item 19)
+   - `\CLmetaBsixBatch` = 160 — v9 B6 timing: one batch = all confirmation worlds of a domain (seventh-round confirmation set)
+   - `\CLmetaLR` = 0.001 — AdamW learning rate of the trained editors
+   - `\CLmetaSeedFirst` = 42 — first-round seeds 42-44; later rounds used new seeds (v9 45-49, v10 50-52), checked by a seed registry
+   - `\CLmetaSeedLast` = 44
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Bookkeeping.

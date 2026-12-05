@@ -16,14 +16,14 @@ was allowed; decoding them was not.
 \paragraph{Lock.}
 The lock writes a protocol file: the predictions verbatim, the operational rules that turn plan text into code, the SHA256 of every
 analysis source and data file, and the pre-lock results that the rules depend on (gates, calibrations, admissions, latent predictions).
-The commit that adds it is recorded as the lock commit of the round; this commit is the one cited for each claim in the
-claim ledger. Every post-lock job first verifies the hashes and refuses to run if a locked source or data file changed.
+The commit that adds it is the lock of the round, and its date is the lock date in the tables; each claim of the paper is listed with
+its status and the locked predictions behind it in Table~\ref{tab:claims}. Every post-lock job first verifies the hashes and refuses to run if a locked source or data file changed.
 After the lock, changes are possible only as a dated AMENDMENT (a change of what is run, decided by the authors) or ERRATUM (a
 correction of a statement in a report); locked verdicts are never re-decided (Appendix~\ref{app:deviations}).
 
 \begin{table}[H]\centering\small
 \input{generated/tables/rounds.tex}
-\caption{Preregistered rounds: lock commit (short hash) and date, and the units of each round.}\label{tab:rounds}
+\caption{Preregistered rounds: lock date and the units of each round.}\label{tab:rounds}
 \end{table}
 
 \paragraph{Gates and statistics.}
@@ -67,7 +67,11 @@ horizon-matched diagnostics, validated grouping, duplicate detection before any 
 \centering\small
 \input{generated/tables/table2.tex}
 \caption{Locked predictions per round by outcome (generated from the results file of each round). \emph{Decided}: one of
-the named competing hypotheses won by the locked rule (whether it was the expected one is recorded per claim in the claim ledger).
+the named competing hypotheses won by the locked rule, split by what the plan at the lock expected: \emph{as expected} (the plan named
+the winning hypothesis as its prediction against a rival), \emph{against} (it named the other one) and \emph{no expectation} (it listed the
+hypotheses side by side). Of the \CLthirtyeightDecided{} decided entries, \CLthirtyeightAsExpected{} were as expected,
+\CLthirtyeightAgainst{} against and \CLthirtyeightNone{} without an expectation; only the tenth round's plan states the lead's
+expectation for every test in so many words.
 \emph{Demoted}: made exploratory or descriptive before the lock (Table~\ref{tab:removed}). Rows count every locked entry, including per-backbone
 sub-predictions and summary verdicts of the same question, so the counts are not counts of independent hypotheses. Every entry is listed in
 Table~\ref{tab:predictions-all}.}
@@ -81,7 +85,7 @@ the hypothesis codes that won.
 \begin{small}\sloppy\input{generated/tables/predictions_all.tex}\end{small}
 
 \paragraph{When what was decided.}
-Table~\ref{tab:timeline} lists, per round, the first commit, the lock commit and the report (from the git history); every prediction of a
+Table~\ref{tab:timeline} lists, per round, the dates of the first commit, the lock and the report (from the git history); every prediction of a
 round was committed before any of its confirmation outputs existed, and every change after a lock is an amendment or erratum file listed
 there. Each round's plan was written after the previous report, so the design of a round could respond to the previous round's failures;
 which changes did so is stated in each plan.
@@ -95,6 +99,46 @@ Table~\ref{tab:thresholds} gives every locked prediction with its threshold and 
 Table~\ref{tab:hypotheses} explains the hypothesis codes that won a locked decision.
 \begin{small}\sloppy\input{generated/tables/hypotheses.tex}\end{small}
 \begin{footnotesize}\sloppy\input{generated/tables/thresholds.tex}\end{footnotesize}
+
+\paragraph{Confirmation rates.}
+% CL38
+Counting confirmed and decided entries as confirmed, as Table~\ref{tab:table2} did before the split, \CLthirtyeightRatePublished{} of the
+\CLthirtyeightTotal{} entries are confirmed. Counting only confirmed entries and decided entries that went as expected, the share is
+\CLthirtyeightRateExpected{}; leaving out the decided entries without an expectation, it is \CLthirtyeightRateExpectedExcl{}.
+
+\paragraph{Claims.}
+Table~\ref{tab:claims} lists every claim with its status, the locked predictions it rests on and the sections that make it.
+\begin{footnotesize}\sloppy\input{generated/tables/claims.tex}\end{footnotesize}
+
+\paragraph{Glossary.}
+Table~\ref{tab:glossary} defines the symbols and short names that remain in the locked rules of Table~\ref{tab:thresholds}.
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{p{0.2\linewidth}p{0.74\linewidth}}
+\toprule symbol & meaning \\ \midrule
+$R_k$, $\Rk{2N}$ & share of worlds whose decoded output is correct at every step $1..k$; one-way $\Rk{2N}$: $2N$ steps on the plus path \\
+$A_t$ & per-step (not cumulative) accuracy at step $t$ \\
+$D$ & step-1 disagreement: share of parsable worlds whose locked readout differs from the decoded state \\
+RRR-$r$, S-RRR-$r$ & reduced-rank regression of rank $r$ fitted and applied on all tokens, or on the slot only \\
+FF-$r$ & fundamental-first fit: RRR-$r$ forced to keep the fundamental plane \\
+F\{$S$\}, F$\neg$1, F$_\varnothing$ & freeze surgery: the update inside the planes $S$ is removed on the slot; F$\neg$1 freezes every plane but the fundamental; F$_\varnothing$ freezes none \\
+$E_K$, $E_{\mathrm{all}}$, $K^*$ & slot editor fitted in the coordinates of the planes $K$ (all planes); $K^*$ the smallest plane set whose idealized editor composes \\
+$s_k$, $a_k$ & one-step change and amplitude of the slot code in plane $k$ \\
+$\sigma_{\max}$, $\sigma_{\mathrm{med}}$ & scrambled state orders (maximally and moderately far from the natural order), fixed in the second round \\
+$E_{\mathrm{iso}}$ & deviation of the clean state encodings from an affine-equivariant (regular) configuration \\
+$\kappa_N$ & closure ratio $\lVert T^N(E_x) - E_x\rVert / \lVert T(E_x) - E_x\rVert$ over valid tokens \\
+$\kappa_u$ & condition number of the eigenvectors of the operator's unit-modulus block ($=1$ for a normal operator) \\
+$S_6$ & six-step survival $R_6^{1/6}$ \\
+DRIFT & share of the editor's bias outside the column space of its low-rank update \\
+M1--M4 & write statistics: pairwise cosine of writes across sources; cosine with the canonical write; probe readout of the edited slot; write transplant within a world \\
+C1, C3, -U$S$ & one-step CE editor; CE plus $L_2$ to the target encoding; unrolled over $S$ steps \\
+Tok-, Att1-, Att2-, Att2L-, OR- & per-token, one- and two-head attention, two-layer attention and oracle-routing editors of the binding units \\
+SNAP, PROJ, PUSH, CTX & seventh-round one-step repairs: set the slot to the clean code of the gold state (positive control); project the slot onto the world's clean manifold; set its in-plane part to the gold code and keep the off-manifold part; set the non-slot tokens to the clean encoding of the gold sentence \\
+F1, F2, F3, NI & seventh-round families of cells for the predictor fix: newly trained C3 editors on BART (template 0); state-supervised conditions on T5Gemma held-out templates; the same on the BART multi-template domains; the non-inferiority set of cells that must not get worse \\
+$\rho_k$ & share of the one-step change in plane $k$ that a rank-$r$ operator keeps \\
+\bottomrule
+\end{tabular}
+\caption{Symbols and short names in the locked rules.}\label{tab:glossary}
+\end{table}
 
 \paragraph{Removed and demoted conditions; two confirmation rates.}
 Table~\ref{tab:removed} lists the \CLthirtysevenConditions{} locked conditions of v1--v9 that were removed before the lock

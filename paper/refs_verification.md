@@ -55,3 +55,6 @@
 | todd2024function | 检索核实 | ICLR 2024；arXiv:2310.15213 |
 | ilharco2023task | 检索核实 | ICLR 2023；arXiv:2212.04089 |
 | meng2023memit | 作者写法 | "Sharma, Arnab Sen" 改为 "Sen Sharma, Arnab"（姓为 Sen Sharma），与 todd2024function 一致 |
+| wurgaft2026manifold | 作者补全（第 7 轮 B10） | arXiv:2605.05115 摘要页（v1，2026-05-06）：16 位作者，Wurgaft … Lubana。页面没有 journal-ref；ICML 2026 的出处沿用此前的核实 |
+| tan2024steering | 作者补全（第 7 轮 B10） | arXiv:2407.12404 摘要页（v8，2025-05-04）：7 位作者，Tan, Chanin, Lynch, Kanoulas, Paige, Garriga-Alonso, Kirk。arXiv 现标题用美式拼写 "Analyzing the Generalization …"，bib 保留 NeurIPS 版的英式拼写，待负责人定 |
+| zou2023repe | 作者补全（第 7 轮 B10） | arXiv:2310.01405 摘要页（v4，2025-03-03）：21 位作者，Zou … Hendrycks |

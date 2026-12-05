@@ -11,14 +11,14 @@ H-token & v3 & A CE editor always finds a write the decoder executes (e.g. namin
 H-deep & v4 & Reading across tokens is not enough to compose binding edits. \\
 H-ms & v4 & The readout is a weighted multi-scale vote over harmonic planes; the fundamental's share grows with the displacement. \\
 H-shortcut & v4, v5 & Unrolled CE training succeeds only inside its horizon or still writes instructions. \\
-H-alloc & v5 & The rank threshold comes from least-squares rank allocation: keeping the fundamental makes lower ranks compose. \\
+H-alloc & v5 & In the locked cells (rank $\geq N-1$), keeping the fundamental repairs the full-sequence operator (fundamental-first fit FF-$r$ against RRR-$r$). \\
 H-detector & v5 & A high step-1 disagreement $D$ identifies instruction writers, whose chains cannot compose. \\
 H-latent & v5 & The latent dynamics plus the locked readout predict each chain's outcome, clearly better than the step-1 rule. \\
 H-readout & v5 & After decoupling, results still differ from the idealized prediction: the discrepancy is in the readout. \\
 H-closure & v6 & A two-layer attention editor learns the two-hop pointer and composes past its horizon (v6 K2; not replicated in v7). \\
 H-general & v6 & The mechanisms hold on unseen templates. \\
 H-unrepresentable & v6, v7 & Even oracle routing does not compose binding past its horizon. \\
-H-inspan & v7 & The predictor over-estimates because the slot is not far enough along in its plane (under-written). \\
+H-inspan & v7 & The predictor over-estimates because the slot is not far enough along in its plane (under-written). Proposed reason; its replication was unstable. \\
 H-nofix & v7 & Adding margin and off-manifold checks does not fix the predictor. \\
 H-slow-decay & v7 & The binding editor decays slowly: median $R_{100} \leq 0.50$. \\
 H-natural & v8 & On natural sentences the slot operator composes and the instruction shortcut, freeze signatures and latent prediction hold. \\

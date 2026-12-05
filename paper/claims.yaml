@@ -559,10 +559,12 @@ claims:
   nature: confirmed (C3-U4); exploratory (training length)
   predictions:
   - v5/L4
-  counter_predictions: []
+  counter_predictions:
+  - v1/P5
   exploratory_sources: []
   figures: []
   lock_commits:
+    v1: b9419d4e469f08b51bda2d64ce9cc9db6ac3c6b1
     v5: 8667c907769e475f78d46f593266efa46aac9dd6
   evidence:
     experiments/composability_mechanisms_v4/results/predictions.json: 597fd698737c10c9ba0c850d7cf6b8ec378e5b2af6e84ac0b280777e86cd8957
@@ -1433,6 +1435,14 @@ claims:
     path: null
     note: largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)
     pending: false
+  - macro: CLtenBartFFMax
+    value: 0.5375
+    text: '0.54'
+    source: derived:v5_f_bart_ff_max
+    path: null
+    note: 'v5 F exploratory BART grid: largest FF-r one-way R_2N (all below N - 1
+      on BART; FF helps only partly there)'
+    pending: false
 - id: CL11
   zh: 对称不是必要条件
   en: Symmetry is not necessary.
@@ -1480,6 +1490,21 @@ claims:
     source: experiments/composability_mechanisms_v1/results/predictions.json
     path: R3/r_star_scrmax/month
     note: null
+    pending: false
+  - macro: CLelevenRthreeWeekday
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v1/results/predictions.json
+    path: R3/observed/weekday
+    note: 'v2 R3: single-step success (natural) minus (scrambled) at r = N - 2, weekday
+      (r = 5); locked bound 0.20'
+    pending: false
+  - macro: CLelevenRthreeMonth
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v1/results/predictions.json
+    path: R3/observed/month
+    note: v2 R3, month (r = 10)
     pending: false
 - id: CL12
   zh: 理想化预测会失败，必须模拟真实动力学
@@ -2140,14 +2165,17 @@ claims:
   zh: 多句式语境：以槽位为中心的算子在未见句式上可组合（Q18′ 按规则为混合）
   en: Slot-centred operators compose on unseen templates; the prediction and freeze
     tests hold only in part.
-  nature: mixed (v6 Q18'); M1 H-general, M5 holds, M3 and M4 not met
+  nature: mixed (v6 Q18'); M1 H-general, M5 holds; M2 neither; M3 holds on month-mt
+    and fails on weekday-mt; M4 holds on BART and fails on T5Gemma
   predictions:
   - v6/M1
   - v6/M5
+  - v6/M3/bart/month-mt
+  - v6/M4/bart
   counter_predictions:
   - v6/M2
-  - v6/M3
-  - v6/M4
+  - v6/M3/bart/weekday-mt
+  - v6/M4/t5
   exploratory_sources: []
   figures:
   - figS1
@@ -2375,14 +2403,19 @@ claims:
     experiments/composability_mechanisms_v4/run_ledger.json: f1f99d112f76ae860c8ce4a81eb8189362c1d40c2525abf43ca81f2ecf52b427
     experiments/composability_mechanisms_v5/protocol_lock.json: 04b9b677fc497b0ae232174ddae2570796486e2154b3127994ed3a33d42c3cc4
     experiments/composability_mechanisms_v5/run_ledger.json: 5c9463d08c6f7ebef16205f5df5ba084fe88126843e2d4b284f19e7501eaf546
+    experiments/composability_mechanisms_v6/data/weekday/worlds.jsonl: 0db96ea2928bb460cd39e2cadfa77a5c1649730b1537ffbb7e1e6423ed298cd7
     experiments/composability_mechanisms_v6/protocol_lock.json: 8b2bbae2206663cdedfc21c5d668c8fe827125e8570b0c33e6a11c5f2b5462c3
     experiments/composability_mechanisms_v6/run_ledger.json: 2fce713af6d52652b52bb32fa18935f1328c269ccef89cd98318aa89b4a6f066
     experiments/composability_mechanisms_v7/protocol_lock.json: 87b020aa9c186780da4af7bf549e99547b0fa9339691c782191a49a4bc2f4766
     experiments/composability_mechanisms_v7/run_ledger.json: fd4931e45b22c4c4208ad1444a280cff2a0b323cb4a5b2d851891e607e3a8b03
+    experiments/composability_mechanisms_v8/protocol.json: 639a3fd5334e11a9803360e95da042a15401466085582d09f016a2baf43875f6
     experiments/composability_mechanisms_v8/protocol_lock.json: 0f303e977ed3821aeb4e73ec7747f4ba90bc845b581e1544437c0e5d09242318
+    experiments/composability_mechanisms_v8/results/train9_bart_B4.json: 93da8ffc8e9a673c572afc42c55a3d5146081b6fd580c55f1cdf531d2952b90e
+    experiments/composability_mechanisms_v8/results/train9_t5_B4.json: 97ec3e4fc212f6b0e637ed1148e5e8ac23a789c403d55f31307e43842a76c4a3
     experiments/composability_mechanisms_v8/run_ledger.json: 2b5926fdbc2866ff45bbf08ff5143b9f8d4a5f84cd6cb2780ab847de0682f12a
     experiments/composability_mechanisms_v9/protocol_lock.json: 46b00874d20357075b0397377bc0248f7ae6ef279b029b2859bb5895627efc83
     experiments/composability_mechanisms_v9/run_ledger.json: 1e3c48e72a572e3d6d4d0515adde95b6a4c38e2e2164ae2958713e96849b6f89
+    experiments/symmetry_composability_v1/protocol.json: 34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1
     experiments/symmetry_composability_v1/protocol_lock.json: 5750c199bcdd2e7009f69a2401a3a2086bedfd5a2a517cb9b0357191ce6dcead
     experiments/symmetry_composability_v1/run_ledger.json: 50bdb0b80c0f260c9f873e854483dfd8ce6eb1e9ef787d0836a2fddb7b76ca6f
   numbers:
@@ -2483,6 +2516,66 @@ claims:
     text: '23.9'
     source: experiments/composability_mechanisms_v9/run_ledger.json
     path: total_gpu_hours
+    note: null
+    pending: false
+  - macro: CLmetaUpdatesOneStep
+    value: 600
+    text: '600'
+    source: experiments/symmetry_composability_v1/protocol.json
+    path: training/updates
+    note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates
+      unless stated (v1 protocol, kept in every later round)'
+    pending: false
+  - macro: CLmetaUpdatesUnrolled
+    value: 1200
+    text: '1200'
+    source: experiments/composability_mechanisms_v8/protocol.json
+    path: train9/bart_S/C3U4~1weekday~1s45/updates
+    note: unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
+    pending: false
+  - macro: CLmetaUpdatesBfour
+    value: 2400
+    text: '2400'
+    source: derived:v9_b4_updates
+    path: null
+    note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all
+      retrained after failing admission at 1200; IMPL_V9 item 1)'
+    pending: false
+  - macro: CLmetaRank
+    value: 16
+    text: '16'
+    source: experiments/symmetry_composability_v1/protocol.json
+    path: training/rank
+    note: rank of the C1 / C3 affine editors (v1 protocol; item 19)
+    pending: false
+  - macro: CLmetaBsixBatch
+    value: 160
+    text: '160'
+    source: derived:v7_confirm7_worlds
+    path: null
+    note: 'v9 B6 timing: one batch = all confirmation worlds of a domain (seventh-round
+      confirmation set)'
+    pending: false
+  - macro: CLmetaLR
+    value: 0.001
+    text: '0.001'
+    source: experiments/symmetry_composability_v1/protocol.json
+    path: training/lr
+    note: AdamW learning rate of the trained editors
+    pending: false
+  - macro: CLmetaSeedFirst
+    value: 42
+    text: '42'
+    source: experiments/symmetry_composability_v1/protocol.json
+    path: training/seeds/0
+    note: first-round seeds 42-44; later rounds used new seeds (v9 45-49, v10 50-52),
+      checked by a seed registry
+    pending: false
+  - macro: CLmetaSeedLast
+    value: 44
+    text: '44'
+    source: experiments/symmetry_composability_v1/protocol.json
+    path: training/seeds/2
     note: null
     pending: false
 - id: CL16
@@ -3633,13 +3726,22 @@ claims:
   - v9 T5Gemma month LoReFT-C3U4 (dropped by the pre-lock check)
   figures: []
   notes:
-  - The T5Gemma month LoReFT-C3U4 condition (dropped before the lock, observed {CLtwentyoneLCthreeTfive})
-    is also listed in the removed-conditions table (CL37).
+  - The T5Gemma month LoReFT-C3U4 condition was dropped before the lock because the
+    pre-lock latent simulation on dev (sim9.py) gave 0.000; observed {CLtwentyoneLCthreeTfive}.
+    It is also listed in the removed-conditions table (CL37).
+  - 'Two statistics of LoReFT-C1 R_2 (round 7, item 18): CLtwentyoneLConeRtwo is the
+    largest seed median over the four (backbone, domain) combinations, the statistic
+    of the locked rule (BART weekday, seeds 0.00 / 0.21 / 0.01); CLtwentyoneLoReFTRtwoBartVal
+    is the pooled mean on BART month only (seeds 0.00 / 0.13 / 0.00). They differ
+    in statistic and in cells, not by an error. Table 2 now gives the pooled value
+    over both domains (CLtwentyoneLoReFTRtwoBartPooled) with the per-(seed, domain)
+    range.'
   lock_commits:
     v9: 6ca34f01e5923fe5b2a05749bef6a80a85e08926
   evidence:
     experiments/composability_mechanisms_v8/results/predictions.json: 526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09
     experiments/composability_mechanisms_v9/results/st.json: 5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5
+    experiments/composability_mechanisms_v9/results/st3.json: d747aa11d05f0c8e27ffe247720a7e0b169d81f4e3a872118eb46996daafb908
   numbers:
   - macro: CLtwentyoneLConeRone
     value: 1.0
@@ -3758,6 +3860,258 @@ claims:
     text: '0.00'
     source: experiments/composability_mechanisms_v9/results/st.json
     path: t5/LoReFTC1_R2/ci95/1
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoBartPooled
+    value: 0.057291666666666664
+    text: '0.06'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1LoReFTC1/R2/value
+    note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoBartPooledN
+    value: 960
+    text: '960'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1LoReFTC1/R2/n
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoBartPooledLo
+    value: 0.04375
+    text: '0.04'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1LoReFTC1/R2/ci95/0
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoBartPooledHi
+    value: 0.071875
+    text: '0.07'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1LoReFTC1/R2/ci95/1
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoBartMin
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1LoReFTC1/R2/unit_min
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoBartMax
+    value: 0.2125
+    text: '0.21'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1LoReFTC1/R2/unit_max
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDBartPooled
+    value: 0.96875
+    text: '0.97'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1FullC1/D/value
+    note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'
+    pending: false
+  - macro: CLtwentyoneFullDBartPooledN
+    value: 960
+    text: '960'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1FullC1/D/n
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDBartPooledLo
+    value: 0.957265625
+    text: '0.96'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1FullC1/D/ci95/0
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDBartPooledHi
+    value: 0.9791666666666666
+    text: '0.98'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1FullC1/D/ci95/1
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDBartMin
+    value: 0.8875
+    text: '0.89'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1FullC1/D/unit_min
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDBartMax
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1FullC1/D/unit_max
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDBartPooled
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1MLPC1/D/value
+    note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'
+    pending: false
+  - macro: CLtwentyoneMLPDBartPooledN
+    value: 960
+    text: '960'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1MLPC1/D/n
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDBartPooledLo
+    value: 0.9961647905092879
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1MLPC1/D/ci95/0
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDBartPooledHi
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1MLPC1/D/ci95/1
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDBartMin
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1MLPC1/D/unit_min
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDBartMax
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1MLPC1/D/unit_max
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoTfivePooled
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1LoReFTC1/R2/value
+    note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoTfivePooledN
+    value: 960
+    text: '960'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1LoReFTC1/R2/n
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoTfivePooledLo
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1LoReFTC1/R2/ci95/0
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoTfivePooledHi
+    value: 0.0038352094907121233
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1LoReFTC1/R2/ci95/1
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoTfiveMin
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1LoReFTC1/R2/unit_min
+    note: null
+    pending: false
+  - macro: CLtwentyoneLoReFTRtwoTfiveMax
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1LoReFTC1/R2/unit_max
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDTfivePooled
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1FullC1/D/value
+    note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'
+    pending: false
+  - macro: CLtwentyoneFullDTfivePooledN
+    value: 960
+    text: '960'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1FullC1/D/n
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDTfivePooledLo
+    value: 0.9961647905092879
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1FullC1/D/ci95/0
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDTfivePooledHi
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1FullC1/D/ci95/1
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDTfiveMin
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1FullC1/D/unit_min
+    note: null
+    pending: false
+  - macro: CLtwentyoneFullDTfiveMax
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1FullC1/D/unit_max
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDTfivePooled
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1MLPC1/D/value
+    note: 'Table 2 (st3): pooled over worlds, seeds, both domains; plus path'
+    pending: false
+  - macro: CLtwentyoneMLPDTfivePooledN
+    value: 960
+    text: '960'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1MLPC1/D/n
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDTfivePooledLo
+    value: 0.9961647905092879
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1MLPC1/D/ci95/0
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDTfivePooledHi
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1MLPC1/D/ci95/1
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDTfiveMin
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1MLPC1/D/unit_min
+    note: null
+    pending: false
+  - macro: CLtwentyoneMLPDTfiveMax
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1MLPC1/D/unit_max
     note: null
     pending: false
 - id: CL22
@@ -4423,6 +4777,7 @@ claims:
   lock_commits: {}
   evidence:
     experiments/composability_mechanisms_v8/results/p9c.json: a60d1ae3f95f84150660c6e00b1ff0fccd8c1e285a37c83563aca9b8fc807f85
+    experiments/composability_mechanisms_v9/results/pb_analysis.json: a7b53bda66ddfbe3fc173140105aad3dc5d9c2a4910f2cc6658e81e58852b272
   numbers:
   - macro: CLtwentysevenVfiveBart
     value: 0.033307613168724215
@@ -4472,6 +4827,76 @@ claims:
     source: derived:v9_p9c_lb_hi
     path: null
     note: null
+    pending: false
+  - macro: CLtwentysevenVfiveBartRecords
+    value: 38880
+    text: 38,880
+    source: experiments/composability_mechanisms_v8/results/p9c.json
+    path: v5_L~1bart/records
+    note: 'v9 P9c population: (world, cell) records of the v5 L cells it used'
+    pending: false
+  - macro: CLtwentysevenVfiveBartCells
+    value: 243
+    text: '243'
+    source: experiments/composability_mechanisms_v8/results/p9c.json
+    path: v5_L~1bart/cells
+    note: null
+    pending: false
+  - macro: CLtwentysevenPBBartRecords
+    value: 46080
+    text: 46,080
+    source: experiments/composability_mechanisms_v9/results/pb_analysis.json
+    path: main~1bart/state/records
+    note: 'v10 PB P_main (closed-form and state-supervised cells): records'
+    pending: false
+  - macro: CLtwentysevenPBBartCells
+    value: 288
+    text: '288'
+    source: experiments/composability_mechanisms_v9/results/pb_analysis.json
+    path: main~1bart/state/cells
+    note: null
+    pending: false
+  - macro: CLtwentysevenPBBartGain
+    value: 0.0293402777777777
+    text: '0.029'
+    source: experiments/composability_mechanisms_v9/results/pb_analysis.json
+    path: main~1bart/state/majority/minus_main/diff
+    note: locked readout minus cell majority on P_main (Table 12)
+    pending: false
+  - macro: CLtwentysevenVfiveTfiveRecords
+    value: 32160
+    text: 32,160
+    source: experiments/composability_mechanisms_v8/results/p9c.json
+    path: v5_L~1t5/records
+    note: 'v9 P9c population: (world, cell) records of the v5 L cells it used'
+    pending: false
+  - macro: CLtwentysevenVfiveTfiveCells
+    value: 201
+    text: '201'
+    source: experiments/composability_mechanisms_v8/results/p9c.json
+    path: v5_L~1t5/cells
+    note: null
+    pending: false
+  - macro: CLtwentysevenPBTfiveRecords
+    value: 33120
+    text: 33,120
+    source: experiments/composability_mechanisms_v9/results/pb_analysis.json
+    path: main~1t5/state/records
+    note: 'v10 PB P_main (closed-form and state-supervised cells): records'
+    pending: false
+  - macro: CLtwentysevenPBTfiveCells
+    value: 207
+    text: '207'
+    source: experiments/composability_mechanisms_v9/results/pb_analysis.json
+    path: main~1t5/state/cells
+    note: null
+    pending: false
+  - macro: CLtwentysevenPBTfiveGain
+    value: 0.04815821256038644
+    text: '0.048'
+    source: experiments/composability_mechanisms_v9/results/pb_analysis.json
+    path: main~1t5/state/majority/minus_main/diff
+    note: locked readout minus cell majority on P_main (Table 12)
     pending: false
 - id: CL28
   zh: 解码后重编码（参照）
@@ -4609,6 +5034,7 @@ claims:
     v10: b7fc35924e4008c45622415dd6e07443c0338025
   evidence:
     experiments/composability_mechanisms_v9/results/predictions.json: 63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce
+    experiments/composability_mechanisms_v9/results/st3.json: d747aa11d05f0c8e27ffe247720a7e0b169d81f4e3a872118eb46996daafb908
     experiments/composability_mechanisms_v9/results/train10_bart_CVbest.json: 4afbc5192222f4a3622e9eb8b82117a8a4956bdab2ac7efef1bd80524a17f4af
     experiments/composability_mechanisms_v9/results/train10_t5_CVbest.json: c5bfeb1ac1b25986d47cd56d1742bab362d06f7a7857f974dd979d04d13388f4
   numbers:
@@ -4690,6 +5116,34 @@ claims:
     path: null
     note: CVst R_1 max
     pending: false
+  - macro: CLtwentynineCVDBartMin
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1CV/D/unit_min
+    note: 'Table 2 (st3): range of D over the CV (seed, cell, path) units'
+    pending: false
+  - macro: CLtwentynineCVDTfiveMin
+    value: 0.0
+    text: '0.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1CV/D/unit_min
+    note: 'Table 2 (st3): range of D over the CV (seed, cell, path) units'
+    pending: false
+  - macro: CLtwentynineCVDBartMax
+    value: 1.0
+    text: '1.00'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/bart~1CV/D/unit_max
+    note: null
+    pending: false
+  - macro: CLtwentynineCVDTfiveMax
+    value: 0.3875
+    text: '0.39'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1CV/D/unit_max
+    note: null
+    pending: false
 - id: CL30
   zh: 没有目标编码的闭合约束与逆约束，不产生状态写入（v10 TF）
   en: Closure and inverse constraints without a target code do not produce state writes
@@ -4718,6 +5172,7 @@ claims:
     v10: b7fc35924e4008c45622415dd6e07443c0338025
   evidence:
     experiments/composability_mechanisms_v9/results/predictions.json: 63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce
+    experiments/composability_mechanisms_v9/results/st3.json: d747aa11d05f0c8e27ffe247720a7e0b169d81f4e3a872118eb46996daafb908
     experiments/composability_mechanisms_v9/results/tf_resid_bart_dev.json: 28adcdc88c7ead70cf20e9ae26c32de22f638acc3c04ab5323ac8ffa8dc2daee
     experiments/composability_mechanisms_v9/results/tf_resid_t5_dev.json: 6645f8e0ce5f0af8590d563d15a9fdd8512ac7d2c5896e8c56e2122babbe6cae
   numbers:
@@ -4813,6 +5268,21 @@ claims:
     path: null
     note: null
     pending: false
+  - macro: CLthirtyTFcycURoneMin
+    value: 0.95
+    text: '0.95'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1TFcycU/R1/unit_min
+    note: 'Table 2 (st3): T5Gemma TFcycU, admitted seeds, smallest per-(seed, cell,
+      path) R_1'
+    pending: false
+  - macro: CLthirtyTFcycURtwoMin
+    value: 0.95
+    text: '0.95'
+    source: experiments/composability_mechanisms_v9/results/st3.json
+    path: rows/t5~1TFcycU/R2/unit_min
+    note: smallest R_2 (the editor takes two steps but not 2N)
+    pending: false
 - id: CL31
   zh: 在槽位上，命题 1 的阈值精确；全序列算子多用的秩来自上下文 token（v10 RK）
   en: On the slot the proposition-1 threshold is exact (r* = N - 1), and the extra
@@ -4837,6 +5307,8 @@ claims:
   lock_commits:
     v10: b7fc35924e4008c45622415dd6e07443c0338025
   evidence:
+    experiments/composability_mechanisms_v7/results/predictions.json: f881a005b6b1b81b6e2e896b2cafac6132ba897f528b40c8798d5b50019a96e3
+    experiments/composability_mechanisms_v9/protocol.json: e250f59336a5cfa508f0f371b82eb7f578ad0a4699720f7916d8faf8c6829123
     experiments/composability_mechanisms_v9/results/predictions.json: 63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce
   numbers:
   - macro: CLthirtyoneSlotCells
@@ -4880,6 +5352,57 @@ claims:
     source: derived:v10_rk_t5_month_full
     path: null
     note: T5Gemma month RK-full r = N - 1 one-way R_2N
+    pending: false
+  - macro: CLthirtyoneRstarBartHour
+    value: 12
+    text: '12'
+    source: experiments/composability_mechanisms_v9/results/predictions.json
+    path: RK/bart~1hour/rstar_full
+    note: r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+    pending: false
+  - macro: CLthirtyoneRstarBartCompass
+    value: 8
+    text: '8'
+    source: experiments/composability_mechanisms_v9/results/predictions.json
+    path: RK/bart~1compass8/rstar_full
+    note: r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+    pending: false
+  - macro: CLthirtyoneRstarTfiveMonth
+    value: 13
+    text: '13'
+    source: experiments/composability_mechanisms_v9/results/predictions.json
+    path: RK/t5~1month/rstar_full
+    note: r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+    pending: false
+  - macro: CLthirtyoneRstarTfiveHour
+    value: 32
+    text: '32'
+    source: experiments/composability_mechanisms_v9/results/predictions.json
+    path: RK/t5~1hour/rstar_full
+    note: r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+    pending: false
+  - macro: CLthirtyoneRstarTfiveCompass
+    value: 16
+    text: '16'
+    source: experiments/composability_mechanisms_v9/results/predictions.json
+    path: RK/t5~1compass8/rstar_full
+    note: r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)
+    pending: false
+  - macro: CLthirtyoneRstarLLMonth
+    value: $>16$
+    text: $>16$
+    source: derived:v8_ll_month_rstar
+    path: null
+    note: 'v8 ladder (exploratory), T5Gemma L-L month: r* of RRR-r on the grid up
+      to 16 (as Table 10)'
+    pending: false
+  - macro: CLthirtyoneRuleBound
+    value: 0.5
+    text: '0.50'
+    source: derived:v10_rk_rule_bound
+    path: null
+    note: 'the bound of the locked RK rule: RK-full one-way R_2N <= 0.50 at r = N
+      - 1'
     pending: false
 - id: CL32
   zh: 全序列算子牺牲的是基频（v10 RK_fund）
@@ -5322,6 +5845,10 @@ claims:
   exploratory_sources:
   - v10 DR
   figures: []
+  notes:
+  - CLthirtysevenPredictions counts the locked predictions of v1-v9 only (the tenth
+    round removed or demoted no condition); the rate over all ten rounds with the
+    decided entries split by expectation is in CL38.
   lock_commits: {}
   evidence:
     experiments/composability_mechanisms_v9/results/dr.json: ca27acb1183320b7d38ca0cf675f17e2e42e1ecc54e350efd78836ee4cc8a012
@@ -5381,6 +5908,102 @@ claims:
     source: experiments/composability_mechanisms_v9/results/dr.json
     path: rate_with/n
     note: null
+    pending: false
+- id: CL38
+  zh: 决定类预测按锁定时 PLAN 写明的预期拆分（第 7 轮 B5）
+  en: Of the locked entries decided between named hypotheses, the plan at the lock
+    named the winner as its prediction in some, the loser in others, and no favourite
+    in most.
+  nature: descriptive (round 7 B5; expectations extracted from each round's plan at
+    its lock commit)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  notes:
+  - 'Rule (predictions_table.py EXPECT): an expectation is written if the plan states
+    it or names one hypothesis as the prediction against a rival; side-by-side hypotheses
+    = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.'
+  lock_commits: {}
+  evidence:
+    paper/generated/expectations.json: 6273086abcfd53c77aadb78536f3f96e8df5011c73fa67b407873b8efb7381fb
+  numbers:
+  - macro: CLthirtyeightTotal
+    value: 261
+    text: '261'
+    source: paper/generated/expectations.json
+    path: all/total
+    note: null
+    pending: false
+  - macro: CLthirtyeightDecided
+    value: 65
+    text: '65'
+    source: derived:r7_decided_total
+    path: null
+    note: null
+    pending: false
+  - macro: CLthirtyeightAsExpected
+    value: 19
+    text: '19'
+    source: paper/generated/expectations.json
+    path: all/decided_as_expected
+    note: null
+    pending: false
+  - macro: CLthirtyeightAgainst
+    value: 5
+    text: '5'
+    source: paper/generated/expectations.json
+    path: all/decided_against_expectation
+    note: null
+    pending: false
+  - macro: CLthirtyeightNone
+    value: 41
+    text: '41'
+    source: paper/generated/expectations.json
+    path: all/decided_no_expectation
+    note: null
+    pending: false
+  - macro: CLthirtyeightConfirmed
+    value: 115
+    text: '115'
+    source: paper/generated/expectations.json
+    path: all/confirmed
+    note: null
+    pending: false
+  - macro: CLthirtyeightWritten
+    value: 44
+    text: '44'
+    source: paper/generated/expectations.json
+    path: all/written
+    note: entries whose plan named a hypothesis (any outcome)
+    pending: false
+  - macro: CLthirtyeightStrict
+    value: 17
+    text: '17'
+    source: paper/generated/expectations.json
+    path: all/strict_written
+    note: null
+    pending: false
+  - macro: CLthirtyeightRatePublished
+    value: 0.6896551724137931
+    text: '0.69'
+    source: paper/generated/expectations.json
+    path: all/rate_published
+    note: (confirmed + decided) / all
+    pending: false
+  - macro: CLthirtyeightRateExpected
+    value: 0.5134099616858238
+    text: '0.51'
+    source: paper/generated/expectations.json
+    path: all/rate_expected
+    note: (confirmed + decided as expected) / all
+    pending: false
+  - macro: CLthirtyeightRateExpectedExcl
+    value: 0.6090909090909091
+    text: '0.61'
+    source: paper/generated/expectations.json
+    path: all/rate_expected_excl_none
+    note: as above, without the decided entries that had no expectation
     pending: false
 - id: THEORY
   zh: 命题 1–4 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
