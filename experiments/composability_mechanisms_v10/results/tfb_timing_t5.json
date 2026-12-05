@@ -1,0 +1,19 @@
+{
+  "backbone": "t5",
+  "domain": "month",
+  "seconds_per_update": {
+    "TFcyc": 0.879483847618103,
+    "TFinv": 0.816994047164917
+  },
+  "dev_admission_seconds": 19.675777912139893,
+  "editors_per_objective": 15,
+  "projected_gpu_hours_training": 4.405159552892049,
+  "projected_gpu_hours_if_every_editor_retrains": 13.051513842741649,
+  "rule": "PLAN v11 TFbeta: if the projected T5Gemma part exceeds 10 GPU h, T5Gemma uses seeds 53 and 54 only (both must pass)",
+  "triggered": false,
+  "seeds": [
+    53,
+    54,
+    55
+  ]
+}
