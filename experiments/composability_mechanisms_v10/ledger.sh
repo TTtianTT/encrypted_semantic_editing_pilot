@@ -2,7 +2,7 @@
 # Usage: ledger.sh UNIT LANE JOBID [UNIT LANE JOBID ...]  -- appends/updates sacct records in run_ledger.json
 set -euo pipefail
 cd "$(dirname "$0")"
-[ -f run_ledger.json ] || echo '{"budget_gpu_hours":34,"jobs":[]}' > run_ledger.json
+[ -f run_ledger.json ] || echo '{"budget_gpu_hours":40,"jobs":[]}' > run_ledger.json
 while [ $# -ge 3 ]; do
   unit=$1 lane=$2 id=$3; shift 3
   line=$(sacct -j "$id" -X -n -P -o JobID,JobName,State,ElapsedRaw,AllocTRES,Partition,NodeList,Start,End | head -1)

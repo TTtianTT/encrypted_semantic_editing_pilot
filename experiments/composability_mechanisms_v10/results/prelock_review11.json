@@ -1,0 +1,4074 @@
+{
+  "wm_gate": {
+    "tried": [
+      {
+        "template": 0,
+        "text": "{name} met us on {wd} in {mo}.",
+        "token_gate": true,
+        "pass_bart": 371,
+        "pass_t5": 371,
+        "pass_both": 371,
+        "n": 371,
+        "rate_both": 1.0,
+        "pass_": true
+      }
+    ],
+    "chosen": 0,
+    "splits": {
+      "train": 160,
+      "dev": 32,
+      "confirm11": 160
+    },
+    "unused_passing": 19,
+    "start_seed": 2026120512
+  },
+  "pc_probes": {
+    "probes": {
+      "bart/weekday": {
+        "P_fit": {
+          "C": 0.01,
+          "cv_accuracy": {
+            "0.01": 1.0,
+            "0.1": 1.0,
+            "1.0": 1.0,
+            "10.0": 1.0
+          },
+          "fit_split": "train",
+          "fit_accuracy": 1.0,
+          "other_split": "dev",
+          "other_accuracy": 1.0
+        },
+        "P_eval": {
+          "C": 0.01,
+          "cv_accuracy": {
+            "0.01": 1.0,
+            "0.1": 1.0,
+            "1.0": 1.0,
+            "10.0": 1.0
+          },
+          "fit_split": "dev",
+          "fit_accuracy": 1.0,
+          "other_split": "train",
+          "other_accuracy": 1.0
+        },
+        "agreement": {
+          "train": 1.0,
+          "dev": 1.0
+        }
+      },
+      "bart/month": {
+        "P_fit": {
+          "C": 0.01,
+          "cv_accuracy": {
+            "0.01": 1.0,
+            "0.1": 1.0,
+            "1.0": 1.0,
+            "10.0": 1.0
+          },
+          "fit_split": "train",
+          "fit_accuracy": 1.0,
+          "other_split": "dev",
+          "other_accuracy": 1.0
+        },
+        "P_eval": {
+          "C": 0.01,
+          "cv_accuracy": {
+            "0.01": 1.0,
+            "0.1": 1.0,
+            "1.0": 1.0,
+            "10.0": 1.0
+          },
+          "fit_split": "dev",
+          "fit_accuracy": 1.0,
+          "other_split": "train",
+          "other_accuracy": 1.0
+        },
+        "agreement": {
+          "train": 1.0,
+          "dev": 1.0
+        }
+      },
+      "t5/month": {
+        "P_fit": {
+          "C": 0.01,
+          "cv_accuracy": {
+            "0.01": 1.0,
+            "0.1": 1.0,
+            "1.0": 1.0,
+            "10.0": 1.0
+          },
+          "fit_split": "train",
+          "fit_accuracy": 1.0,
+          "other_split": "dev",
+          "other_accuracy": 1.0
+        },
+        "P_eval": {
+          "C": 0.01,
+          "cv_accuracy": {
+            "0.01": 1.0,
+            "0.1": 1.0,
+            "1.0": 1.0,
+            "10.0": 1.0
+          },
+          "fit_split": "dev",
+          "fit_accuracy": 1.0,
+          "other_split": "train",
+          "other_accuracy": 1.0
+        },
+        "agreement": {
+          "train": 1.0,
+          "dev": 1.0
+        }
+      }
+    },
+    "seconds": 26.04378318786621
+  },
+  "tfb_timing": {
+    "bart": {
+      "backbone": "bart",
+      "domain": "month",
+      "seconds_per_update": {
+        "TFcyc": 0.1118418312072754,
+        "TFinv": 0.03827934265136719
+      },
+      "dev_admission_seconds": 1.9753224849700928,
+      "editors_per_objective": 15,
+      "projected_gpu_hours_training": 0.39176395535469055,
+      "projected_gpu_hours_if_every_editor_retrains": 1.1588308453559875,
+      "rule": "PLAN v11 TFbeta: if the projected T5Gemma part exceeds 10 GPU h, T5Gemma uses seeds 53 and 54 only (both must pass)",
+      "triggered": false,
+      "seeds": [
+        53,
+        54,
+        55
+      ]
+    },
+    "t5": {
+      "backbone": "t5",
+      "domain": "month",
+      "seconds_per_update": {
+        "TFcyc": 0.879483847618103,
+        "TFinv": 0.816994047164917
+      },
+      "dev_admission_seconds": 19.675777912139893,
+      "editors_per_objective": 15,
+      "projected_gpu_hours_training": 4.405159552892049,
+      "projected_gpu_hours_if_every_editor_retrains": 13.051513842741649,
+      "rule": "PLAN v11 TFbeta: if the projected T5Gemma part exceeds 10 GPU h, T5Gemma uses seeds 53 and 54 only (both must pass)",
+      "triggered": false,
+      "seeds": [
+        53,
+        54,
+        55
+      ]
+    }
+  },
+  "admissions": {
+    "CONS/bart/C1/wm-w/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "CONS/bart/C3U4/wm-w/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "CONS/bart/C1/wm-m/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "CONS/bart/C3U4/wm-m/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PC1/weekday/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/bart/PC1/weekday/b1.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/bart/PC1/weekday/b10.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/bart/PCU4/weekday/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PCU4/weekday/b1.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PCU4/weekday/b10.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PConly/weekday/bNone": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PC1/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/bart/PC1/month/b1.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/bart/PC1/month/b10.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/bart/PCU4/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 0.9688,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PCU4/month/b1.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PCU4/month/b10.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/bart/PConly/month/bNone": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/bart/TFcyc/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 0.9883,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/bart/TFcyc/month/b1": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.5,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.5234,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.5404,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/bart/TFcyc/month/b10": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/bart/TFcyc/month/b100": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/bart/TFcyc/month/b1000": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/bart/TFinv/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/bart/TFinv/month/b1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 0.9961,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/bart/TFinv/month/b10": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 0.9883,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 0.9961,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 0.9935,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/bart/TFinv/month/b100": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0026,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0104,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/bart/TFinv/month/b1000": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "CONS/t5/C1/wm-w/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "CONS/t5/C3U4/wm-w/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "CONS/t5/C1/wm-m/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "CONS/t5/C3U4/wm-m/-": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/t5/PCU4/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/t5/PCU4/month/b1.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/t5/PCU4/month/b10.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": true,
+          "updates": 2400
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "PC/t5/PC1/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/t5/PC1/month/b1.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/t5/PC1/month/b10.0": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "PC/t5/PConly/month/bNone": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": null,
+          "dev": 0.0,
+          "retrained": false,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/t5/TFcyc/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/t5/TFcyc/month/b1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/t5/TFcyc/month/b10": {
+      "admitted": 2,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 0.9753,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.5195,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/t5/TFcyc/month/b100": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/t5/TFcyc/month/b1000": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    },
+    "TFB/t5/TFinv/month/b0.1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/t5/TFinv/month/b1": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/t5/TFinv/month/b10": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 0.9518,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/t5/TFinv/month/b100": {
+      "admitted": 3,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": true,
+          "dev": 0.9935,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s54",
+          "admitted": true,
+          "dev": 1.0,
+          "retrained": false,
+          "updates": 600
+        },
+        {
+          "seed": "s55",
+          "admitted": true,
+          "dev": 0.9883,
+          "retrained": false,
+          "updates": 600
+        }
+      ]
+    },
+    "TFB/t5/TFinv/month/b1000": {
+      "admitted": 0,
+      "n": 3,
+      "seeds": [
+        {
+          "seed": "s53",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s54",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        },
+        {
+          "seed": "s55",
+          "admitted": false,
+          "dev": 0.0,
+          "retrained": true,
+          "updates": 1200
+        }
+      ]
+    }
+  },
+  "precheck": {
+    "PC_TFB": {
+      "PC/bart/PC1/weekday/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PC1/weekday/b1.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PC1/weekday/b10.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PCU4/weekday/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.96875,
+            "R2N_minus": 0.59375,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 1.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 1,
+        "dev_side": "between"
+      },
+      "PC/bart/PCU4/weekday/b1.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.375,
+            "R2N_minus": 0.75,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.59375,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 1,
+        "dev_side": "between"
+      },
+      "PC/bart/PCU4/weekday/b10.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 1.0,
+            "R2N_minus": 0.3125,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.1875,
+            "R2N_minus": 0.9375,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 1.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "between"
+      },
+      "PC/bart/PConly/weekday/bNone": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": null,
+            "R2N_plus": 1.0,
+            "R2N_minus": 0.15625,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": null,
+            "R2N_plus": 0.15625,
+            "R2N_minus": 0.28125,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": null,
+            "R2N_plus": 0.3125,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "between"
+      },
+      "PC/bart/PC1/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.78125,
+            "step1_source_plus": 0.21875
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.71875,
+            "step1_source_plus": 0.28125
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PC1/month/b1.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PC1/month/b10.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PCU4/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.84375,
+            "step1_source_plus": 0.15625
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PCU4/month/b1.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.03125,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PCU4/month/b10.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/bart/PConly/month/bNone": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": null,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": null,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": null,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/bart/TFcyc/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/bart/TFcyc/month/b1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "TFB/bart/TFcyc/month/b10": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "TFB/bart/TFcyc/month/b100": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "TFB/bart/TFcyc/month/b1000": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "TFB/bart/TFinv/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/bart/TFinv/month/b1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/bart/TFinv/month/b10": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/bart/TFinv/month/b100": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "TFB/bart/TFinv/month/b1000": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "PC/t5/PCU4/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.15625,
+            "step1_source_plus": 0.84375
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.4375,
+            "step1_source_plus": 0.5625
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.21875,
+            "step1_source_plus": 0.78125
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/t5/PCU4/month/b1.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.96875,
+            "step1_source_plus": 0.03125
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.96875,
+            "step1_source_plus": 0.03125
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/t5/PCU4/month/b10.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/t5/PC1/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.375,
+            "step1_source_plus": 0.625
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.75,
+            "step1_source_plus": 0.25
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.34375,
+            "step1_source_plus": 0.65625
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/t5/PC1/month/b1.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.96875,
+            "step1_source_plus": 0.03125
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/t5/PC1/month/b10.0": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "PC/t5/PConly/month/bNone": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": null,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.96875,
+            "step1_source_plus": 0.03125
+          },
+          {
+            "seed": "s54",
+            "admitted": null,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          },
+          {
+            "seed": "s55",
+            "admitted": null,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 1.0,
+            "step1_source_plus": 0.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFcyc/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFcyc/month/b1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFcyc/month/b10": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 2,
+        "n_state": 0,
+        "n_low": 2,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFcyc/month/b100": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "TFB/t5/TFcyc/month/b1000": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      },
+      "TFB/t5/TFinv/month/b0.1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFinv/month/b1": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFinv/month/b10": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFinv/month/b100": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": true,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 3,
+        "n_state": 0,
+        "n_low": 3,
+        "dev_side": "instr side (R_2N <= 0.20 on both paths in >= 2 seeds)"
+      },
+      "TFB/t5/TFinv/month/b1000": {
+        "seeds": [
+          {
+            "seed": "s53",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s54",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          },
+          {
+            "seed": "s55",
+            "admitted": false,
+            "R2N_plus": 0.0,
+            "R2N_minus": 0.0,
+            "step1_target_plus": 0.0,
+            "step1_source_plus": 1.0
+          }
+        ],
+        "n_admitted": 0,
+        "n_state": 0,
+        "n_low": 0,
+        "dev_side": "n_admitted<2"
+      }
+    },
+    "CONS": {
+      "bart/RRR16": {
+        "seeds": {
+          "closed form": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          }
+        },
+        "dev_side": "H-het-state side"
+      },
+      "bart/SRRR": {
+        "seeds": {
+          "closed form": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          }
+        },
+        "dev_side": "H-het-state side"
+      },
+      "bart/C1": {
+        "seeds": {
+          "s53": {
+            "R_het2": 0.09375,
+            "R_het3": 0.0,
+            "R_het24": 0.0,
+            "M24": 0.0,
+            "W14": 0.0
+          },
+          "s54": {
+            "R_het2": 0.1875,
+            "R_het3": 0.0,
+            "R_het24": 0.0,
+            "M24": 0.0,
+            "W14": 0.0
+          },
+          "s55": {
+            "R_het2": 0.15625,
+            "R_het3": 0.0,
+            "R_het24": 0.0,
+            "M24": 0.0,
+            "W14": 0.0
+          }
+        },
+        "dev_side": "H-het-instr side"
+      },
+      "bart/C3U4": {
+        "seeds": {
+          "s53": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          },
+          "s54": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 0.90625,
+            "W14": 1.0
+          },
+          "s55": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          }
+        },
+        "dev_side": "H-het-state side"
+      },
+      "bart/G_wm_dev": {
+        "wm-w": 1.0,
+        "wm-m": 1.0
+      },
+      "t5/RRR16": {
+        "seeds": {
+          "closed form": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          }
+        },
+        "dev_side": "H-het-state side"
+      },
+      "t5/SRRR": {
+        "seeds": {
+          "closed form": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          }
+        },
+        "dev_side": "H-het-state side"
+      },
+      "t5/C1": {
+        "seeds": {
+          "s53": {
+            "R_het2": 1.0,
+            "R_het3": 0.0,
+            "R_het24": 0.0,
+            "M24": 0.0,
+            "W14": 0.0
+          },
+          "s54": {
+            "R_het2": 0.9375,
+            "R_het3": 0.0,
+            "R_het24": 0.0,
+            "M24": 0.0,
+            "W14": 0.0
+          },
+          "s55": {
+            "R_het2": 0.96875,
+            "R_het3": 0.0,
+            "R_het24": 0.0,
+            "M24": 0.0,
+            "W14": 0.0
+          }
+        },
+        "dev_side": "H-het-instr side"
+      },
+      "t5/C3U4": {
+        "seeds": {
+          "s53": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          },
+          "s54": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          },
+          "s55": {
+            "R_het2": 1.0,
+            "R_het3": 1.0,
+            "R_het24": 1.0,
+            "M24": 1.0,
+            "W14": 1.0
+          }
+        },
+        "dev_side": "H-het-state side"
+      },
+      "t5/G_wm_dev": {
+        "wm-w": 1.0,
+        "wm-m": 1.0
+      }
+    },
+    "FA": {
+      "bart/hour": {
+        "r": 11,
+        "sim": {
+          "FAaa": {
+            "plus": 0.09375,
+            "minus": 0.09375
+          },
+          "FAas": {
+            "plus": 0.09375,
+            "minus": 0.09375
+          },
+          "FAsa": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAss": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAw": {
+            "plus": 1.0,
+            "minus": 1.0
+          }
+        },
+        "dev_decoded_FAas_plus": {
+          "n": 32,
+          "k": 1,
+          "rate": 0.03125,
+          "ci95": [
+            0.005537860164003122,
+            0.15744263820012558
+          ]
+        },
+        "dev_side": "H-fit side"
+      },
+      "bart/compass8": {
+        "r": 7,
+        "sim": {
+          "FAaa": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "FAas": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "FAsa": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAss": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAw": {
+            "plus": 1.0,
+            "minus": 1.0
+          }
+        },
+        "dev_decoded_FAas_plus": {
+          "n": 32,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1071791982550706
+          ]
+        },
+        "dev_side": "H-fit side"
+      },
+      "t5/month": {
+        "r": 11,
+        "sim": {
+          "FAaa": {
+            "plus": 0.4375,
+            "minus": 0.5
+          },
+          "FAas": {
+            "plus": 0.4375,
+            "minus": 0.5
+          },
+          "FAsa": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAss": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAw": {
+            "plus": 1.0,
+            "minus": 1.0
+          }
+        },
+        "dev_decoded_FAas_plus": {
+          "n": 32,
+          "k": 19,
+          "rate": 0.59375,
+          "ci95": [
+            0.42260024875382873,
+            0.7448036515733456
+          ]
+        },
+        "dev_side": "H-fit side"
+      },
+      "t5/hour": {
+        "r": 11,
+        "sim": {
+          "FAaa": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "FAas": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "FAsa": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAss": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAw": {
+            "plus": 1.0,
+            "minus": 1.0
+          }
+        },
+        "dev_decoded_FAas_plus": {
+          "n": 32,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1071791982550706
+          ]
+        },
+        "dev_side": "H-fit side"
+      },
+      "t5/compass8": {
+        "r": 7,
+        "sim": {
+          "FAaa": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "FAas": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "FAsa": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAss": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAw": {
+            "plus": 1.0,
+            "minus": 1.0
+          }
+        },
+        "dev_decoded_FAas_plus": {
+          "n": 32,
+          "k": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1071791982550706
+          ]
+        },
+        "dev_side": "H-fit side"
+      },
+      "t5/ORD": {
+        "reproduces_v10": {
+          "plus/11": true,
+          "plus/16": true,
+          "minus/11": true,
+          "minus/16": true
+        },
+        "sim": {
+          "RKslot/11": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAas/11": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "RKfull/11": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "RKslot/12": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAas/12": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "RKfull/12": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "RKslot/16": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "FAas/16": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "RKfull/16": {
+            "plus": 0.0,
+            "minus": 0.0
+          }
+        }
+      }
+    },
+    "DS": {
+      "bart/weekday/C1_s42/greedy/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "bart/weekday/C1_s42/beam4/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "bart/weekday/C1_s42/sample07/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "bart/weekday/RRR16/greedy/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 14
+      },
+      "bart/weekday/RRR16/beam4/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 14
+      },
+      "bart/weekday/RRR16/sample07/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 14
+      },
+      "bart/weekday/C3U4v9_s45/greedy/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 14
+      },
+      "bart/weekday/C3U4v9_s45/beam4/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 14
+      },
+      "bart/weekday/C3U4v9_s45/sample07/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 14
+      },
+      "bart/weekday/clean/greedy/dev": {
+        "n": 224,
+        "k": 224,
+        "rate": 1.0,
+        "ci95": [
+          0.9831397725393022,
+          1.0
+        ]
+      },
+      "bart/weekday/clean/beam4/dev": {
+        "n": 224,
+        "k": 224,
+        "rate": 1.0,
+        "ci95": [
+          0.9831397725393022,
+          1.0
+        ]
+      },
+      "bart/weekday/clean/sample07/dev": {
+        "n": 224,
+        "k": 224,
+        "rate": 1.0,
+        "ci95": [
+          0.9831397725393022,
+          1.0
+        ]
+      },
+      "bart/month/C1_s42/greedy/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "bart/month/C1_s42/beam4/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "bart/month/C1_s42/sample07/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "bart/month/RRR16/greedy/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "bart/month/RRR16/beam4/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "bart/month/RRR16/sample07/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "bart/month/C3U4v9_s45/greedy/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "bart/month/C3U4v9_s45/beam4/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "bart/month/C3U4v9_s45/sample07/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "bart/month/clean/greedy/dev": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "bart/month/clean/beam4/dev": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "bart/month/clean/sample07/dev": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "t5/month/C1_s42/greedy/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "t5/month/C1_s42/beam4/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "t5/month/C1_s42/sample07/plus": {
+        "R1": 1.0,
+        "R2": 0.0,
+        "R_last": 0.0,
+        "steps": 2
+      },
+      "t5/month/RRR16/greedy/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "t5/month/RRR16/beam4/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "t5/month/RRR16/sample07/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 0.9375,
+        "steps": 24
+      },
+      "t5/month/C3U4v5_s42/greedy/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "t5/month/C3U4v5_s42/beam4/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 1.0,
+        "steps": 24
+      },
+      "t5/month/C3U4v5_s42/sample07/plus": {
+        "R1": 1.0,
+        "R2": 1.0,
+        "R_last": 0.9375,
+        "steps": 24
+      },
+      "t5/month/clean/greedy/dev": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "t5/month/clean/beam4/dev": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "t5/month/clean/sample07/dev": {
+        "n": 384,
+        "k": 382,
+        "rate": 0.9947916666666666,
+        "ci95": [
+          0.9812112699927402,
+          0.9985705232056001
+        ]
+      }
+    },
+    "DX": {
+      "bart": {
+        "L/bart/weekday/F_empty/plus": {
+          "ce": false,
+          "excluded": 0.0,
+          "evaluable": true,
+          "D_re": 0.0,
+          "ratio_median": 0.07307561859488487,
+          "split": "dev"
+        },
+        "L/bart/month/RRR8/plus": {
+          "ce": false,
+          "excluded": 0.0,
+          "evaluable": true,
+          "D_re": 0.0,
+          "ratio_median": 0.36593541502952576,
+          "split": "dev"
+        },
+        "L/bart/month/C3v1_s42/plus": {
+          "ce": false,
+          "excluded": 0.0,
+          "evaluable": true,
+          "D_re": 0.0,
+          "ratio_median": 0.2273763045668602,
+          "split": "dev"
+        },
+        "L/bart/weekday/C1v1_s42/plus": {
+          "ce": true,
+          "excluded": 0.0,
+          "evaluable": true,
+          "D_re": 1.0,
+          "ratio_median": 2.656745433807373,
+          "split": "dev"
+        }
+      },
+      "t5": {
+        "L/t5/month/F_empty/plus": {
+          "ce": false,
+          "excluded": 0.0,
+          "evaluable": true,
+          "D_re": 0.0,
+          "ratio_median": 0.09144550934433937,
+          "split": "dev"
+        },
+        "L/t5/month/C1v3_s42/plus": {
+          "ce": true,
+          "excluded": 0.0,
+          "evaluable": true,
+          "D_re": 1.0,
+          "ratio_median": 2.069502830505371,
+          "split": "dev"
+        }
+      }
+    },
+    "DX_selftest": {
+      "probe": {
+        "n_ce": 33,
+        "n_other": 165,
+        "ce_flagged": 1.0,
+        "other_flagged": 0.0,
+        "auroc": 1.0,
+        "verdict": "H-dx-robust"
+      },
+      "equal": {
+        "n_ce": 33,
+        "n_other": 165,
+        "ce_flagged": 1.0,
+        "other_flagged": 0.0,
+        "auroc": 1.0,
+        "verdict": "H-dx-robust"
+      }
+    },
+    "WL": {
+      "bart": {
+        "C1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0014040096545897684,
+            "slot_off_plane": 0.3134692756473868,
+            "context": 0.6848083761174235
+          }
+        },
+        "RRR16": {
+          "n_worlds": 32,
+          "n_seeds": 1,
+          "median": {
+            "slot_in_plane": 0.9228025183533496,
+            "slot_off_plane": 0.005145075796006862,
+            "context": 0.07136252908489349
+          }
+        },
+        "CVbest": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.00031086708317424325,
+            "slot_off_plane": 0.039689131086376325,
+            "context": 0.9600000008044665
+          }
+        },
+        "TFcyc_v10_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.005094160112265781,
+            "slot_off_plane": 0.8472264689181219,
+            "context": 0.14709168691545393
+          }
+        },
+        "TFinv_v10_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.01164211916781394,
+            "slot_off_plane": 0.7232479285508683,
+            "context": 0.2649340610167754
+          }
+        },
+        "PC1_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.03964461984296572,
+            "slot_off_plane": 0.050163730896758976,
+            "context": 0.9101624948024115
+          }
+        },
+        "PC1_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.21503989949387214,
+            "slot_off_plane": 0.09441128984305322,
+            "context": 0.6910873889340419
+          }
+        },
+        "PC1_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.2942812528076857,
+            "slot_off_plane": 0.11622802246360946,
+            "context": 0.5876868485460774
+          }
+        },
+        "PCU4_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.05039048343589153,
+            "slot_off_plane": 0.061559881815261244,
+            "context": 0.8885162394311944
+          }
+        },
+        "PCU4_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.16650113286066082,
+            "slot_off_plane": 0.09340280311067622,
+            "context": 0.741480637540153
+          }
+        },
+        "PCU4_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.25812566677280985,
+            "slot_off_plane": 0.17502026990073122,
+            "context": 0.5666902146175311
+          }
+        },
+        "PConly": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.3004790815294929,
+            "slot_off_plane": 0.12094567524925814,
+            "context": 0.5748736077386274
+          }
+        },
+        "TFcyc_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.006924604954117322,
+            "slot_off_plane": 0.8319666209081401,
+            "context": 0.1605236299393781
+          }
+        },
+        "TFcyc_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.007284169733155474,
+            "slot_off_plane": 0.723295908066566,
+            "context": 0.2692973243442136
+          }
+        },
+        "TFcyc_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.011734901816974896,
+            "slot_off_plane": 0.16447956176720901,
+            "context": 0.8242924579400883
+          }
+        },
+        "TFcyc_b100": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0005682452939919788,
+            "slot_off_plane": 0.04036115786225835,
+            "context": 0.958951563770437
+          }
+        },
+        "TFcyc_b1000": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.000587556485128971,
+            "slot_off_plane": 0.04146779627003297,
+            "context": 0.9579887328236442
+          }
+        },
+        "TFinv_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.012028694626060685,
+            "slot_off_plane": 0.4136185306308935,
+            "context": 0.5739254314173112
+          }
+        },
+        "TFinv_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.005574749630181254,
+            "slot_off_plane": 0.621995823681158,
+            "context": 0.3723097227636335
+          }
+        },
+        "TFinv_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.007436419288776211,
+            "slot_off_plane": 0.5198391870841247,
+            "context": 0.47324425316547486
+          }
+        },
+        "TFinv_b100": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0034543330482690532,
+            "slot_off_plane": 0.6067275242169006,
+            "context": 0.38944348899302333
+          }
+        },
+        "TFinv_b1000": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0001674947176539106,
+            "slot_off_plane": 0.040039650546964387,
+            "context": 0.9597907439178932
+          }
+        },
+        "C3U4": {
+          "n_worlds": 160,
+          "n_seeds": 5,
+          "median": {
+            "slot_in_plane": 0.9679660713996998,
+            "slot_off_plane": 0.00712610101525932,
+            "context": 0.024627103161570216
+          }
+        }
+      },
+      "t5": {
+        "C1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.00031499680264503475,
+            "slot_off_plane": 0.06732588688648795,
+            "context": 0.9323765909285816
+          }
+        },
+        "RRR16": {
+          "n_worlds": 32,
+          "n_seeds": 1,
+          "median": {
+            "slot_in_plane": 0.8700361095883731,
+            "slot_off_plane": 0.007336027365994655,
+            "context": 0.12296105550744008
+          }
+        },
+        "CVbest": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 7.302090043820114e-05,
+            "slot_off_plane": 0.022149202171397007,
+            "context": 0.977777777658291
+          }
+        },
+        "TFcyc_v10_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 1.4083497079405524e-05,
+            "slot_off_plane": 0.0031312969379486315,
+            "context": 0.9968528491145492
+          }
+        },
+        "TFinv_v10_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0020963997500077656,
+            "slot_off_plane": 0.8463224772600269,
+            "context": 0.15187390572464318
+          }
+        },
+        "PCU4_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.004541455656669935,
+            "slot_off_plane": 0.010555391155326693,
+            "context": 0.9849062229766362
+          }
+        },
+        "PCU4_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.01122507224949442,
+            "slot_off_plane": 0.018026368015833065,
+            "context": 0.9709740714175614
+          }
+        },
+        "PCU4_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.056107488550609416,
+            "slot_off_plane": 0.0660303396128716,
+            "context": 0.8779225297686397
+          }
+        },
+        "PC1_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.002944535176655402,
+            "slot_off_plane": 0.006236076750546009,
+            "context": 0.990821228375816
+          }
+        },
+        "PC1_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.012888456827530618,
+            "slot_off_plane": 0.01404573014937385,
+            "context": 0.973089305602442
+          }
+        },
+        "PC1_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.07829571477087599,
+            "slot_off_plane": 0.0460521624336955,
+            "context": 0.8755387115449926
+          }
+        },
+        "PConly": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.17345748025466187,
+            "slot_off_plane": 0.12006208733824628,
+            "context": 0.7030254122355659
+          }
+        },
+        "TFcyc_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0009609251967296472,
+            "slot_off_plane": 0.17338069011262386,
+            "context": 0.8256288248164481
+          }
+        },
+        "TFcyc_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 1.3472341097632546e-05,
+            "slot_off_plane": 0.0027823721783692126,
+            "context": 0.9972037820859978
+          }
+        },
+        "TFcyc_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 3.2206043490454005e-05,
+            "slot_off_plane": 0.016752388795983484,
+            "context": 0.9832160410731106
+          }
+        },
+        "TFcyc_b100": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 6.640300232012445e-05,
+            "slot_off_plane": 0.016617849541748914,
+            "context": 0.9833248047057825
+          }
+        },
+        "TFcyc_b1000": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 4.853332933713412e-05,
+            "slot_off_plane": 0.01377485293086219,
+            "context": 0.9861707535105186
+          }
+        },
+        "TFinv_b0.1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0013725761731736364,
+            "slot_off_plane": 0.2970151350962441,
+            "context": 0.7017033943881696
+          }
+        },
+        "TFinv_b1": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0006071011101400529,
+            "slot_off_plane": 0.3305534257143543,
+            "context": 0.668804693429795
+          }
+        },
+        "TFinv_b10": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0018709677201313693,
+            "slot_off_plane": 0.8420917623179744,
+            "context": 0.15532162227203516
+          }
+        },
+        "TFinv_b100": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 0.0024185760681184817,
+            "slot_off_plane": 0.7950581816320732,
+            "context": 0.20237737291247423
+          }
+        },
+        "TFinv_b1000": {
+          "n_worlds": 96,
+          "n_seeds": 3,
+          "median": {
+            "slot_in_plane": 6.821070194809698e-05,
+            "slot_off_plane": 0.022317826285963224,
+            "context": 0.977612827238741
+          }
+        },
+        "C3U4": {
+          "n_worlds": 224,
+          "n_seeds": 7,
+          "median": {
+            "slot_in_plane": 0.8696538261882011,
+            "slot_off_plane": 0.01106827445413457,
+            "context": 0.11826806547559726
+          }
+        }
+      }
+    }
+  },
+  "gpu": {
+    "total": 19.01,
+    "cap": 40,
+    "report_line": 30,
+    "jobs": [
+      {
+        "job": "76540",
+        "name": "cm10-gate-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.03
+      },
+      {
+        "job": "76541",
+        "name": "cm10-gate-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.225
+      },
+      {
+        "job": "76545",
+        "name": "cm10-pc-bart",
+        "state": "COMPLETED",
+        "gpu_h": 1.362
+      },
+      {
+        "job": "76550",
+        "name": "cm10-tfb-t5",
+        "state": "COMPLETED",
+        "gpu_h": 6.353
+      },
+      {
+        "job": "76551",
+        "name": "cm10-tfb-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.882
+      },
+      {
+        "job": "76552",
+        "name": "cm10-consprep-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.024
+      },
+      {
+        "job": "76553",
+        "name": "cm10-cons-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.444
+      },
+      {
+        "job": "76554",
+        "name": "cm10-consprep-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.202
+      },
+      {
+        "job": "76555",
+        "name": "cm10-cons-t5",
+        "state": "COMPLETED",
+        "gpu_h": 3.796
+      },
+      {
+        "job": "76556",
+        "name": "cm10-pconly-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.035
+      },
+      {
+        "job": "76557",
+        "name": "cm10-pcu4-t5",
+        "state": "COMPLETED",
+        "gpu_h": 4.325
+      },
+      {
+        "job": "76558",
+        "name": "cm10-pc1-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.796
+      },
+      {
+        "job": "76580",
+        "name": "cm10-fa-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.017
+      },
+      {
+        "job": "76581",
+        "name": "cm10-fa-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.148
+      },
+      {
+        "job": "76588",
+        "name": "cm10-ds-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.013
+      },
+      {
+        "job": "76589",
+        "name": "cm10-dx-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.007
+      },
+      {
+        "job": "76590",
+        "name": "cm10-ds-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.092
+      },
+      {
+        "job": "76591",
+        "name": "cm10-dx-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.015
+      },
+      {
+        "job": "76592",
+        "name": "cm10-wl-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.013
+      },
+      {
+        "job": "76593",
+        "name": "cm10-wl-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.013
+      },
+      {
+        "job": "76594",
+        "name": "cm10-pre-bart",
+        "state": "COMPLETED",
+        "gpu_h": 0.038
+      },
+      {
+        "job": "76595",
+        "name": "cm10-pre-t5",
+        "state": "COMPLETED",
+        "gpu_h": 0.173
+      },
+      {
+        "job": "76739",
+        "name": "cm10-wl-bart2",
+        "state": "COMPLETED",
+        "gpu_h": 0.011
+      }
+    ]
+  }
+}

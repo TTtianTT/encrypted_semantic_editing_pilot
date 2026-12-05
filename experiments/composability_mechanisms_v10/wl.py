@@ -7,7 +7,7 @@ and minus) is split into three parts by energy:
 Per world the energies are summed over states and both operations and turned into shares; reported: the median over worlds of each share,
 seeds pooled (worlds of all seeds of a family together), and the per-seed medians.
 Editors: C1 (BART v1 s42-44; T5Gemma v3 s42-44), CV-best (v10, seeds 50-52), TFcyc and TFinv (v10, the beta chosen in v10, admitted
-seeds; v11 TFbeta: every beta and seed on disk), the v11 PC branches (every beta and seed on disk), C3-U4 (BART v9 S 45-49; T5Gemma v5
+seeds; v11 TFbeta: every beta, the final editor of each seed as recorded by train11), the v11 PC branches (every beta, likewise), C3-U4 (BART v9 S 45-49; T5Gemma v5
 42-43 and v9 S 45-49), RRR-16 (base). Pre-lock the split is dev; after the lock each family's original confirmation set (--split).
 Output: results/wl_<bb>_<split>.json."""
 import re
@@ -29,8 +29,12 @@ def editors(eng, bb):
         for s in (50, 51, 52):
             r = tr[f'{v}/{d}/s{s}']
             if r['admitted']: E.append((f'{v}_v10_b{r["beta"]:g}', f's{s}', lambda p=r['path']: load_editor9(eng, V10DIR / p)))
-    for f in sorted((ROOT / 'local').glob(f'n11_{bb}_*_{d}_s*_u*.pt')):
-        m = re.match(rf'n11_{bb}_(\w+?)_{d}_s(\d+)_u(\d+)(?:_b([\d.]+))?$', f.stem); E.append((f'{m[1]}_b{m[4]}' if m[4] else m[1], f's{m[2]}_u{m[3]}', lambda f=f: load_editor9(eng, f)))
+    for part in ('PC', 'TFB'):   # the final editor of each seed as recorded by train11 (a retrained editor replaces its first attempt)
+        tf = ROOT / f'results/train11_{bb}_{part}.json'
+        for k, r in (read(tf).items() if tf.exists() else ()):
+            if k.startswith('_') or k.split('/')[1] != d: continue
+            v, _, beta, s = k.split('/'); f = ROOT / r['path']
+            E.append((v if beta == 'bNone' else f'{v}_b{float(beta[1:]):g}', f'{s}_u{r["updates"]}', lambda f=f: load_editor9(eng, f)))
     if bb == 't5':
         for s in (42, 43): E.append(('C3U4', f'v5s{s}', lambda s=s: load_editor(eng, V5DIR / f'local/n_t5_C3U4n_{d}_s{s}_u1200.pt')))
     for s in range(45, 50): E.append(('C3U4', f'v9s{s}', lambda s=s: load_editor9(eng, V9DIR / f'local/n9_{bb}_C3U4_{d}_s{s}_u1200.pt')))
