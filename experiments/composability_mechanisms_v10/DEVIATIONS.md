@@ -67,3 +67,4 @@
      - 确认集为 month 的 confirm7（与 v11 的 PC、TFβ 相同），plus 与 minus 单向 2N = 24 步；只有通过准入的 seed 进入判定，至少 2 个 seed 两条路径 R_2N ≥ 0.90 为 H-dr-state，否则记为"非 H-dr-state"。
    - 冒烟测试：作业 76881（T5Gemma，20 次更新，dev 3 步）；正式作业 76882（BART）、76883（T5Gemma seed 55）、76884（T5Gemma seed 53、54）。
    - DR 按 PLAN 只进附录。
+   - **结果（记录，不是偏离）**：BART 的 3 个 seed 在 1200 次更新后 dev R_4 = 0，按准入规则各用 2400 次更新重训一次，仍为 0，未通过准入，记为"没学会"。T5Gemma 3 个 seed 在 1200 次更新后都通过准入。GPU 共 4.18 小时，累计 30.75 小时（< 40）。
