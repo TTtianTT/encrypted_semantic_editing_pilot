@@ -92,6 +92,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfourCThreeMinusBartBelow` = 1 — seeds below 0.90
    - `\CLfourCThreeMinusBartSeeds` = 3
    - `\CLfourCThreeMinusTfiveMin` = 1.00 — T5Gemma month, original seeds, min over seeds
+   - `\CLfourCThreeMinusBartPooled` = 0.80 — Table 1 row C3-U4 one-way minus (LEAD_ROUND11 B41): fifth round, BART month, seeds 42-44 pooled over (seed, world) records, t = 24 (descriptive)
+   - `\CLfourCThreeMinusBartPooledLo` = 0.77 — world-cluster bootstrap 95% (2000, seed 3101)
+   - `\CLfourCThreeMinusBartPooledHi` = 0.83
+   - `\CLfourCThreeMinusBartPooledN` = 480 — records (3 seeds x 160 worlds)
+   - `\CLfourCThreeMinusTfivePooled` = 1.00 — T5Gemma month, seeds 42-43 pooled, t = 24
+   - `\CLfourCThreeMinusTfivePooledLo` = 0.977 — Clopper-Pearson over the 160 distinct worlds (boundary value)
+   - `\CLfourCThreeMinusTfivePooledN` = 320
    - `\CLfourWeekFourFifty` = 0.06 — v6 C exploratory: one-step C3, seed-median one-way plus R_2N by training length
    - `\CLfourWeekSixHundred` = 1.00
    - `\CLfourMonthNineHundred` = 0.35
@@ -208,7 +215,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL9
 
-1. **Statement.** Step-1 disagreement detects instruction shortcuts.
+1. **Statement.** Step-1 disagreement detects the instruction writes of editors trained from the identity with the decoder objective alone; editors trained against a probe or started from a state write pass it.
 2. **Status.** confirmed
    - Supporting predictions: v5/L3a (confirmed); v5/L3b (confirmed); v5/L3c (confirmed); v8/G/G5 (confirmed)
 3. **Cells and n.** v5 L3a-L3c (all trained editor cells); v8 G5; ST: v5 L3 extreme cells (exact Clopper-Pearson over the 160 worlds of the cell).
@@ -956,7 +963,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL36
 
-1. **Statement.** Step-1 disagreement D as a criterion - it flags every decoder-trained cell, never flags a composing cell, but D <= 0.20 does not imply composition.
+1. **Statement.** Step-1 disagreement D as a criterion - on one round's grid it flags every decoder-trained cell trained from the identity and never a composing cell, but D <= 0.20 does not imply composition.
 2. **Status.** descriptive (v10 DA)
    - Exploratory or descriptive sources: v10 DA
 3. **Cells and n.** v10 DA: all v10 cells with a decoded D and R_2N.
@@ -1209,7 +1216,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL47
 
-1. **Statement.** Started from a closed-form state write, editors trained without a state target leave it; a closure or inverse constraint keeps only the chains it constrains, and every warm-started editor still writes the state at the first step.
+1. **Statement.** Started from a closed-form state write, editors trained without a state target do not keep it - the decoder objective alone breaks every path, a closure or inverse constraint keeps only the chains it constrains - while every warm-started editor still writes the state at the first step.
 2. **Status.** decided (twelfth round, WS); C1, C1-U4, PC1 and TFinv leave on both backbones, TFcyc mixed (one-way chains kept, alternating chains broken); against the authors' expectation for TFcyc and TFinv, no expectation for the others
    - Supporting predictions: v12/WS/WS-C1/bart (decided, H-ws-leave); v12/WS/WS-C1U4/bart (decided, H-ws-leave); v12/WS/WS-TFinv/bart (decided, H-ws-leave); v12/WS/WS-PC1/bart (decided, H-ws-leave); v12/WS/WS-C1/t5 (decided, H-ws-leave); v12/WS/WS-C1U4/t5 (decided, H-ws-leave); v12/WS/WS-TFinv/t5 (decided, H-ws-leave); v12/WS/WS-PC1/t5 (decided, H-ws-leave)
 3. **Cells and n.** 
@@ -1229,6 +1236,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortysevenRefInplaneLo` = 0.86 — the same share for the untrained RRR-16 start
    - `\CLfortysevenRefInplaneHi` = 0.92
    - `\CLfortysevenHalfMax` = 0.00 — WS-C1 started from half the write (descriptive), R_2N max
+   - `\CLfortysevenCEOrders` = 3 — WS-C1: orders of magnitude by which the training cross-entropy fell, min over seeds and backbones (descriptive)
    - `\CLfortysevenScreenFail` = 48 — post hoc, descriptive: alpha-1 WS (editor, one-way path) pairs on both backbones with decoded R_2N < 0.90 (ws_screen.json, round 11 B37)
    - `\CLfortysevenScreenPredOk` = 10 — post hoc, descriptive: of those, pairs whose latent prediction (locked month vote readout) is R_2N >= 0.90
 5. **Counter-predictions and failed predictions.** v12/WS/WS-TFcyc/bart (mixed, mixed); v12/WS/WS-TFcyc/t5 (mixed, mixed)
@@ -1275,8 +1283,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL50
 
-1. **Statement.** Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday on BART-base.
-2. **Status.** decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation
+1. **Statement.** Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday except for RRR-16 on T5Gemma.
+2. **Status.** decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation, that of S-RRR on T5Gemma as expected
    - Supporting predictions: v12/CONS2/bart/C1/pp/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/pp/read (decided, H-read-drift); v12/CONS2/bart/C1/mm/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/mm/read (decided, H-read-drift); v12/CONS2/bart/C1/pm/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/pm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/pp/decode (decided, H-cons2-state); v12/CONS2/bart/C3U4/pp/read (decided, H-read-drift); v12/CONS2/bart/C3U4/mm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/pm/decode (decided, H-cons2-state); v12/CONS2/bart/C3U4/pm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pp/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/pp/read (decided, H-read-drift); v12/CONS2/bart/RRR16/mm/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/mm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pm/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/pm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pp/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/pp/read (decided, H-read-drift); v12/CONS2/bart/SRRR/mm/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/mm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pm/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/pm/read (decided, H-read-drift); v12/CONS2/t5/C1/pp/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/pp/read (decided, H-read-drift); v12/CONS2/t5/C1/mm/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/mm/read (decided, H-read-drift); v12/CONS2/t5/C1/pm/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/pm/read (decided, H-read-drift); v12/CONS2/t5/C3U4/pp/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/pp/read (decided, H-read-drift); v12/CONS2/t5/C3U4/mm/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/mm/read (decided, H-read-drift); v12/CONS2/t5/C3U4/pm/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/pm/read (decided, H-read-drift); v12/CONS2/t5/RRR16/pp/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/pp/read (decided, H-read-ok); v12/CONS2/t5/RRR16/mm/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/mm/read (decided, H-read-ok); v12/CONS2/t5/RRR16/pm/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/pm/read (decided, H-read-ok); v12/CONS2/t5/SRRR/pp/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/pp/read (decided, H-read-drift); v12/CONS2/t5/SRRR/mm/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/mm/read (decided, H-read-drift); v12/CONS2/t5/SRRR/pm/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/pm/read (decided, H-read-drift)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1289,9 +1297,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiftyReadRRRBartHi` = 0.88
    - `\CLfiftyReadSRRRBartLo` = 0.77
    - `\CLfiftyReadSRRRBartHi` = 0.82
+   - `\CLfiftyReadSRRRTfiveLo` = 0.74 — reader, weekday head, step 48, S-RRR T5Gemma (expected drift)
+   - `\CLfiftyReadSRRRTfiveHi` = 0.76
    - `\CLfiftyReadRRRTfiveMin` = 1.00
    - `\CLfiftyReadMonthStateMin` = 1.00
    - `\CLfiftyAgainst` = 6
+   - `\CLfiftyReadRRRBartStepOne` = 1.00 — reader, weekday, after the first step, RRR-16 BART, min over direction pairs (control)
+   - `\CLfiftyReadCThreeWdMin` = 0.16 — reader, weekday, step 48, C3-U4, min over backbones, seeds and direction pairs
 5. **Counter-predictions and failed predictions.** v12/CONS2/bart/RRR16/pp/read (decided, H-read-drift); v12/CONS2/bart/RRR16/mm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pp/read (decided, H-read-drift); v12/CONS2/bart/SRRR/mm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/mm/decode (mixed, mixed)
 6. **Removed or demoted conditions.** none
 7. **Relations.** 

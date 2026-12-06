@@ -55,8 +55,16 @@ def main():
         ('Binding (bind3), two-layer editor, $\\Rk{100}$ (8 seeds)', 'bind_R100', 'decided', 'H-slow-decay'),
         ('Binding (bind3), two-layer editor, $\\Rk{30}$ (8 seeds)', 'bind_R30', 'decided', 'H-slow-decay'),
     ]
+    # LEAD_ROUND11 B41: the C3-U4 minus row is read from the ledger (claims.yaml, CL4 macros CLfourCThreeMinus{Bart,Tfive}Pooled*, whose
+    # source is generated/c3u4_minus_v5.json); the json is only checked against it. build_claims.py must run after c3u4_minus_v5.py.
+    import yaml
+    L4 = {n['macro']: n for c in yaml.safe_load((PAPER / 'claims.yaml').read_text())['claims'] if c['id'] == 'CL4' for n in c['numbers']}
     mv = read('paper/generated/c3u4_minus_v5.json')['rows']
-    for bb in ('bart', 't5'): st.setdefault(bb, {})['C3U4_minus_R2N'] = mv[bb]
+    for bb, tag in (('bart', 'Bart'), ('t5', 'Tfive')):
+        g = lambda k: L4[f'CLfourCThreeMinus{tag}Pooled{k}']['value']
+        x = dict(value=g(''), n=g('N'), worlds=mv[bb]['worlds'], ci95=[g('Lo'), mv[bb]['ci95'][1] if bb == 't5' else g('Hi')])
+        assert abs(x['value'] - mv[bb]['value']) < 1e-12 and x['n'] == mv[bb]['n'], (bb, x, mv[bb])
+        st.setdefault(bb, {})['C3U4_minus_R2N'] = x
     f = lambda k: '{:.3f}' if 'agreement' in k else '{:.2f}'
     from scipy.stats import beta
     def cp(k, n):
@@ -77,7 +85,7 @@ def main():
         (PAPER / f'generated/tables/{name}.tex').write_text('\n'.join(L) + '\n'); return L
     L = table(rows, 'table1') + table(more, 'table1_more')
     m = PAPER / 'generated/tables/manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
-    man["table1"] = dict(script="paper/scripts/table1.py", inputs={f: sha(f) for f in (ST, 'paper/generated/c3u4_minus_v5.json')}); m.write_text(json.dumps(man, indent=1))
+    man["table1"] = dict(script="paper/scripts/table1.py", inputs={f: sha(f) for f in (ST, 'paper/generated/c3u4_minus_v5.json', 'paper/claims.yaml')}); m.write_text(json.dumps(man, indent=1))
     print('\n'.join(L), flush=True)
 
 

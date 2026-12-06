@@ -576,6 +576,7 @@ claims:
     experiments/composability_mechanisms_v4/results/predictions.json: 597fd698737c10c9ba0c850d7cf6b8ec378e5b2af6e84ac0b280777e86cd8957
     experiments/composability_mechanisms_v5/results/predictions.json: f3bd9155b727eafdcb23cba99aedec09b7e2d3ea91211ee43272aaa8b1fa378b
     experiments/composability_mechanisms_v9/results/st.json: 5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5
+    paper/generated/c3u4_minus_v5.json: 0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396
   numbers:
   - macro: CLfourTfiveCThreeUfour
     value: 1.0
@@ -619,6 +620,56 @@ claims:
     source: derived:r9_v5_c3_minus_t5_min
     path: null
     note: T5Gemma month, original seeds, min over seeds
+    pending: false
+  - macro: CLfourCThreeMinusBartPooled
+    value: 0.8
+    text: '0.80'
+    source: paper/generated/c3u4_minus_v5.json
+    path: rows/bart/value
+    note: 'Table 1 row C3-U4 one-way minus (LEAD_ROUND11 B41): fifth round, BART month,
+      seeds 42-44 pooled over (seed, world) records, t = 24 (descriptive)'
+    pending: false
+  - macro: CLfourCThreeMinusBartPooledLo
+    value: 0.76875
+    text: '0.77'
+    source: paper/generated/c3u4_minus_v5.json
+    path: rows/bart/ci95/0
+    note: world-cluster bootstrap 95% (2000, seed 3101)
+    pending: false
+  - macro: CLfourCThreeMinusBartPooledHi
+    value: 0.8313020833333331
+    text: '0.83'
+    source: paper/generated/c3u4_minus_v5.json
+    path: rows/bart/ci95/1
+    note: null
+    pending: false
+  - macro: CLfourCThreeMinusBartPooledN
+    value: 480
+    text: '480'
+    source: paper/generated/c3u4_minus_v5.json
+    path: rows/bart/n
+    note: records (3 seeds x 160 worlds)
+    pending: false
+  - macro: CLfourCThreeMinusTfivePooled
+    value: 1.0
+    text: '1.00'
+    source: paper/generated/c3u4_minus_v5.json
+    path: rows/t5/value
+    note: T5Gemma month, seeds 42-43 pooled, t = 24
+    pending: false
+  - macro: CLfourCThreeMinusTfivePooledLo
+    value: 0.9772082505445334
+    text: '0.977'
+    source: paper/generated/c3u4_minus_v5.json
+    path: rows/t5/ci95/0
+    note: Clopper-Pearson over the 160 distinct worlds (boundary value)
+    pending: false
+  - macro: CLfourCThreeMinusTfivePooledN
+    value: 320
+    text: '320'
+    source: paper/generated/c3u4_minus_v5.json
+    path: rows/t5/n
+    note: null
     pending: false
   - macro: CLfourWeekFourFifty
     value: 0.0625
@@ -1321,7 +1372,9 @@ claims:
     pending: false
 - id: CL9
   zh: 第 1 步分歧率可以识别指令捷径
-  en: Step-1 disagreement detects instruction shortcuts.
+  en: Step-1 disagreement detects the instruction writes of editors trained from the
+    identity with the decoder objective alone; editors trained against a probe or
+    started from a state write pass it.
   nature: confirmed
   predictions:
   - v5/L3a
@@ -6236,8 +6289,9 @@ claims:
     pending: false
 - id: CL36
   zh: D 作为判据（v10 DA）
-  en: Step-1 disagreement D as a criterion - it flags every decoder-trained cell,
-    never flags a composing cell, but D <= 0.20 does not imply composition.
+  en: Step-1 disagreement D as a criterion - on one round's grid it flags every decoder-trained
+    cell trained from the identity and never a composing cell, but D <= 0.20 does
+    not imply composition.
   nature: descriptive (v10 DA)
   predictions: []
   counter_predictions: []
@@ -7396,8 +7450,9 @@ claims:
 - id: CL47
   zh: 从状态写入（RRR-16）出发训练，不含状态目标的目标函数会离开状态写入；闭合或互逆约束只保住它惩罚的那一种链（v12 WS）
   en: Started from a closed-form state write, editors trained without a state target
-    leave it; a closure or inverse constraint keeps only the chains it constrains,
-    and every warm-started editor still writes the state at the first step.
+    do not keep it - the decoder objective alone breaks every path, a closure or inverse
+    constraint keeps only the chains it constrains - while every warm-started editor
+    still writes the state at the first step.
   nature: decided (twelfth round, WS); C1, C1-U4, PC1 and TFinv leave on both backbones,
     TFcyc mixed (one-way chains kept, alternating chains broken); against the authors'
     expectation for TFcyc and TFinv, no expectation for the others
@@ -7422,6 +7477,8 @@ claims:
     experiments/composability_mechanisms_v11/results/ws_bart.json: b287eda06eb1f4b41c417008cbf36befe91e4b4a21602217687aa8364eb4749f
     experiments/composability_mechanisms_v11/results/ws_screen.json: 34cc8596f98c216dc44bc4783242add477733fdf2d44f064b8622ea75ac8d954
     experiments/composability_mechanisms_v11/results/ws_t5.json: 774fb1f7c3d5e7f581d1ac10528f97f39a25827a6473b848362cd64ee3805531
+    experiments/composability_mechanisms_v11/results/ws_train_bart.json: 9229619d62fc3763962e1d71d7c7279648fab5fa69d3ee075c55b31aba179715
+    experiments/composability_mechanisms_v11/results/ws_train_t5.json: 8ce39911eca0970f4795de0bc103ba81293e797889ffa4652f32c032d166b70e
   numbers:
   - macro: CLfortysevenLeaveObjs
     value: 4
@@ -7527,6 +7584,14 @@ claims:
     source: derived:v12_ws_alpha_half_max
     path: null
     note: WS-C1 started from half the write (descriptive), R_2N max
+    pending: false
+  - macro: CLfortysevenCEOrders
+    value: 3
+    text: '3'
+    source: derived:v12_ws_c1_ce_orders
+    path: null
+    note: 'WS-C1: orders of magnitude by which the training cross-entropy fell, min
+      over seeds and backbones (descriptive)'
     pending: false
   - macro: CLfortysevenScreenFail
     value: 48
@@ -7697,10 +7762,11 @@ claims:
   zh: 两个属性各走 2N 步、含 minus 与混合方向：状态写入解码全对，冻结读取器在 BART 上读 weekday 逐步漂移（v12 CONS2）
   en: Over 24 steps per attribute in either direction, state writes of two attributes
     still decode correctly, while a frozen reader of the edited states misreads the
-    weekday on BART-base.
+    weekday except for RRR-16 on T5Gemma.
   nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4
     with both attributes moved down (mixed, no expectation); the reader drift of RRR-16
-    and S-RRR on BART-base is against the authors' expectation
+    and S-RRR on BART-base is against the authors' expectation, that of S-RRR on T5Gemma
+    as expected
   predictions:
   - v12/CONS2/bart/C1/pp/decode
   - v12/CONS2/bart/C1/pp/read
@@ -7829,6 +7895,20 @@ claims:
     path: null
     note: null
     pending: false
+  - macro: CLfiftyReadSRRRTfiveLo
+    value: 0.7375
+    text: '0.74'
+    source: derived:v12_c2_read_srrr_t5_lo
+    path: null
+    note: reader, weekday head, step 48, S-RRR T5Gemma (expected drift)
+    pending: false
+  - macro: CLfiftyReadSRRRTfiveHi
+    value: 0.75625
+    text: '0.76'
+    source: derived:v12_c2_read_srrr_t5_hi
+    path: null
+    note: null
+    pending: false
   - macro: CLfiftyReadRRRTfiveMin
     value: 1.0
     text: '1.00'
@@ -7849,6 +7929,22 @@ claims:
     source: derived:v12_c2_against
     path: null
     note: null
+    pending: false
+  - macro: CLfiftyReadRRRBartStepOne
+    value: 1.0
+    text: '1.00'
+    source: derived:v12_c2_read_rrr_bart_step1
+    path: null
+    note: reader, weekday, after the first step, RRR-16 BART, min over direction pairs
+      (control)
+    pending: false
+  - macro: CLfiftyReadCThreeWdMin
+    value: 0.15625
+    text: '0.16'
+    source: derived:v12_c2_read_c3_wd_min
+    path: null
+    note: reader, weekday, step 48, C3-U4, min over backbones, seeds and direction
+      pairs
     pending: false
 - id: THEORY
   zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）

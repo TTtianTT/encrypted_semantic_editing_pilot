@@ -125,6 +125,13 @@ claims:
       - {macro: CLfourCThreeMinusBartBelow, derived: r9_v5_c3_minus_bart_below, fmt: '{:d}', note: 'seeds below 0.90'}
       - {macro: CLfourCThreeMinusBartSeeds, derived: r9_v5_c3_minus_bart_seeds, fmt: '{:d}'}
       - {macro: CLfourCThreeMinusTfiveMin, derived: r9_v5_c3_minus_t5_min, fmt: '{:.2f}', note: 'T5Gemma month, original seeds, min over seeds'}
+      - {macro: CLfourCThreeMinusBartPooled, file: paper/generated/c3u4_minus_v5.json, path: rows/bart/value, fmt: '{:.2f}', note: 'Table 1 row C3-U4 one-way minus (LEAD_ROUND11 B41): fifth round, BART month, seeds 42-44 pooled over (seed, world) records, t = 24 (descriptive)'}
+      - {macro: CLfourCThreeMinusBartPooledLo, file: paper/generated/c3u4_minus_v5.json, path: rows/bart/ci95/0, fmt: '{:.2f}', note: 'world-cluster bootstrap 95% (2000, seed 3101)'}
+      - {macro: CLfourCThreeMinusBartPooledHi, file: paper/generated/c3u4_minus_v5.json, path: rows/bart/ci95/1, fmt: '{:.2f}'}
+      - {macro: CLfourCThreeMinusBartPooledN, file: paper/generated/c3u4_minus_v5.json, path: rows/bart/n, fmt: '{:,d}', note: 'records (3 seeds x 160 worlds)'}
+      - {macro: CLfourCThreeMinusTfivePooled, file: paper/generated/c3u4_minus_v5.json, path: rows/t5/value, fmt: '{:.2f}', note: 'T5Gemma month, seeds 42-43 pooled, t = 24'}
+      - {macro: CLfourCThreeMinusTfivePooledLo, file: paper/generated/c3u4_minus_v5.json, path: rows/t5/ci95/0, fmt: '{:.3f}', note: 'Clopper-Pearson over the 160 distinct worlds (boundary value)'}
+      - {macro: CLfourCThreeMinusTfivePooledN, file: paper/generated/c3u4_minus_v5.json, path: rows/t5/n, fmt: '{:,d}'}
       - {macro: CLfourWeekFourFifty, file: experiments/composability_mechanisms_v5/results/predictions.json, path: C/exploratory/new_C3_plus_R2N_by_updates/weekday~1C3n450, fmt: '{:.2f}', note: 'v6 C exploratory: one-step C3, seed-median one-way plus R_2N by training length'}
       - {macro: CLfourWeekSixHundred, file: experiments/composability_mechanisms_v5/results/predictions.json, path: C/exploratory/new_C3_plus_R2N_by_updates/weekday~1C3n600, fmt: '{:.2f}'}
       - {macro: CLfourMonthNineHundred, file: experiments/composability_mechanisms_v5/results/predictions.json, path: C/exploratory/new_C3_plus_R2N_by_updates/month~1C3n900, fmt: '{:.2f}'}
