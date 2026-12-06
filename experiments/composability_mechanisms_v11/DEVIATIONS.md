@@ -124,3 +124,16 @@
     - `dxp_auroc.py`：PLAN 中 DXP 的描述性 AUROC，即 18 个 PC 格子并入 v11 DX 的 198 个格子之后。
     - `mp_bind.py`：v7 绑定编辑器的单向 minus 补解码（DEVIATIONS 18 所说"预算允许时在 CONS2 之后、描述性"）。用的是 v7 的 k_cells7 与 ablated；解码循环是 v7 devchains.decode_chain 的逐步副本，只多记录每一步的 R_k。
 24. **2026-12-06，MP Gemma 格子并入锁定检验**：3 个 Gemma 格子的解码 minus 来自 `mp_gemma_decode.json`，预测来自 `mp_gemma_screen.json`，由 `analyze12.py` 与 94 个编码器–解码器格子合并成锁定总体的 97 个。`mp_screen.json` 里的 verdict_locked 只含 94 个，仅供参考；判定以 `predictions.json` 为准。
+25. **2026-12-07，WS 编辑器的潜空间筛查（锁定后，事后、描述性；LEAD_ROUND10 B37）**
+    - **代码与对象**：`ws_screen.py`（作业 77254，0.01 GPU 小时）。覆盖 30 个 α = 1 的 WS 编辑器、6 个 α = 0.5 的编辑器（只作描述）与未训练的 RRR-16。
+    - **做法**：在 confirm5 上沿潜空间模拟单向 plus、单向 minus 与交替三条链（24 步），每步用该骨干 month 的锁定投票读出（lam full，即 MP 筛查所用的读出）。预测 R_2N 的定义同 MP。解码 R_2N 取自锁定的 `ws_<bb>.json`。
+    - **结果**（`results/ws_screen.json`）：α = 1、两个骨干、单向 plus 与 minus 共 60 对（编辑器，路径）。
+      - 解码 R_2N < 0.90 的有 48 对，其中 10 对的预测 ≥ 0.90：BART WS-C1 的 minus × 3；T5Gemma WS-C1 的 plus 与 minus × 3 个 seed；T5Gemma WS-PC1 s56 的 minus。
+      - 解码组合的 12 对（TFcyc）预测全部 ≥ 0.90。
+      - RRR-16 参照：预测与解码都组合。
+    - **性质**：这一分析不是锁定检验，不改变任何判定。
+26. **2026-12-07，台账文件（LEAD_ROUND10 B35）**
+    - `protocol_lock.json`：lock_commit 为 tag v12-lock 指向的提交，另记 protocol.json 的 sha256；protocol.json 自锁定以来没有改动。
+    - `run_ledger.json`：sacct 中所有作业名以 c12 开头的作业，共 33 个，合计 6.00 GPU 小时。
+      - 比 REPORT 的 5.95 小时多出的部分：两次落在 defq P100 节点上失败的 WS 训练作业（77033、77034，0.035 小时），以及 B37 的 ws_screen（0.012 小时）。
+      - 格式同 v11 的 run_ledger.json。
