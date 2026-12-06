@@ -18,7 +18,7 @@ $L_2$ term that pulls $T(E(x))$ towards $E(x\pm1)$, the \emph{state target}; U4 
 own encoding of the target sentence that C1's cross-entropy already uses, so C3 needs no label that C1 lacks. C1, C3 and RRR-$r$ have the
 same form and differ only in how they are obtained; Section~\ref{sec:instructions} varies the form and the objective. We call editors
 trained with the decoder objective alone, with or without constraints that use no state, \emph{decoder-trained}; C3 and C3-U4 are
-\emph{state-supervised}.
+\emph{state-supervised}. Editors are trained from the identity unless stated.
 
 \paragraph{Metrics.}
 A chain applies $k$ operations from the world's start state, one-way (plus or minus) or alternating, and decodes after every step only to
@@ -33,7 +33,7 @@ To ask what an edit wrote, we read the edited slot against the clean encodings $
 \emph{readout} is a vote model over the harmonic planes of the slot code (Section~\ref{sec:fourier}), with plane weights calibrated once
 on decoded dev probes; a linear probe on clean slot encodings is the alternative. The \emph{step-1 disagreement} $D$ is the fraction of
 worlds whose readout after one step differs from the decoded state; the locked tests call $D\ge\Dhi$ an instruction write and
-$D\le\Dlo$ a state write.
+$D\le\Dlo$ a state write at the first step, which says nothing about later steps.
 
 \paragraph{Protocol.}
 The work ran in \CLmetaRounds{} rounds, each planned after the previous round's report. In each, predictions, thresholds and decision
@@ -41,16 +41,13 @@ rules were committed before the round decoded any confirmation chain; confirmati
 on, deduplicated against all earlier renders; the rank, fit-versus-apply and warm-start tests of the last three rounds reused earlier rounds' worlds),
 and sanity gates had to pass first. In the eleventh round the dev chains of the label-target and target-free editors were decoded before
 the lock and every confirmation verdict equals its dev verdict, so those units replicate dev results; its optional re-encoding unit was
-specified after the lock and is exploratory. Of the \CLthirtysevenPredictions{} predictions locked in the first nine rounds,
+specified after the lock and is exploratory. Two twelfth-round tests, the minus-path screen and the readout comparison, were locked
+before any of their predictions was computed but on chains whose decoded outcomes were already known. Of the \CLthirtysevenPredictions{} predictions locked in the first nine rounds,
 \CLthirtysevenConditions{} were removed or demoted before or at their lock, \CLthirtysevenRemoved{} of them removed outright after a
 latent simulation on dev put the outcome on the wrong side of the hypothesis; by their original thresholds \CLthirtysevenNotMet{} would
 not have been met, including all three removed ones. Preregistration protects each round's tests from thresholds chosen after the fact,
 but not the choice of what to test next or what to report in the main text; the appendix therefore lists every locked prediction with
 its outcome, and every cell we ran appears in the paper. Counting an expectation wherever a plan named a predicted and a rival
 hypothesis, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided tests went as expected, \CLthirtyeightAgainst{} against
-and \CLthirtyeightNone{} had no recorded expectation (Table~\ref{tab:table2}); of the eleventh round's \CLthirtyeightElevenTests{} locked
-tests, \CLthirtyeightElevenAsExpected{} went as expected, \CLthirtyeightElevenAgainst{} against (\CLthirtyeightElevenAgainstMixed{} with a
-mixed verdict, and the label-only unit decision, which its cell expectations implied) and \CLthirtyeightElevenNone{} had none.
-Of the twelfth round's \CLthirtyeightTwelveTests, \CLthirtyeightTwelveAsExpected{} went as expected,
-\CLthirtyeightTwelveAgainst{} against and \CLthirtyeightTwelveNone{} had none. Table~\ref{tab:claims} lists every claim with its status; results that were not locked are labelled
+and \CLthirtyeightNone{} had no recorded expectation (Table~\ref{tab:table2} gives them by round). Table~\ref{tab:claims} lists every claim with its status; results that were not locked are labelled
 exploratory or descriptive.

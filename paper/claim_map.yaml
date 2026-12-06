@@ -248,7 +248,7 @@ claims:
       - {macro: CLeightbEqualTfive, file: experiments/composability_mechanisms_v5/results/patch/p1_posthoc6.json, path: P1a/all_nonCE/t5/equal/world, fmt: '{:.3f}'}
   - id: CL9
     zh: 第 1 步分歧率可以识别指令捷径
-    en: Step-1 disagreement detects instruction shortcuts.
+    en: Step-1 disagreement detects the instruction writes of editors trained from the identity with the decoder objective alone; editors trained against a probe or started from a state write pass it.
     nature: confirmed
     predictions: [v5/L3a, v5/L3b, v5/L3c, v8/G/G5]
     figures: [fig5]
@@ -1070,7 +1070,7 @@ claims:
       - {macro: CLthirtyfiveChordRef, derived: v10_chord_ref, fmt: '{:.2f}', note: 'median of 2|sin(pi k t / N)| over the same (N, k, t)'}
   - id: CL36
     zh: D 作为判据（v10 DA）
-    en: Step-1 disagreement D as a criterion - it flags every decoder-trained cell, never flags a composing cell, but D <= 0.20 does not imply composition.
+    en: Step-1 disagreement D as a criterion - on one round's grid it flags every decoder-trained cell trained from the identity and never a composing cell, but D <= 0.20 does not imply composition.
     nature: descriptive (v10 DA)
     predictions: []
     exploratory_sources: [v10 DA]
@@ -1285,7 +1285,7 @@ claims:
       - {macro: CLfortysixYneTfive, derived: v11_dr_yne_t5, fmt: '{:.2f}'}
   - id: CL47
     zh: 从状态写入（RRR-16）出发训练，不含状态目标的目标函数会离开状态写入；闭合或互逆约束只保住它惩罚的那一种链（v12 WS）
-    en: Started from a closed-form state write, editors trained without a state target leave it; a closure or inverse constraint keeps only the chains it constrains, and every warm-started editor still writes the state at the first step.
+    en: Started from a closed-form state write, editors trained without a state target do not keep it - the decoder objective alone breaks every path, a closure or inverse constraint keeps only the chains it constrains - while every warm-started editor still writes the state at the first step.
     nature: decided (twelfth round, WS); C1, C1-U4, PC1 and TFinv leave on both backbones, TFcyc mixed (one-way chains kept, alternating chains broken); against the authors' expectation for TFcyc and TFinv, no expectation for the others
     predictions: [v12/WS/WS-C1/bart, v12/WS/WS-C1U4/bart, v12/WS/WS-TFinv/bart, v12/WS/WS-PC1/bart, v12/WS/WS-C1/t5, v12/WS/WS-C1U4/t5, v12/WS/WS-TFinv/t5, v12/WS/WS-PC1/t5]
     counter_predictions: [v12/WS/WS-TFcyc/bart, v12/WS/WS-TFcyc/t5]
@@ -1306,6 +1306,7 @@ claims:
       - {macro: CLfortysevenRefInplaneLo, derived: v12_ws_ref_inplane_lo, fmt: '{:.2f}', note: 'the same share for the untrained RRR-16 start'}
       - {macro: CLfortysevenRefInplaneHi, derived: v12_ws_ref_inplane_hi, fmt: '{:.2f}'}
       - {macro: CLfortysevenHalfMax, derived: v12_ws_alpha_half_max, fmt: '{:.2f}', note: 'WS-C1 started from half the write (descriptive), R_2N max'}
+      - {macro: CLfortysevenCEOrders, derived: v12_ws_c1_ce_orders, fmt: '{:d}', note: 'WS-C1: orders of magnitude by which the training cross-entropy fell, min over seeds and backbones (descriptive)'}
       - {macro: CLfortysevenScreenFail, derived: v12_ws_screen_fail, fmt: '{:d}', note: 'post hoc, descriptive: alpha-1 WS (editor, one-way path) pairs on both backbones with decoded R_2N < 0.90 (ws_screen.json, round 11 B37)'}
       - {macro: CLfortysevenScreenPredOk, derived: v12_ws_screen_predok, fmt: '{:d}', note: 'post hoc, descriptive: of those, pairs whose latent prediction (locked month vote readout) is R_2N >= 0.90'}
   - id: CL48
@@ -1342,8 +1343,8 @@ claims:
       - {macro: CLfortynineRe, derived: v12_dxp_re, fmt: '{:d}'}
   - id: CL50
     zh: 两个属性各走 2N 步、含 minus 与混合方向：状态写入解码全对，冻结读取器在 BART 上读 weekday 逐步漂移（v12 CONS2）
-    en: Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday on BART-base.
-    nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation
+    en: Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday except for RRR-16 on T5Gemma.
+    nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation, that of S-RRR on T5Gemma as expected
     predictions: [v12/CONS2/bart/C1/pp/decode, v12/CONS2/bart/C1/pp/read, v12/CONS2/bart/C1/mm/decode, v12/CONS2/bart/C1/mm/read, v12/CONS2/bart/C1/pm/decode, v12/CONS2/bart/C1/pm/read, v12/CONS2/bart/C3U4/pp/decode, v12/CONS2/bart/C3U4/pp/read, v12/CONS2/bart/C3U4/mm/read, v12/CONS2/bart/C3U4/pm/decode, v12/CONS2/bart/C3U4/pm/read, v12/CONS2/bart/RRR16/pp/decode, v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/decode, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/decode, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/decode, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/decode, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/decode, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/t5/C1/pp/decode, v12/CONS2/t5/C1/pp/read, v12/CONS2/t5/C1/mm/decode, v12/CONS2/t5/C1/mm/read, v12/CONS2/t5/C1/pm/decode, v12/CONS2/t5/C1/pm/read, v12/CONS2/t5/C3U4/pp/decode, v12/CONS2/t5/C3U4/pp/read, v12/CONS2/t5/C3U4/mm/decode, v12/CONS2/t5/C3U4/mm/read, v12/CONS2/t5/C3U4/pm/decode, v12/CONS2/t5/C3U4/pm/read, v12/CONS2/t5/RRR16/pp/decode, v12/CONS2/t5/RRR16/pp/read, v12/CONS2/t5/RRR16/mm/decode, v12/CONS2/t5/RRR16/mm/read, v12/CONS2/t5/RRR16/pm/decode, v12/CONS2/t5/RRR16/pm/read, v12/CONS2/t5/SRRR/pp/decode, v12/CONS2/t5/SRRR/pp/read, v12/CONS2/t5/SRRR/mm/decode, v12/CONS2/t5/SRRR/mm/read, v12/CONS2/t5/SRRR/pm/decode, v12/CONS2/t5/SRRR/pm/read]
     counter_predictions: [v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/bart/C3U4/mm/decode]
     figures: []
@@ -1357,9 +1358,13 @@ claims:
       - {macro: CLfiftyReadRRRBartHi, derived: v12_c2_read_rrr_bart_hi, fmt: '{:.2f}'}
       - {macro: CLfiftyReadSRRRBartLo, derived: v12_c2_read_srrr_bart_lo, fmt: '{:.2f}'}
       - {macro: CLfiftyReadSRRRBartHi, derived: v12_c2_read_srrr_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyReadSRRRTfiveLo, derived: v12_c2_read_srrr_t5_lo, fmt: '{:.2f}', note: 'reader, weekday head, step 48, S-RRR T5Gemma (expected drift)'}
+      - {macro: CLfiftyReadSRRRTfiveHi, derived: v12_c2_read_srrr_t5_hi, fmt: '{:.2f}'}
       - {macro: CLfiftyReadRRRTfiveMin, derived: v12_c2_read_rrr_t5_min, fmt: '{:.2f}'}
       - {macro: CLfiftyReadMonthStateMin, derived: v12_c2_read_month_state_min, fmt: '{:.2f}'}
       - {macro: CLfiftyAgainst, derived: v12_c2_against, fmt: '{:d}'}
+      - {macro: CLfiftyReadRRRBartStepOne, derived: v12_c2_read_rrr_bart_step1, fmt: '{:.2f}', note: 'reader, weekday, after the first step, RRR-16 BART, min over direction pairs (control)'}
+      - {macro: CLfiftyReadCThreeWdMin, derived: v12_c2_read_c3_wd_min, fmt: '{:.2f}', note: 'reader, weekday, step 48, C3-U4, min over backbones, seeds and direction pairs'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

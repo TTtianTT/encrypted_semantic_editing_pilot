@@ -37,7 +37,8 @@ on the Nyquist direction, $a_k^2(\cos\pi x-\cos\pi y)^2=2a_k^2(1-\cos\pi(x-y))=\
 for integers; for $k\notin K$ both sides are zero. $\square$
 
 \paragraph{Proposition 1 (rank threshold).}
-Let $T(h)=h+\Delta h+b$ with $\operatorname{rank}\Delta=r$. If $T(c(x))=c(x+1)$ for every $x$, then $r\ge\dim S$, which is $N-1$ when
+Let $T(h)=h+\Delta h+b$ with $\operatorname{rank}\Delta=r$. If $T(c(x))=c(x+1)$ for every $x$, the successor being cyclic
+($N-1\mapsto0$), then $r\ge\dim S$, which is $N-1$ when
 every harmonic is present. The bound is attained by $\Delta^\star=(\Omega-I)P_S$ and $b^\star=-\Delta^\star\mu$.
 
 \emph{Proof.} Averaging $\Delta c(x)+b=c(x+1)-c(x)$ over $x$ and using $\sum_x\tilde c(x)=0$ gives $\Delta\mu+b=0$, hence
@@ -129,8 +130,7 @@ the \CLtheoryPtwoRanks{} ranks compared, none of which cuts a plane. A ranking p
 real encodings (exploratory) we measure, for each plane of a rank-limited RRR, the rotation error
 $\eta_k=\max_{1\le t\le2N}|\rho_k^t\exp(\mathrm{i}t\phi_k)-1|$, where $\rho_k\exp(\mathrm{i}\phi_k)$ is the scaled rotation nearest (in
 Frobenius norm) to the operator's action on plane $k$, relative to the ideal rotation. A frozen plane gives $\eta_k=2$ when
-$N/\gcd(k,N)$ is even and $2\cos(\pi\gcd(k,N)/(2N))$, slightly less, otherwise, so $\eta_k$ is compared across planes only together
-with this ceiling. The plane with the largest $\eta_k$ is the plane predicted to be
+$N/\gcd(k,N)$ is even and $2\cos(\pi\gcd(k,N)/(2N))$, slightly less, otherwise; comparisons of $\eta_k$ across planes allow for this. The plane with the largest $\eta_k$ is the plane predicted to be
 dropped first, the one with the smallest measured per-dimension one-step energy, in \CLtheoryTtwoAWorst{} of \CLtheoryTtwoARanks{}
 (backbone, domain, rank) cells. Real codes meet the assumptions only approximately; Section~\ref{sec:fourier} examines where they depart.
 
@@ -148,16 +148,16 @@ of the other planes, and call $\min_{m\not\equiv0}\bigl[\Lambda_{\neg j}(m)+\lam
 \item[(a)] at step $t$ the readout returns the gold state $x_0+t$ if and only if the margin is positive, that is,
 $\lambda_j\delta_j(t)<\Lambda_{\neg j}(m)+\lambda_j\delta_j(t+m)$ for every $m\not\equiv0\pmod N$;
 \item[(b)] (revival) it is correct whenever $t$ is a multiple of $N/\gcd(j,N)$;
-\item[(c)] (failure) it is wrong at step $t$ whenever $\lambda_j\delta_j(t)>\Lambda_{\neg j}(t)$, because the start state then outscores
-the gold state;
+\item[(c)] (failure) it is wrong at step $t\not\equiv0\pmod N$ whenever $\lambda_j\delta_j(t)\ge\Lambda_{\neg j}(t)$, because the start
+state then scores at least as high as the gold state (a tie counts as an error);
 \item[(d)] (small displacements) it is correct at step $t$ whenever $\lambda_j\delta_j(t)<\min_{m\not\equiv0}\Lambda_{\neg j}(m)$;
 \item[(e)] (alternation) if the minus step also leaves plane $j$ unchanged and rotates the other planes back exactly, an alternating chain
 $+1,-1,+1,\dots$ succeeds at every step if and only if it succeeds at step 1.
 \end{enumerate}
 Consider instead the chain in which only plane $j$ moves:
 \begin{enumerate}
-\item[(f)] the start state outscores the gold state at step 1 whenever $\lambda_j\delta_j(1)<\Lambda_{\neg j}(1)$, so this chain fails at
-the first step.
+\item[(f)] the start state scores at least as high as the gold state at step 1 whenever $\lambda_j\delta_j(1)\le\Lambda_{\neg j}(1)$, so
+this chain fails at the first step.
 \end{enumerate}
 
 \emph{Proof.} Along the frozen chain, plane $k\ne j$ is at state $x_0+t$ and plane $j$ at $x_0$. For a candidate $y=x_0+t+m$,
@@ -166,7 +166,8 @@ $\mathrm{score}(y)=-\Lambda_{\neg j}(m)-\lambda_j\delta_j(t+m)$, and the gold st
 (b) If $N/\gcd(j,N)$ divides $t$, then $N$ divides $jt$, so $\delta_j(t)=0$ and $\delta_j(t+m)=\delta_j(m)$: the gold state attains the
 largest possible score, $0$, and every other candidate scores $-\sum_{k\in K}\lambda_k\delta_k(m)<0$ by injectivity, using
 $\delta_j(t+m)=\delta_j(m)$, which holds because $\delta_j$ has period $N/\gcd(j,N)$.
-(c) Take $m=-t$; the hypothesis forces $t\not\equiv0$. The start state scores $-\Lambda_{\neg j}(t)$, which exceeds $-\lambda_j\delta_j(t)$.
+(c) Take $m=-t$, a candidate other than the gold state since $t\not\equiv0$. The start state scores $-\Lambda_{\neg j}(t)$, which is at
+least $-\lambda_j\delta_j(t)$, the gold state's score.
 (d) Use $\delta_j(t+m)\ge0$ in (a).
 (e) The moving planes are at $x_0+1$ after odd steps and at $x_0$ after even steps, while plane $j$ stays at $x_0$. After an even step
 the latent has the same projections onto the planes of $K$ as $c(x_0)$, and since the score depends only on these projections, the
@@ -202,8 +203,9 @@ Let the plus and minus operators be the exact maps $\Delta_+=(\Omega-I)P_S$ and 
 Proposition~1). Suppose each step adds an off-manifold error that is linear in the centred code, $\epsilon_+(x)=B_+\tilde c(x)$ for the
 plus step and $\epsilon_-(x)=B_-\tilde c(x)$ for the minus step, both evaluated at the exact state before the step, with the ranges of
 $B_\pm$ orthogonal to $S$; treat the errors to first order, which is valid while $t\|B_\pm\|\ll1$, and assume that later steps carry an
-earlier error forward unchanged. The exact operators do so, because they vanish on the orthogonal complement of $S$, and so does every
-minimizer of Proposition~2, whose range lies in $S$; such minimizers cannot themselves create errors $B_\pm$, and the remark concerns
+earlier error forward unchanged. The exact operators do so, because they vanish on the orthogonal complement of $S$, and so does a
+minimizer of Proposition~2 with $A=0$, such as the minimum-norm one; a general minimizer also carries such an error $\epsilon$ forward
+but adds $P_UA\epsilon$ to it. Minimizers cannot themselves create errors $B_\pm$, since their range lies in $S$; the remark concerns
 operators fitted on real encodings, whose leakage into $S$ it ignores. Under these assumptions:
 \begin{itemize}
 \item \emph{One-way chains.} After $t$ steps the error is $B_+\sum_{s<t}\Omega^s\tilde c(x_0)$. In plane $k$ the partial sums of the

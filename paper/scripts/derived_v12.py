@@ -95,6 +95,16 @@ def _c2_cls(cls):
     return sum(1 for t in _tests('CONS2/').values() if t['cls'] == cls)
 
 
+def _ws_ce_orders(obj):
+    """Orders of magnitude by which the training cross-entropy fell (first update to the mean of the last 50), min over seeds and
+    backbones, rounded down (ws_train_<bb>.json, alpha 1)."""
+    import math
+    vals = [math.log10(e['train_ce']['first'] / e['train_ce']['last_k'])
+            for bb in BB for k, e in read(f'{E12}/ws_train_{bb}.json').items()
+            if '/' in k and e.get('objective') == obj and e.get('alpha') == 1.0]
+    return math.floor(min(vals))
+
+
 DERIVED_V12 = {
     # round totals (CL38)
     'v12_tests': (lambda: read(P12)['n_tests'], [P12]),
@@ -146,8 +156,14 @@ DERIVED_V12 = {
     'v12_c2_read_rrr_bart_hi': (lambda: _c2_read(('RRR16',), 'weekday', max, ('bart',)), [C212['bart']]),
     'v12_c2_read_srrr_bart_lo': (lambda: _c2_read(('SRRR',), 'weekday', min, ('bart',)), [C212['bart']]),
     'v12_c2_read_srrr_bart_hi': (lambda: _c2_read(('SRRR',), 'weekday', max, ('bart',)), [C212['bart']]),
+    'v12_c2_read_srrr_t5_lo': (lambda: _c2_read(('SRRR',), 'weekday', min, ('t5',)), [C212['t5']]),
+    'v12_c2_read_srrr_t5_hi': (lambda: _c2_read(('SRRR',), 'weekday', max, ('t5',)), [C212['t5']]),
     'v12_c2_read_rrr_t5_min': (lambda: min(_c2_read(('RRR16',), a, min, ('t5',)) for a in ('weekday', 'month')), [C212['t5']]),
     'v12_c2_read_month_state_min': (lambda: _c2_read(('RRR16', 'SRRR'), 'month', min), list(C212.values())),
+    'v12_c2_read_rrr_bart_step1': (lambda: min(c['reader'][0]['weekday'] for k, c in read(C212['bart'])['cells'].items()
+                                               if k.startswith('RRR16/')), [C212['bart']]),
+    'v12_c2_read_c3_wd_min': (lambda: _c2_read(('C3U4',), 'weekday', min), list(C212.values())),
+    'v12_ws_c1_ce_orders': (lambda: _ws_ce_orders('WS-C1'), [f'{E12}/ws_train_{bb}.json' for bb in BB]),
     'v12_c2_against': (lambda: _c2_cls('against expectation'), [P12]),
     # B37 (round 11): WS latent screen, post hoc and descriptive
     'v12_ws_screen_fail': (lambda: len(_ws_screen_fail()), [WSS12]),

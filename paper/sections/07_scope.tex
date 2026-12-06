@@ -5,9 +5,8 @@ On \CLseventeenWorlds{} WikiText-103 sentences that mention one month, each reco
 substituted, the slot-only operator composes (one-way plus $\Rk{2N}$ \CLseventeenSRRRBartVal{} and \CLseventeenSRRRTfiveVal), C1 again
 writes instructions ($\Rk{2}=\CLseventeenCOneRtwoBartVal$, $n=\CLseventeenCOneRtwoBartN$ per backbone, $D\ge\CLseventeenDMin$), and the
 latent prediction holds; the freeze test holds on BART-base and fails on T5Gemma under its original threshold. On T5Gemma 9B--9B, four
-of six locked tests hold under the original thresholds, five of six after the removal of one condition: instruction writes ($D$
-separating all \CLeighteenDsepCells{} editor cells), the spectrum, the latent prediction (\CLeighteenAgree{} against \CLeighteenNaive) and
-C3-U4 on the plus path (\CLeighteenNineBCThreeMin); the freeze test fails on month, and operators below the predicted rank do not all
+of six locked tests hold under the original thresholds, five of six after the removal of one condition: instruction writes, the
+spectrum, the latent prediction (\CLeighteenAgree{} against \CLeighteenNaive) and C3-U4 on the plus path; the freeze test fails on month, and operators below the predicted rank do not all
 fail (RRR-9 \CLeighteenRnineMonth). Smaller sizes repeat the weekday picture (exploratory, Table~\ref{tab:scale}). On unseen templates
 the slot-only operator composes and C1 transfers less; the locked verdict is mixed (the latent prediction over-estimates on T5Gemma, and
 the frozen-fundamental test missed its alternating threshold on weekday); alternating chains drift further off the clean manifold than

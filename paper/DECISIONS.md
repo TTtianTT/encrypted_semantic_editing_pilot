@@ -246,3 +246,15 @@
 6. **CONS2**：每个属性 24 步、含 minus 与混合方向，状态写入解码全对（C3-U4 在 BART 上两属性都 minus 时为 mixed）。BART 上 RRR-16 与 S-RRR 的 weekday 读取逐步漂移到 0.82–0.88 和 0.77–0.82，违背预期。
 7. **篇幅**：压缩第 4、6、7 节与结论；本地 xelatex 下第 8 页余 10.4 行，要求 tectonic 下 ≥ 8 行。
 8. **下一步**：B35–B39，即台账、v12 附录表、WS 的潜空间筛查（描述性、事后）、重新生成，以及第五轮对抗审稿。
+
+## 第 11 轮：回应第五轮审稿（2026-12-07）
+
+1. **cc/round11 快进并入 lead/round11**：B35–B39 核对通过（见 LEAD_ROUND11 第 1 节）。三个 mixed 判定移入 counter_predictions，同意。
+2. **"目标决定写什么"一句删除**：改为可由数据支持的说法。C1 从 RRR-16 出发，写入在槽位平面内的份额降到 ≤ 0.07，训练交叉熵同时下降至少 3 个数量级，所以解码器目标从状态写入出发也会离开它。正控制（含状态目标的 C3-U4，同样的起点与流程）交给 v13 的 WSC。
+3. **D 的定义收窄到第一步**：D ≥ 0.5 与 D ≤ 0.2 只说明第一步是指令写入还是状态写入，不说明后面的步骤。"Editors are trained from the identity unless stated" 写进第 3 节。两个小标题改为 "flags instruction writes, not all failures"。
+4. **分轮计数移到附录 A**：第 11、12 轮的计数把 mixed 并入"违背预期"或"无预期"，表 2 把 mixed 单列。正文只留总数并指向表 2，附录 A 写明 mixed 的计法。
+5. **CONS2 的读取器**：补上第 1 步的对照、C3-U4 的最低值（0.16，随机 1/7）与 T5Gemma 上 S-RRR 的漂移（0.74–0.76，预期内，原正文漏写）。
+6. **附录 C 的数学修正**：Remark 1、Proposition 3 (c)(f)、Proposition 1 的循环后继、"ceiling"。
+7. **v13 的范围**：WSC（正控制）、WSP（PC-U4）、WSD（weekday）、WSS（锁定的热启动筛查）、LC（4N）、RC（读取器对照，描述性）。GPU 上限 8 小时。
+8. **篇幅**：压缩后本地 xelatex 余 13.4 行，tectonic 估计约 11 行，给 v13 留约 3 行。
+9. **等作者决定**：标题（建议 "Decodable Is Not Composable: Instruction and State Writes in Edits of Encoder Representations"）、AI Disclosure 的措辞、仓库是否设为私有、删除 `.lead8-preview/`。

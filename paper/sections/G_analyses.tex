@@ -107,8 +107,8 @@ A frozen two-headed reader, trained on mean-pooled clean encodings of the two-at
 alternating steps for RRR-16 (at least \CLfortyReaderRRRMin), but reads the weekday in only
 \CLfortyReaderCThreeBartLo--\CLfortyReaderCThreeBartHi{} of the worlds for BART-base C3-U4, whose decoded chains are all correct, and
 less than \CLfortyReaderRRRMin{} for the other state writers on some backbone and seed (Table~\ref{tab:v11-all}): a learned downstream
-component can be less tolerant of drift than the decoder (descriptive). The chains have 12 plus steps per attribute; we did not run
-minus or mixed steps, or $2N$ steps per attribute.
+component can be less tolerant of drift than the decoder (descriptive). These chains have 12 plus steps per attribute; the twelfth round ran
+$2N$ steps per attribute in both directions (Section~\ref{sec:instructions}).
 
 \paragraph{The minus path of the five further C3-U4 seeds.}\claim{CL43}
 The ninth round admitted these editor pairs on the plus path only (dev $R_4$; every pair was admitted at its first training) and decoded
@@ -149,8 +149,10 @@ exploratory: it was trained after the lock and its operational choices were writ
 
 \paragraph{Warm starts.}\claim{CL47}
 Each objective was trained from the rank-16 closed-form operator of Table~\ref{tab:table1}, factored into the editor's form, with the
-recipe of the round that introduced it (C1-U4 trains its plus and minus editors together), on the fifth round's confirmation worlds;
-all editors passed admission at the first step. The constraint editors keep more of the write in the slot's planes than C1, whose
+recipe of the round that introduced it (C1-U4 trains its plus and minus editors together; TFcyc with $\beta=10^{-1}$ on BART-base and
+$1$ on T5Gemma, TFinv with $1$ and $10$, PC1 with $1$), and tested on the fifth round's confirmation worlds; all editors passed
+admission at the first step. As C1 moved away from its start, its training cross-entropy fell by at least \CLfortysevenCEOrders{}
+orders of magnitude. The constraint editors keep more of the write in the slot's planes than C1, whose
 share falls to at most \CLfortysevenCOneInplaneMax{} from \CLfortysevenRefInplaneLo--\CLfortysevenRefInplaneHi{} for the operator it starts
 from, but they leave the state write all the same. Started from half of the write, C1 fails on every path as well
 ($\Rk{2N}\le\CLfortysevenHalfMax$; descriptive). Per-seed values, distances from the start and write locations are in

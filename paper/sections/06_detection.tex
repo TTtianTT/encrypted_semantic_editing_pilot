@@ -1,6 +1,6 @@
 \section{Detecting instruction writes and predicting composition}\label{sec:prediction}
 
-\paragraph{One decoded step detects instruction writes.}\claim{CL9}\claim{CL36}\claim{CL39}
+\paragraph{One decoded step flags instruction writes, not all failures.}\claim{CL9}\claim{CL36}\claim{CL39}
 Because an instruction leaves the slot at the source while the decoder outputs the target, the step-1 disagreement $D$ between the
 readout and the decoded state exposes it. In the locked tests of the fifth round, every decoder-trained cell had $D\ge\Dhi$ and failed,
 and every state-supervised cell had $D\le\Dlo$ (Figure~\ref{fig:fig5full}b): the smallest cell $D$ over the \CLnineCEDCells{} decoder-trained
@@ -11,7 +11,7 @@ added later (the optimised vector, the admitted target-free editors and C1 on nu
 \CLthirtysixInstrPaths{} of their (cell, path) pairs. Used as a rule on the full grid of one round (descriptive), $D\ge\Dhi$ flags
 \CLthirtysixDetect{} of the \CLthirtysixDetectN{} decoder-trained cells and none of the \CLthirtysixFalseAlarmN{} closed-form,
 state-supervised and frozen-plane cells. $D$ is not a certificate of composition: \CLthirtysixFalseAccept{} of the
-\CLthirtysixFalseAcceptN{} cells with $D\le\Dlo$ do not compose. Most of these are closed-form operators below their rank threshold or
+\CLthirtysixFalseAcceptN{} cells of that grid with $D\le\Dlo$ do not compose. Most of these are closed-form operators below their rank threshold or
 with a plane frozen by construction, but the gap is not confined to them: all \CLthirtysixTrainedN{} cells of editors trained with the
 state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{} of them do not compose. An editor trained against a probe of the slot passes
 the check without writing the state: $D\ge\Dhi$ flags only \CLthirtynineFlagged{} of the \CLthirtynineCells{} label-target cells of
@@ -38,17 +38,16 @@ A linear probe on clean slot encodings does as well (within \CLthirtyfourProbeAb
 main backbones; descriptive). A baseline that predicts from the success rate of the same cell's dev chains comes within
 \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi, so most of the gain over the step-1 rule is at the level of whole cells. When the readout predicts
 that a chain composes, it does in \CLthirtyfourPrecLo--\CLthirtyfourPrecHi{} of the worlds (Table~\ref{tab:readout}); its errors are
-mostly over-estimates (post hoc, in the fifth and sixth rounds' state-supervised cells, \CLfifteenOver{} worlds predicted to compose that did not,
-against \CLfifteenUnder{} the other way, and \CLfifteenTfiveOver{} against \CLfifteenTfiveUnder{} on T5Gemma's unseen templates). The readout also needs the
+mostly over-estimates (post hoc; Appendix~\ref{app:analyses}). The readout also needs the
 clean encodings of every candidate state of the same world, which a developer testing an editor can compute and a deployed pipeline does
 not have.
 
 \paragraph{Using the two checks.}
-$D$ needs one decoded step and tells whether an editor writes instructions; such an editor should not be chained. An editor that passes it
+$D$ needs one decoded step and tells whether an editor's first step leaves the slot at the source, as an instruction write does; such an editor should not be chained. An editor that passes it
 can still fail later, so whether it composes has to be checked by decoding chains of at least two cycles ($2N$ steps), on both one-way
 paths and alternating, and longer than any horizon the editor was trained on; failures after a full cycle occur
-(Section~\ref{sec:instructions}). The latent readout can screen editors before that: on the minus path it predicted
+(Section~\ref{sec:instructions}), and we have not tested whether two cycles suffice. The latent readout can screen editors before that: on the minus path it predicted
 \CLfortyeightCaught{} of the \CLfortyeightFail{} failures and all \CLfortyeightComposingOk{} successes of the editors that compose on the plus
 path (locked, against our expectation), missing one chain that fails at \CLfortyeightMissedMinDec{} while the readout stays correct. For
 the warm-started editors it predicted that \CLfortysevenScreenPredOk{} of their \CLfortysevenScreenFail{} failing one-way chains compose
-(descriptive).
+(post hoc).
