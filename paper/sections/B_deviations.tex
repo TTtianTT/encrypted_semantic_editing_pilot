@@ -1,16 +1,16 @@
 \section{Deviations}\label{app:deviations}
 Each round keeps a deviations log with every difference from its plan (dated, with reason and impact, and marked as before or after
-the lock), and, where needed, an AMENDMENT (a change of what is run, decided by the authors) or an ERRATUM (a correction of a report
+the lock), and, where needed, an amendment (a change of what is run, decided by the authors) or an erratum (a correction of a report
 statement). None changes a locked verdict. We summarise those that matter for interpretation.
 
 \paragraph{v1.}
-AMENDMENT~01 changed the opening geometry gate after its results were seen (data-driven): the time-domain geometry was confounded by the
+An amendment changed the opening geometry gate after its results were seen (data-driven): the time-domain geometry was confounded by the
 token length of the state phrases, so the geometry test moved to the single-token weekday and month domains, and one condition whose
 direction contradicted the others was dropped. All confirmatory predictions of v1 were still locked before any editing result. Other
 deviations are numerical (eigenvalues on CPU) or bookkeeping.
 
 \paragraph{v2.}
-After the lock, the binding template was found not to be reconstructible by BART (Appendix~\ref{app:protocol}); AMENDMENT~01 declared the
+After the lock, the binding template was found not to be reconstructible by BART (Appendix~\ref{app:protocol}); an amendment declared the
 two affected predictions invalid, kept the others, and moved the retest and two optional units to v3. The v3 audit later found that
 part of v2's confirmation worlds rendered to texts already present in v1's train or dev split, because v2 deduplicated only within its
 own confirmation set: \CLmetaReuseMin--\CLmetaReuseMax\% of v2's confirmation worlds per domain, by the v3 audit. Later rounds
@@ -18,7 +18,7 @@ deduplicated every new confirmation set against all earlier renders of the domai
 
 \paragraph{v3.}
 Before the lock: the confirmation generator was changed to deduplicate against all historical renders, and a dev-only smoke test was
-added. After the report, ERRATUM~01 corrected five statements: a long-chain effect on the scrambled T5Gemma mapping was a rank-threshold
+added. After the report, an erratum corrected five statements: a long-chain effect on the scrambled T5Gemma mapping was a rank-threshold
 effect; the fundamental's vote share depends on the displacement (small at one step, dominant at large ones); only ``$s_1$ is smallest''
 holds in every cell, not an ordering of all $s_k$; the trained-editor failure was under-training rather than an unreachable solution; and
 a premise of N1 was wrong.
@@ -40,7 +40,7 @@ the binding editors was rebuilt (the first construction was unsolvable), its one
 and it needed a larger learning rate and batch than the plan to learn the two-hop lookup; the real binding editors kept the planned
 settings. The context calibration fell on the boundary (Appendix~\ref{app:protocol}); a first lock was discarded before commit because
 a floating-point tie had moved the weight off zero. Editors trained with the same seed and batch sequence as an earlier round turned out
-bit-identical to it, so some cells of the context unit are duplicates (listed in the analysis). After the lock, AMENDMENT~01 only added
+bit-identical to it, so some cells of the context unit are duplicates (listed in the analysis). After the lock, an amendment only added
 descriptive Wilson intervals for the report; no locked verdict changed.
 
 \paragraph{v7.}
@@ -54,10 +54,10 @@ Before the lock: two exploratory units were added by the authors (the operator-g
 binding write-rank test); the template-0 sets of the sixth round were reused for the new models (first evaluation for these models);
 missing chat templates were added at the pinned model revisions; one attention kernel was switched off for the two smallest T5Gemma sizes
 because it had no execution plan on our GPUs; the decoder-only layer rule was changed from the shallowest to the median of the
-layers that tie on the single-step check (layer 2 sits just above the token embedding). After the lock: AMENDMENT~01 (exploratory parts
-are run in full; no part was in fact skipped), AMENDMENT~02 (the binding residue was re-measured on random-direction chains, because the
-first probe could not separate the previous from the current name), AMENDMENT~03 (the post-lock sanity gate G8-0, not run as a separate
-step, was computed from the same chains; it passes).
+layers that tie on the single-step check (layer 2 sits just above the token embedding). After the lock, three amendments: exploratory parts
+are run in full (no part was in fact skipped); the binding residue was re-measured on random-direction chains, because the
+first probe could not separate the previous from the current name; and the post-lock sanity gate G8-0, not run as a separate
+step, was computed from the same chains (it passes).
 
 \paragraph{v9.}
 Before the lock: template-0 texts reused (first evaluation for every new editor); the discriminability pre-check was operationalised as a
@@ -66,8 +66,8 @@ whose readout is exact by construction, is descriptive); unrolled editors traine
 own horizon are excluded from the horizon test, which is decided on admitted editors only; T5Gemma weekday confirmation encodings were made
 in this round; one attention kernel was switched off for the decoder-only candidates. The second decoder-only family was replaced in turn
 (Qwen2.5 paraphrases when repeating; OLMo-2 and Phi-{3.5} split the state words; SmolLM2 failed the full reconstruction gate), so the
-decoder-only unit was evaluated on Gemma 2 2B weekday only. After the lock: AMENDMENT~01 (compute beyond the cap approved;
-unused weights deleted) and AMENDMENT~02 (the analysis skips a model without an evaluable combination).
+decoder-only unit was evaluated on Gemma 2 2B weekday only. After the lock, two amendments: compute beyond the cap was approved (unused weights deleted), and the analysis skips a model without
+an evaluable combination.
 
 \paragraph{v10.}
 Before the lock (fifteen entries in all; the ones that matter for interpretation):

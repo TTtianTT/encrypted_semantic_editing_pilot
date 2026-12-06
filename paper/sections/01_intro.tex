@@ -27,8 +27,9 @@ Training along longer chains yields a step counter, and a closure constraint wit
 instruction. The target state's label, read from the slot by a frozen probe, does not help: chains still break, those of
 editors trained on four-step chains within three steps past the fourth. With a month and a weekday editor applied in turn, instruction
 writes fail by the time an attribute is edited again, whereas state writes compose for 24 steps when decoded, although a learned reader
-of the edited states can still misread them. Editors trained with the state target compose on the plus path for every seed, but on the
-minus path not for every seed \vXII{counts over all state-supervised editors} (Section~\ref{sec:instructions}).
+of the edited states can still misread them. Editors trained with the state target can compose: unrolled ones do on the plus path for every seed of
+the main combinations, but not on every path, domain and seed \vXII{counts over all state-supervised editors}
+(Section~\ref{sec:instructions}).
 \vXII{warm starts: the objective or the path from the identity.}
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
