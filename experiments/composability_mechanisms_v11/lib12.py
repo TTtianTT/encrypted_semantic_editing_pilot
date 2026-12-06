@@ -53,6 +53,9 @@ def probe_file(bb, d, which):
     return V11DIR / f'local/pc_probe_{bb}_{d}_{which}.pt'
 
 
+S.WM_TEMPLATE_FILE = V11DIR / 'data/wm/template.json'          # v11 CONS (wm) template choice
+S.TEMPLATES_MT = V6DIR / 'data/templates_mt.json'               # v6 multi-template domains (identical copies in v5-v7 directories)
+
 for _n in ('wfile', 'cpath', 'slots', 'path11', 'probe_file'):
     setattr(lib11, _n, globals()[_n])                # lib11's own functions resolve these names in lib11's namespace
 

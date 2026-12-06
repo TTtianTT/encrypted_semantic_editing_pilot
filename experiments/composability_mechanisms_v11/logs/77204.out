@@ -1,0 +1,17 @@
+mp check bart/compass/e1_C3/s42 confirm 160 load_editor True
+mp check bart/compass/e1_C3/s43 confirm 160 load_editor True
+mp check bart/compass/e1_C3/s44 confirm 160 load_editor True
+mp check bart/egoside/e1_C3/s42 confirm 160 load_editor True
+mp check bart/egoside/e1_C3/s43 confirm 160 load_editor True
+mp check bart/egoside/e1_C3/s44 confirm 160 load_editor True
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/mp_screen.py", line 114, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/mp_screen.py", line 94, in main
+    bb, d = c['backbone'], c['domain']; split = split_of(c); p, how, thunk = resolve(c, dims); N = len(S.states(d))
+                                                                             ^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/mp_screen.py", line 59, in resolve
+    if rd == 'v6' and e == 'SC3U4': return sl(V6DIR / read(V6DIR / 'results/train_new_bart_M.json')[f'SC3U4/{d}/s{s}'])
+                                              ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'PosixPath' and 'dict'
+srun: error: node01: task 0: Exited with exit code 1

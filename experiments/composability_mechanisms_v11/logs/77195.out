@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 61/259 [00:00<00:00, 591.76it/s]Loading weights:  47%|████▋     | 121/259 [00:00<00:00, 541.16it/s]Loading weights:  68%|██████▊   | 176/259 [00:00<00:00, 495.66it/s]Loading weights:  88%|████████▊ | 229/259 [00:00<00:00, 505.67it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 528.29it/s]
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/cons2.py", line 100, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/cons2.py", line 86, in main
+    r, recs = chain(eng, bb, ops, seq(dr)[:3] if smoke else seq(dr), split, reader, limit=8 if smoke else None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/cons2.py", line 45, in chain
+    sc = Ev.score(out[j]['text'], S.gold(w, state[j]), w, out[j]['ended']); ok[j] = ok[j] and sc['success']
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/sym5_semantics.py", line 228, in gold
+    return dict(domain=WM, state=current, text=wm_text(world, current), text_template=_wm_text_template(world), structure='wm')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/sym5_semantics.py", line 192, in wm_text
+    wd, mo = wm_split(s); tid = wm_template() if template_id is None else template_id
+                                ^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/sym5_semantics.py", line 188, in wm_template
+    return json.loads(WM_TEMPLATE_FILE.read_text())['template_id']
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/data/wm/template.json'
+srun: error: node01: task 0: Exited with exit code 1

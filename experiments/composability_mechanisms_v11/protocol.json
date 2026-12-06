@@ -1,0 +1,514 @@
+{
+  "experiment": "composability_mechanisms_v11 (v12)",
+  "plan_sha256": "44970ae2f13b2dc4cf3a7b36c247e53f6e6d7224170d77bc0ddae36140b79497",
+  "deviations_sha256": "65ad6c40c5e3f81ecc2755eefbebab691d4e08547ba57f1fa6038c8d2d53e568",
+  "predictions_verbatim": {
+    "WS": "### WS：从状态写入出发（第四轮 M5；锁定）\n\n- **初始化**：\n  - 对每个骨干，用表 1 中 RRR-16 的配方，在同样的训练 world 上重新拟合 month 的 plus 与 minus 算子（闭式，确定性）。与原拟合比较，Frobenius 相对差应 < 1e-4，否则报告。\n  - Δ 做秩 16 的 SVD，Δ = U_r S_r V_rᵀ。编辑器的两个因子取 U_r S_r^{1/2} 与 S_r^{1/2} V_rᵀ，偏置取拟合的 b。编辑器的形式与 C1 完全相同：h_i ↦ h_i + UVh_i + b，作用于全部 token。\n  - 初始化后、训练前，在 dev 上核对编辑器与 RRR-16 逐 world 输出相同。\n- **目标函数**（五种）：\n\n  | 名称 | 目标 | 参数 |\n  | --- | --- | --- |\n  | WS-C1 | C1 的一步交叉熵 | — |\n  | WS-C1U4 | 四步展开的交叉熵 | — |\n  | WS-TFcyc | 交叉熵 + β × 闭合项 | β 用 v10 在 month 上为各骨干选定的值，即表 2 的 TF 行 |\n  | WS-TFinv | 交叉熵 + β × 逆项 | 同上；plus 从 RRR-16(+)、minus 从 RRR-16(−) 出发，一起训练，算一个 |\n  | WS-PC1 | 交叉熵 + β × 探针项 | β = 1，冻结的探针用 v11 的 P_fit |\n\n- **训练**：\n  - AdamW，学习率 1e-3，其余超参数与各目标在原轮次中相同；\n  - 一步的目标 600 次更新，WS-C1U4 1200 次。\n  - 除 WS-TFinv 外，plus 与 minus 编辑器各自训练。\n- **α = 0.5（描述性）**：只做 WS-C1，两个因子各乘 √0.5、偏置乘 0.5，即从半个状态写入出发。\n- **范围**：BART-base month 与 T5Gemma 2B-2B month，seed 56–58。\n  - 锁定部分：5 个目标 × 2 个骨干 × 3 个 seed = 30 个编辑器；\n  - α = 0.5：另 6 个。\n- **准入**：dev 上 plus 第 1 步的解码成功率 ≥ 0.90，WS-C1U4 用 plus 的 R_4 ≥ 0.90。不通过的不重训，照样解码报告（描述性），不进判定。\n- **测量**（confirm12）：\n  - R_1、R_2；\n  - 单向 plus、单向 minus、交替的 R_2N（24 步）；\n  - D（投票读出）；\n  - 写入能量落在槽位谐波平面内的比例（v11 WL 的定义）；\n  - 编辑器离初始化有多远：‖W − W_init‖_F / ‖W_init‖_F；\n  - 训练集上交叉熵的起点与终点，以及从恒等映射训练的同类编辑器的终点交叉熵（若有记录）；\n  - 未训练的 RRR-16 本身在 confirm12 上的三条链，作为参照。\n- **闸门 G12-0**（锁定后，解码前先跑）：RRR-16 在 confirm12 上的单向 plus 与 minus R_2N 都 ≥ 0.95，两个骨干都要满足；不满足就停。\n- **假设**（每个（目标，骨干），以通过准入的 seed 为准，至少 2 个 seed 通过才判；不足 2 个记为\"没学会\"）：\n  - **H-ws-stay**：至少 2 个 seed 在三条路径上都组合，即单向 plus、单向 minus 与交替的 R_2N 都 ≥ 0.90；\n  - **H-ws-leave**：至少 2 个 seed 的单向 plus R_2N ≤ 0.20；\n  - 其余为 mixed。\n- **按目标汇总**（锁定）：两个骨干都是 H-ws-stay 记为\"保持\"，都是 H-ws-leave 记为\"离开\"，其余记为\"不一致\"。\n- **负责人的预期**：\n  - WS-TFcyc、WS-TFinv：H-ws-stay。理由：状态写入恰好满足闭合与互逆，在其上叠加的指令成分会沿链累积，受这两项惩罚。\n  - WS-C1、WS-C1U4、WS-PC1：无。两边都有理由：\n    - 支持留下：状态写入几乎是交叉熵的极小点；\n    - 支持离开：AdamW 每步的参数位移约为学习率，与梯度大小无关，600 次更新足以走远；而解码器最敏感的方向，正是 C1 从恒等映射出发时找到的那些。\n- **进论文**：\n  - 五个都\"保持\"：摘要、引言与结论改为\"从恒等映射出发，这些目标找到的是指令写入；从状态写入出发，它们保持状态写入\"。\"目标决定写什么\"一句删除，改为关于优化路径的陈述。\n  - 交叉熵类\"离开\"、TF 类\"保持\"：写\"只用解码器目标会把状态写入推向指令；闭合与互逆约束能保持一个已有的状态写入，却找不到它\"。\n  - 其余情况：逐目标写，不做概括。\n",
+    "MP": "### MP：minus 路径的清点与潜空间筛查（第四轮 M2）\n\n- **清点（描述性）**：\n  - 列出锁定记录中每一个状态监督编辑器的格子，包括：\n    - 一步 C3；\n    - C3-U4：第五轮原 seed、第九轮另外 5 个 seed、9B-9B、数词、CONS 的单属性编辑器；\n    - LoReFT-C3U4；\n    - decoder-only 模型上的状态监督编辑器；\n    - 自然文本与未见模板上的状态监督编辑器（若有）；\n    - DR，探索性。\n  - 每个（编辑器，骨干，领域，seed）记下单向 minus 的 R_2N 是否解码过、取值多少。\n  - 没解码过的，在原确认集上补解码 2N 步的单向 minus 链（贪心）。\n  - 输出一张表，论文附录用。\n- **潜空间筛查（锁定）**：\n  - 对象：所有解码过单向 minus 链的状态监督 seed-格子，包括既有的与补上的。\n  - 做法：沿潜空间 minus 链用锁定的投票读出（不解码），预测的 R_2N 定义为第 1 步到第 2N 步读出都返回金标准状态的 world 所占比例。\n  - 锁定前不得计算这些预测（冒烟测试除外）。第五轮 `chains.csv` 中已有的 `latent_readout_correct` 列，锁定前不读取其中 minus 路径的条目。\n- **假设**：\n  - **H-screen-catch**：解码后不组合（R_2N < 0.90）的 seed-格子中，至少 80% 的预测 < 0.90；并且组合的 seed-格子中，至少 80% 的预测 ≥ 0.90。\n  - **H-screen-miss**：不组合的 seed-格子中，至少一半的预测 ≥ 0.90。\n  - 其余为 mixed；不组合的 seed-格子少于 4 个记为不可评。\n- **负责人的预期**：H-screen-miss。理由：这些链在一个周期之后才慢慢失败，而读出只看槽位的谐波平面，看不到平面之外的漂移（附录 C 的 Remark 1）。\n- **进论文**：第 4 节 minus 一句的完整计数；第 6 节一句，说明筛查是否抓住这些失败。\n",
+    "DXP": "### DXP：PC 格子在其他读出下的 D（第四轮 M1；锁定）\n\n- **对象**：v11 的 18 个锁定 PC 格子（PC1 与 PC-U4，β ∈ {0.1, 1, 10}，3 个组合）；9 个 PC-only-U4 格子描述性。\n- **度量**：\n  - D_vote：已有；\n  - D_probe 与 D_equal：同 v11 DX 的定义；\n  - D_re：重编码第 1 步的解码输出，定义与阈值同 v11 DX。\n  - 都在各格子原来的确认集上计算，以 seed 合并。\n- **假设**（每种读出 x ∈ {probe, equal, re}，在 18 个锁定格子上）：\n  - **H-dxp-flag(x)**：D_x ≥ 0.5 的格子 ≥ 16 个；\n  - **H-dxp-miss(x)**：≤ 9 个；\n  - 其余为 mixed。\n- **负责人的预期**：\n  - probe 与 equal：H-dxp-miss。编辑器正是对着同类探针训练的，投票读出已经被骗过。\n  - re：H-dxp-flag。写入的能量大多不在槽位平面内，槽位离目标的干净编码远。\n- **描述性**：逐格子的表；把这 18 个格子并入 v11 DX 的 198 个格子后的 AUROC。\n- **进论文**：第 6 节 PC 一句改为\"D with every readout we tried misses them\"或\"only D_re flags them\"；摘要随之调整。\n",
+    "CONS2": "### CONS2（可选；第四轮 M3）\n\n- **运行条件**：WS、MP、DXP 完成后，GPU 累计 ≤ 10 小时。\n- **编辑器**：v11 的 RRR-16、S-RRR、C3-U4（seed 53–55）、C1（seed 53–55），不重新训练。\n- **链**：\n  - confirm11，月份与星期交替 48 步，每个属性 24 步（month 为 2N，weekday 超过 2N）；\n  - 三种方向：都 plus、都 minus、month plus 加 weekday minus。\n- **读取器**：v11 冻结的两头读取器，每一步都读。\n- **假设**（每个（骨干，编辑器族，方向）；训练的族以至少 2 个 seed 为准）：\n  - 解码：**H-cons2-state** 为 R_48 ≥ 0.90；**H-cons2-fail** 为 R_48 ≤ 0.20。\n  - 读取（锁定）：**H-read-ok** 为第 48 步两个属性的读取准确率都 ≥ 0.90；**H-read-drift** 为至少一个属性 < 0.90。\n- **负责人的预期**：\n  - RRR-16：H-cons2-state 与 H-read-ok；\n  - S-RRR：解码 H-cons2-state，读取在 BART 上 H-read-ok、在 T5Gemma 上 H-read-drift（依据 v11 的 0.61）；\n  - C3-U4：都 plus 时 H-cons2-state，含 minus 的方向无预期；读取在 BART 上 H-read-drift，T5Gemma 无预期；\n  - C1：H-cons2-fail。\n\n  这些预期部分依据 v11 的结果，报告时要写明这一点。\n",
+    "rules": "## 1. 执行规则（未列出的同 v11）\n\n- **提交与 GPU**：\n  - 全部计算用 `sbatch` 提交，作业内用 `srun` 启动；入口脚本调用 `require_slurm()`。\n  - 本人名下同时使用的 GPU 不超过 2 张，每个作业申请 `--gres=gpu:1`。A 通道跑 BART，B 通道跑 T5Gemma 2B-2B。\n  - 没有 `cpu` 分区，CPU 作业也走 defq。\n- **预算**：\n  - GPU 上限 15 小时，到 12 小时先报告。\n  - CONS2 只在 WS、MP、DXP 都完成且累计 ≤ 10 小时时运行。\n- **seed**：WS 用 56–58，由 `seed_registry.json` 断言不与历史 seed（42–55）重合。其余单元不训练新编辑器。\n- **数据**：\n  - WS 新建 month 的确认集 confirm12：160 个 world，按文本去重，与所有既往渲染不重合；\n  - MP 与 DXP 补全既有的格子，用各格子原来的确认集，在 DEVIATIONS 中逐项写明；\n  - CONS2 用 confirm11。\n- **沿用的设计规则**：\n  - 规则 1：区分力预检只判断两个假设在 dev 上的预测是否不同，不得因此移除或降级条件；\n  - 规则 6、7：每个跑过的格子都要出现在论文中，所有阈值写进本计划；\n  - 规则 8：每个锁定检验写明\"负责人的预期\"，没有就写\"无\"，报告按三类归类；\n  - 规则 9：比例附 n，0 或 1 给 Clopper–Pearson 区间，其余用 world 聚类 bootstrap（2000 次，seed 3101），不得写 \"at most 0.00\" 一类的话。\n- **新规则 10（回应第四轮 M4）**：\n  - 锁定前只允许三类计算：\n    - dev 上第 1 步的解码（准入用）；\n    - 潜空间模拟；\n    - 不超过 8 个 world、只在一个格子上的冒烟测试。\n  - 锁定前不得解码任何 dev 链的第 2 步及以后。\n  - 违反时，在 DEVIATIONS 中写明，受影响的单元在论文中按\"复现\"报告。\n- **新规则 11（回应第四轮 M6）**：Clopper–Pearson 区间以不同 world 的个数为 n，n 列照旧写 world–seed 记录数。\n- **子代理**：不得安装软件包。\n",
+    "lock_and_jobs": "## 3. 锁定、作业与预算\n\n1. **锁定前**：\n   - 生成 confirm12（只编码，不解码）；\n   - 重新拟合 RRR-16，构造 WS 初始化并核对；\n   - 训练 WS 的编辑器，做 dev 准入（只解码第 1 步）；\n   - MP 的清点（只读结果文件，不算潜空间 minus 预测）；\n   - DXP 的代码与冒烟测试；\n   - CONS2 的代码与冒烟测试（若计划运行）；\n   - 区分力预检（只用潜空间模拟）。\n2. **锁定前报告**（交负责人）：\n   - RRR-16 重新拟合与初始化的核对；\n   - WS 的准入；\n   - MP 的清点表：哪些格子要补解码、预计 GPU 时间；\n   - 区分力预检；\n   - GPU 用量与剩余预算。\n\n   负责人回复后才锁定。\n3. **`lock12.py`** 写入：\n   - 全部预测、阈值、判定规则与\"负责人的预期\"；\n   - seed 登记；\n   - 数据与源码的哈希。\n\n   并断言：\n   - 锁定前 confirm12 上没有任何解码输出；\n   - 没有计算过 MP 的潜空间 minus 预测；\n   - 没有计算过 DXP 的 D_probe、D_equal、D_re；\n   - 新 seed 不与历史 seed 冲突。\n4. **时间戳**：锁定提交推送后，建 tag `v12-lock` 并推送。\n5. **作业与通道**：\n\n   | 阶段 | A 通道（BART） | B 通道（T5Gemma 2B-2B） | 预计 |\n   | --- | --- | --- | --- |\n   | 锁定前 | WS 训练与准入 | 同左 | 5–7 h |\n   | 锁定后 | G12-0；WS 的确认链；MP 的补解码与筛查；DXP | 同左 | 4–6 h |\n   | 可选 | CONS2 | 同左 | 3–5 h |\n\n   只能开一条通道时，按这个顺序：WS → MP → DXP → CONS2。\n6. **停止规则**：\n   - G12-0 不通过；\n   - 同一作业因不明原因失败两次；\n   - 发现泄漏；\n   - 达到预算上限。\n7. **报告**：中文 `REPORT.md`，内容包括：\n   - 每个单元的判定与原始数值；\n   - 每个锁定检验的归类：符合预期、违背预期、无预期；\n   - DEVIATIONS；\n   - 对 ICML 稿有影响的发现。\n",
+    "prelock_revision": "## 5. 锁定前修订（2026-12-06 晚，负责人，见 LEAD_ROUND9 第 7.2 节）\n\n以下修订在任何确认解码、任何 MP 潜空间 minus 预测、任何 DXP 的 D_probe / D_equal / D_re 计算之前做出，随 `lock12.py` 一起锁定。\n\n1. **数据**：WS 的确认集改为 confirm5，因为 confirm12 只剩 29 种上下文。G12-0 在 confirm5 上执行。\n2. **WS 的准入**：五种目标统一为 dev 上 plus 与 minus 第 1 步 ≥ 0.90，WS-C1U4 也不例外。dev 的 R_4 在锁定后计算，只作描述。\n3. **WS-C1U4**：沿用 C1-U4 的原配方，plus 与 minus 一起训练。\n4. **DXP 的判定量**：与 v11 PC 的 D 相同。每个 seed 取单向 plus 与单向 minus 两条路径 D_x 的平均，每个格子对 seed 取平均，≥ 0.5 记为标出。逐路径的值作描述。\n5. **MP 锁定检验的总体**：唯一的状态监督 seed-格子，同时满足：\n   - 解码过单向 minus 链；\n   - 解码后的单向 plus R_2N ≥ 0.90；\n   - 该（骨干，领域）有既往锁定检验用过的投票读出。\n\n   并且：\n   - 同一编辑器的重复解码只计一次，取最早的锁定记录；\n   - 不计 DR；\n   - 不计 9B-9B month C3U4 seed 50（DEVIATIONS 4）。\n\n   另外：\n   - 非循环领域与 wm 不进筛查，只进清点表；\n   - 全部有读出的格子（不论 plus）另做一遍，只作描述；\n   - 不在 dev 上模拟 minus 链；\n   - 假设与阈值不变。\n6. **CONS2 运行**：锁定前写代码、做冒烟测试，与其他单元一起锁定。运行条件不变：WS、MP、DXP 之后累计 ≤ 10 GPU 小时。\n7. **预期不变**：WS 的 dev 预检没有一个目标指向 H-ws-stay，与负责人对 TFcyc、TFinv 的预期相反。按规则 1 与规则 8，预期与假设都不改。\n"
+  },
+  "thresholds": {
+    "G12_0": "RRR-16 (refit) one-way plus and minus R_2N >= 0.95 on confirm5, both backbones; otherwise stop",
+    "WS_admission": "dev step 1, plus and minus success >= 0.90 (all five objectives, section 5 item 2)",
+    "WS": "per (objective, backbone), admitted seeds, >= 2 needed: H-ws-stay >= 2 seeds with plus, minus, alt R_2N >= 0.90; H-ws-leave >= 2 seeds with plus R_2N <= 0.20; else mixed; objective summary: both stay = stays, both leave = leaves, else inconsistent. Expectation: TFcyc, TFinv H-ws-stay; C1, C1U4, PC1 none",
+    "MP": "locked population results/mp_population.json; non-composing = decoded minus R_2N < 0.90; H-screen-catch: >= 80% of non-composing predicted < 0.90 and >= 80% of composing predicted >= 0.90; H-screen-miss: >= 50% of non-composing predicted >= 0.90; else mixed; < 4 non-composing: not evaluable. Expectation: H-screen-miss",
+    "DXP": "D_x per seed = mean of one-way plus and minus; per cell = mean over seeds; flagged if >= 0.5; 18 locked cells: H-dxp-flag >= 16, H-dxp-miss <= 9, else mixed; D_re cell not evaluable if > 10% of records excluded. Expectations: probe, equal H-dxp-miss; re H-dxp-flag",
+    "CONS2": "confirm11, 48 alternating steps (24 per attribute), directions pp / mm / pm; decoding H-cons2-state R_48 >= 0.90, H-cons2-fail R_48 <= 0.20; reading H-read-ok both heads >= 0.90 at step 48, else H-read-drift; trained families need >= 2 seeds. Runs only if the cumulative GPU time after WS, MP and DXP is <= 10 h",
+    "budget": "GPU 15 h; report at 12 h",
+    "rule_9_11": "every proportion with n; 0 or 1: Clopper-Pearson with n = distinct worlds; otherwise world-cluster bootstrap (2000, seed 3101)"
+  },
+  "lead_confirmation": {
+    "confirmed": true,
+    "date": "2026-12-06",
+    "source": "paper/LEAD_ROUND9.md section 7.2 and paper/PLAN_v12.md section 5 on lead/round9; the lead's instruction of 2026-12-06 (round 9, second pass): write mp_population.json, and if at least 4 seed-cells are non-composing and every cell's readout is clear, continue without waiting for the lead",
+    "decisions": {
+      "confirm_set": "confirm5 (a)",
+      "ws_c1u4_admission": "dev step 1, plus and minus >= 0.90; dev R_4 descriptive after the lock",
+      "ws_c1u4_recipe": "kept (joint)",
+      "dxp_path": "mean of the one-way plus and minus D per seed, then over seeds",
+      "mp_population": "section 5 item 5",
+      "cons2": "run if <= 10 GPU h after WS, MP, DXP",
+      "expectations": "unchanged"
+    },
+    "mp_population_check": {
+      "n_locked": 97,
+      "n_locked_noncomposing_decoded": 12,
+      "unclear_readout": 0
+    }
+  },
+  "seed_registry": {
+    "ws": [
+      56,
+      57,
+      58
+    ],
+    "historical": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "clash": []
+  },
+  "ws_admission": {
+    "bart": {
+      "WS-C1/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1U4/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1U4/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1U4/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFcyc/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFcyc/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFcyc/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFinv/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFinv/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFinv/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-PC1/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-PC1/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-PC1/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s56/a0.5": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s57/a0.5": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s58/a0.5": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      }
+    },
+    "t5": {
+      "WS-C1/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1U4/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1U4/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1U4/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFcyc/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFcyc/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFcyc/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFinv/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFinv/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-TFinv/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-PC1/s56": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-PC1/s57": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-PC1/s58": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s56/a0.5": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s57/a0.5": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      },
+      "WS-C1/s58/a0.5": {
+        "admitted_step1": true,
+        "dev_step1": {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      }
+    }
+  },
+  "ws_train_sha256": {
+    "bart": "9229619d62fc3763962e1d71d7c7279648fab5fa69d3ee075c55b31aba179715",
+    "t5": "8ce39911eca0970f4795de0bc103ba81293e797889ffa4652f32c032d166b70e"
+  },
+  "prelock": {
+    "ws_precheck_bart.json": "8e1a7fd6fb32b9c0ee9ae28367caf3a97f33403c0e2db122ad07b17092a20ff2",
+    "ws_precheck_t5.json": "a08a815ba922450b306f1ce13eafd5f33575cf3abc78c398b787d0bd044deeb6",
+    "ws_identity_ce.json": "45f385c4c3018b2acdf2b550c3a661e58255c1cba8ea81ed38b8dccd0aef58cb",
+    "PRELOCK_REPORT.md": "7df84db618542c52f8a9c6c105b06cc38480cbf0b3f187c79e4b5d2ebdce30fa"
+  },
+  "mp_population": {
+    "sha256": "10f9c249e00e2391dc82bca618d02558e1000cacbe297e1521dc71b95622f52b",
+    "n_locked": 97,
+    "n_locked_noncomposing": 12,
+    "n_descriptive": 144,
+    "cells": [
+      "bart/compass/e1_C3/s42",
+      "bart/compass/e1_C3/s43",
+      "bart/compass/e1_C3/s44",
+      "bart/egoside/e1_C3/s42",
+      "bart/egoside/e1_C3/s43",
+      "bart/egoside/e1_C3/s44",
+      "bart/weekday/e1_C3/s42",
+      "bart/weekday/e1_C3/s43",
+      "bart/weekday/e1_C3/s44",
+      "bart/month/a_C3_rrrinit/s42",
+      "bart/month/a_C3_rrrinit/s43",
+      "bart/month/a_C3_rrrinit/s44",
+      "bart/month/u_C3U4/s42",
+      "bart/month/u_C3U4/s43",
+      "bart/month/u_C3U4/s44",
+      "bart/month/p2_a/s42",
+      "bart/month/p2_a/s43",
+      "bart/month/p2_a/s44",
+      "bart/hour/C3U4n/s42",
+      "bart/hour/C3U4n/s44",
+      "bart/month/C3n1200/s42",
+      "bart/month/C3n1200/s43",
+      "bart/month/C3n1200/s44",
+      "bart/month/C3n2400/s42",
+      "bart/month/C3n2400/s43",
+      "bart/month/C3n2400/s44",
+      "bart/month/p2_c/s42",
+      "bart/month/p2_c/s43",
+      "bart/month/p2_c/s44",
+      "bart/weekday/C3n1200/s42",
+      "bart/weekday/C3n1200/s43",
+      "bart/weekday/C3n1200/s44",
+      "bart/weekday/C3n2400/s42",
+      "bart/weekday/C3n2400/s43",
+      "bart/weekday/C3n2400/s44",
+      "t5/month/C3U4n/s42",
+      "t5/month/C3U4n/s43",
+      "bart/hour-mt/SC3U4/s42",
+      "bart/hour-mt/SC3U4/s43",
+      "bart/hour-mt/SC3U4/s44",
+      "bart/month-mt/SC3U4/s42",
+      "bart/month-mt/SC3U4/s43",
+      "bart/month-mt/SC3U4/s44",
+      "bart/weekday/C3n900/s42",
+      "bart/weekday/C3n900/s43",
+      "bart/weekday/C3n900/s44",
+      "bart/weekday-mt/SC3U4/s42",
+      "bart/weekday-mt/SC3U4/s43",
+      "bart/weekday-mt/SC3U4/s44",
+      "bart/weekday/C3n600s7/s45",
+      "bart/weekday/C3n900s7/s45",
+      "bart/weekday/C3n1200s7/s45",
+      "bart/weekday/C3n600s7/s46",
+      "bart/weekday/C3n900s7/s46",
+      "bart/weekday/C3n1200s7/s46",
+      "bart/weekday/C3n600s7/s47",
+      "bart/weekday/C3n900s7/s47",
+      "bart/weekday/C3n1200s7/s47",
+      "bart/month/C3n1200s7/s45",
+      "bart/month/C3n1200s7/s46",
+      "bart/month/C3n900s7/s47",
+      "bart/month/C3n1200s7/s47",
+      "bart/month/C3n900s7/s45",
+      "bart/month-nat/SC3U4nat/s50",
+      "bart/month-nat/SC3U4nat/s51",
+      "bart/month-nat/SC3U4nat/s52",
+      "t5_9b/weekday/C3U4/s50",
+      "t5_9b/weekday/C3U4/s51",
+      "t5_9b/weekday/C3U4/s52",
+      "t5_9b/month/C3U4/s51",
+      "t5_9b/month/C3U4/s52",
+      "bart/weekday/LoReFTC3U4/s46",
+      "bart/weekday/LoReFTC3U4/s47",
+      "bart/month/LoReFTC3U4/s45",
+      "bart/month/LoReFTC3U4/s46",
+      "bart/weekday/n9_C3U4/s46",
+      "bart/weekday/n9_C3U4/s47",
+      "bart/weekday/n9_C3U4/s48",
+      "bart/weekday/n9_C3U4/s49",
+      "t5/weekday/LoReFTC3U4/s45",
+      "t5/weekday/LoReFTC3U4/s46",
+      "bart/month/n9_C3U4/s45",
+      "bart/month/n9_C3U4/s46",
+      "bart/month/n9_C3U4/s47",
+      "bart/month/n9_C3U4/s48",
+      "t5/weekday/LoReFTC3U4/s47",
+      "bart/month/n9_C3U4/s49",
+      "t5/month/n9_C3U4/s45",
+      "t5/month/n9_C3U4/s46",
+      "t5/month/n9_C3U4/s47",
+      "t5/month/n9_C3U4/s48",
+      "t5/month/n9_C3U4/s49",
+      "bart/weekday/LoReFTC3U4/s45",
+      "bart/weekday/n9_C3U4/s45",
+      "gemma/weekday/C3U4/s45",
+      "gemma/weekday/C3U4/s46",
+      "gemma/weekday/C3U4/s47"
+    ]
+  },
+  "mp_inventory_sha256": "28f1eaa96a9d385204afa510b6bb3626fdedaa40742d0c2b16c0634c47b4c605",
+  "mp_screen_check_sha256": "167428d166663e242d696b60883b2589ce46cd41bf578e4f15301782bd98fa85",
+  "known_exceptions": {
+    "dxp_smoke": "results/dxp_smoke_bart.json: rule-10 smoke (dev, 8 worlds, BART weekday PC1 beta 1 seed 53); not a confirmation value",
+    "v8_prediction_seen": "DEVIATIONS 4: the v8 9B month C3U4 s50 minus prediction was seen; the cell is excluded from the MP population"
+  },
+  "sources": {
+    "symutil.py": "605cc44a9efd865ff602c8255474d0e82f2eaffe45374f7b24160884c890f3f5",
+    "sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "ws_prelock.py": "637c0f2fa838c6d10a9b4d89235525c9acbaca1ece7ba3461c8b768bcbc14e77",
+    "ws_precheck.py": "d4e69bd332c5da84dd17d7aa460961a05918eda2d48f1cf786ac4cfe10340a0e",
+    "ws_identity_ce.py": "c4cc57985af6e84f4b8092ac66fe14991f2f87205e6cdf2d9af0d28be7fb0996",
+    "seed_registry.py": "6aefeef8a048af581f35f5d6af735e7e8a038822795a4088842804f19290f5f6",
+    "mp_inventory.py": "1d0b0ff901b265f1875457ffe4acfffed50c4ed2f5e7e4c6a0c1c23899a52c37",
+    "mp_population.py": "25cc33079a8da62abbf37e7b95d74654890af12b5b302f48320df1444ac367ad",
+    "mp_screen.py": "7b66d84708de6d0b9c3ddfdee184bcce8ab1ed88d965e71bc399b35f993d5084",
+    "mp_gemma.py": "d2fb04afc4ee56a0a7e22f145172decfc950d77e9123509169053164550ca30c",
+    "mp_wm.py": "5de57882bbdf433a9adb3cebf688eed395686f8b1285ad01aaba4ea1b8f26355",
+    "ws_chains.py": "755f38ac28e6e116f7d6ecfbeef5690ec5d3ea6a8ef6d63b84e9c7b1e5a1ccf8",
+    "dxp.py": "265250b0ac9e2a20786c1e32db4c25af363a3a5e5bb3c1f91aca3a2f5dfcb2f3",
+    "cons2.py": "55253d2a86a3827a724912fdceb61b0fe9b247a91d76d4443074903a65721f5a",
+    "analyze12.py": "da159409e137e867d4b4529a926f914f0ade2f287932c1d384bbdc6414c7a090",
+    "lock12.py": "7ec6393bc495ac59d8ad7b68fb401f1c37e3feaa43028e6ff194f03ea91d4a5b",
+    "job_gpu.slurm": "481c126365d057b56f7a56b060e5cc7c2b4ea7853248bed3f850e516f3deabdd",
+    "job_cpu.slurm": "13fd42ddefcc61772d3690bafce625f752277b1258d4b5e30f804621a88f4d18",
+    "gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "PLAN.md": "44970ae2f13b2dc4cf3a7b36c247e53f6e6d7224170d77bc0ddae36140b79497",
+    "DEVIATIONS.md": "65ad6c40c5e3f81ecc2755eefbebab691d4e08547ba57f1fa6038c8d2d53e568"
+  },
+  "data": {
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1U4_month_s56_u1200.pt": "4b78486c650cc20725c5ece8d95ee5106bd78757ec718b8a95a3539b92be54fb",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1U4_month_s57_u1200.pt": "b56a6b1e75d64b54f971bd4956956b42c8b259184bc1a15b43815b1195c84bd3",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1U4_month_s58_u1200.pt": "1ba7a1cff7615e8c8d5f1b7566b92555c8ddee43d068dfd1c6dc12c0b1dbeed4",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1_month_s56_u600.pt": "0f226c74170778eea7e83538e4c24269fb0895f433685978141075dca3e0895f",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1_month_s56_u600_a0.5.pt": "7b51765c4ec5ee5cb6186a031ff668623dfaad42afcab7269c324f87c8656603",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1_month_s57_u600.pt": "deaca20f0e48bfaadaf0a13507d3fa43ed1a32cbb9e2c083ae7202164ee8e85e",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1_month_s57_u600_a0.5.pt": "4b2436a07a3deb687792828a924a17fda88021d7287ace8ead38cbd27dab7723",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1_month_s58_u600.pt": "be1ca71ffe10eca93cf05f2c97412e48456318e0a476be0693d0331effb9854c",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-C1_month_s58_u600_a0.5.pt": "c025eda21f9da498945780b7f6b0b6362525b9a9a0bb43bbc4b30a03868ca524",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-PC1_month_s56_u600.pt": "019684f558a72f8b67d07a238e87736600140625fefb1d626e9793c979a21934",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-PC1_month_s57_u600.pt": "45be11886ab56552b37e24f4bbc62a2d9ee98227d7102f2ac7d9dfe396564727",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-PC1_month_s58_u600.pt": "0da32395f4070748eb610ae5dc0f5459101b6ed8579332a0d4743ceefb59d9b1",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-TFcyc_month_s56_u600.pt": "2e4e358a7ee0f042435d29ceaf22bf3b46d4edc71c2b08054da0999614a280fc",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-TFcyc_month_s57_u600.pt": "7f05e694855df3c16730d122516b399c910aa1fc321eb6785a43898add918d95",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-TFcyc_month_s58_u600.pt": "db9fc7f7c5cc1b3a17fdf63136f2c1cd11fa2ddd9148f654029f983f85b2a789",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-TFinv_month_s56_u600.pt": "0a3044ed23f08e65f4f4edfb1bd66e98ba51d7a32ce74388a969b68a1495b5cd",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-TFinv_month_s57_u600.pt": "76f79b8b045a551943a30bd99b0b9791ed2ebc78494577c9c9079257c1f3a50b",
+    "experiments/composability_mechanisms_v11/local/ws_bart_WS-TFinv_month_s58_u600.pt": "18e04cf94aa6d60345fd93f4887f1cdcdbd2f98aae03f8a7cb04429fcf3c3ffb",
+    "experiments/composability_mechanisms_v11/local/ws_rrr16_refit_bart_month.pt": "61d1fc140ed8ffc9d319451204016890ffc9b99be913202f3a2e9775dea6e22a",
+    "experiments/composability_mechanisms_v11/local/ws_rrr16_refit_t5_month.pt": "3c0aae62197c830729be7bcdf23d99e895fb8bbc98efd48e155628af4aaf9ced",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1U4_month_s56_u1200.pt": "7f04c508b62adc29022cf5c1787f86ac098dd32bf6e3132213759df4bd4ac255",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1U4_month_s57_u1200.pt": "abf01f574b5d5b00c44686428a8ca092a303ac6d14e4f13d6bf7945fe2bab5ae",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1U4_month_s58_u1200.pt": "3a57eca114965e75098f256cab6cdd631edba8ceb8b0b219305bd442b5467d38",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1_month_s56_u600.pt": "c7a41d5b1eb7767da9a3d7f656c85e5ef9ed41a82c277f176f2f6fec937d4272",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1_month_s56_u600_a0.5.pt": "7406ff90fcba036cef643b87d03d044057989e4ef447075a65f02cfc743b9801",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1_month_s57_u600.pt": "ff1ffcac61e58ee9a98914728b0afb02362d5fe63fbef1866f3d7673545ca69b",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1_month_s57_u600_a0.5.pt": "4b514c5c6bdb52c3605051240134df6007bf2d16f99a017081a505dbe4f61a5d",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1_month_s58_u600.pt": "dadb6d2f9561644caac52c31c7c4e3d107ca4d290ca15c663d9866f407b3d626",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-C1_month_s58_u600_a0.5.pt": "a1626fba68ec5f2372d28aa37a9b1bc3320baf21a19373f1418d05736018e93a",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-PC1_month_s56_u600.pt": "dfb87609d2f280eb7f7bce9f45ba87e5254b1c777e69cf14e59ddf54c7b50bc4",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-PC1_month_s57_u600.pt": "c78affa0e396419a2c2f90c9ead35d9a12a7a47d756dd6fd97542facbd314333",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-PC1_month_s58_u600.pt": "c22ea14c615ed598e55a835020c49b6baef07ac446699326cdef5e7ae8c431fd",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-TFcyc_month_s56_u600.pt": "e30730e227a1ade42800b9a7a99cb74d2ec5897f9c9ac4f2cabe8453a788716a",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-TFcyc_month_s57_u600.pt": "ed1f03e660b9506a8786d3a5e591f5a860bf2fda11c580297a3d61c6753b5762",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-TFcyc_month_s58_u600.pt": "8ddd14c75366a893642853bef0f4deb4b1952becf853e772569d8c17b1aa6c34",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-TFinv_month_s56_u600.pt": "b046bd8c85e468c345b1c24fb67aa9da393f0060b93d6ae8f3948b2ec48aa536",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-TFinv_month_s57_u600.pt": "8e5f57db311a5de80c7882e259ae08d89a52c02e005347bbbebfec1dfdf8d147",
+    "experiments/composability_mechanisms_v11/local/ws_t5_WS-TFinv_month_s58_u600.pt": "bbb4b4346b940fc8727fa0739c11caba5dcb696e5b1f22c892ba9b7d7ece4b0a"
+  },
+  "locked": true,
+  "locked_at": "2026-12-06T22:23:56"
+}

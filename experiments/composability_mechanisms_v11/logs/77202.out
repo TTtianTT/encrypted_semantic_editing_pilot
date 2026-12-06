@@ -1,0 +1,17 @@
+mp check bart/compass/e1_C3/s42 confirm 160 load_editor True
+mp check bart/compass/e1_C3/s43 confirm 160 load_editor True
+mp check bart/compass/e1_C3/s44 confirm 160 load_editor True
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/mp_screen.py", line 106, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/mp_screen.py", line 87, in main
+    ws = worlds5(d, split); pos = cell_slots(bb, d, split); model = vote_model(bb, d)
+                                                                    ^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/lib11.py", line 893, in vote_model
+    return dict(P=planes(bb, d), lams=vote_lams(bb, d))
+                                      ^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/lib11.py", line 888, in vote_lams
+    else: m = read(V4DIR / 'protocol.json')['calib'][bb][d]['models']
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 'egoside'
+srun: error: node01: task 0: Exited with exit code 1

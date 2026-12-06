@@ -98,3 +98,20 @@
       - 锁定总体比初读多出 v1 的 C3 与 v7 的新 seed 梯子；这些在两条路径上几乎都组合。
       - 第五轮 BART hour C3-U4 只有 seed 42、44 进总体，seed 43 的 plus 为 0.74。
     - 总体：97 个 seed-格子，其中 3 个（DO Gemma）的 minus 待补解码；已解码的 94 个中有 12 个不组合（≥ 4，可评）。描述性总体 144 个，其中 50 个不组合。
+19. **2026-12-06 晚，锁定前的冒烟测试（规则 10：一个格子，≤ 8 个 dev world）**
+    - **CONS2**（`cons2.py --smoke`）：BART 闭式 RRR-16，方向 pp，3 步。R = 1.0，读取器两个头都是 1.0。
+    - **WS 确认链代码**（`ws_chains.py --smoke`）：BART WS-C1 seed 56，三条路径各 3 步。
+      - R_3 分别为：plus 0.0、minus 1.0、交替 0.0。
+      - 这是 dev 上 8 个 world 的冒烟值，按规则 10 允许，不是结果。如实记下，因为它解码了 dev 链的第 2、3 步。
+    - **MP Gemma**（`mp_gemma.py --part smoke`）：seed 45，minus 链解码 3 步，R = 1.0。没有做任何 minus 链的潜空间模拟（第 5 节第 5 项）。
+    - **DXP**：聚合改为第 5 节第 4 项后，用同一个冒烟格子（BART weekday PC1 β = 1 seed 53）重跑一次。D_probe = D_equal = 0，D_re = 1.00。
+    - **MP 筛查**：只做了 `mp_screen.py --check`，不前向计算，没有任何预测。内容是逐格子解析检查点、确认集缓存、槽位与读出模型。141 个编码器–解码器格子全部解析成功。
+20. **2026-12-06 晚，MP 筛查的实现细节（锁定前写定）**
+    - **v1 的 C3**：确认集是 v1 的 `confirm`（缓存 `symmetry_composability_v1/local/e1_<d>_confirm_t0_s*.pt`）。槽位取模板 0 的常数位置：v4 的表；egoside 不在 v4 的表里，取 v3 审计的表。
+    - **egoside 的投票模型**：lib11.vote_lams 没有 egoside 分支，改用 v3 锁定的 `composability_mechanisms_v2/protocol.json` calib/bart/egoside。它与 lib11 读 compass 时用的 `results/calib_bart.json` 数值相同（已核对 compass 与 egoside 的 lam 都相同）。
+    - **各轮的确认集**：v3 confirm3，v4 confirm4，v5 confirm5，v6 confirm6，v7 confirm7，v8 的 9B 为 confirm7、month-nat 为 confirm8，v9 confirm7。依据是各轮的 CONFIRM 常量与 shard 的 world_id 前缀；只读 world_id，没读其他字段。
+    - **Gemma decoder-only 的 3 个格子**：用 v9 自己的 DO 代码（do_sim、do_run，原样调用）。只加了单向 minus 路径（14 步），读出是 v9 锁定的 DO 读出。
+    - **wm 与 sym5 的模板文件**：lib12 把 `S.WM_TEMPLATE_FILE` 路由到 v11 的 `data/wm/template.json`，把 `S.TEMPLATES_MT` 路由到 v6 的 `data/templates_mt.json`（v5–v7 三份副本的 sha256 相同）。
+21. **2026-12-06 晚，CONS2 的读取器与家族判定**
+    - 读取器是 v11 cons_prep.Reader 的逐字副本，权重为 v11 的 `local/<bb>_wm_reader.pt`。
+    - 闭式家族（RRR-16、S-RRR）只有一个格子，以该格子为判定。训练家族（C1、C3-U4）要 3 个 seed 中至少 2 个落在同一边，否则为 mixed。

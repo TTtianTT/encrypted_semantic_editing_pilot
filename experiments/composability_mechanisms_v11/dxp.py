@@ -8,8 +8,10 @@ BART month, T5Gemma month)) and 9 PC-only-U4 cells (descriptive), seeds 53-55 po
 - D_re: share of worlds whose ratio ||h1_s - E(y)_s'|| / ||c_w(x+1)_s - c_w(x)_s|| exceeds 0.5 (y = the decoded step-1 text, s' the
   single token of y that is a state word; worlds without one are excluded; a cell with more than 10% excluded is not evaluable);
 - decoded step-1 states and texts from v11's PC chain shards (V11DIR results/shards, step 1 of the plus path).
-The minus path is computed the same way and recorded as descriptive (v11 DX used the plus path; v11's D_vote for PC averaged both paths).
-Hypotheses (per readout x, 18 locked cells): H-dxp-flag(x) if >= 16 cells have D_x >= 0.5; H-dxp-miss(x) if <= 9; otherwise mixed.
+Decision quantity (PLAN v12 section 5 item 4, as v11 PC's D): per seed the mean of the one-way plus and one-way minus D_x, per cell
+the mean over seeds; a cell is flagged if that value >= 0.5. Per-path values are descriptive. D_re: per seed and path the share of the
+located worlds with ratio > 0.5; a cell is not evaluable for D_re if more than 10% of its records (seeds and both paths pooled) are excluded.
+Hypotheses (per readout x, 18 locked cells): H-dxp-flag(x) if >= 16 cells are flagged; H-dxp-miss(x) if <= 9; otherwise mixed.
 --smoke (before the lock, rule 10): one cell (BART weekday PC1 beta = 1, seed 53) on the first 8 dev worlds, its step-1 decoded here.
 --run: after the lock only. Output: results/dxp_smoke_<bb>.json | results/dxp_<bb>.json."""
 import time
@@ -92,18 +94,25 @@ def main():
         print('dxp', bb, key, 'worlds', len(idx), round(time.time() - t0), flush=True)
     cells = {}
     for cell, by in recs.items():
-        o = {}
+        o = dict(paths={}, seeds={})
         for op, L in by.items():
             pr = [a for x in L for a in x['probe']]; eq = [a for x in L for a in x['equal']]; dd = [a for x in L for a in x['decoded']]; rr = [a for x in L for a in x['re']]
-            ok = [x for x in rr if x is not None]; exc = 1 - len(ok) / len(rr)
-            Dp, n_p = D_share(pr, dd); De, _ = D_share(eq, dd)
-            o[op] = dict(D_probe=Dp, D_equal=De, parsable=n_p, records=len(dd), seeds=len(L), D_re=float(np.mean([x > .5 for x in ok])) if ok else None,
-                         re_excluded=exc, re_evaluable=exc <= .10, re_ratio_median=float(np.median(ok)) if ok else None)
+            ok = [x for x in rr if x is not None]
+            o['paths'][op] = dict(D_probe=D_share(pr, dd)[0], D_equal=D_share(eq, dd)[0], parsable=D_share(pr, dd)[1], records=len(dd), seeds=len(L),
+                                  D_re=float(np.mean([x > .5 for x in ok])) if ok else None, re_excluded=1 - len(ok) / len(rr), re_ratio_median=float(np.median(ok)) if ok else None)
+            for x in L:
+                okx = [v for v in x['re'] if v is not None]
+                o['seeds'].setdefault(x['seed'], {})[op] = dict(D_probe=D_share(x['probe'], x['decoded'])[0], D_equal=D_share(x['equal'], x['decoded'])[0],
+                                                                D_re=float(np.mean([v > .5 for v in okx])) if okx else None)
+        allre = [a for L in by.values() for x in L for a in x['re']]; exc = sum(a is None for a in allre) / len(allre)
+        for k in ('probe', 'equal', 're'):
+            per_seed = [np.mean([v[f'D_{k}'] for v in sd.values() if v[f'D_{k}'] is not None]) for sd in o['seeds'].values()
+                        if any(v[f'D_{k}'] is not None for v in sd.values())]
+            o[f'D_{k}'] = float(np.mean(per_seed)) if per_seed else None
+        o['re_excluded'] = exc; o['re_evaluable'] = exc <= .10
         cells[cell] = dict(locked='/PConly/' not in cell, **o)
     res = dict(split='dev (smoke)' if smoke else 'confirm7', cells=cells, resources=eng.resources(), seconds=time.time() - t0)
-    if not smoke:
-        L = {k: c for k, c in cells.items() if c['locked']}
-        res['verdicts'] = {x: dxp_verdict({k: (c['plus'][f'D_{x}'] if x != 're' or c['plus']['re_evaluable'] else None) for k, c in L.items()}) for x in ('probe', 'equal', 're')}
+    # the verdicts pool the 18 locked cells of both backbones (analyze12.py: BART 12, T5Gemma 6)
     dump(ROOT / (f'results/dxp_smoke_{bb}.json' if smoke else f'results/dxp_{bb}.json'), res)
     print('dxp done', json.dumps(res.get('verdicts', cells))[:600], flush=True)
 
