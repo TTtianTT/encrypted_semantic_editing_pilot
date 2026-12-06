@@ -3,7 +3,8 @@
 \begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig1.pdf}
 \caption{\textbf{Decodable is not composable.} (a) Two rank-16 affine edits of the same encoder states both decode correctly after
 one step. The decoder-trained edit (top) writes an instruction and leaves the slot at the source state, so the second edit fails; the
-state-writing edit (bottom; the closed-form RRR-16 or the unrolled, state-supervised C3-U4) moves the slot and composes. Intermediate
+state-writing edit (bottom; the closed-form RRR-16 or the unrolled, state-supervised C3-U4) moves the slot and composes (for C3-U4 on
+the minus path not for every seed, Section~\ref{sec:instructions}). Intermediate
 states are decoded here only to score the chain; a pipeline that passes latents on never decodes them. (b) BART-base, month, one-way
 plus chains: C1 fails from the second step; RRR-16 and C3-U4 compose.}\label{fig:fig1}
 \end{figure*}
@@ -22,25 +23,30 @@ every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwo
 fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited slot still reads as the source state: the editor writes an
 \emph{instruction} that the decoder carries out, not the next state (Section~\ref{sec:instructions}). The editor's form does not change
 this: low-rank, full-rank, MLP and LoReFT editors, and a single constant vector optimised through the decoder, all write instructions.
-Training along longer chains yields a step counter, and closure or inverse constraints without a target encoding are satisfied by
-cycling an instruction. The target state's label, read from the slot by a frozen probe, does not help: chains still break, those of
+Training along longer chains yields a step counter, and a closure constraint without a target encoding is satisfied by cycling an
+instruction. The target state's label, read from the slot by a frozen probe, does not help: chains still break, those of
 editors trained on four-step chains within three steps past the fourth. With a month and a weekday editor applied in turn, instruction
-writes fail as soon as an attribute is edited again, whereas state writes compose for 24 steps.
+writes fail by the time an attribute is edited again, whereas state writes compose for 24 steps when decoded, although a learned reader
+of the edited states can still misread them. Editors trained with the state target compose on the plus path for every seed, but on the
+minus path not for every seed \vXII{counts over all state-supervised editors} (Section~\ref{sec:instructions}).
+\vXII{warm starts: the objective or the path from the identity.}
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
 The slot's states lie on harmonic planes, and the slowest, the fundamental, changes least from one state to the next
 (Section~\ref{sec:fourier}). Fitted on the slot alone, closed-form operators compose at rank $N-1$, the bound for an exact step on an
 ideal code, and fail one rank below in all eight backbone--domain combinations tested (descriptive). Fitted on all tokens they often
-need more rank, because the fit spends directions on the context, and the plane they then retain least is the fundamental, as
-preregistered (five of five). Freezing the
+need more rank, because the fit spends directions on the context (locked, four of five combinations), and the plane they then retain
+least is the fundamental, as preregistered (five of five). Freezing the
 fundamental breaks one-way chains at large displacements while alternating chains survive. We give conditions under which this signature
 appears; the locked tests found it in their main cells, and Section~\ref{sec:fourier} lists the exceptions.
 
 \paragraph{One decoded step reveals instruction writes.}\claim{CL9}\claim{CL36}\claim{CL34}
-Comparing a readout of the edited slot with the decoded output after one step flags every decoder-trained editor that takes the decoded
-step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells) and none of the \CLthirtysixFalseAlarmN{} closed-form and state-supervised
-cells (with a linear probe or equal plane weights as the readout, at most \CLfortyfourOtherMax{} of them), but it cannot certify
-composition: \CLthirtysixFalseAccept{} of the \CLthirtysixFalseAcceptN{} cells it accepts do not compose (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at the level of whole cells.
+Comparing a readout of the edited slot with the decoded output after one step flags every editor trained with the decoder objective
+alone that takes the decoded step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells in one round) and none of the
+\CLthirtysixFalseAlarmN{} closed-form, state-supervised and frozen-plane cells (with a linear probe or equal plane weights as the
+readout, at most \CLfortyfourOtherMax{} of them; without a readout, \CLfortyfourReOther), but it cannot certify composition: \CLthirtysixFalseAccept{} of the
+\CLthirtysixFalseAcceptN{} cells it accepts do not compose, and an editor trained against a probe of the slot passes it without
+composing (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at the level of whole cells.
 
 \paragraph{Protocol and scope.}\claim{CL37}
 All confirmatory tests were preregistered in \CLmetaRounds{} rounds, each planned after the previous round's results. We report every

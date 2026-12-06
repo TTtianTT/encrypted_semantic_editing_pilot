@@ -62,3 +62,11 @@
 | wurgaft2026manifold | 作者补全（第 7 轮 B10） | arXiv:2605.05115 摘要页（v1，2026-05-06）：16 位作者，Wurgaft … Lubana。页面没有 journal-ref；ICML 2026 的出处沿用此前的核实 |
 | tan2024steering | 作者补全（第 7 轮 B10） | arXiv:2407.12404 摘要页（v8，2025-05-04）：7 位作者，Tan, Chanin, Lynch, Kanoulas, Paige, Garriga-Alonso, Kirk。arXiv 现标题用美式拼写 "Analyzing the Generalization …"，bib 保留 NeurIPS 版的英式拼写，待负责人定 |
 | zou2023repe | 作者补全（第 7 轮 B10） | arXiv:2310.01405 摘要页（v4，2025-03-03）：21 位作者，Zou … Hendrycks |
+
+## 第 9 轮写作（2026-12-06，负责人检索核实；第四轮审稿 Minor 16）
+
+| key | 状态 | 说明 |
+| --- | --- | --- |
+| ravfogel2021counterfactual | 检索核实 | ACL Anthology 2021.conll-1.15：Ravfogel, Prasad, Linzen, Goldberg；CoNLL 2021，pp. 194–209，DOI 10.18653/v1/2021.conll-1.15；AlterRep 出自本文 |
+| tucker2021modified | 检索核实 | ACL Anthology 2021.findings-acl.76：Tucker, Qian, Levy；Findings of ACL-IJCNLP 2021，pp. 862–875，DOI 10.18653/v1/2021.findings-acl.76（arXiv 2105.14002 的标题用 "via"，按会议版用 "with"） |
+| elazar2021amnesic | 检索核实 | ACL Anthology 2021.tacl-1.10：Elazar, Ravfogel, Jacovi, Goldberg；TACL 9:160–175，DOI 10.1162/tacl_a_00359 |

@@ -5,7 +5,9 @@ judged by the effect of one intervention~\citep{turner2023actadd,zou2023repe,li2
 are unreliable across inputs~\citep{tan2024steering}. We ask whether an edited representation can be edited again. A constant vector
 moves the decoded output by one step without moving the state, and a LoReFT intervention trained for one step writes an instruction,
 much as function vectors trigger a task by design~\citep{todd2024function}. Distributed alignment search~\citep{geiger2024das} writes a
-state by construction, but needs the counterfactual source, here the encoding of the target state, at every step. Weight
+state by construction, but needs the counterfactual source, here the encoding of the target state, at every step. Probe-guided
+interventions change a representation until a probe reads another value~\citep{ravfogel2021counterfactual,tucker2021modified,elazar2021amnesic};
+our editors trained against a probe satisfy it without writing the state. Weight
 editing~\citep{meng2022rome,gupta2024editing} and task arithmetic~\citep{ilharco2023task} combine different edits; we apply one edit to
 its own output. Cyclic attributes lie on circles in language models~\citep{engels2025notall} and Fourier features carry modular
 arithmetic~\citep{nanda2023grokking}; we find that composition depends on the whole multi-plane code. Iterative image editing makes

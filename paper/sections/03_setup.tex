@@ -16,14 +16,16 @@ every token and trained through the frozen decoder: C1 minimises the cross-entro
 $L_2$ term that pulls $T(E(x))$ towards $E(x\pm1)$, the \emph{state target}; U4 variants are trained along chains of up to four steps
 (AdamW, learning rate $10^{-3}$; \CLmetaUpdatesOneStep{} updates for one-step and \CLmetaUpdatesUnrolled{} for unrolled editors unless stated). The state target is the encoder's
 own encoding of the target sentence that C1's cross-entropy already uses, so C3 needs no label that C1 lacks. C1, C3 and RRR-$r$ have the
-same form and differ only in how they are obtained; Section~\ref{sec:instructions} varies the form and the objective.
+same form and differ only in how they are obtained; Section~\ref{sec:instructions} varies the form and the objective. We call editors
+trained with the decoder objective alone, with or without constraints that use no state, \emph{decoder-trained}; C3 and C3-U4 are
+\emph{state-supervised}.
 
 \paragraph{Metrics.}
 A chain applies $k$ operations from the world's start state, one-way (plus or minus) or alternating, and decodes after every step only to
 score it. $\Rk{k}$ is the fraction of worlds whose decoded sentence is correct at every step $1,\dots,k$; $n$ counts world--seed records.
 A cell (editor, backbone, domain, path) \emph{composes} if its one-way $\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%;
-$r^\star$ is the smallest rank at which a closed-form operator reaches 95\%. Intervals are 95\% world-cluster bootstraps, exact
-(Clopper--Pearson) intervals where every or no world succeeds. Individual tests use the locked thresholds of
+unless stated, one-way results are on the plus path. $r^\star$ is the smallest rank at which a closed-form operator reaches 95\%. Intervals are 95\% world-cluster bootstraps, or exact
+(Clopper--Pearson) intervals over the distinct worlds where every or no world succeeds. Individual tests use the locked thresholds of
 Appendix~\ref{app:protocol}.
 
 \paragraph{Reading the slot.}
@@ -34,18 +36,20 @@ worlds whose readout after one step differs from the decoded state; the locked t
 $D\le\Dlo$ a state write.
 
 \paragraph{Protocol.}
-The work ran in \CLmetaRounds{} rounds. In each, predictions, thresholds and decision rules were committed before any confirmation world
-was decoded; confirmation worlds were freshly generated and deduplicated against earlier renders, and sanity gates had to pass first. Of
-the \CLthirtysevenPredictions{} predictions locked in the first nine rounds, \CLthirtysevenConditions{} were removed or demoted before or
-at their lock, \CLthirtysevenRemoved{} of them removed outright after a latent simulation on dev put the outcome on the wrong side of the
-hypothesis. Judged by their original thresholds, \CLthirtysevenMet{} are met, \CLthirtysevenNotMet{} are not, including all three removed
-ones, and \CLthirtysevenNotEval{} cannot be evaluated; later rounds removed none. Each round was planned after the previous round's report.
-Preregistration therefore protects each round's tests from thresholds chosen after the fact, but not the choice of what to test next or
-what to report in the main text. To limit the latter, the appendix lists every locked prediction with its outcome, and every cell we ran appears in the paper.
-Only the tenth round's plan stated the expected outcome of every test; counting an expectation wherever a plan named a predicted and a
-rival hypothesis, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided tests went as expected, \CLthirtyeightAgainst{}
-against, and \CLthirtyeightNone{} had no recorded expectation (Table~\ref{tab:table2}). The eleventh round recorded our expectation for
-each unit: of its \CLthirtyeightElevenTests{} locked tests, \CLthirtyeightElevenAsExpected{} went as expected, \CLthirtyeightElevenAgainst{}
-against (\CLthirtyeightElevenAgainstMixed{} with a mixed verdict) and \CLthirtyeightElevenNone{} had none, including the unit decision on
-label-only targets, which our expectations implied would be positive; its optional unit added \CLthirtyeightElevenOptional{} more against.
-Table~\ref{tab:claims} lists every claim with its status. Results that were not locked are labelled exploratory or descriptive.
+The work ran in \CLmetaRounds{} rounds, each planned after the previous round's report. In each, predictions, thresholds and decision
+rules were committed before the round decoded any confirmation chain; confirmation worlds were freshly generated (from the third round
+on, deduplicated against all earlier renders; the rank and fit-versus-apply tests of the last two rounds reused earlier rounds' worlds),
+and sanity gates had to pass first. In the eleventh round the dev chains of the label-target and target-free editors were decoded before
+the lock and every confirmation verdict equals its dev verdict, so those units replicate dev results; its optional re-encoding unit was
+specified after the lock and is exploratory. Of the \CLthirtysevenPredictions{} predictions locked in the first nine rounds,
+\CLthirtysevenConditions{} were removed or demoted before or at their lock, \CLthirtysevenRemoved{} of them removed outright after a
+latent simulation on dev put the outcome on the wrong side of the hypothesis; by their original thresholds \CLthirtysevenNotMet{} would
+not have been met, including all three removed ones. Preregistration protects each round's tests from thresholds chosen after the fact,
+but not the choice of what to test next or what to report in the main text; the appendix therefore lists every locked prediction with
+its outcome, and every cell we ran appears in the paper. Counting an expectation wherever a plan named a predicted and a rival
+hypothesis, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided tests went as expected, \CLthirtyeightAgainst{} against
+and \CLthirtyeightNone{} had no recorded expectation (Table~\ref{tab:table2}); of the eleventh round's \CLthirtyeightElevenTests{} locked
+tests, \CLthirtyeightElevenAsExpected{} went as expected, \CLthirtyeightElevenAgainst{} against (\CLthirtyeightElevenAgainstMixed{} with a
+mixed verdict, and the label-only unit decision, which its cell expectations implied) and \CLthirtyeightElevenNone{} had none.
+\vXII{the twelfth round's counts.} Table~\ref{tab:claims} lists every claim with its status; results that were not locked are labelled
+exploratory or descriptive.

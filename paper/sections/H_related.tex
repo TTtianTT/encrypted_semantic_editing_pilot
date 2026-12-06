@@ -14,6 +14,14 @@ interchange intervention of distributed alignment search copies the aligned subs
 the encoding of the target state at every step and therefore writes the state by construction, which places it with the editors that are
 given clean encodings in our comparison.
 
+\paragraph{Probe-guided interventions.}
+Counterfactual interventions change a representation until a probe reads another value: AlterRep moves it to the other side of a
+probe's decision boundaries~\citep{ravfogel2021counterfactual}, counterfactual embeddings are found by gradient steps against a
+probe~\citep{tucker2021modified}, and amnesic probing removes what linear probes can read~\citep{elazar2021amnesic}. They are used to ask
+whether a model uses the probed property. Our label-target editors are trained against such a probe of the slot, and the result is a
+write that the probe reads as the target and the decoder carries out, but that does not move the slot along its code and does not
+compose: a probe's reading after one edit is not evidence that the state was written.
+
 \paragraph{Editing weights and composing edits.}
 Model editing changes stored associations by editing weights~\citep{meng2022rome,meng2023memit}, and long sequences of such edits degrade
 the model~\citep{gupta2024editing}. Task vectors can be negated and added~\citep{ilharco2023task}, and function vectors can to some extent
@@ -28,7 +36,7 @@ encode--decode cycles~\citep{almog2025reed} or by aligning the manifolds that en
 Cycle-consistency losses ask that an edit followed by its inverse return the input~\citep{zhu2017cyclegan}, as our inverse-constrained
 editors do. Our edits never re-encode, but the link is direct: an instruction write is a latent $h'$ that the decoder maps to the target
 sentence $y$ although $E(y)\ne h'$, a point that decoding followed by encoding does not fix. Decoding and re-encoding after every step
-therefore composes trivially when decoding is allowed (Table~\ref{tab:table1}).
+therefore composes trivially when decoding is allowed (Table~\ref{tab:table1-more}).
 
 \paragraph{Circular and harmonic representations.}
 Networks trained on modular addition compute with Fourier features~\citep{nanda2023grokking,zhong2023clock}. Language models represent

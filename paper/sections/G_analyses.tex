@@ -4,6 +4,18 @@ This appendix collects analyses that the main text summarises. Round numbers ref
 
 \subsection{Details of Sections 4--7}
 
+\begin{table}[H]\centering\small
+\input{generated/tables/table1_more.tex}
+\caption{Further results in the format of Table~\ref{tab:table1}: the step-1 prediction that the latent readout is compared with,
+unseen templates, natural text, decoding and re-encoding after every step (a reference that needs decoding), and binding.}
+\label{tab:table1-more}\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\input{generated/tables/instr_more.tex}
+\caption{Further decoder-trained editors in the format of Table~\ref{tab:instr}. CV: a constant vector trained with C1's setting, two
+variants per domain. TFcycU: admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr-more}
+\end{table}
+
 \paragraph{Constant vectors.}\claim{CL20}\claim{CL29}
 The difference of one pair of states, used as a steering vector, works only from that pair's source. With C1's own training setting
 (learning rate \CLtwentynineCOneLr) the optimised vector learns only the minus direction on BART-base (plus-path $R_1$ at most
@@ -13,8 +25,8 @@ The difference of one pair of states, used as a steering vector, works only from
 \paragraph{Longer horizons.}\claim{CL3}\claim{CL22}
 Figure~\ref{fig:fig5full}a shows unrolled CE editors exact inside their four-step horizon and failing within a few steps past it, even for
 compass, where four steps make a full turn. With horizons of eight, sixteen or a random number of steps, \CLtwentytwoAdmitted{} of
-\CLtwentytwoTrained{} editors were admitted after retraining (exploratory), and those failed past their horizon (decided on BART weekday
-only).
+\CLtwentytwoTrained{} editors were admitted after retraining (exploratory); the locked test, decided on BART weekday only, found that
+those fail past their horizon.
 
 \paragraph{Target-free objectives.}\claim{CL30}\claim{CL35}
 TFinv makes the write-then-undo pattern work on alternating chains (\CLthirtyInvAltTfiveLo--\CLthirtyInvAltTfiveHi{} on T5Gemma,
@@ -37,7 +49,8 @@ the full-sequence fit spends its rank on the context.
 
 \paragraph{Fit and apply.}\claim{CL41}
 In the eleventh round's fit-and-apply test, the slot-only fit applied to the slot (FA-ss) composes in all five combinations
-($\Rk{2N}=\CLfortyoneSsMin$ in each), as in Figure~\ref{fig:fig4}. Applied to every token instead (FA-sa), it fails on hour on both backbones
+($\Rk{2N}=\CLfortyoneSsMin$ in each), as in Figure~\ref{fig:fig4}; the test reused the rank test's confirmation worlds
+(Appendix~\ref{app:deviations}). Applied to every token instead (FA-sa), it fails on hour on both backbones
 (\CLfortyoneSaHourMax) and partly on T5Gemma month and compass8 (\CLfortyoneSaTfiveLo--\CLfortyoneSaTfiveHi): a map fitted on the slot
 should be applied there only (descriptive).
 
@@ -92,15 +105,31 @@ to write states, was mixed; the unrolled cells at $\beta\ge1$ were H-label-instr
 \paragraph{Two editors in alternation: a downstream reader.}\claim{CL40}
 A frozen two-headed reader, trained on mean-pooled clean encodings of the two-attribute template, reads both attributes after 24
 alternating steps for RRR-16 (at least \CLfortyReaderRRRMin), but reads the weekday in only
-\CLfortyReaderCThreeBartLo--\CLfortyReaderCThreeBartHi{} of the worlds for BART-base C3-U4, whose decoded chains are all correct: a learned
-downstream component can be less tolerant of drift than the decoder (descriptive).
+\CLfortyReaderCThreeBartLo--\CLfortyReaderCThreeBartHi{} of the worlds for BART-base C3-U4, whose decoded chains are all correct, and
+less than \CLfortyReaderRRRMin{} for the other state writers on some backbone and seed (Table~\ref{tab:v11-all}): a learned downstream
+component can be less tolerant of drift than the decoder (descriptive). The chains have 12 plus steps per attribute; we did not run
+minus or mixed steps, or $2N$ steps per attribute.
 
 \paragraph{The minus path of the five further C3-U4 seeds.}\claim{CL43}
 The ninth round admitted these editor pairs on the plus path only (dev $R_4$; every pair was admitted at its first training) and decoded
 its confirmation chains on the plus path only, so their minus chains were first decoded in the eleventh round's decoding-strategy unit.
-Where a minus chain fails, it first drops below 90\% at step \CLfortythreeMinusFailLo{} or later, after a full cycle; on BART-base the
-failures come late in the second cycle, a slow drift that beam search partly recovers. The pairs' training losses do not single out the
+Where a minus chain does not compose, it first drops below 90\% at step \CLfortythreeMinusFailLo{} or later, after a full cycle; on
+BART-base the drops come late in the second cycle, a slow drift that beam search partly recovers. Of these chains,
+\CLfortythreeMinusBetween{} (all on BART-base month) end between the two thresholds of Section~\ref{sec:setup} and
+\CLfortythreeMinusFailed{} (on T5Gemma month) fail. The pairs' training losses do not single out the
 seeds that fail (descriptive; per-seed values in Table~\ref{tab:v11-all}).
+
+\paragraph{Sampled decoding.}\claim{CL43}
+Under sampling at temperature $7/10$ (exploratory), RRR-16 on T5Gemma month reaches one-way $\Rk{2N}$ of
+\CLfortythreeSampleLo--\CLfortythreeSampleHi. Sampling the clean encodings of the same worlds once each recovers the sentence in
+\CLfortythreeCleanSample{} of the cases, and independent errors at that rate would leave \CLfortythreeCleanChain{} of 24-step chains
+intact (post hoc), so the drop is what sampling costs on clean encodings.
+
+\paragraph{The readout-free check.}\claim{CL44}
+$D_{\mathrm{re}}$ flags all \CLfortyfourCE{} decoder-trained cells of the tenth round's grid and \CLfortyfourReOther{} of the
+\CLfortyfourOther{} others at the locked threshold of one half, which was carried over from $D$ without calibration
+(Appendix~\ref{app:protocol}). The median ratios of the two groups do not overlap (\CLfortyfourReOtherLo--\CLfortyfourReOtherHi{} against
+\CLfortyfourReCELo--\CLfortyfourReCEHi; post hoc), so a threshold set on dev might separate them; we have not tested one.
 
 \paragraph{Re-encoding the decoded output as the target.}\claim{CL46}
 The eleventh round's optional unit replaced C3-U4's state target by the encoding of the editor's own greedy decoded output at each
@@ -110,9 +139,9 @@ $\Rk{2}=\CLfortysixBartRtwoPlus$ on the confirmation worlds). A possible explana
 close to the identity, the decoded output is the source sentence, and the $L_2$ term pulls the editor back (the decoded output differed
 from the gold sentence in \CLfortysixYneBart{} of the training steps). On T5Gemma month all \CLfortysixSeeds{} seeds were admitted and
 compose on the plus path ($\Rk{2N}=\CLfortysixTfivePlusMin$ for each), but only \CLfortysixTfiveMinusOK{} composes on the minus path
-(\CLfortysixTfiveMinusLo--\CLfortysixTfiveMinusHi), within the spread of C3-U4's own minus-path seeds there (Section~\ref{sec:instructions}).
-Both verdicts went against our expectation. The unit was trained after the lock and its operational choices were written then
-(Appendix~\ref{app:deviations}).
+(\CLfortysixTfiveMinusLo--\CLfortysixTfiveMinusHi), within the spread of C3-U4's own minus-path seeds there (Section~\ref{sec:instructions}),
+so on T5Gemma the unit does not separate re-encoded from clean targets. Both outcomes went against our expectation. The unit is
+exploratory: it was trained after the lock and its operational choices were written then (Appendix~\ref{app:deviations}).
 
 \subsection{Further analyses}
 
@@ -205,15 +234,17 @@ angle between successive states departs from $2\pi k/N$ by at most \CLtwentythre
 scrambled order the angular steps are irregular (at least \CLtwentythreeScrAngLo{} rad); the fundamental carries
 \CLtwentythreeFundLo{}--\CLtwentythreeFundHi{} of the centred energy (exploratory). An editor that only rotates the slot inside every
 plane, after whitening each plane with the world's clean codes, and leaves everything else unchanged, composes for $2N$ steps
-(\CLtwentythreeRotTzero{} on templates, \CLtwentythreeRotNat{} on natural text; descriptive, since the readout is exact by construction;
+(\CLtwentythreeRotTzero{} on templates, $n=\CLtwentythreeRotTzeroN$ worlds per cell, and \CLtwentythreeRotNat{} on natural text,
+$n=\CLtwentythreeRotNatN$; descriptive, since the readout is exact by construction;
 the decoder's success is not). It uses the clean codes of the confirmation world it is applied to, so it is an oracle construction that shows what the
 decoder does with an exact in-plane rotation, not a held-out evaluation.
 
 \paragraph{Binding in detail.}\claim{CL13}
 Binding domains, where the slot must point to the next of three listed participants, were the hardest case in earlier rounds: the best
 attention editor reached $\Rk{6} = \CLthirteenBtwo{}$ and a token-wise editor \CLthirteenTokU{}. A two-layer attention editor trained
-with multi-step canonical supervision on unrolls of up to eight steps survives 30 steps on \CLthirteenSurvivors{} of eight seeds
-(at least 90\% of worlds correct through step 30), but every seed decays by 100 steps ($\Rk{100} \le \CLthirteenHundredMax{}$; Figure~\ref{fig:figS2}). The result we
+with multi-step canonical supervision on unrolls of up to eight steps decays on every seed by 100 steps
+($\Rk{100} \le \CLthirteenHundredMax{}$; Figure~\ref{fig:figS2}), although \CLthirteenSurvivors{} of the eight seeds still hold at 30 steps
+(at least 90\% of worlds correct through step 30). The result we
 reported after the sixth round, three seeds at $\Rk{30}$ of \CLthirteenSeedA{}, \CLthirteenSeedB{} and \CLthirteenSeedC{}, did not
 replicate on new seeds (Appendix~\ref{app:protocol}). An oracle-routing editor trained on the same eight-step horizon also decays
 (median $\Rk{30} = \CLthirteenOrEightThirty{}$), so the failure is not only a matter of learning the route. The write error grows

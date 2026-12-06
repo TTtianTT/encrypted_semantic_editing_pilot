@@ -1,18 +1,19 @@
 \section{Conclusion}\label{sec:conclusion}
 
 An edit of encoder representations that decodes correctly after one step need not compose. In every form we tested, editors trained
-through the decoder write an instruction that the decoder carries out, over one step or several and with closure or inverse constraints;
-the edited slot does not move to the next state, and adding a probe's label of the target state does not make chains compose. Editors
-that compose move the slot along its code, and editors of different attributes that do so compose with each other: on the slot an exact
-closed-form step needs rank $N-1$, as for an ideal harmonic code, and operators fitted on all tokens spend rank on the context and,
-short of it, retain least the fundamental, the plane that only long chains test.
+with the decoder objective alone write an instruction that the decoder carries out, over one step or several and with closure or inverse
+constraints; the edited slot does not move to the next state, and adding a probe's label of the target state does not make chains
+compose. Editors that compose move the slot along its code, and editors of different attributes that do so compose with each other when
+decoded: on the slot an exact closed-form step needs rank $N-1$, as for an ideal harmonic code, and operators fitted on all tokens mostly
+spend rank on the context and, short of it, retain least the fundamental, the plane that only long chains test.
 
 Four consequences follow for latent edits. First, decoding one step is the wrong acceptance test for an edit that will be applied again;
-compared with a readout of the slot, one decoded step reveals instruction writes, but only chains over a full cycle, one-way and
-alternating and longer than any training horizon, show composition. Second, the objective decides what is written: targets that encode
-the next state gave trained editors that compose, a probe's label and algebraic constraints did not, and pipelines that cannot supply
-such targets at inference time can still use them in training. Third, no constant steering vector writes states, so steering a variable that will be
-edited again needs a write that depends on the current state. Fourth, when rank is scarce, check the fundamental: its loss shows only at
+compared with a readout of the slot, one decoded step reveals the instruction writes of decoder-only objectives, but not an editor
+trained against a probe, and only chains of at least two cycles on both one-way paths and alternating, longer than any training horizon,
+show composition. Second, trained from the identity, editors given targets that encode the next state composed (on the plus path for
+every seed), whereas a probe's label and algebraic constraints did not \vXII{and whether these objectives keep a state write they start
+from}; pipelines that cannot supply such targets at inference time can still use them in training. Third, no constant steering vector
+writes states exactly, so steering a variable that will be edited again needs a write that depends on the current state. Fourth, when rank is scarce, check the fundamental: its loss shows only at
 large displacements.
 
 The systems that motivate this work transform representations without decoding them. Our results do not transfer to them directly, but

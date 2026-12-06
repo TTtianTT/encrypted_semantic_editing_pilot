@@ -24,6 +24,19 @@ def _pc_curve(step, fn):
     return fn(s['paths'][p]['R_curve'][step - 1] for s in _pc_seeds(('PCU4',)) for p in ('plus', 'minus'))
 
 
+def _pc_unit_implied():
+    """1 if the PC unit decision, classed 'no expectation' by analyze11, contradicts the expectation implied by the PC-U4 aggregates."""
+    cls = {c['test']: c for c in read(P11)['classification']}
+    u = cls['PC unit decision']
+    implied_can = all(cls[f'PC-U4 beta {b}: >= 2 of 3 combinations H-label-state']['expected'] == '>= 2 of 3' for b in (1, 10))
+    return int(u['cls'] == 'no expectation' and implied_can and u['verdict'] == 'cannot')
+
+
+PB10 = 'experiments/composability_mechanisms_v9/results/pb_analysis.json'
+PB_POPS = (('main/bart', 'state'), ('main/t5', 'state'), ('nat/bart', 'all'), ('nat/t5', 'all'), ('g9b/t5_9b', 'all'))
+_pb_main = lambda p, g: read(PB10)[p][g]['main']['precision_success']
+
+
 # ---------- CONS (CL40) ----------
 def _cons(fams, key, fn, bbs=BB, idx=None):
     return fn(s[key][idx] if idx is not None else s[key] for bb in bbs for f in fams
@@ -100,6 +113,33 @@ def _ds_curve_first_fail(fn):
     return fn(out)
 
 
+def _ds_minus_class(lo, hi):
+    """Five further C3-U4 seeds, greedy, one-way minus R_2N: seeds that do not compose (< 0.90), with lo < R_2N <= hi."""
+    return sum(1 for k, e in _ds().items() if '/C3U4v9_' in k and k.endswith('/greedy/minus') and e['R_last'] < .90 and lo < e['R_last'] <= hi)
+
+
+def _ds_sample(bb, dom, ed):
+    """R_2N of one editor's sampled chains (temperature 0.7) on both one-way paths, and the clean-encoding recovery rate under the same
+    sampling on the editor's own confirmation split (ds_<bb>.json)."""
+    d = read(f'{E11}/ds_{bb}.json')[dom]
+    paths = [d[f'{ed}/sample07/{p}'] for p in ('plus', 'minus')]
+    clean = d[f"clean/sample07/{paths[0]['split']}"]
+    return [e['R'][-1] for e in paths], clean['rate'], len(paths[0]['R'])
+
+
+# ---------- round 9 (lead): the original C3-U4 seeds on the minus path (CL4) ----------
+V5C = 'experiments/composability_mechanisms_v4/results/chains.csv'
+V5_C3U4 = {'bart': 'C3U4v4_s', 't5': 'C3U4n_s'}          # the seeds behind Table 1's C3-U4 row (st.py: C3U4v4 on BART, C3U4n on T5Gemma)
+
+
+def _v5_c3_minus(bb):
+    """Fifth round, month, original C3-U4 seeds: one-way minus R_2N (t = 24) per seed, from the round's chain table."""
+    import csv
+    with open(REPO / V5C) as f:
+        return [float(r['R_t']) for r in csv.DictReader(f) if r['backbone'] == bb and r['domain'] == 'month'
+                and r['method'].startswith(V5_C3U4[bb]) and r['path'] == 'minus_from_start' and int(r['t']) == 24]
+
+
 # ---------- DX (CL44) ----------
 def _dx(readout, field): return read(P11)['DX'][readout][field]
 
@@ -129,8 +169,15 @@ DERIVED_V11 = {
     # CL38 (v11 expectations, the round's own classification under its rule 8)
     'v11_tests': (lambda: sum(read(P11)['class_counts'].values()), [P11]),
     'v11_as_expected': (lambda: read(P11)['class_counts']['as expected'], [P11]),
-    'v11_against': (lambda: read(P11)['class_counts']['against expectation'], [P11]),
-    'v11_none': (lambda: read(P11)['class_counts']['no expectation'], [P11]),
+    # Round 9 (lead): the PC unit decision is counted against expectation, because the expectation for PC-U4 at beta 1 and 10
+    # (at least 2 of 3 combinations H-label-state) implied the unit decision 'can'; analyze11 had classed it 'no expectation'.
+    'v11_against': (lambda: read(P11)['class_counts']['against expectation'] + _pc_unit_implied(), [P11]),
+    'v11_none': (lambda: read(P11)['class_counts']['no expectation'] - _pc_unit_implied(), [P11]),
+    'v11_pc_cells': (lambda: sum(1 for k in read(P11)['PC']['cells'] if '/PConly/' not in k), [P11]),
+    'v11_pc_flagged': (lambda: sum(1 for k, c in read(P11)['PC']['cells'].items() if '/PConly/' not in k
+                                   and sum(s['D'] for s in c['seeds'].values()) / len(c['seeds']) >= .5), [P11]),
+    'r9_readout_prec_lo': (lambda: min(_pb_main(p, g) for p, g in PB_POPS), [PB10]),
+    'r9_readout_prec_hi': (lambda: max(_pb_main(p, g) for p, g in PB_POPS), [PB10]),
     'v11_against_mixed': (lambda: sum(1 for c in read(P11)['classification'] if c['cls'] == 'against expectation' and c['verdict'] == 'mixed'), [P11]),
     'v11_dr_against': (lambda: sum(1 for bb in BB if read(DR11[bb])['verdict'] != 'H-dr-state'), list(DR11.values())),
     # CL39 PC
@@ -154,6 +201,13 @@ DERIVED_V11 = {
     'v11_cons_reader_rrr_min': (lambda: min(_cons_reader(bb, 'RRR16', a, min) for bb in BB for a in ('weekday', 'month')), [P11]),
     'v11_cons_reader_c3_bart_wd_lo': (lambda: _cons_reader('bart', 'C3U4', 'weekday', min), [P11]),
     'v11_cons_reader_c3_bart_wd_hi': (lambda: _cons_reader('bart', 'C3U4', 'weekday', max), [P11]),
+    'v11_cons_reader_other_wd_min': (lambda: min(_cons_reader(bb, f, 'weekday', min) for bb in BB for f in ('SRRR', 'C3U4')), [P11]),
+    'v11_cons_reader_other_mo_min': (lambda: min(_cons_reader(bb, f, 'month', min) for bb in BB for f in ('SRRR', 'C3U4')), [P11]),
+    'r9_v5_c3_minus_bart_lo': (lambda: min(_v5_c3_minus('bart')), [V5C]),
+    'r9_v5_c3_minus_bart_hi': (lambda: max(_v5_c3_minus('bart')), [V5C]),
+    'r9_v5_c3_minus_bart_below': (lambda: sum(1 for v in _v5_c3_minus('bart') if v < .90), [V5C]),
+    'r9_v5_c3_minus_bart_seeds': (lambda: len(_v5_c3_minus('bart')), [V5C]),
+    'r9_v5_c3_minus_t5_min': (lambda: min(_v5_c3_minus('t5')), [V5C]),
     # CL41 FA
     'v11_fa_combos': (lambda: len(read(P11)['FA']['combos']), [P11]),
     'v11_fa_hfit': (lambda: read(P11)['FA']['counts']['H-fit'], [P11]),
@@ -185,6 +239,12 @@ DERIVED_V11 = {
     'v11_ds_c3_minus_bart_month': (lambda: _ds_minus_ok('bart/month'), [P11]),
     'v11_ds_c3_minus_t5_month': (lambda: _ds_minus_ok('t5/month'), [P11]),
     'v11_ds_c3_seeds': (lambda: len({k.split('/')[2] for k in _ds() if k.startswith('t5/month/C3U4v9_')}), [P11]),
+    'v11_ds_c3_minus_between': (lambda: _ds_minus_class(.20, .90), [P11]),
+    'v11_ds_c3_minus_failed': (lambda: _ds_minus_class(-1, .20), [P11]),
+    'v11_ds_sample_rrr_t5_lo': (lambda: min(_ds_sample('t5', 'month', 'RRR16')[0]), [f'{E11}/ds_t5.json']),
+    'v11_ds_sample_rrr_t5_hi': (lambda: max(_ds_sample('t5', 'month', 'RRR16')[0]), [f'{E11}/ds_t5.json']),
+    'v11_ds_clean_sample_t5': (lambda: _ds_sample('t5', 'month', 'RRR16')[1], [f'{E11}/ds_t5.json']),
+    'v11_ds_clean_sample_t5_chain': (lambda: _ds_sample('t5', 'month', 'RRR16')[1] ** _ds_sample('t5', 'month', 'RRR16')[2], [f'{E11}/ds_t5.json']),
     'v11_ds_c3_minus_fail_lo': (lambda: _ds_curve_first_fail(min), [f'{E11}/ds_{bb}.json' for bb in BB]),
     'v11_ds_c3_minus_fail_hi': (lambda: _ds_curve_first_fail(max), [f'{E11}/ds_{bb}.json' for bb in BB]),
     # CL44 DX

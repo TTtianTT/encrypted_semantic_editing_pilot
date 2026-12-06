@@ -60,16 +60,18 @@ and some cells were duplicates.
 round (three of the five did not reach it), and no seed composed over 100 steps.
 \item The seventh round adds the corresponding design rules (discriminability pre-checks, relative thresholds, a seed registry,
 horizon-matched diagnostics, validated grouping, duplicate detection before any interval).
-\item v11, PC: the lead's expectations were written for aggregates (the unrolled editors at two weights in at least two of three
-combinations; one-step editors at one weight on one combination) rather than per cell, so \CLthirtyeightElevenNone{} tests, the unit decision
-among them, carry no expectation, although the expectations for the unrolled editors implied a positive unit decision.
+\item v11, PC: our expectations were written for aggregates (the unrolled editors at two weights in at least two of three
+combinations; one-step editors at one weight on one combination) rather than per cell, so the cell tests carry no expectation; the unit
+decision, which the expectations for the unrolled editors implied would be positive, is counted against expectation.
 \item v11, DS: the invariance test compared beam and greedy decoding against the same fixed threshold, so a cell at
 \CLfortythreeGreedy{} under greedy decoding changed category on \CLfortythreeWorlds{} of \CLfortythreeN{} worlds; the rule needed a
 tolerance.
 \item v11, DX: the threshold of the readout-free $D_{\mathrm{re}}$ (one half) was carried over from $D$ without calibration on dev;
 partially fitted cells reach median ratios of \CLfortyfourReOtherLo--\CLfortyfourReOtherHi.
 \item v11, DR: the optional unit was trained after the lock, and its operational choices were written after the lock
-(Appendix~\ref{app:deviations}).
+(Appendix~\ref{app:deviations}), so we report it as exploratory and do not count its two entries in Table~\ref{tab:table2}.
+\item v10 and v11, rank and fit-versus-apply: hour and compass8 had no newer confirmation set, so these tests reused the fifth round's
+confirmation worlds, and the T5Gemma month test reused the seventh round's; the new operators had not been decoded on them.
 
 \end{itemize}
 
@@ -80,8 +82,9 @@ partially fitted cells reach median ratios of \CLfortyfourReOtherLo--\CLfortyfou
 the named competing hypotheses won by the locked rule, split by what the plan at the lock expected: \emph{as expected} (the plan named
 the winning hypothesis as its prediction against a rival), \emph{against} (it named the other one) and \emph{no expectation} (it listed the
 hypotheses side by side). Of the \CLthirtyeightDecided{} decided entries, \CLthirtyeightAsExpected{} were as expected,
-\CLthirtyeightAgainst{} against and \CLthirtyeightNone{} without an expectation; only the tenth round's plan states the lead's
-expectation for every test in so many words, and the eleventh states it for every unit.
+\CLthirtyeightAgainst{} against and \CLthirtyeightNone{} without an expectation; only the first round's plan names an expected
+outcome for every entry. The eleventh round's unit decision on label-only targets is counted against expectation (see the list above),
+and its optional re-encoding unit, specified after the lock, is not counted.
 \emph{Demoted}: made exploratory or descriptive before the lock (Table~\ref{tab:removed}). Rows count every locked entry, including per-backbone
 sub-predictions and summary verdicts of the same question, so the counts are not counts of independent hypotheses. Every entry is listed in
 Table~\ref{tab:predictions-all}.}
