@@ -115,3 +115,12 @@
 21. **2026-12-06 晚，CONS2 的读取器与家族判定**
     - 读取器是 v11 cons_prep.Reader 的逐字副本，权重为 v11 的 `local/<bb>_wm_reader.pt`。
     - 闭式家族（RRR-16、S-RRR）只有一个格子，以该格子为判定。训练家族（C1、C3-U4）要 3 个 seed 中至少 2 个落在同一边，否则为 mixed。
+
+## 锁定后（v12-lock 之后）
+
+22. **2026-12-06，DXP 的判定位置**：锁定前已把 18 个锁定格子的判定从 `dxp.py` 移到 `analyze12.py`（两个骨干合在一起才有 18 个：BART 12、T5Gemma 6），这一改动在锁定的源码哈希里。判定规则不变。
+23. **2026-12-06，锁定后新写的描述性代码（不影响任何锁定判定）**：
+    - `report12.py`：生成报告附表 `results/report_tables.md`。比例的 95% 区间按规则 9/11 计算：0 或 1 用 Clopper-Pearson；其他值用 world 聚类 bootstrap（2000 次，seed 3101）。每个 world 只有一个指示量时，聚类 bootstrap 等于对 world 重抽样，即 Binomial(n, p)/n。
+    - `dxp_auroc.py`：PLAN 中 DXP 的描述性 AUROC，即 18 个 PC 格子并入 v11 DX 的 198 个格子之后。
+    - `mp_bind.py`：v7 绑定编辑器的单向 minus 补解码（DEVIATIONS 18 所说"预算允许时在 CONS2 之后、描述性"）。用的是 v7 的 k_cells7 与 ablated；解码循环是 v7 devchains.decode_chain 的逐步副本，只多记录每一步的 R_k。
+24. **2026-12-06，MP Gemma 格子并入锁定检验**：3 个 Gemma 格子的解码 minus 来自 `mp_gemma_decode.json`，预测来自 `mp_gemma_screen.json`，由 `analyze12.py` 与 94 个编码器–解码器格子合并成锁定总体的 97 个。`mp_screen.json` 里的 verdict_locked 只含 94 个，仅供参考；判定以 `predictions.json` 为准。
