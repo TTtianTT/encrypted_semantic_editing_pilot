@@ -1,0 +1,137 @@
+{
+  "refit": {
+    "plus": {
+      "delta_rel": 0.0,
+      "bias_rel": 0.0
+    },
+    "minus": {
+      "delta_rel": 0.0,
+      "bias_rel": 0.0
+    },
+    "pass_": true,
+    "ridge": {
+      "plus_16": 0.001,
+      "plus_32": 0.001,
+      "minus_16": 0.001,
+      "minus_32": 0.001
+    }
+  },
+  "init_match_a1": {
+    "plus": {
+      "max_abs": 7.62939453125e-06,
+      "rel_to_step": 1.953380206032307e-06
+    },
+    "minus": {
+      "max_abs": 7.62939453125e-06,
+      "rel_to_step": 2.0103373117308365e-06
+    }
+  },
+  "init_match_a0.5": {
+    "plus": {
+      "max_abs": 7.62939453125e-06,
+      "rel_to_step": 2.159060613848851e-06
+    },
+    "minus": {
+      "max_abs": 7.62939453125e-06,
+      "rel_to_step": 2.2306762730295304e-06
+    }
+  },
+  "WS-C1/s56": {
+    "objective": "WS-C1",
+    "seed": 56,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.45909928863317134,
+        "bias": 0.09043362349551881
+      },
+      "minus": {
+        "delta": 0.4531521319559756,
+        "bias": 0.10041778007431817
+      }
+    },
+    "train_ce": {
+      "first": 0.7843686938285828,
+      "first_k": 0.07686985180036572,
+      "last_k": 2.8717019648638596e-06,
+      "k": 50
+    },
+    "train_seconds": 264.76968336105347,
+    "seconds": 284.81018805503845,
+    "path": "local/ws_t5_WS-C1_month_s56_u600.pt"
+  },
+  "WS-C1/s57": {
+    "objective": "WS-C1",
+    "seed": 57,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.45446349519361556,
+        "bias": 0.08992607858131986
+      },
+      "minus": {
+        "delta": 0.4599851173005039,
+        "bias": 0.10121456581157395
+      }
+    },
+    "train_ce": {
+      "first": 0.7859843373298645,
+      "first_k": 0.07700055515631903,
+      "last_k": 2.8119424462147433e-06,
+      "k": 50
+    },
+    "train_seconds": 454.65383791923523,
+    "seconds": 474.5210483074188,
+    "path": "local/ws_t5_WS-C1_month_s57_u600.pt"
+  }
+}

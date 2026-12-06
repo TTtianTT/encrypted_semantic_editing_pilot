@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5223.24it/s]
+init_match_a1 bart {"plus": {"max_abs": 3.8743019104003906e-07, "rel_to_step": 1.7562367702339543e-06}, "minus": {"max_abs": 2.980232238769531e-07, "rel_to_step": 1.1623552609307808e-06}}
+init_match_a0.5 bart {"plus": {"max_abs": 2.384185791015625e-07, "rel_to_step": 1.8292652157470002e-06}, "minus": {"max_abs": 2.384185791015625e-07, "rel_to_step": 1.271712335437769e-06}}
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/ws_prelock.py", line 56, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/ws_prelock.py", line 37, in main
+    f = ws_path(bb, obj, s, a); t1 = time.time(); ed, hist, scale, beta = ws_train(eng, bb, obj, s, fits, a); tt = time.time() - t1
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v11/lib12.py", line 129, in ws_path
+    return ROOT / f'local/ws_{bb}_{obj}_{d}_s{s}_u{WS_UPDATES[obj]}' + ('' if alpha == 1.0 else f'_a{alpha:g}') + '.pt'
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'
+srun: error: node03: task 0: Exited with exit code 1
