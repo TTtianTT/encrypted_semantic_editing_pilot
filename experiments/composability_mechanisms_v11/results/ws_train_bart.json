@@ -1,0 +1,942 @@
+{
+  "refit": {
+    "plus": {
+      "delta_rel": 0.0,
+      "bias_rel": 0.0
+    },
+    "minus": {
+      "delta_rel": 0.0,
+      "bias_rel": 0.0
+    },
+    "pass_": true,
+    "ridge": {
+      "plus_16": 0.0001,
+      "plus_32": 0.001,
+      "minus_16": 0.001,
+      "minus_32": 0.001
+    }
+  },
+  "init_match_a1": {
+    "plus": {
+      "max_abs": 3.8743019104003906e-07,
+      "rel_to_step": 1.7562367702339543e-06
+    },
+    "minus": {
+      "max_abs": 2.980232238769531e-07,
+      "rel_to_step": 1.1623552609307808e-06
+    }
+  },
+  "init_match_a0.5": {
+    "plus": {
+      "max_abs": 2.384185791015625e-07,
+      "rel_to_step": 1.8292652157470002e-06
+    },
+    "minus": {
+      "max_abs": 2.384185791015625e-07,
+      "rel_to_step": 1.271712335437769e-06
+    }
+  },
+  "WS-C1/s56": {
+    "objective": "WS-C1",
+    "seed": 56,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.1885053974970822,
+        "bias": 0.3565902365999962
+      },
+      "minus": {
+        "delta": 0.23096318665067067,
+        "bias": 0.6636988167280279
+      }
+    },
+    "train_ce": {
+      "first": 0.00021674035451724194,
+      "first_k": 2.0498695238870823e-05,
+      "last_k": 1.5193221017284486e-07,
+      "k": 50
+    },
+    "train_seconds": 17.512595891952515,
+    "seconds": 19.708850383758545,
+    "path": "local/ws_bart_WS-C1_month_s56_u600.pt"
+  },
+  "WS-C1/s57": {
+    "objective": "WS-C1",
+    "seed": 57,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.18708855095141597,
+        "bias": 0.37313425429398056
+      },
+      "minus": {
+        "delta": 0.23622975445994449,
+        "bias": 0.6786958634603231
+      }
+    },
+    "train_ce": {
+      "first": 0.00023259344015968964,
+      "first_k": 2.540922330581452e-05,
+      "last_k": 1.6437765594901067e-07,
+      "k": 50
+    },
+    "train_seconds": 23.928637266159058,
+    "seconds": 25.67865490913391,
+    "path": "local/ws_bart_WS-C1_month_s57_u600.pt"
+  },
+  "WS-C1/s58": {
+    "objective": "WS-C1",
+    "seed": 58,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.193040470320997,
+        "bias": 0.3623968302633414
+      },
+      "minus": {
+        "delta": 0.21580226332690905,
+        "bias": 0.6680691426547477
+      }
+    },
+    "train_ce": {
+      "first": 0.0002695746770768892,
+      "first_k": 2.56245470001204e-05,
+      "last_k": 2.515195742347487e-07,
+      "k": 50
+    },
+    "train_seconds": 26.961462259292603,
+    "seconds": 28.72495174407959,
+    "path": "local/ws_bart_WS-C1_month_s58_u600.pt"
+  },
+  "WS-C1U4/s56": {
+    "objective": "WS-C1U4",
+    "seed": 56,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 1200,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success (recorded); planned R_4 admission needs dev steps 2-4 (rule 10: after the lock, lead to decide)",
+    "admitted": null,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.20526889863729364,
+        "bias": 0.49928995751315985
+      },
+      "minus": {
+        "delta": 0.25090134987856083,
+        "bias": 0.8631356985374385
+      }
+    },
+    "train_ce": {
+      "first": 0.00021764332632301375,
+      "first_k": 0.13355487097535387,
+      "last_k": 7.364723435330234e-06,
+      "k": 50
+    },
+    "train_seconds": 134.47226738929749,
+    "seconds": 136.25812792778015,
+    "path": "local/ws_bart_WS-C1U4_month_s56_u1200.pt"
+  },
+  "WS-C1U4/s57": {
+    "objective": "WS-C1U4",
+    "seed": 57,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 1200,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success (recorded); planned R_4 admission needs dev steps 2-4 (rule 10: after the lock, lead to decide)",
+    "admitted": null,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.1783272967122185,
+        "bias": 0.43975306047367974
+      },
+      "minus": {
+        "delta": 0.21420230721158554,
+        "bias": 0.905421683040518
+      }
+    },
+    "train_ce": {
+      "first": 0.0002664598541741725,
+      "first_k": 0.011730754728851024,
+      "last_k": 7.493378286653751e-06,
+      "k": 50
+    },
+    "train_seconds": 105.74673962593079,
+    "seconds": 107.50668406486511,
+    "path": "local/ws_bart_WS-C1U4_month_s57_u1200.pt"
+  },
+  "WS-C1U4/s58": {
+    "objective": "WS-C1U4",
+    "seed": 58,
+    "alpha": 1.0,
+    "beta": null,
+    "updates": 1200,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success (recorded); planned R_4 admission needs dev steps 2-4 (rule 10: after the lock, lead to decide)",
+    "admitted": null,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.19201752693848642,
+        "bias": 0.46961300656516686
+      },
+      "minus": {
+        "delta": 0.2544445299472831,
+        "bias": 1.0143994576987092
+      }
+    },
+    "train_ce": {
+      "first": 0.0002880094325519167,
+      "first_k": 0.006969817482804501,
+      "last_k": 1.0074884621644741e-05,
+      "k": 50
+    },
+    "train_seconds": 145.76723670959473,
+    "seconds": 147.66286778450012,
+    "path": "local/ws_bart_WS-C1U4_month_s58_u1200.pt"
+  },
+  "WS-TFcyc/s56": {
+    "objective": "WS-TFcyc",
+    "seed": 56,
+    "alpha": 1.0,
+    "beta": 0.1,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.11543501931968762,
+        "bias": 0.05584728731031802
+      },
+      "minus": {
+        "delta": 0.16916644469326933,
+        "bias": 0.0653227825595443
+      }
+    },
+    "train_ce": {
+      "first": 0.00021674035451724194,
+      "first_k": 0.0002621784945949912,
+      "last_k": 0.0001107883508575469,
+      "k": 50
+    },
+    "train_seconds": 26.26472282409668,
+    "seconds": 28.04382848739624,
+    "path": "local/ws_bart_WS-TFcyc_month_s56_u600.pt"
+  },
+  "WS-TFcyc/s57": {
+    "objective": "WS-TFcyc",
+    "seed": 57,
+    "alpha": 1.0,
+    "beta": 0.1,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.10846252558478595,
+        "bias": 0.05446808650843561
+      },
+      "minus": {
+        "delta": 0.16371334420076114,
+        "bias": 0.07747453919700613
+      }
+    },
+    "train_ce": {
+      "first": 0.00023259344015968964,
+      "first_k": 0.0002825804825988598,
+      "last_k": 0.00010644649631103676,
+      "k": 50
+    },
+    "train_seconds": 18.651030778884888,
+    "seconds": 20.43054509162903,
+    "path": "local/ws_bart_WS-TFcyc_month_s57_u600.pt"
+  },
+  "WS-TFcyc/s58": {
+    "objective": "WS-TFcyc",
+    "seed": 58,
+    "alpha": 1.0,
+    "beta": 0.1,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.1122876153101921,
+        "bias": 0.053615758917839575
+      },
+      "minus": {
+        "delta": 0.16756335899566116,
+        "bias": 0.07224041779068609
+      }
+    },
+    "train_ce": {
+      "first": 0.0002695746770768892,
+      "first_k": 0.0002872501098318025,
+      "last_k": 0.00011645306631180574,
+      "k": 50
+    },
+    "train_seconds": 19.94606637954712,
+    "seconds": 21.725717544555664,
+    "path": "local/ws_bart_WS-TFcyc_month_s58_u600.pt"
+  },
+  "WS-TFinv/s56": {
+    "objective": "WS-TFinv",
+    "seed": 56,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.4705462769965537,
+        "bias": 0.09767976398655821
+      },
+      "minus": {
+        "delta": 0.41434355662053624,
+        "bias": 0.128620820170268
+      }
+    },
+    "train_ce": {
+      "first": 0.00021674035451724194,
+      "first_k": 0.0002609237050637603,
+      "last_k": 0.00024517353711416944,
+      "k": 50
+    },
+    "train_seconds": 49.64023542404175,
+    "seconds": 51.42169666290283,
+    "path": "local/ws_bart_WS-TFinv_month_s56_u600.pt"
+  },
+  "WS-TFinv/s57": {
+    "objective": "WS-TFinv",
+    "seed": 57,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.4673174925317037,
+        "bias": 0.09947990058913322
+      },
+      "minus": {
+        "delta": 0.3992948384405938,
+        "bias": 0.13671516341646353
+      }
+    },
+    "train_ce": {
+      "first": 0.00023259344015968964,
+      "first_k": 0.00026952082760544726,
+      "last_k": 0.0002540198066708399,
+      "k": 50
+    },
+    "train_seconds": 16.44508123397827,
+    "seconds": 18.22154664993286,
+    "path": "local/ws_bart_WS-TFinv_month_s57_u600.pt"
+  },
+  "WS-TFinv/s58": {
+    "objective": "WS-TFinv",
+    "seed": 58,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.473136674026945,
+        "bias": 0.10186511074614014
+      },
+      "minus": {
+        "delta": 0.4022511001568304,
+        "bias": 0.13242878133622202
+      }
+    },
+    "train_ce": {
+      "first": 0.0002695746770768892,
+      "first_k": 0.00027893864949874114,
+      "last_k": 0.00025469868000072894,
+      "k": 50
+    },
+    "train_seconds": 16.391892910003662,
+    "seconds": 18.13636350631714,
+    "path": "local/ws_bart_WS-TFinv_month_s58_u600.pt"
+  },
+  "WS-PC1/s56": {
+    "objective": "WS-PC1",
+    "seed": 56,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.25494967609174896,
+        "bias": 0.26068701212032236
+      },
+      "minus": {
+        "delta": 0.32150187631760485,
+        "bias": 0.951197219800556
+      }
+    },
+    "train_ce": {
+      "first": 0.00021674035451724194,
+      "first_k": 0.00012676318220655958,
+      "last_k": 2.0222129606395356e-06,
+      "k": 50
+    },
+    "train_seconds": 37.19459295272827,
+    "seconds": 39.07964587211609,
+    "path": "local/ws_bart_WS-PC1_month_s56_u600.pt"
+  },
+  "WS-PC1/s57": {
+    "objective": "WS-PC1",
+    "seed": 57,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.22467275747162954,
+        "bias": 0.370158293334486
+      },
+      "minus": {
+        "delta": 0.3214924105180573,
+        "bias": 0.9532402474158369
+      }
+    },
+    "train_ce": {
+      "first": 0.00023259344015968964,
+      "first_k": 0.00013391240047894826,
+      "last_k": 2.3765734579228593e-06,
+      "k": 50
+    },
+    "train_seconds": 14.93544054031372,
+    "seconds": 16.709709882736206,
+    "path": "local/ws_bart_WS-PC1_month_s57_u600.pt"
+  },
+  "WS-PC1/s58": {
+    "objective": "WS-PC1",
+    "seed": 58,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.2396322364441015,
+        "bias": 0.34932856318065214
+      },
+      "minus": {
+        "delta": 0.3095603413881811,
+        "bias": 0.899854123131972
+      }
+    },
+    "train_ce": {
+      "first": 0.0002695746770768892,
+      "first_k": 0.0001459831787906296,
+      "last_k": 2.7492178293186954e-06,
+      "k": 50
+    },
+    "train_seconds": 17.715251445770264,
+    "seconds": 19.493049144744873,
+    "path": "local/ws_bart_WS-PC1_month_s58_u600.pt"
+  },
+  "WS-C1/s56/a0.5": {
+    "objective": "WS-C1",
+    "seed": 56,
+    "alpha": 0.5,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.25748521137541636,
+        "bias": 0.6857215679276462
+      },
+      "minus": {
+        "delta": 0.3399219039357969,
+        "bias": 1.3288369205860397
+      }
+    },
+    "train_ce": {
+      "first": 0.027727076783776283,
+      "first_k": 0.008835054474911886,
+      "last_k": 9.608047064375568e-06,
+      "k": 50
+    },
+    "train_seconds": 26.874814748764038,
+    "seconds": 28.65795135498047,
+    "path": "local/ws_bart_WS-C1_month_s56_u600_a0.5.pt"
+  },
+  "WS-C1/s57/a0.5": {
+    "objective": "WS-C1",
+    "seed": 57,
+    "alpha": 0.5,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.2644958980809628,
+        "bias": 0.6101350923118786
+      },
+      "minus": {
+        "delta": 0.36309694367649953,
+        "bias": 1.387039499843595
+      }
+    },
+    "train_ce": {
+      "first": 0.030799624975770712,
+      "first_k": 0.010541551958303898,
+      "last_k": 1.0516073223243438e-05,
+      "k": 50
+    },
+    "train_seconds": 25.174763917922974,
+    "seconds": 26.949326753616333,
+    "path": "local/ws_bart_WS-C1_month_s57_u600_a0.5.pt"
+  },
+  "WS-C1/s58/a0.5": {
+    "objective": "WS-C1",
+    "seed": 58,
+    "alpha": 0.5,
+    "beta": null,
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "minus": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      }
+    },
+    "admit_measure": "dev plus step-1 success",
+    "admitted": true,
+    "admitted_step1": true,
+    "dist_from_init": {
+      "plus": {
+        "delta": 0.2750774754162711,
+        "bias": 0.5850929515051484
+      },
+      "minus": {
+        "delta": 0.3693535689362833,
+        "bias": 1.1382735310358185
+      }
+    },
+    "train_ce": {
+      "first": 0.03191317757591605,
+      "first_k": 0.014856542729976354,
+      "last_k": 1.2835154498134216e-05,
+      "k": 50
+    },
+    "train_seconds": 14.66107177734375,
+    "seconds": 16.435471296310425,
+    "path": "local/ws_bart_WS-C1_month_s58_u600_a0.5.pt"
+  },
+  "_jobs": [
+    {
+      "job": "77042",
+      "obj": null,
+      "seconds": 793.6529815196991,
+      "resources": {
+        "model": "bart",
+        "dimension": 768,
+        "backbone_parameters": 139420416,
+        "parameters_per_operator": 25344,
+        "total_editor_parameters": 50688,
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "visible_devices": "0",
+        "allocated_gpu_count": 1,
+        "peak_allocated_bytes": 693234176,
+        "wall_seconds": 773.2702559019672,
+        "job_id": "77042",
+        "step_id": "0"
+      }
+    }
+  ]
+}
