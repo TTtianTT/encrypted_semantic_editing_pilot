@@ -1,0 +1,16 @@
+{
+  "confirmed": true,
+  "date": "2026-12-05",
+  "source": "paper/LEAD_ROUND7.md section 6.1 (branch lead/round7, 1fd8acb); DECISIONS.md",
+  "deviations_confirmed": [1, 2, 3, 4, 5],
+  "deviations_noted": [6],
+  "prelock_option": "b",
+  "prelock_option_text": "锁定前补跑 PC 与 TFβ 全部编辑器的 dev 解码链（两条路径，各 2N 步，32 个 dev world），把解码的 R_2N 与 D 写进预检。",
+  "constraints": [
+    "不改任何东西：任何假设、阈值、β 网格、seed、准入结果都不改，PLAN_v11 第 2 节“负责人的预期”也不改。",
+    "记 DEVIATIONS 7：dev 解码是负责人在看过潜空间预检之后要求补跑的，除此之外没有任何改动。",
+    "不可区分照样跑：dev 解码若显示某个检验“不可区分”，照规则 1 标出，照样运行。"
+  ],
+  "after_lock": "按 PLAN_v11 第 3 节的顺序运行：G11-0 → PC → CONS → FA → TFβ → DS → DX → WL；GPU 累计到 30 小时时报告一次；DR 只在其他单元都完成、且累计少于 28 小时时运行。",
+  "dev_decoding": "results/devdec11.json"
+}
