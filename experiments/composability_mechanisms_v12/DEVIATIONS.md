@@ -11,7 +11,7 @@
 4. **LC 单元名**：闭式 RRR-16 的单元名写作 RRR16，原 editor 字段为 "RRR16 (F_empty, base operator)"，含空格。
 5. **多步 GPU 作业**：新增 job_seq.slurm，在同一个 gpu:1 的分配内依次 srun 多个入口（冒烟测试与预检）。单步失败只记 "=== FAILED"，不中断后续步骤。
 6. **T5Gemma 的训练时间**：
-   - unrolled 编辑器（WS-C3U4、WS-PCU4，1200 次更新）每个约 28 分钟；
+   - unrolled 编辑器（WS-C3U4、WS-PCU4，1200 次更新）每个 21–27 分钟；
    - 锁定前 GPU 合计 4.73 小时（训练约 4.6 小时），高于 PLAN 第 3 节估计的 2–3 小时。
    - T5Gemma WS-C3U4 weekday s61 另开一个作业（77311）并行训练；77305 到 s61 时因记录已存在而跳过。
    - 详见 PRELOCK_REPORT.md 的预算部分。
