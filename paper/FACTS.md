@@ -18,16 +18,16 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLoneVfiveCOneRtwoMax` = 0.00 — v5 G5-0, v1 C1 R_2 (BART weekday/month x 3 seeds), max
    - `\CLoneVfiveBaseMin` = 1.00 — v5 G5-0, base operator plus R_2N, min over 10 (backbone, domain)
    - `\CLoneVfiveCOneRoneMin` = 1.00 — v5 L, BART C1v1 cells (one-way paths), min step-1 decoded success
-   - `\CLoneRRRRoneBartVal` = 1.00 (n: `\CLoneRRRRoneBartN` = 160; 95% CI [`\CLoneRRRRoneBartLo` = 1.00, `\CLoneRRRRoneBartHi` = 1.00]) — ST (v10): v5 L month, closed-form RRR-16, plus, step 1; world-cluster bootstrap
-   - `\CLoneRRRRoneTfiveVal` = 1.00 (n: `\CLoneRRRRoneTfiveN` = 160; 95% CI [`\CLoneRRRRoneTfiveLo` = 1.00, `\CLoneRRRRoneTfiveHi` = 1.00]) — ST (v10): v5 L month, closed-form RRR-16, plus, step 1; world-cluster bootstrap
-   - `\CLoneRRRRtwoNBartVal` = 1.00 (n: `\CLoneRRRRtwoNBartN` = 160; 95% CI [`\CLoneRRRRtwoNBartLo` = 1.00, `\CLoneRRRRtwoNBartHi` = 1.00])
-   - `\CLoneRRRRtwoNTfiveVal` = 1.00 (n: `\CLoneRRRRtwoNTfiveN` = 160; 95% CI [`\CLoneRRRRtwoNTfiveLo` = 1.00, `\CLoneRRRRtwoNTfiveHi` = 1.00])
-   - `\CLoneCOneRoneBartVal` = 1.00 (n: `\CLoneCOneRoneBartN` = 480; 95% CI [`\CLoneCOneRoneBartLo` = 1.00, `\CLoneCOneRoneBartHi` = 1.00])
-   - `\CLoneCOneRoneTfiveVal` = 1.00 (n: `\CLoneCOneRoneTfiveN` = 480; 95% CI [`\CLoneCOneRoneTfiveLo` = 1.00, `\CLoneCOneRoneTfiveHi` = 1.00])
-   - `\CLoneCOneRtwoBartVal` = 0.00 (n: `\CLoneCOneRtwoBartN` = 480; 95% CI [`\CLoneCOneRtwoBartLo` = 0.00, `\CLoneCOneRtwoBartHi` = 0.00])
-   - `\CLoneCOneRtwoTfiveVal` = 0.00 (n: `\CLoneCOneRtwoTfiveN` = 480; 95% CI [`\CLoneCOneRtwoTfiveLo` = 0.00, `\CLoneCOneRtwoTfiveHi` = 0.00])
-   - `\CLoneCOneRtwoNBartVal` = 0.00 (n: `\CLoneCOneRtwoNBartN` = 480; 95% CI [`\CLoneCOneRtwoNBartLo` = 0.00, `\CLoneCOneRtwoNBartHi` = 0.00])
-   - `\CLoneCOneRtwoNTfiveVal` = 0.00 (n: `\CLoneCOneRtwoNTfiveN` = 480; 95% CI [`\CLoneCOneRtwoNTfiveLo` = 0.00, `\CLoneCOneRtwoNTfiveHi` = 0.00])
+   - `\CLoneRRRRoneBartVal` = 1.00 (n: `\CLoneRRRRoneBartN` = 160; 95% CI [`\CLoneRRRRoneBartLo` = 0.98, `\CLoneRRRRoneBartHi` = 1.00]) — ST (v10): v5 L month, closed-form RRR-16, plus, step 1; world-cluster bootstrap
+   - `\CLoneRRRRoneTfiveVal` = 1.00 (n: `\CLoneRRRRoneTfiveN` = 160; 95% CI [`\CLoneRRRRoneTfiveLo` = 0.98, `\CLoneRRRRoneTfiveHi` = 1.00]) — ST (v10): v5 L month, closed-form RRR-16, plus, step 1; world-cluster bootstrap
+   - `\CLoneRRRRtwoNBartVal` = 1.00 (n: `\CLoneRRRRtwoNBartN` = 160; 95% CI [`\CLoneRRRRtwoNBartLo` = 0.98, `\CLoneRRRRtwoNBartHi` = 1.00])
+   - `\CLoneRRRRtwoNTfiveVal` = 1.00 (n: `\CLoneRRRRtwoNTfiveN` = 160; 95% CI [`\CLoneRRRRtwoNTfiveLo` = 0.98, `\CLoneRRRRtwoNTfiveHi` = 1.00])
+   - `\CLoneCOneRoneBartVal` = 1.00 (n: `\CLoneCOneRoneBartN` = 480; 95% CI [`\CLoneCOneRoneBartLo` = 0.98, `\CLoneCOneRoneBartHi` = 1.00])
+   - `\CLoneCOneRoneTfiveVal` = 1.00 (n: `\CLoneCOneRoneTfiveN` = 480; 95% CI [`\CLoneCOneRoneTfiveLo` = 0.98, `\CLoneCOneRoneTfiveHi` = 1.00])
+   - `\CLoneCOneRtwoBartVal` = 0.00 (n: `\CLoneCOneRtwoBartN` = 480; 95% CI [`\CLoneCOneRtwoBartLo` = 0.00, `\CLoneCOneRtwoBartHi` = 0.02])
+   - `\CLoneCOneRtwoTfiveVal` = 0.00 (n: `\CLoneCOneRtwoTfiveN` = 480; 95% CI [`\CLoneCOneRtwoTfiveLo` = 0.00, `\CLoneCOneRtwoTfiveHi` = 0.02])
+   - `\CLoneCOneRtwoNBartVal` = 0.00 (n: `\CLoneCOneRtwoNBartN` = 480; 95% CI [`\CLoneCOneRtwoNBartLo` = 0.00, `\CLoneCOneRtwoNBartHi` = 0.02])
+   - `\CLoneCOneRtwoNTfiveVal` = 0.00 (n: `\CLoneCOneRtwoNTfiveN` = 480; 95% CI [`\CLoneCOneRtwoNTfiveLo` = 0.00, `\CLoneCOneRtwoNTfiveHi` = 0.02])
 5. **Counter-predictions and failed predictions.** v1/P5 (failed, fail)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Foundation for CL2, CL3, CL9; extended to steering and other editor families by CL20, CL21, CL29, CL30.
@@ -73,8 +73,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 4. **Key numbers.**
    - `\CLthreeUoneMedianMax` = 0.00 — v4 U1, max over domains of the seed-median R_2N of C1-U4
    - `\CLthreeTfiveCOneUfour` = 0.00 — v5 L4, T5Gemma C1-U4 R_2N (max of seeds)
-   - `\CLthreeCOneUfourBartVal` = 0.00 (n: `\CLthreeCOneUfourBartN` = 480; 95% CI [`\CLthreeCOneUfourBartLo` = 0.00, `\CLthreeCOneUfourBartHi` = 0.00]) — ST: v5 L month C1-U4 one-way R_2N
-   - `\CLthreeCOneUfourTfiveVal` = 0.00 (n: `\CLthreeCOneUfourTfiveN` = 320; 95% CI [`\CLthreeCOneUfourTfiveLo` = 0.00, `\CLthreeCOneUfourTfiveHi` = 0.00]) — ST: v5 L month C1-U4 one-way R_2N
+   - `\CLthreeCOneUfourBartVal` = 0.00 (n: `\CLthreeCOneUfourBartN` = 480; 95% CI [`\CLthreeCOneUfourBartLo` = 0.00, `\CLthreeCOneUfourBartHi` = 0.02]) — ST: v5 L month C1-U4 one-way R_2N
+   - `\CLthreeCOneUfourTfiveVal` = 0.00 (n: `\CLthreeCOneUfourTfiveN` = 320; 95% CI [`\CLthreeCOneUfourTfiveLo` = 0.00, `\CLthreeCOneUfourTfiveHi` = 0.02]) — ST: v5 L month C1-U4 one-way R_2N
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** CL22 extends it to longer and random horizons; TFcycU in CL30 shows the same counter with a closure term.
@@ -82,17 +82,22 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL4
 
 1. **Statement.** Adding state supervision makes the editors compose.
-2. **Status.** confirmed (C3-U4, one-way plus path); exploratory (training length); the minus path of the five further C3-U4 seeds composes for 5, 2 and 3 of 5 seeds (v11 DS, descriptive)
+2. **Status.** confirmed (C3-U4, one-way plus path); exploratory (training length); on the minus path (descriptive) one of the three original BART-base month seeds does not compose, and the five further C3-U4 seeds compose for 5, 2 and 3 of 5 seeds (v11 DS)
    - Supporting predictions: v5/L4 (decided, H-shortcut)
 3. **Cells and n.** v5 L4 (T5Gemma month C3-U4); v6 C exploratory (training length); ST: v5 L month C3-U4, both backbones. n per ST cell: `\CLfourCThreeUfourBartN` = 480; `\CLfourCThreeUfourTfiveN` = 320
 4. **Key numbers.**
    - `\CLfourTfiveCThreeUfour` = 1.00 — v5 L4, T5Gemma C3-U4 R_2N (min of seeds)
+   - `\CLfourCThreeMinusBartLo` = 0.48 — fifth round, BART month, original C3-U4 seeds, one-way minus R_2N, min over seeds (descriptive)
+   - `\CLfourCThreeMinusBartHi` = 1.00
+   - `\CLfourCThreeMinusBartBelow` = 1 — seeds below 0.90
+   - `\CLfourCThreeMinusBartSeeds` = 3
+   - `\CLfourCThreeMinusTfiveMin` = 1.00 — T5Gemma month, original seeds, min over seeds
    - `\CLfourWeekFourFifty` = 0.06 — v6 C exploratory: one-step C3, seed-median one-way plus R_2N by training length
    - `\CLfourWeekSixHundred` = 1.00
    - `\CLfourMonthNineHundred` = 0.35
    - `\CLfourMonthTwelveHundred` = 1.00
-   - `\CLfourCThreeUfourBartVal` = 1.00 (n: `\CLfourCThreeUfourBartN` = 480; 95% CI [`\CLfourCThreeUfourBartLo` = 1.00, `\CLfourCThreeUfourBartHi` = 1.00]) — ST: v5 L month C3-U4 one-way R_2N
-   - `\CLfourCThreeUfourTfiveVal` = 1.00 (n: `\CLfourCThreeUfourTfiveN` = 320; 95% CI [`\CLfourCThreeUfourTfiveLo` = 1.00, `\CLfourCThreeUfourTfiveHi` = 1.00]) — ST: v5 L month C3-U4 one-way R_2N
+   - `\CLfourCThreeUfourBartVal` = 1.00 (n: `\CLfourCThreeUfourBartN` = 480; 95% CI [`\CLfourCThreeUfourBartLo` = 0.98, `\CLfourCThreeUfourBartHi` = 1.00]) — ST: v5 L month C3-U4 one-way R_2N
+   - `\CLfourCThreeUfourTfiveVal` = 1.00 (n: `\CLfourCThreeUfourTfiveN` = 320; 95% CI [`\CLfourCThreeUfourTfiveLo` = 0.98, `\CLfourCThreeUfourTfiveHi` = 1.00]) — ST: v5 L month C3-U4 one-way R_2N
 5. **Counter-predictions and failed predictions.** v1/P5 (failed, fail)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Counterpart of CL2/CL3; replicated in CL18, CL24, CL25, CL33 (C3-U4).
@@ -110,13 +115,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiveVtwoaN` = 8
    - `\CLfiveDroppedNat` = 0.31 — v8 N4 T5Gemma natural text, F{1} one-way R_2N (condition dropped before the lock)
    - `\CLfiveDroppedNineB` = 0.48 — v8 G3 9B-9B month, F{1} one-way R_2N (condition dropped before the lock)
-   - `\CLfiveFonePlusBartVal` = 0.00 (n: `\CLfiveFonePlusBartN` = 160; 95% CI [`\CLfiveFonePlusBartLo` = 0.00, `\CLfiveFonePlusBartHi` = 0.00]) — ST: v5 L month F{1} one-way R_2N
-   - `\CLfiveFonePlusTfiveVal` = 0.00 (n: `\CLfiveFonePlusTfiveN` = 160; 95% CI [`\CLfiveFonePlusTfiveLo` = 0.00, `\CLfiveFonePlusTfiveHi` = 0.00]) — ST: v5 L month F{1} one-way R_2N
-   - `\CLfiveFoneAltBartVal` = 1.00 (n: `\CLfiveFoneAltBartN` = 160; 95% CI [`\CLfiveFoneAltBartLo` = 1.00, `\CLfiveFoneAltBartHi` = 1.00])
+   - `\CLfiveFonePlusBartVal` = 0.00 (n: `\CLfiveFonePlusBartN` = 160; 95% CI [`\CLfiveFonePlusBartLo` = 0.00, `\CLfiveFonePlusBartHi` = 0.02]) — ST: v5 L month F{1} one-way R_2N
+   - `\CLfiveFonePlusTfiveVal` = 0.00 (n: `\CLfiveFonePlusTfiveN` = 160; 95% CI [`\CLfiveFonePlusTfiveLo` = 0.00, `\CLfiveFonePlusTfiveHi` = 0.02]) — ST: v5 L month F{1} one-way R_2N
+   - `\CLfiveFoneAltBartVal` = 1.00 (n: `\CLfiveFoneAltBartN` = 160; 95% CI [`\CLfiveFoneAltBartLo` = 0.98, `\CLfiveFoneAltBartHi` = 1.00])
    - `\CLfiveFoneAltTfiveVal` = 0.91 (n: `\CLfiveFoneAltTfiveN` = 160; 95% CI [`\CLfiveFoneAltTfiveLo` = 0.86, `\CLfiveFoneAltTfiveHi` = 0.96])
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** v8 N4/t5/month-nat/F1_plus (dropped; observed value in the removed-conditions table; original rule: not met); v8 G3/t5_9b/month/F1_plus (dropped; observed value in the removed-conditions table; original rule: not met)
-   - Notes: Two freeze conditions were dropped before the lock and are listed in the removed-conditions table (CL37): v8 N4 T5Gemma natural-text F{1} one-way (observed `\CLfiveDroppedNat` = 0.31) and v8 G3 9B-9B month F{1} one-way (observed `\CLfiveDroppedNineB` = 0.48).
+   - Notes: Two freeze conditions were dropped before the lock and are listed in the removed-conditions table (CL37): v8 N4 T5Gemma natural-text F{1} one-way (observed `\CLfiveDroppedNat` = 0.31) and v8 G3 9B-9B month F{1} one-way (observed `\CLfiveDroppedNineB` = 0.48). Reasons for the two removals (as in the removed-conditions table): both were dropped before the lock because the dev latent prediction fell on the other side of the threshold (`\CLthirtysevenDevNfour` = 0.592 for N4 natural text, `\CLthirtysevenDevGthree` = 0.750 for G3 9B-9B month).
 7. **Relations.** Proposition 1; CL31 shows the threshold is exact on the slot; CL10 and CL32 concern which plane a rank-limited fit drops.
 
 ## CL6
@@ -139,7 +144,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL7
 
 1. **Statement.** Spectrum - the fundamental changes least per step.
-2. **Status.** confirmed at 9B-9B (v8 G4, both domains); s_1 smallest in every measured backbone-domain combination (13 of 13 earlier, 7 exploratory); v4 V0 failed on its a_1 condition
+2. **Status.** confirmed at 9B-9B (v8 G4, both domains); s_1 smallest in all 13 measured combinations on the two main backbones (6 of 6 in a locked test, 7 of 7 exploratory); v4 V0 failed on its a_1 condition
    - Supporting predictions: v8/G/weekday/G4 (confirmed); v8/G/month/G4 (confirmed)
    - Exploratory or descriptive sources: v3 algebra.json _s_k_vs_entry_order and v3 gates_<bb>.json amplitudes (7 backbone x domain cells; not a v3 prediction); v3 ERRATUM_01 section 3
 3. **Cells and n.** v8 G4 (9B-9B weekday and month); v3 (7 exploratory cells) and v4 V0 (new domains).
@@ -206,16 +211,16 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 1. **Statement.** Step-1 disagreement detects instruction shortcuts.
 2. **Status.** confirmed
    - Supporting predictions: v5/L3a (confirmed); v5/L3b (confirmed); v5/L3c (confirmed); v8/G/G5 (confirmed)
-3. **Cells and n.** v5 L3a-L3c (all trained editor cells); v8 G5; ST: v5 L3 extreme cells (Wilson over 160 worlds).
+3. **Cells and n.** v5 L3a-L3c (all trained editor cells); v8 G5; ST: v5 L3 extreme cells (exact Clopper-Pearson over the 160 worlds of the cell).
 4. **Key numbers.**
    - `\CLnineCE` = 66
    - `\CLnineState` = 82
-   - `\CLnineCEDMin` = 1.00 — ST: v5 L3, smallest step-1 disagreement D over CE cells; Wilson over the 160 worlds of that cell
+   - `\CLnineCEDMin` = 1.00 — ST: v5 L3, smallest step-1 disagreement D over CE cells; exact Clopper-Pearson interval over the 160 worlds of that cell (rule 11)
    - `\CLnineCEDN` = 160
    - `\CLnineCEDLo` = 0.98
    - `\CLnineCEDHi` = 1.00
    - `\CLnineCEDCells` = 66
-   - `\CLnineStateDMax` = 0.00 — ST: largest D over state-editor cells; Wilson
+   - `\CLnineStateDMax` = 0.00 — ST: largest D over state-editor cells; exact Clopper-Pearson interval over the worlds of that cell (rule 11)
    - `\CLnineStateDN` = 160
    - `\CLnineStateDLo` = 0.00
    - `\CLnineStateDHi` = 0.02
@@ -276,50 +281,6 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 5. **Counter-predictions and failed predictions.** v4/V2b (mixed, mixed); v5/D1 (mixed, mixed)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Motivates the simulated predictor of CL8.
-
-## CL15
-
-1. **Statement.** Where the latent predictor errs - a predicted failure is reliable, errors are mostly over-estimates of three kinds, and the decoder reads the state from the slot only.
-2. **Status.** decided (v7 R2 H-inspan but R4-B unstable; R1 mixed, replicated; R3 failed narrowly); U1/U2 exploratory (pre-check), Q21 H-nofix; P post-hoc exploratory
-   - Supporting predictions: v6/CT2 (confirmed); v7/R0 (confirmed); v7/R2 (decided, H-inspan); v7/U3 (confirmed); v7/Q21 (decided, H-nofix)
-3. **Cells and n.** v6 CT, v7 R, U, Q21 and post-hoc P (predictor errors).
-4. **Key numbers.**
-   - `\CLfifteenPrecFailMin` = 0.91
-   - `\CLfifteenPrecFailMax` = 0.98
-   - `\CLfifteenOver` = 6,601
-   - `\CLfifteenUnder` = 2,656
-   - `\CLfifteenTfiveOver` = 482
-   - `\CLfifteenTfiveUnder` = 27
-   - `\CLfifteenPrevMin` = 65
-   - `\CLfifteenPrevMax` = 100
-   - `\CLfifteenStartMin` = 14
-   - `\CLfifteenStartMax` = 64
-   - `\CLfifteenUnparsable` = 61
-   - `\CLfifteenProbes` = 11,136
-   - `\CLfifteenCtOneCells` = 117
-   - `\CLfifteenCtOneCat` = 0.75
-   - `\CLfifteenCtOneAgree` = 0.84
-   - `\CLfifteenCtTwoAgree` = 0.975
-   - `\CLfifteenWeekdaySixHundred` = 1.00 — one-way plus R_2N, seed median
-   - `\CLfifteenMonthNineHundred` = 0.35
-   - `\CLfifteenDriftAucCtOne` = 0.62 — exploratory
-   - `\CLfifteenDriftAucCtTwo` = 0.21 — exploratory
-   - `\CLfifteenRBPush` = 0.98 — v7 R2, pooled R-B cases (v6 editors)
-   - `\CLfifteenRBProj` = 0.26
-   - `\CLfifteenRBCtx` = 0.20
-   - `\CLfifteenRFourBPush` = 0.95 — v7 R4-B, new-seed C3 cases
-   - `\CLfifteenRFourBProj` = 0.28
-   - `\CLfifteenRFourBCtx` = 0.53
-   - `\CLfifteenRAProj` = 0.64 — v7 R1, T5Gemma held-out alternating
-   - `\CLfifteenRAPush` = 0.45
-   - `\CLfifteenRFourAProj` = 0.67
-   - `\CLfifteenRFourAPush` = 0.45
-   - `\CLfifteenRThreeCtx` = 0.968 — v7 R3 control steps kept by CTX
-   - `\CLfifteenRAbartPush` = 0.98 — v7 R-A BART (secondary)
-   - `\CLfifteenUFtwoAgree` = 0.81 — v7 U: U equals slot-only
-5. **Counter-predictions and failed predictions.** v6/CT1 (failed, False); v7/R1 (mixed, mixed); v7/R3 (failed, False); v7/R4 (mixed, A confirmed; B unstable)
-6. **Removed or demoted conditions.** v7 U1 (exploratory) (demoted to exploratory before the lock; observed value in the removed-conditions table; original rule: not met); v7 U2 (exploratory) (demoted to exploratory before the lock; observed value in the removed-conditions table; original rule: not met)
-7. **Relations.** Error analysis of CL8.
 
 ## CL13
 
@@ -395,16 +356,60 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfourteenTmplHour` = 8
    - `\CLfourteenTmplSparse` = 4
    - `\CLfourteenTmplSparseMax` = 2
-   - `\CLfourteenUnseenBartVal` = 1.00 (n: `\CLfourteenUnseenBartN` = 160; 95% CI [`\CLfourteenUnseenBartLo` = 1.00, `\CLfourteenUnseenBartHi` = 1.00]) — ST: v6 M1 month-mt S-RRR-16 one-way R_2N
-   - `\CLfourteenUnseenTfiveVal` = 1.00 (n: `\CLfourteenUnseenTfiveN` = 160; 95% CI [`\CLfourteenUnseenTfiveLo` = 1.00, `\CLfourteenUnseenTfiveHi` = 1.00]) — ST: v6 M1 month-mt S-RRR-16 one-way R_2N
+   - `\CLfourteenUnseenBartVal` = 1.00 (n: `\CLfourteenUnseenBartN` = 160; 95% CI [`\CLfourteenUnseenBartLo` = 0.98, `\CLfourteenUnseenBartHi` = 1.00]) — ST: v6 M1 month-mt S-RRR-16 one-way R_2N
+   - `\CLfourteenUnseenTfiveVal` = 1.00 (n: `\CLfourteenUnseenTfiveN` = 160; 95% CI [`\CLfourteenUnseenTfiveLo` = 0.98, `\CLfourteenUnseenTfiveHi` = 1.00]) — ST: v6 M1 month-mt S-RRR-16 one-way R_2N
 5. **Counter-predictions and failed predictions.** v6/M2 (mixed, neither); v6/M3/bart/weekday-mt (failed, False); v6/M4/t5 (failed, False)
 6. **Removed or demoted conditions.** none
 7. **Relations.** Generalisation of CL4/CL5/CL8 to unseen templates (partial).
 
+## CL15
+
+1. **Statement.** Where the latent predictor errs - a predicted failure is reliable, errors are mostly over-estimates of three kinds, and the decoder reads the state from the slot only.
+2. **Status.** decided (v7 R2 H-inspan but R4-B unstable; R1 mixed, replicated; R3 failed narrowly); U1/U2 exploratory (pre-check), Q21 H-nofix; P post-hoc exploratory
+   - Supporting predictions: v6/CT2 (confirmed); v7/R0 (confirmed); v7/R2 (decided, H-inspan); v7/U3 (confirmed); v7/Q21 (decided, H-nofix)
+3. **Cells and n.** v6 CT, v7 R, U, Q21 and post-hoc P (predictor errors).
+4. **Key numbers.**
+   - `\CLfifteenPrecFailMin` = 0.91
+   - `\CLfifteenPrecFailMax` = 0.98
+   - `\CLfifteenOver` = 6,601
+   - `\CLfifteenUnder` = 2,656
+   - `\CLfifteenTfiveOver` = 482
+   - `\CLfifteenTfiveUnder` = 27
+   - `\CLfifteenPrevMin` = 65
+   - `\CLfifteenPrevMax` = 100
+   - `\CLfifteenStartMin` = 14
+   - `\CLfifteenStartMax` = 64
+   - `\CLfifteenUnparsable` = 61
+   - `\CLfifteenProbes` = 11,136
+   - `\CLfifteenCtOneCells` = 117
+   - `\CLfifteenCtOneCat` = 0.75
+   - `\CLfifteenCtOneAgree` = 0.84
+   - `\CLfifteenCtTwoAgree` = 0.975
+   - `\CLfifteenWeekdaySixHundred` = 1.00 — one-way plus R_2N, seed median
+   - `\CLfifteenMonthNineHundred` = 0.35
+   - `\CLfifteenDriftAucCtOne` = 0.62 — exploratory
+   - `\CLfifteenDriftAucCtTwo` = 0.21 — exploratory
+   - `\CLfifteenRBPush` = 0.98 — v7 R2, pooled R-B cases (v6 editors)
+   - `\CLfifteenRBProj` = 0.26
+   - `\CLfifteenRBCtx` = 0.20
+   - `\CLfifteenRFourBPush` = 0.95 — v7 R4-B, new-seed C3 cases
+   - `\CLfifteenRFourBProj` = 0.28
+   - `\CLfifteenRFourBCtx` = 0.53
+   - `\CLfifteenRAProj` = 0.64 — v7 R1, T5Gemma held-out alternating
+   - `\CLfifteenRAPush` = 0.45
+   - `\CLfifteenRFourAProj` = 0.67
+   - `\CLfifteenRFourAPush` = 0.45
+   - `\CLfifteenRThreeCtx` = 0.968 — v7 R3 control steps kept by CTX
+   - `\CLfifteenRAbartPush` = 0.98 — v7 R-A BART (secondary)
+   - `\CLfifteenUFtwoAgree` = 0.81 — v7 U: U equals slot-only
+5. **Counter-predictions and failed predictions.** v6/CT1 (failed, False); v7/R1 (mixed, mixed); v7/R3 (failed, False); v7/R4 (mixed, A confirmed; B unstable)
+6. **Removed or demoted conditions.** v7 U1 (exploratory) (demoted to exploratory before the lock; observed value in the removed-conditions table; original rule: not met); v7 U2 (exploratory) (demoted to exploratory before the lock; observed value in the removed-conditions table; original rule: not met)
+7. **Relations.** Error analysis of CL8.
+
 ## CL16
 
-1. **Statement.** On held-out templates alternating chains drift off the clean manifold while one-way chains do not; first-order one-cycle cancellation (proposition 4) is not confirmed and the exact inverse is not a usable minus operator.
-2. **Status.** A1 confirmed; A2 and A3 failed (v7 Q22 'only A1'); proposition 4 stays an unconfirmed explanation; v8 E1 (operator gains) exploratory
+1. **Statement.** On held-out templates alternating chains drift off the clean manifold while one-way chains do not; first-order one-cycle cancellation (Remark 1) is not confirmed and the exact inverse is not a usable minus operator.
+2. **Status.** A1 confirmed; A2 and A3 failed (v7 Q22 'only A1'); Remark 1 stays an unconfirmed explanation; v8 E1 (operator gains) exploratory
    - Supporting predictions: v7/A1 (confirmed)
    - Exploratory or descriptive sources: v8 E1 results/e1.json (CPU; before the v8 lock; plan change of 2026-11-25)
 3. **Cells and n.** v7 A1-A3 (four (backbone, domain) combinations on held-out templates); v8 E1 exploratory.
@@ -437,7 +442,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL17
 
-1. **Statement.** On natural sentences the slot operator composes, and the instruction shortcut, the freeze signatures and latent prediction all hold.
+1. **Statement.** On natural sentences the slot operator composes, and the instruction shortcut and latent prediction hold; the freeze signature holds on BART-base and fails on T5Gemma under its original threshold.
 2. **Status.** decided (v8 Q24 H-natural on both backbones); N2 (zero-shot transfer) descriptive; T5Gemma F{1}-plus condition dropped before the lock
    - Supporting predictions: v8/N/Q24 (decided, H-natural); v8/N/bart/N1 (confirmed); v8/N/t5/N1 (confirmed); v8/N/bart/N3 (confirmed); v8/N/t5/N3 (confirmed); v8/N/bart/N4 (confirmed); v8/N/t5/N4 (confirmed); v8/N/bart/N5 (confirmed); v8/N/t5/N5 (confirmed)
    - Exploratory or descriptive sources: v8 N2 (descriptive by the pre-lock check)
@@ -465,8 +470,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventeenSRRRTfiveVal` = 1.00 (n: `\CLseventeenSRRRTfiveN` = 240; 95% CI [`\CLseventeenSRRRTfiveLo` = 0.99, `\CLseventeenSRRRTfiveHi` = 1.00]) — ST: v8 N1 month-nat
    - `\CLseventeenCOneRoneBartVal` = 0.96 (n: `\CLseventeenCOneRoneBartN` = 720; 95% CI [`\CLseventeenCOneRoneBartLo` = 0.93, `\CLseventeenCOneRoneBartHi` = 0.97])
    - `\CLseventeenCOneRoneTfiveVal` = 1.00 (n: `\CLseventeenCOneRoneTfiveN` = 720; 95% CI [`\CLseventeenCOneRoneTfiveLo` = 1.00, `\CLseventeenCOneRoneTfiveHi` = 1.00])
-   - `\CLseventeenCOneRtwoBartVal` = 0.00 (n: `\CLseventeenCOneRtwoBartN` = 720; 95% CI [`\CLseventeenCOneRtwoBartLo` = 0.00, `\CLseventeenCOneRtwoBartHi` = 0.00])
-   - `\CLseventeenCOneRtwoTfiveVal` = 0.00 (n: `\CLseventeenCOneRtwoTfiveN` = 720; 95% CI [`\CLseventeenCOneRtwoTfiveLo` = 0.00, `\CLseventeenCOneRtwoTfiveHi` = 0.00])
+   - `\CLseventeenCOneRtwoBartVal` = 0.00 (n: `\CLseventeenCOneRtwoBartN` = 720; 95% CI [`\CLseventeenCOneRtwoBartLo` = 0.00, `\CLseventeenCOneRtwoBartHi` = 0.02])
+   - `\CLseventeenCOneRtwoTfiveVal` = 0.00 (n: `\CLseventeenCOneRtwoTfiveN` = 720; 95% CI [`\CLseventeenCOneRtwoTfiveLo` = 0.00, `\CLseventeenCOneRtwoTfiveHi` = 0.02])
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** v8 N/bart/N2 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met); v8 N/t5/N2 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met); v8 N4/t5/month-nat/F1_plus (dropped; observed value in the removed-conditions table; original rule: not met)
 7. **Relations.** Replicates CL2, CL5, CL8 on natural text.
@@ -492,20 +497,36 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLeighteenDsepCells` = 24
    - `\CLeighteenLLmonth` = 0.86
    - `\CLeighteenBBmonthRecon` = 0.986
-   - `\CLeighteenNineBWeekdayCOneRoneVal` = 1.00 (n: `\CLeighteenNineBWeekdayCOneRoneN` = 480; 95% CI [`\CLeighteenNineBWeekdayCOneRoneLo` = 1.00, `\CLeighteenNineBWeekdayCOneRoneHi` = 1.00]) — ST: v8 G, T5Gemma 9B-9B
-   - `\CLeighteenNineBWeekdayCOneRtwoVal` = 0.00 (n: `\CLeighteenNineBWeekdayCOneRtwoN` = 480; 95% CI [`\CLeighteenNineBWeekdayCOneRtwoLo` = 0.00, `\CLeighteenNineBWeekdayCOneRtwoHi` = 0.00])
-   - `\CLeighteenNineBWeekdayCThreeVal` = 1.00 (n: `\CLeighteenNineBWeekdayCThreeN` = 480; 95% CI [`\CLeighteenNineBWeekdayCThreeLo` = 1.00, `\CLeighteenNineBWeekdayCThreeHi` = 1.00])
-   - `\CLeighteenNineBWeekdaySRRRVal` = 1.00 (n: `\CLeighteenNineBWeekdaySRRRN` = 160; 95% CI [`\CLeighteenNineBWeekdaySRRRLo` = 1.00, `\CLeighteenNineBWeekdaySRRRHi` = 1.00])
-   - `\CLeighteenNineBMonthCOneRoneVal` = 1.00 (n: `\CLeighteenNineBMonthCOneRoneN` = 480; 95% CI [`\CLeighteenNineBMonthCOneRoneLo` = 1.00, `\CLeighteenNineBMonthCOneRoneHi` = 1.00])
-   - `\CLeighteenNineBMonthCOneRtwoVal` = 0.00 (n: `\CLeighteenNineBMonthCOneRtwoN` = 480; 95% CI [`\CLeighteenNineBMonthCOneRtwoLo` = 0.00, `\CLeighteenNineBMonthCOneRtwoHi` = 0.00])
-   - `\CLeighteenNineBMonthCThreeVal` = 1.00 (n: `\CLeighteenNineBMonthCThreeN` = 480; 95% CI [`\CLeighteenNineBMonthCThreeLo` = 1.00, `\CLeighteenNineBMonthCThreeHi` = 1.00])
-   - `\CLeighteenNineBMonthSRRRVal` = 1.00 (n: `\CLeighteenNineBMonthSRRRN` = 160; 95% CI [`\CLeighteenNineBMonthSRRRLo` = 1.00, `\CLeighteenNineBMonthSRRRHi` = 1.00])
+   - `\CLeighteenNineBWeekdayCOneRoneVal` = 1.00 (n: `\CLeighteenNineBWeekdayCOneRoneN` = 480; 95% CI [`\CLeighteenNineBWeekdayCOneRoneLo` = 0.98, `\CLeighteenNineBWeekdayCOneRoneHi` = 1.00]) — ST: v8 G, T5Gemma 9B-9B
+   - `\CLeighteenNineBWeekdayCOneRtwoVal` = 0.00 (n: `\CLeighteenNineBWeekdayCOneRtwoN` = 480; 95% CI [`\CLeighteenNineBWeekdayCOneRtwoLo` = 0.00, `\CLeighteenNineBWeekdayCOneRtwoHi` = 0.02])
+   - `\CLeighteenNineBWeekdayCThreeVal` = 1.00 (n: `\CLeighteenNineBWeekdayCThreeN` = 480; 95% CI [`\CLeighteenNineBWeekdayCThreeLo` = 0.98, `\CLeighteenNineBWeekdayCThreeHi` = 1.00])
+   - `\CLeighteenNineBWeekdaySRRRVal` = 1.00 (n: `\CLeighteenNineBWeekdaySRRRN` = 160; 95% CI [`\CLeighteenNineBWeekdaySRRRLo` = 0.98, `\CLeighteenNineBWeekdaySRRRHi` = 1.00])
+   - `\CLeighteenNineBMonthCOneRoneVal` = 1.00 (n: `\CLeighteenNineBMonthCOneRoneN` = 480; 95% CI [`\CLeighteenNineBMonthCOneRoneLo` = 0.98, `\CLeighteenNineBMonthCOneRoneHi` = 1.00])
+   - `\CLeighteenNineBMonthCOneRtwoVal` = 0.00 (n: `\CLeighteenNineBMonthCOneRtwoN` = 480; 95% CI [`\CLeighteenNineBMonthCOneRtwoLo` = 0.00, `\CLeighteenNineBMonthCOneRtwoHi` = 0.02])
+   - `\CLeighteenNineBMonthCThreeVal` = 1.00 (n: `\CLeighteenNineBMonthCThreeN` = 480; 95% CI [`\CLeighteenNineBMonthCThreeLo` = 0.98, `\CLeighteenNineBMonthCThreeHi` = 1.00])
+   - `\CLeighteenNineBMonthSRRRVal` = 1.00 (n: `\CLeighteenNineBMonthSRRRN` = 160; 95% CI [`\CLeighteenNineBMonthSRRRLo` = 0.98, `\CLeighteenNineBMonthSRRRHi` = 1.00])
    - `\CLeighteenNineBCOneRtwoMin` = 0.00
    - `\CLeighteenNineBCOneRtwoMax` = 0.00
    - `\CLeighteenNineBCOneRtwoCells` = 2
    - `\CLeighteenNineBCThreeMin` = 1.00
    - `\CLeighteenNineBCThreeMax` = 1.00
    - `\CLeighteenNineBCThreeCells` = 2
+   - `\CLeighteenLadderBBWeekdayRecon` = 1.000 — round 9 (B30): Table scale, ladder B-B weekday (exploratory, closed form)
+   - `\CLeighteenLadderLLWeekdayRecon` = 1.000 — round 9 (B30): Table scale, ladder L-L weekday (exploratory, closed form)
+   - `\CLeighteenLadderBBWeekdayRstarPred` = 6
+   - `\CLeighteenLadderBBWeekdayRstar` = 6
+   - `\CLeighteenLadderBBWeekdayFonePlus` = 0.00
+   - `\CLeighteenLadderBBWeekdayFoneAlt` = 1.00
+   - `\CLeighteenLadderBBWeekdayFnotone` = 0.00
+   - `\CLeighteenLadderBBWeekdaySoneMin` = yes
+   - `\CLeighteenLadderBBAgree` = 0.97 — per size (pooled over the size cells)
+   - `\CLeighteenLadderLLWeekdayRstarPred` = 6
+   - `\CLeighteenLadderLLWeekdayRstar` = 6
+   - `\CLeighteenLadderLLWeekdayFonePlus` = 0.00
+   - `\CLeighteenLadderLLWeekdayFoneAlt` = 1.00
+   - `\CLeighteenLadderLLWeekdayFnotone` = 0.00
+   - `\CLeighteenLadderLLWeekdaySoneMin` = yes
+   - `\CLeighteenLadderLLAgree` = 0.92 — per size (pooled over the size cells)
 5. **Counter-predictions and failed predictions.** v8/G/month/G2 (failed, False); v8/G/Q25 (mixed, not holding: G2)
 6. **Removed or demoted conditions.** v8 G3/t5_9b/month/F1_plus (dropped; observed value in the removed-conditions table; original rule: not met)
 7. **Relations.** Replicates CL2, CL4, CL5, CL7, CL8 at 9B-9B; CL5 lower side fails on month.
@@ -539,10 +560,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentyBonebXzero` = 1.00
    - `\CLtwentyBonebOther` = 0.00
    - `\CLtwentyBonecMin` = 1.00
-   - `\CLtwentyBoneaRoneBartVal` = 0.00 (n: `\CLtwentyBoneaRoneBartN` = 160; 95% CI [`\CLtwentyBoneaRoneBartLo` = 0.00, `\CLtwentyBoneaRoneBartHi` = 0.00]) — ST: v9 B1a month
-   - `\CLtwentyBoneaRoneTfiveVal` = 0.00 (n: `\CLtwentyBoneaRoneTfiveN` = 160; 95% CI [`\CLtwentyBoneaRoneTfiveLo` = 0.00, `\CLtwentyBoneaRoneTfiveHi` = 0.00]) — ST: v9 B1a month
-   - `\CLtwentyBonecRtwoNBartVal` = 1.00 (n: `\CLtwentyBonecRtwoNBartN` = 160; 95% CI [`\CLtwentyBonecRtwoNBartLo` = 1.00, `\CLtwentyBonecRtwoNBartHi` = 1.00])
-   - `\CLtwentyBonecRtwoNTfiveVal` = 1.00 (n: `\CLtwentyBonecRtwoNTfiveN` = 160; 95% CI [`\CLtwentyBonecRtwoNTfiveLo` = 1.00, `\CLtwentyBonecRtwoNTfiveHi` = 1.00])
+   - `\CLtwentyBoneaRoneBartVal` = 0.00 (n: `\CLtwentyBoneaRoneBartN` = 160; 95% CI [`\CLtwentyBoneaRoneBartLo` = 0.00, `\CLtwentyBoneaRoneBartHi` = 0.02]) — ST: v9 B1a month
+   - `\CLtwentyBoneaRoneTfiveVal` = 0.00 (n: `\CLtwentyBoneaRoneTfiveN` = 160; 95% CI [`\CLtwentyBoneaRoneTfiveLo` = 0.00, `\CLtwentyBoneaRoneTfiveHi` = 0.02]) — ST: v9 B1a month
+   - `\CLtwentyBonecRtwoNBartVal` = 1.00 (n: `\CLtwentyBonecRtwoNBartN` = 160; 95% CI [`\CLtwentyBonecRtwoNBartLo` = 0.98, `\CLtwentyBonecRtwoNBartHi` = 1.00])
+   - `\CLtwentyBonecRtwoNTfiveVal` = 1.00 (n: `\CLtwentyBonecRtwoNTfiveN` = 160; 95% CI [`\CLtwentyBonecRtwoNTfiveLo` = 0.98, `\CLtwentyBonecRtwoNTfiveHi` = 1.00])
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** CL29 extends the constant steering vector to an optimised constant vector.
@@ -565,7 +586,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentyoneCapD` = 1.00
    - `\CLtwentyoneCapRtwoN` = 0.00
    - `\CLtwentyoneLoReFTRtwoBartVal` = 0.04 (n: `\CLtwentyoneLoReFTRtwoBartN` = 480; 95% CI [`\CLtwentyoneLoReFTRtwoBartLo` = 0.03, `\CLtwentyoneLoReFTRtwoBartHi` = 0.06]) — ST: v9 B2 LoReFT-C1 month R_2, 3 seeds pooled
-   - `\CLtwentyoneLoReFTRtwoTfiveVal` = 0.00 (n: `\CLtwentyoneLoReFTRtwoTfiveN` = 480; 95% CI [`\CLtwentyoneLoReFTRtwoTfiveLo` = 0.00, `\CLtwentyoneLoReFTRtwoTfiveHi` = 0.00]) — ST: v9 B2 LoReFT-C1 month R_2, 3 seeds pooled
+   - `\CLtwentyoneLoReFTRtwoTfiveVal` = 0.00 (n: `\CLtwentyoneLoReFTRtwoTfiveN` = 480; 95% CI [`\CLtwentyoneLoReFTRtwoTfiveLo` = 0.00, `\CLtwentyoneLoReFTRtwoTfiveHi` = 0.02]) — ST: v9 B2 LoReFT-C1 month R_2, 3 seeds pooled
    - `\CLtwentyoneLoReFTRtwoBartPooled` = 0.06 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
    - `\CLtwentyoneLoReFTRtwoBartPooledN` = 960
    - `\CLtwentyoneLoReFTRtwoBartPooledLo` = 0.04
@@ -580,25 +601,25 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentyoneFullDBartMax` = 1.00
    - `\CLtwentyoneMLPDBartPooled` = 1.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
    - `\CLtwentyoneMLPDBartPooledN` = 960
-   - `\CLtwentyoneMLPDBartPooledLo` = 1.00
+   - `\CLtwentyoneMLPDBartPooledLo` = 0.99
    - `\CLtwentyoneMLPDBartPooledHi` = 1.00
    - `\CLtwentyoneMLPDBartMin` = 1.00
    - `\CLtwentyoneMLPDBartMax` = 1.00
    - `\CLtwentyoneLoReFTRtwoTfivePooled` = 0.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
    - `\CLtwentyoneLoReFTRtwoTfivePooledN` = 960
    - `\CLtwentyoneLoReFTRtwoTfivePooledLo` = 0.00
-   - `\CLtwentyoneLoReFTRtwoTfivePooledHi` = 0.00
+   - `\CLtwentyoneLoReFTRtwoTfivePooledHi` = 0.01
    - `\CLtwentyoneLoReFTRtwoTfiveMin` = 0.00
    - `\CLtwentyoneLoReFTRtwoTfiveMax` = 0.00
    - `\CLtwentyoneFullDTfivePooled` = 1.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
    - `\CLtwentyoneFullDTfivePooledN` = 960
-   - `\CLtwentyoneFullDTfivePooledLo` = 1.00
+   - `\CLtwentyoneFullDTfivePooledLo` = 0.99
    - `\CLtwentyoneFullDTfivePooledHi` = 1.00
    - `\CLtwentyoneFullDTfiveMin` = 1.00
    - `\CLtwentyoneFullDTfiveMax` = 1.00
    - `\CLtwentyoneMLPDTfivePooled` = 1.00 — Table 2 (st3): pooled over worlds, seeds, both domains; plus path
    - `\CLtwentyoneMLPDTfivePooledN` = 960
-   - `\CLtwentyoneMLPDTfivePooledLo` = 1.00
+   - `\CLtwentyoneMLPDTfivePooledLo` = 0.99
    - `\CLtwentyoneMLPDTfivePooledHi` = 1.00
    - `\CLtwentyoneMLPDTfiveMin` = 1.00
    - `\CLtwentyoneMLPDTfiveMax` = 1.00
@@ -632,12 +653,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 3. **Cells and n.** v9 B5 (descriptive), P9b (exploratory).
 4. **Key numbers.**
    - `\CLtwentythreeRotTzero` = 1.00
-   - `\CLtwentythreeRotNat` = 1.00
+   - `\CLtwentythreeRotNat` = 0.996
    - `\CLtwentythreeEllLo` = 0.85
    - `\CLtwentythreeAngHi` = 0.14
    - `\CLtwentythreeScrAngLo` = 0.25
    - `\CLtwentythreeFundLo` = 0.30
    - `\CLtwentythreeFundHi` = 0.57
+   - `\CLtwentythreeRotTzeroN` = 160 — round 9 (B30): worlds per cell (backbone x domain x path) of the ninth-round rotation edits on templates (weekday, month), from the tracked shard archives
+   - `\CLtwentythreeRotNatN` = 240 — worlds per cell of the rotation edits on natural text (month-nat)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** v9 B/bart/weekday/B5 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met); v9 B/bart/month/B5 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met); v9 B/bart/month-nat/B5 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met); v9 B/t5/weekday/B5 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met); v9 B/t5/month/B5 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met); v9 B/t5/month-nat/B5 (descriptive) (descriptive; observed value in the removed-conditions table; original rule: met)
 7. **Relations.** Related to CL35 (composing editors stay close to the code on every plane).
@@ -647,16 +670,16 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 1. **Statement.** The main editor results hold on eight seeds.
 2. **Status.** confirmed (v9 S, 5 of 5 new seeds in every cell, one-way plus path); minus path run in v11 DS (descriptive, CL43)
    - Supporting predictions: v9/S/bart/weekday/C1 (confirmed); v9/S/bart/month/C1 (confirmed); v9/S/t5/month/C1 (confirmed); v9/S/bart/weekday/C3U4 (confirmed); v9/S/bart/month/C3U4 (confirmed); v9/S/t5/month/C3U4 (confirmed)
-3. **Cells and n.** v9 S (BART weekday, BART month, T5Gemma month; five new seeds plus three earlier); ST: per combination, the five new seeds. n per ST cell: `\CLtwentyfourSBartWeekdayCOneRtwoN` = 800; `\CLtwentyfourSBartWeekdayCThreeN` = 800; `\CLtwentyfourSBartMonthCOneRtwoN` = 800; `\CLtwentyfourSBartMonthCThreeN` = 800; `\CLtwentyfourSTfiveMonthCOneRtwoN` = 800; `\CLtwentyfourSTfiveMonthCThreeN` = 800
+3. **Cells and n.** v9 S (BART weekday, BART month, T5Gemma month; five new seeds plus three earlier); ST: per combination, the five new seeds. n per ST cell: `\CLtwentyfourSBartWeekdayCOneRtwoN` = 800; `\CLtwentyfourSBartWeekdayCThreeN` = 800; `\CLtwentyfourSBartMonthCOneRtwoN` = 800; `\CLtwentyfourSBartMonthCThreeN` = 800; `\CLtwentyfourSTfiveMonthCOneRtwoN` = 800; `\CLtwentyfourSTfiveMonthCThreeN` = 800; `\CLtwentyfourSCOneROneBartN` = 1,600; `\CLtwentyfourSCOneROneTfiveN` = 800; `\CLtwentyfourSCOneDBartN` = 1,600; `\CLtwentyfourSCOneDTfiveN` = 800
 4. **Key numbers.**
    - `\CLtwentyfourCells` = 3
    - `\CLtwentyfourCOneRtwoMax` = 0.00
    - `\CLtwentyfourCThreeMin` = 0.98
-   - `\CLtwentyfourSBartWeekdayCOneRtwoVal` = 0.00 (n: `\CLtwentyfourSBartWeekdayCOneRtwoN` = 800; 95% CI [`\CLtwentyfourSBartWeekdayCOneRtwoLo` = 0.00, `\CLtwentyfourSBartWeekdayCOneRtwoHi` = 0.00]) — ST: v9 S, new seeds 45-49 pooled
-   - `\CLtwentyfourSBartWeekdayCThreeVal` = 1.00 (n: `\CLtwentyfourSBartWeekdayCThreeN` = 800; 95% CI [`\CLtwentyfourSBartWeekdayCThreeLo` = 1.00, `\CLtwentyfourSBartWeekdayCThreeHi` = 1.00])
-   - `\CLtwentyfourSBartMonthCOneRtwoVal` = 0.00 (n: `\CLtwentyfourSBartMonthCOneRtwoN` = 800; 95% CI [`\CLtwentyfourSBartMonthCOneRtwoLo` = 0.00, `\CLtwentyfourSBartMonthCOneRtwoHi` = 0.00])
-   - `\CLtwentyfourSBartMonthCThreeVal` = 1.00 (n: `\CLtwentyfourSBartMonthCThreeN` = 800; 95% CI [`\CLtwentyfourSBartMonthCThreeLo` = 1.00, `\CLtwentyfourSBartMonthCThreeHi` = 1.00])
-   - `\CLtwentyfourSTfiveMonthCOneRtwoVal` = 0.00 (n: `\CLtwentyfourSTfiveMonthCOneRtwoN` = 800; 95% CI [`\CLtwentyfourSTfiveMonthCOneRtwoLo` = 0.00, `\CLtwentyfourSTfiveMonthCOneRtwoHi` = 0.00])
+   - `\CLtwentyfourSBartWeekdayCOneRtwoVal` = 0.00 (n: `\CLtwentyfourSBartWeekdayCOneRtwoN` = 800; 95% CI [`\CLtwentyfourSBartWeekdayCOneRtwoLo` = 0.00, `\CLtwentyfourSBartWeekdayCOneRtwoHi` = 0.02]) — ST: v9 S, new seeds 45-49 pooled
+   - `\CLtwentyfourSBartWeekdayCThreeVal` = 1.00 (n: `\CLtwentyfourSBartWeekdayCThreeN` = 800; 95% CI [`\CLtwentyfourSBartWeekdayCThreeLo` = 0.98, `\CLtwentyfourSBartWeekdayCThreeHi` = 1.00])
+   - `\CLtwentyfourSBartMonthCOneRtwoVal` = 0.00 (n: `\CLtwentyfourSBartMonthCOneRtwoN` = 800; 95% CI [`\CLtwentyfourSBartMonthCOneRtwoLo` = 0.00, `\CLtwentyfourSBartMonthCOneRtwoHi` = 0.02])
+   - `\CLtwentyfourSBartMonthCThreeVal` = 1.00 (n: `\CLtwentyfourSBartMonthCThreeN` = 800; 95% CI [`\CLtwentyfourSBartMonthCThreeLo` = 0.98, `\CLtwentyfourSBartMonthCThreeHi` = 1.00])
+   - `\CLtwentyfourSTfiveMonthCOneRtwoVal` = 0.00 (n: `\CLtwentyfourSTfiveMonthCOneRtwoN` = 800; 95% CI [`\CLtwentyfourSTfiveMonthCOneRtwoLo` = 0.00, `\CLtwentyfourSTfiveMonthCOneRtwoHi` = 0.02])
    - `\CLtwentyfourSTfiveMonthCThreeVal` = 1.00 (n: `\CLtwentyfourSTfiveMonthCThreeN` = 800; 95% CI [`\CLtwentyfourSTfiveMonthCThreeLo` = 0.99, `\CLtwentyfourSTfiveMonthCThreeHi` = 1.00])
    - `\CLtwentyfourSCOneRtwoMin` = 0.00
    - `\CLtwentyfourSCOneRtwoMax` = 0.00
@@ -664,6 +687,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentyfourSCThreeMin` = 1.00
    - `\CLtwentyfourSCThreeMax` = 1.00
    - `\CLtwentyfourSCThreeCells` = 3
+   - `\CLtwentyfourSCOneROneBartVal` = 1.00 (n: `\CLtwentyfourSCOneROneBartN` = 1,600; 95% CI [`\CLtwentyfourSCOneROneBartLo` = 0.99, `\CLtwentyfourSCOneROneBartHi` = 1.00]) — round 9 (B30): Table 2, C1 on the five new seeds (v9 S), R_1 pooled over worlds, seeds, cells and paths (st3)
+   - `\CLtwentyfourSCOneROneTfiveVal` = 1.00 (n: `\CLtwentyfourSCOneROneTfiveN` = 800; 95% CI [`\CLtwentyfourSCOneROneTfiveLo` = 0.98, `\CLtwentyfourSCOneROneTfiveHi` = 1.00]) — round 9 (B30): Table 2, C1 on the five new seeds (v9 S), R_1 pooled over worlds, seeds, cells and paths (st3)
+   - `\CLtwentyfourSCOneDBartVal` = 1.00 (n: `\CLtwentyfourSCOneDBartN` = 1,600; 95% CI [`\CLtwentyfourSCOneDBartLo` = 0.99, `\CLtwentyfourSCOneDBartHi` = 1.00]) — Table 2, C1 on the five new seeds, step-1 disagreement D pooled (st3)
+   - `\CLtwentyfourSCOneDTfiveVal` = 1.00 (n: `\CLtwentyfourSCOneDTfiveN` = 800; 95% CI [`\CLtwentyfourSCOneDTfiveLo` = 0.98, `\CLtwentyfourSCOneDTfiveHi` = 1.00]) — Table 2, C1 on the five new seeds, step-1 disagreement D pooled (st3)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Seed robustness of CL2 and CL4.
@@ -685,18 +712,19 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentyfiveAgree` = 0.992
    - `\CLtwentyfiveNaive` = 0.644
    - `\CLtwentyfiveOtherModels` = 4 — v9 DEVIATIONS 5-7: Qwen2.5-1.5B (full repetition, dev 0.24 / 0.31), OLMo-2-1B and Phi-3.5-mini (tokenization), SmolLM2-1.7B (full repetition on weekday, 0.950 < 0.99); Mistral-7B not downloaded (disk quota), not counted
-   - `\CLtwentyfiveSRRRRtwoNVal` = 1.00 (n: `\CLtwentyfiveSRRRRtwoNN` = 160; 95% CI [`\CLtwentyfiveSRRRRtwoNLo` = 1.00, `\CLtwentyfiveSRRRRtwoNHi` = 1.00]) — ST: v9 DO Gemma 2 2B weekday
-   - `\CLtwentyfiveCOneRoneVal` = 1.00 (n: `\CLtwentyfiveCOneRoneN` = 480; 95% CI [`\CLtwentyfiveCOneRoneLo` = 1.00, `\CLtwentyfiveCOneRoneHi` = 1.00])
+   - `\CLtwentyfiveSRRRRtwoNVal` = 1.00 (n: `\CLtwentyfiveSRRRRtwoNN` = 160; 95% CI [`\CLtwentyfiveSRRRRtwoNLo` = 0.98, `\CLtwentyfiveSRRRRtwoNHi` = 1.00]) — ST: v9 DO Gemma 2 2B weekday
+   - `\CLtwentyfiveCOneRoneVal` = 1.00 (n: `\CLtwentyfiveCOneRoneN` = 480; 95% CI [`\CLtwentyfiveCOneRoneLo` = 0.98, `\CLtwentyfiveCOneRoneHi` = 1.00])
    - `\CLtwentyfiveCOneRtwoVal` = 0.07 (n: `\CLtwentyfiveCOneRtwoN` = 480; 95% CI [`\CLtwentyfiveCOneRtwoLo` = 0.05, `\CLtwentyfiveCOneRtwoHi` = 0.10])
-   - `\CLtwentyfiveCThreeVal` = 1.00 (n: `\CLtwentyfiveCThreeN` = 480; 95% CI [`\CLtwentyfiveCThreeLo` = 1.00, `\CLtwentyfiveCThreeHi` = 1.00])
+   - `\CLtwentyfiveCThreeVal` = 1.00 (n: `\CLtwentyfiveCThreeN` = 480; 95% CI [`\CLtwentyfiveCThreeLo` = 0.98, `\CLtwentyfiveCThreeHi` = 1.00])
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
+   - Notes: Two further models could not be run at all (round 9, B30): Llama-3.2-1B-Instruct, the planned alternative, is a gated repository (download refused, GatedRepoError), and the download of Mistral-7B-Instruct-v0.3 was stopped by the disk quota (ninth-round deviations log; do_tokens.json, do_tokens2.json).
 7. **Relations.** Decoder-only replication of CL2, CL4, CL5, CL7, CL8.
 
 ## CL26
 
 1. **Statement.** The C1 write is nearly constant across source states, its alignment with the canonical write is at the random-direction null, and a state probe reads the edited slot as the source, never the target (exploratory).
-2. **Status.** exploratory (v9 P9a, P9d)
+2. **Status.** exploratory (ninth round)
    - Exploratory or descriptive sources: v9 P9a; P9d
 3. **Cells and n.** v9 P9a, P9d (exploratory).
 4. **Key numbers.**
@@ -764,7 +792,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** decided (v10 CV-best H-const-instr in 4 of 4 combinations, 12 of 12 seeds); CV with the C1 setting BART mixed (minus direction only), T5Gemma H-const-weak
    - Supporting predictions: v10/CVbest/bart/weekday (confirmed); v10/CVbest/bart/month (confirmed); v10/CVbest/t5/weekday (confirmed); v10/CVbest/t5/month (confirmed)
    - Exploratory or descriptive sources: v10 CVst (descriptive control)
-3. **Cells and n.** v10 CV-best: both backbones x weekday, month (4 cells x 3 seeds, both one-way paths); CV with the C1 setting: same cells x placements CVc1, CVslot; CVst descriptive.
+3. **Cells and n.** v10 CV-best: both backbones x weekday, month (4 cells x 3 seeds, both one-way paths); CV with the C1 setting: same cells x placements CVc1, CVslot; CVst descriptive. n per ST cell: `\CLtwentynineCVROneBartN` = 3,840; `\CLtwentynineCVROneTfiveN` = 3,840; `\CLtwentynineCVPooledDBartN` = 3,840; `\CLtwentynineCVPooledDTfiveN` = 3,840
 4. **Key numbers.**
    - `\CLtwentynineBestROneMin` = 0.99 — CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1
    - `\CLtwentynineBestRTwoMax` = 0.00
@@ -781,6 +809,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtwentynineCVDTfiveMin` = 0.00 — Table 2 (st3): range of D over the CV (seed, cell, path) units
    - `\CLtwentynineCVDBartMax` = 1.00
    - `\CLtwentynineCVDTfiveMax` = 0.39
+   - `\CLtwentynineCVROneBartVal` = 0.53 (n: `\CLtwentynineCVROneBartN` = 3,840; 95% CI [`\CLtwentynineCVROneBartLo` = 0.52, `\CLtwentynineCVROneBartHi` = 0.54]) — round 9 (B30): Table 2 / Table instr-more, CV with the C1 setting, R_1 pooled (st3)
+   - `\CLtwentynineCVROneTfiveVal` = 0.05 (n: `\CLtwentynineCVROneTfiveN` = 3,840; 95% CI [`\CLtwentynineCVROneTfiveLo` = 0.04, `\CLtwentynineCVROneTfiveHi` = 0.06]) — round 9 (B30): Table 2 / Table instr-more, CV with the C1 setting, R_1 pooled (st3)
+   - `\CLtwentynineCVPooledDBartVal` = 0.61 (n: `\CLtwentynineCVPooledDBartN` = 3,840; 95% CI [`\CLtwentynineCVPooledDBartLo` = 0.60, `\CLtwentynineCVPooledDBartHi` = 0.63]) — CV with the C1 setting, D pooled (st3)
+   - `\CLtwentynineCVPooledDTfiveVal` = 0.05 (n: `\CLtwentynineCVPooledDTfiveN` = 3,840; 95% CI [`\CLtwentynineCVPooledDTfiveLo` = 0.04, `\CLtwentynineCVPooledDTfiveHi` = 0.06]) — CV with the C1 setting, D pooled (st3)
 5. **Counter-predictions and failed predictions.** v10/CV/bart/weekday/CVc1 (mixed, mixed); v10/CV/bart/weekday/CVslot (mixed, mixed); v10/CV/bart/month/CVc1 (mixed, mixed); v10/CV/bart/month/CVslot (mixed, mixed); v10/CV/t5/weekday/CVc1 (failed, H-const-weak); v10/CV/t5/weekday/CVslot (failed, H-const-weak); v10/CV/t5/month/CVc1 (failed, H-const-weak); v10/CV/t5/month/CVslot (failed, H-const-weak)
 6. **Removed or demoted conditions.** none
    - Notes: CV-best and CV differ only in the learning rate and the number of updates (DEVIATIONS 13 of v10).
@@ -885,6 +917,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyfourDevGainHi` = 0.055
    - `\CLthirtyfourProbeNineB` = +0.016 — probe minus main, 9B-9B
    - `\CLthirtyfourProbeAbsMax` = 0.004 — max |probe minus main| over the other 4 populations
+   - `\CLthirtyfourPrecLo` = 0.89 — locked readout, success precision (a chain predicted to compose does), min over the five populations of the readout table
+   - `\CLthirtyfourPrecHi` = 0.96
    - `\CLthirtyfourStepOneGapLo` = 0.30 — main minus step-1 rule agreement
    - `\CLthirtyfourStepOneGapHi` = 0.33
    - `\CLthirtyfourMainLo` = 0.929
@@ -896,7 +930,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL35
 
 1. **Statement.** Along one-way chains, composing editors stay close to the code on every plane; LoReFT-C3U4 keeps the low harmonics where it composes and loses the fundamental where it does not; instruction writers leave the slot at the source (TF closure) or drift away from it.
-2. **Status.** descriptive (v10 HP); the distance to the source code s_k was added after the lock (lead decision 2026-12-04, INTEGRATION_v10 section 8)
+2. **Status.** descriptive (v10 HP); the distance to the source code s_k was added after the lock
    - Exploratory or descriptive sources: v10 HP (hp_<bb>.json); v10 hp_src (post-lock; DEVIATIONS 16)
 3. **Cells and n.** v10 HP: one-way plus chains, confirm7, weekday and month, both backbones; s_k and CV-best added after the lock.
 4. **Key numbers.**
@@ -957,33 +991,36 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtysevenRateTable` = 0.692
    - `\CLthirtysevenRateAll` = 0.732
    - `\CLthirtysevenPredictions` = 224
+   - `\CLthirtysevenDevNfour` = 0.592 — round 9 (B30): reason for dropping v8 N4 T5Gemma natural text F{1} one-way: the dev latent prediction fell on the other side of the threshold
+   - `\CLthirtysevenDevGthree` = 0.750 — reason for dropping v8 G3 9B-9B month F{1} one-way: the dev latent prediction fell on the other side of the threshold
+   - `\CLthirtysevenDevLoReFT` = 0.000 — reason for dropping v9 B2 T5Gemma month LoReFT-C3U4: the dev latent simulation gave this value
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
-   - Notes: CLthirtysevenPredictions counts the locked predictions of v1-v9 only (the tenth round removed or demoted no condition); the rate over all ten rounds with the decided entries split by expectation is in CL38.
+   - Notes: CLthirtysevenPredictions counts the locked predictions of v1-v9 only (the tenth round removed or demoted no condition); the rate over all ten rounds with the decided entries split by expectation is in CL38. Reasons for the three removals (dropped before the lock; as in the removed-conditions table): v8 N4 T5Gemma natural text F{1} one-way and v8 G3 9B-9B month F{1} one-way, the dev latent prediction (`\CLthirtysevenDevNfour` = 0.592, `\CLthirtysevenDevGthree` = 0.750) fell on the other side of the threshold; v9 B2 T5Gemma month LoReFT-C3U4, the dev latent simulation gave `\CLthirtysevenDevLoReFT` = 0.000.
 7. **Relations.** Accounting for the predictions table (Appendix A).
 
 ## CL38
 
 1. **Statement.** Of the locked entries decided between named hypotheses, the plan at the lock named the winner as its prediction in some, the loser in others, and no favourite in most.
-2. **Status.** descriptive (round 7 B5; expectations extracted from each round's plan at its lock commit)
+2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 307
+   - `\CLthirtyeightTotal` = 305
    - `\CLthirtyeightDecided` = 101
    - `\CLthirtyeightAsExpected` = 43
-   - `\CLthirtyeightAgainst` = 9
-   - `\CLthirtyeightNone` = 49
+   - `\CLthirtyeightAgainst` = 10
+   - `\CLthirtyeightNone` = 48
    - `\CLthirtyeightConfirmed` = 116
-   - `\CLthirtyeightWritten` = 77 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 50
+   - `\CLthirtyeightWritten` = 76 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 48
    - `\CLthirtyeightRatePublished` = 0.71 — (confirmed + decided) / all
    - `\CLthirtyeightRateExpected` = 0.52 — (confirmed + decided as expected) / all
    - `\CLthirtyeightRateExpectedExcl` = 0.62 — as above, without the decided entries that had no expectation
    - `\CLthirtyeightElevenTests` = 43 — v11: locked tests classified under its rule 8 (analyze11 class_counts)
    - `\CLthirtyeightElevenAsExpected` = 24
-   - `\CLthirtyeightElevenAgainst` = 7
+   - `\CLthirtyeightElevenAgainst` = 8
    - `\CLthirtyeightElevenAgainstMixed` = 3 — of the v11 tests against expectation, those with a mixed verdict
-   - `\CLthirtyeightElevenNone` = 12 — includes the PC unit decision, which the lead expectation for PC-U4 implied (lead note, LEAD_ROUND8 1.2)
+   - `\CLthirtyeightElevenNone` = 11 — round 9: the PC unit decision is counted against expectation (its cell expectations implied it), not here
    - `\CLthirtyeightElevenOptional` = 2 — the optional DR unit: both verdicts against the expectation
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
@@ -993,11 +1030,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL39
 
 1. **Statement.** A state target given only as a label, through a frozen probe on the slot, does not yield composing editors; unrolled ones compose only within their training horizon.
-2. **Status.** decided (v11 PC unit - no cell supports state writes); against the lead's expectation for PC-U4 at beta 1 and 10
+2. **Status.** decided (v11 PC unit - no cell supports state writes); against the authors' expectation for PC-U4 at beta 1 and 10
    - Supporting predictions: v11/PC/unit (decided, cannot); v11/PC/PCU4/b1/2of3 (decided, 0 of 3); v11/PC/PCU4/b10/2of3 (decided, 0 of 3)
 3. **Cells and n.** 
 4. **Key numbers.**
    - `\CLthirtynineEditors` = 63 — PC1, PC-U4 and PC-only-U4 editors, all betas and seeds
+   - `\CLthirtynineCells` = 18 — locked PC1 and PC-U4 cells
+   - `\CLthirtynineFlagged` = 2 — of those, cells whose seed-mean D is at least 0.5 (the step-1 check flags them)
    - `\CLthirtynineRtwoNMax` = 0.00 — max over all PC editors of one-way plus, minus and alternating R_2N
    - `\CLthirtyninePevalMin` = 1.00 — frozen evaluation probe reads the target after step 1 (PC1, PC-U4), min over cells and seeds
    - `\CLthirtynineROneMin` = 1.00
@@ -1008,7 +1047,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyninePConlyROneHi` = 0.99
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
-   - Notes: The PC unit decision is classified "no expectation" by the round (analyze11); the lead expectation that PC-U4 would give state writes at beta 1 and 10 implied the opposite unit decision (LEAD_ROUND8 1.2).
+   - Notes: The PC unit decision is classified "no expectation" by the analysis of the round; the expectation that PC-U4 would give state writes at beta 1 and 10 implied the opposite unit decision, so the paper counts it against expectation (round 9).
 7. **Relations.** 
 
 ## CL40
@@ -1028,6 +1067,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortyReaderRRRMin` = 0.98 — frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
    - `\CLfortyReaderCThreeBartLo` = 0.30 — frozen reader after step 24, BART C3-U4, weekday, range over seeds
    - `\CLfortyReaderCThreeBartHi` = 0.62
+   - `\CLfortyReaderOtherWdMin` = 0.30 — frozen reader after step 24, S-RRR and C3-U4, weekday, min over backbones and seeds (descriptive)
+   - `\CLfortyReaderOtherMoMin` = 0.64 — as above, month
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1076,7 +1117,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL43
 
 1. **Statement.** Beam search leaves every locked verdict unchanged except one cell, which crosses the threshold by three worlds; the minus path of the five further C3-U4 seeds composes only for some seeds on month.
-2. **Status.** decided (v11 DS - depends on the decoding strategy, one cell; against the lead's expectation); C3-U4 minus path descriptive
+2. **Status.** decided (v11 DS - depends on the decoding strategy, one cell; against the authors' expectation); C3-U4 minus path descriptive
    - Supporting predictions: v11/DS (decided, depends on the decoding strategy)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1091,6 +1132,12 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortythreeMinusTfiveMonth` = 3
    - `\CLfortythreeMinusFailLo` = 13 — first step below 0.90 on the minus path, failing seeds of the five further C3-U4 seeds (month, greedy), min
    - `\CLfortythreeMinusFailHi` = 23 — as above, max
+   - `\CLfortythreeMinusBetween` = 3 — non-composing minus chains of the five further seeds with 0.20 < R_2N < 0.90
+   - `\CLfortythreeMinusFailed` = 2 — non-composing minus chains with R_2N <= 0.20
+   - `\CLfortythreeSampleLo` = 0.84 — RRR-16, T5Gemma month, sampling (T = 0.7), one-way R_2N, min over paths (descriptive)
+   - `\CLfortythreeSampleHi` = 0.85
+   - `\CLfortythreeCleanSample` = 0.992 — clean encodings of the same split, sampled once each: fraction decoded to the right sentence
+   - `\CLfortythreeCleanChain` = 0.83 — post hoc: that rate to the power 2N (independent errors per step)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1098,7 +1145,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL44
 
 1. **Statement.** The step-1 check does not depend on the readout - a linear probe or equal plane weights separate the two families; without any readout it flags all decoder-trained cells but also some others at the locked threshold.
-2. **Status.** decided (v11 DX - D_probe and D_equal H-dx-robust; D_re depends on the readout, against the lead's expectation)
+2. **Status.** decided (v11 DX - D_probe and D_equal H-dx-robust; D_re depends on the readout, against the authors' expectation)
    - Supporting predictions: v11/DX/D_probe (decided, H-dx-robust); v11/DX/D_equal (decided, H-dx-robust); v11/DX/D_re (decided, depends on the readout)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1136,8 +1183,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL46
 
-1. **Statement.** Using the encoding of the editor's own decoded output as the state target does not replace the clean encoding of the target.
-2. **Status.** failed (v11 DR, optional - BART-base month not learned, T5Gemma month not H-dr-state; both against the lead's expectation); trained after the lock with operational choices written after the lock (DEVIATIONS 11)
+1. **Statement.** Re-encoding the editor's own decoded output as the state target was not learned on BART-base; on T5Gemma it composed on the plus path and, on the minus path, within the seed spread of the clean target.
+2. **Status.** exploratory (eleventh round, optional unit specified after the lock); BART-base month not learned, T5Gemma month not H-dr-state; both against the authors' expectation
 3. **Cells and n.** 
 4. **Key numbers.**
    - `\CLfortysixSeeds` = 3
@@ -1152,13 +1199,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortysixTfiveMinusHi` = 0.93
    - `\CLfortysixYneBart` = 0.83
    - `\CLfortysixYneTfive` = 0.15
-5. **Counter-predictions and failed predictions.** v11/DR/bart/month (not evaluable, not learned); v11/DR/t5/month (failed, not H-dr-state)
+5. **Counter-predictions and failed predictions.** v11/DR/bart/month (exploratory (operational choices written after the lock), not learned); v11/DR/t5/month (exploratory (operational choices written after the lock), not H-dr-state)
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
 ## THEORY
 
-1. **Statement.** Numerical checks of propositions 1-4 (v7 unit T).
+1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
 2. **Status.** numerical check (T1); exploratory (T2)
 3. **Cells and n.** v7 T (numerical checks of propositions 1-4).
 4. **Key numbers.**
@@ -1206,6 +1253,11 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaLR` = 0.001 — AdamW learning rate of the trained editors
    - `\CLmetaSeedFirst` = 42 — first-round seeds 42-44; later rounds used new seeds (v9 45-49, v10 50-52), checked by a seed registry
    - `\CLmetaSeedLast` = 44
+   - `\CLmetaThrCompose` = 0.90 — round 9 (B30): composes if R >= this; source: third-round protocol (composability_mechanisms_v2/protocol.json, categories), used by every later round
+   - `\CLmetaThrFail` = 0.20 — fails if R <= this; source as CLmetaThrCompose
+   - `\CLmetaThrDHigh` = 0.5 — instruction flag D >= this; source: fifth-round protocol (composability_mechanisms_v4/protocol.json, predictions L3a, L3b)
+   - `\CLmetaThrDLow` = 0.2 — state-writer D <= this; source: fifth-round protocol (predictions L3c)
+   - `\CLmetaThrRstar` = 0.95 — r* = smallest rank with one-way R_2N >= this; source: second-round protocol (composability_mechanisms_v1/protocol.json, predictions R1)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Bookkeeping.

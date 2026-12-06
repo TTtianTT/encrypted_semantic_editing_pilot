@@ -1,4 +1,5 @@
-"""Figure 3 of the main text (round 7 B14): panel (b) of Figure 2 alone, single column - freezing the fundamental F{1} vs every other
+"""Round 9 (LEAD_ROUND9 B33): not part of the build any more (the main text cites the appendix panel); kept to regenerate figs/fig2b.pdf.
+Figure 3 of the main text (round 7 B14): panel (b) of Figure 2 alone, single column - freezing the fundamental F{1} vs every other
 plane F_not1, one-way plus path, A_t, both backbones, month (v5 L cells). The two-panel fig2.pdf is kept for the appendix."""
 from _style import *
 from make_fig2 import V5, panel_b

@@ -30,6 +30,13 @@ def panel_b(ax, title='(b) $D$ separates the two families', legend_fs=None):
 def main():
     require_slurm(); ch = chains4(V4); fig, axs = plt.subplots(1, 2, figsize=(7, 2.6))
     panel_a(axs[0], ch); panel_b(axs[1])
+    ax = axs[1]; ce = [v for v in read(P5)['L']['L3']['cells'].values() if v['D'] is not None and v['family'] == 'CE']   # round 9 (B33): self-contained panel
+    at = sorted({(v['D'], v['R2N']) for v in ce})
+    if len(at) == 1:
+        ax.annotate(f'all {len(ce)} CE cells\n($D={at[0][0]:g}$, $R_{{2N}}={at[0][1]:g}$)', xy=at[0], xytext=(.72, .3), fontsize=6.5, ha='center', arrowprops=dict(arrowstyle='->', lw=.6))
+    ax.text(.51, .62, 'flag: $D \\geq 0.5$', fontsize=6.5, rotation=90, va='center')
+    ax.legend(fontsize=6.5, loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=2, frameon=False); axs[0].legend(fontsize=6.5, loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=2, frameon=False)
+    fig.set_size_inches(7, 3.1)
     finish(fig, 'fig5', [V4, P5])
 
 

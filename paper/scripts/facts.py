@@ -17,7 +17,7 @@ SCOPE = {  # cell set of each claim (no numbers; n per cell comes from the ST ma
     'CL7': 'v8 G4 (9B-9B weekday and month); v3 (7 exploratory cells) and v4 V0 (new domains).',
     'CL8': 'v5 L1, L2 (state-supervised cells per backbone); v8 N5 (natural text), G5 (9B-9B); ST: v5 L, all non-CE cells per backbone.',
     'CL8b': 'v6 P1a post-hoc (exploratory).',
-    'CL9': 'v5 L3a-L3c (all trained editor cells); v8 G5; ST: v5 L3 extreme cells (Wilson over 160 worlds).',
+    'CL9': 'v5 L3a-L3c (all trained editor cells); v8 G5; ST: v5 L3 extreme cells (exact Clopper-Pearson over the 160 worlds of the cell).',
     'CL10': 'v5 F / Q16 (T5Gemma rank-deficient cells).',
     'CL11': 'v2 A1-A3, Q1 (scrambled cycles).',
     'CL12': 'v4 V2b, v5 D1-D2 (idealized vs observed classes).',

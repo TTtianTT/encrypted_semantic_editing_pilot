@@ -6,7 +6,10 @@ per-world agreement. Held-out templates: v6 M1 (S-RRR-16, month-mt). Natural tex
 Round 7 (LEAD_ROUND7 B6, M6): a pooled proportion of exactly 0 or 1 gets a Clopper-Pearson 95% interval on its n records (marked with a
 dagger; the records are treated as independent) instead of the degenerate bootstrap interval; the former 'decided' column is split into
 the status of the row (confirmed, decided, gate, reference) and the hypothesis that the locked rule named.
-Writes generated/tables/table1.tex and records the inputs (SHA256) in generated/tables/manifest.json."""
+Round 9 (LEAD_ROUND9 B26, B27): Table 1 keeps 13 rows (one-way rows name the path; row 7, C3-U4 one-way minus, descriptive, from
+generated/c3u4_minus_v5.json); the other rows go to generated/tables/table1_more.tex (Appendix D); a boundary proportion's
+Clopper-Pearson interval is over the distinct worlds (rule 11), n stays the number of world-seed records.
+Writes generated/tables/table1.tex, table1_more.tex and records the inputs (SHA256) in generated/tables/manifest.json."""
 import csv
 from collections import defaultdict
 import numpy as np
@@ -27,27 +30,33 @@ def main():
         return float(np.median(v)) if v else None
     p5 = read(V5P)['L']['per_backbone']; p6 = read(V6P); p7 = read(V7P); p8 = read(V8P)['N']['per_backbone']; p9 = read(V9P)
     st = read(ST)
+    OW = 'one-way plus $\\Rk{2N}$'
     rows = [  # (label, ST key, status, hypothesis; status of the locked verdict behind the row, codes as in the hypothesis table of Appendix A)
         ('Closed-form RRR-16, one-step $R_1$', 'RRR16_R1', 'gate', '--'),
-        ('Closed-form RRR-16, one-way $\\Rk{2N}$', 'RRR16_R2N', 'gate', '--'),
+        ('Closed-form RRR-16, ' + OW, 'RRR16_R2N', 'gate', '--'),
         ('CE editor C1, one-step $R_1$', 'C1_R1', 'decided', 'H-instr'),
-        ('CE editor C1, one-way $\\Rk{2N}$', 'C1_R2N', 'decided', 'H-instr'),
-        ('Unrolled CE C1-U4, one-way $\\Rk{2N}$', 'C1U4_R2N', 'decided', 'H-shortcut'),
-        ('Unrolled CE + $L_2$ C3-U4, one-way $\\Rk{2N}$', 'C3U4_R2N', 'confirmed', '--'),
-        ('Fundamental frozen $F\\{1\\}$, one-way $\\Rk{2N}$', 'F1_plus_R2N', 'decided', 'H-ms'),
+        ('CE editor C1, ' + OW, 'C1_R2N', 'decided', 'H-instr'),
+        ('Unrolled CE C1-U4, ' + OW, 'C1U4_R2N', 'decided', 'H-shortcut'),
+        ('Unrolled CE + $L_2$ C3-U4, ' + OW, 'C3U4_R2N', 'confirmed', '--'),
+        ('Unrolled CE + $L_2$ C3-U4, one-way minus $\\Rk{2N}$', 'C3U4_minus_R2N', 'descriptive', '--'),     # LEAD_ROUND9 B26: same editors, minus path
+        ('Fundamental frozen $F\\{1\\}$, ' + OW, 'F1_plus_R2N', 'decided', 'H-ms'),
         ('Fundamental frozen $F\\{1\\}$, alternating $\\Rk{2N}$', 'F1_alt_R2N', 'decided', 'H-ms'),
         ('Latent prediction, per-(world, cell) agreement', 'latent_agreement', 'decided', 'H-latent'),
-        ('Naive step-1 prediction, agreement', 'naive_agreement', 'reference', '--'),
-        ('Unseen templates, slot-only S-RRR-16, one-way $\\Rk{2N}$', 'unseen_SRRR16_R2N', 'decided', 'H-general'),
-        ('Natural text (WikiText), slot-only S-RRR-16, one-way $\\Rk{2N}$', 'nat_SRRR_R2N', 'decided', 'H-natural'),
-        ('Natural text, CE editor C1, $\\Rk{2}$', 'nat_C1_R2', 'decided', 'H-natural'),
         ('Constant steering vector (mean difference), $R_1$', 'B1a_R1', 'confirmed', 'H-cancel'),
-        ('Readout-indexed steering, one-way $\\Rk{2N}$', 'B1c_R2N', 'confirmed', 'H-state-aware'),
+        ('Readout-indexed steering, ' + OW, 'B1c_R2N', 'confirmed', 'H-state-aware'),
         ('LoReFT, one-step CE, $\\Rk{2}$', 'LoReFTC1_R2', 'confirmed', 'H-objective'),
-        ('Decode and re-encode every step (reference), one-way $\\Rk{2N}$', 'reencode_R2N', 'reference', '--'),
-        ('Binding (bind3), two-layer editor, $\\Rk{30}$ (8 seeds)', 'bind_R30', 'decided', 'H-slow-decay'),
-        ('Binding (bind3), two-layer editor, $\\Rk{100}$ (8 seeds)', 'bind_R100', 'decided', 'H-slow-decay'),
     ]
+    more = [  # B26: the further rows (Appendix D, tab:table1-more); binding R_100 before R_30
+        ('Naive step-1 prediction, agreement', 'naive_agreement', 'reference', '--'),
+        ('Unseen templates, slot-only S-RRR-16, ' + OW, 'unseen_SRRR16_R2N', 'decided', 'H-general'),
+        ('Natural text (WikiText), slot-only S-RRR-16, ' + OW, 'nat_SRRR_R2N', 'decided', 'H-natural'),
+        ('Natural text, CE editor C1, $\\Rk{2}$', 'nat_C1_R2', 'decided', 'H-natural'),
+        ('Decode and re-encode every step (reference), ' + OW, 'reencode_R2N', 'reference', '--'),
+        ('Binding (bind3), two-layer editor, $\\Rk{100}$ (8 seeds)', 'bind_R100', 'decided', 'H-slow-decay'),
+        ('Binding (bind3), two-layer editor, $\\Rk{30}$ (8 seeds)', 'bind_R30', 'decided', 'H-slow-decay'),
+    ]
+    mv = read('paper/generated/c3u4_minus_v5.json')['rows']
+    for bb in ('bart', 't5'): st.setdefault(bb, {})['C3U4_minus_R2N'] = mv[bb]
     f = lambda k: '{:.3f}' if 'agreement' in k else '{:.2f}'
     from scipy.stats import beta
     def cp(k, n):
@@ -55,18 +64,20 @@ def main():
     def cell(bb, k):
         x = st.get(bb, {}).get(k)
         if not x: return '--'
-        if x['value'] in (0.0, 1.0):                                   # B6: boundary proportion -> Clopper-Pearson on the n records
-            lo, hi = cp(round(x['value'] * x['n']), x['n'])
+        if x['value'] in (0.0, 1.0):                                   # B27 (rule 11): boundary proportion -> Clopper-Pearson over the distinct worlds
+            W = x.get('worlds', x['n']); lo, hi = cp(round(x['value'] * W), W)
             return f"{f(k).format(x['value'])} {fmt_ci(lo, hi, x['value'], cp=True)}$^\\dagger$ ({x['n']:,})"           # B15
         return f"{f(k).format(x['value'])} {fmt_ci(x['ci95'][0], x['ci95'][1], nd=3 if 'agreement' in k else 2)} ({x['n']:,})"
-    L = ['% generated by paper/scripts/table1.py from locked results; do not edit', '\\resizebox{\\linewidth}{!}{%', '\\begin{tabular}{lllll}',
-         '\\toprule & BART-base & T5Gemma & status & hypothesis \\\\', '& value [95\\% CI] ($n$) & value [95\\% CI] ($n$) & & \\\\ \\midrule']
-    for name, k, status, hyp in rows:
-        L.append(name + ' & ' + ' & '.join(cell(bb, k) for bb in ('bart', 't5')) + f' & {status} & {hyp} \\\\')
-    L += ['\\bottomrule', '\\end{tabular}}']   # B16: no footnote row in the table; its content is in the caption (Section 4)
-    (PAPER / 'generated/tables/table1.tex').write_text('\n'.join(L) + '\n')
+    def table(rs, name):
+        L = [f'% generated by paper/scripts/table1.py from locked results; do not edit', '\\resizebox{\\linewidth}{!}{%', '\\begin{tabular}{lllll}',
+             '\\toprule & BART-base & T5Gemma & status & hypothesis \\\\', '& value [95\\% CI] ($n$) & value [95\\% CI] ($n$) & & \\\\ \\midrule']
+        for lab, k, status, hyp in rs:
+            L.append(lab + ' & ' + ' & '.join(cell(bb, k) for bb in ('bart', 't5')) + f' & {status} & {hyp} \\\\')
+        L += ['\\bottomrule', '\\end{tabular}}']   # B16: no footnote row in the table; its content is in the caption
+        (PAPER / f'generated/tables/{name}.tex').write_text('\n'.join(L) + '\n'); return L
+    L = table(rows, 'table1') + table(more, 'table1_more')
     m = PAPER / 'generated/tables/manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
-    man["table1"] = dict(script="paper/scripts/table1.py", inputs={f: sha(f) for f in (ST,)}); m.write_text(json.dumps(man, indent=1))
+    man["table1"] = dict(script="paper/scripts/table1.py", inputs={f: sha(f) for f in (ST, 'paper/generated/c3u4_minus_v5.json')}); m.write_text(json.dumps(man, indent=1))
     print('\n'.join(L), flush=True)
 
 

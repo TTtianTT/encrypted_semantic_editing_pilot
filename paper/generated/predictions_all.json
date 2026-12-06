@@ -1274,7 +1274,7 @@
  {
   "round": "v6",
   "experiment": "composability_mechanisms_v5",
-  "id": "K/K2 (not replicated in v7)",
+  "id": "K/K2 (superseded: not replicated in v7 (K5/K7))",
   "verdict": "H-closure",
   "outcome": "decided",
   "lock": "2026-11-24",
@@ -1818,7 +1818,7 @@
   "round": "v8",
   "experiment": "composability_mechanisms_v7",
   "lock": "2026-11-26",
-  "id": "G8_0 (post-lock gate, AMENDMENT_03)",
+  "id": "G8_0 (post-lock gate, third amendment)",
   "verdict": true,
   "outcome": "confirmed",
   "expected": "prediction",
@@ -2912,9 +2912,9 @@
   "id": "PC/unit",
   "verdict": "cannot",
   "outcome": "decided",
-  "expected": "none",
-  "expected_source": "v11 plan l. 104-112: none for the unit decision; the PC-U4 expectation implied \"can\", LEAD_ROUND8 1.2",
-  "decided_class": "no expectation"
+  "expected": "can",
+  "expected_source": "v11 plan l. 104-112: implied by the PC-U4 expectation",
+  "decided_class": "against expectation"
  },
  {
   "round": "v11",
@@ -3163,9 +3163,10 @@
   "lock": "2026-12-06",
   "id": "DR/bart/month (optional)",
   "verdict": "not learned",
-  "outcome": "not evaluable",
+  "outcome": "exploratory (operational choices written after the lock)",
   "expected": "H-dr-state",
-  "expected_source": "v11 plan l. 272"
+  "expected_source": "v11 plan l. 272",
+  "excluded": true
  },
  {
   "round": "v11",
@@ -3173,8 +3174,9 @@
   "lock": "2026-12-06",
   "id": "DR/t5/month (optional)",
   "verdict": "not H-dr-state",
-  "outcome": "failed",
+  "outcome": "exploratory (operational choices written after the lock)",
   "expected": "H-dr-state",
-  "expected_source": "v11 plan l. 272"
+  "expected_source": "v11 plan l. 272",
+  "excluded": true
  }
 ]

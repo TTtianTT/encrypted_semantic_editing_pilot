@@ -13,7 +13,7 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json'),
           ('v11', 'composability_mechanisms_v10', 'results/predictions.json')]
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
-NOTES = {('v6', 'K/K2'): '(not replicated in v7)', ('v6', 'K/Q17prime'): '(K2 not replicated in v7)'}
+NOTES = {('v6', 'K/K2'): '(superseded: not replicated in v7 (K5/K7))', ('v6', 'K/Q17prime'): '(K2 not replicated in v7)'}   # B28
 CONTROL = {('v2', 'B1'), ('v3', 'B/B1p'), ('v4', 'X/X1'), ('v5', 'B/B1'), ('v6', 'K/K4'), ('v7', 'K9 (secondary)')}   # name3 / bind3fix: no routing (a(i))
 # LEAD_ROUND7 B5 (M4): the expectation written in each round's plan at its lock commit (git show <lock>:experiments/<dir>/PLAN.md, line
 # numbers of that file). Written = an explicit expectation ('负责人的预期', '预期'), or a prediction table that names one hypothesis as the
@@ -45,7 +45,24 @@ EXPECT = {
 }
 NONE_NOTE = {('v10', 'TF'): 'two-sided, v10 plan l. 135', ('v10', 'RK'): 'v10 plan l. 156-159: the hypotheses side by side',   # round 8: the renderer adds 'none (...)'
              ('v11', 'PC'): 'v11 plan l. 108-112'}
-NONE_EXACT = {('v11', 'PC/unit'): 'v11 plan l. 104-112: none for the unit decision; the PC-U4 expectation implied "can", LEAD_ROUND8 1.2'}
+NONE_EXACT = {}
+# Round 9 (LEAD_ROUND9 B28): the PC unit decision counts against expectation (the PC-U4 expectation, >= 2 of 3 combinations state at
+# beta 1 and 10, implied the decision 'can'); the optional DR unit's operational choices were written after the lock: its rows stay in the
+# table as exploratory and are not counted (Table 4, expectations.json, CL38).
+EXPECT[('v11', 'PC/unit')] = ('can', 'v11 plan l. 104-112: implied by the PC-U4 expectation')
+EXCLUDED = {'v11': ('DR/',)}
+EXCLUDED_OUTCOME = 'exploratory (operational choices written after the lock)'
+ORD = {f'v{i}': w for i, w in enumerate(('', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth')) if i}
+
+
+def render_source(r, pid, s):
+    """B29: the rendered source names the round and the unit, not the plan's line numbers or internal file names."""
+    import re
+    unit = pid.split(' ')[0].split('/')[0]
+    s = re.sub(r'\b(v\d+) plan l\. [\d, \-]+(:?)', lambda m: f'{ORD[m[1]]}-round plan, unit {unit}' + m[2], s)
+    s = re.sub(r'\b(v\d+) protocol\b', lambda m: f'{ORD[m[1]]}-round protocol', s)
+    s = s.replace('lead decision at the lock', 'decided at the lock').replace('the lead', 'the authors')
+    return s
 
 
 EXPECT_RULE = ('written = an explicit expectation or a prediction table that names one hypothesis as the prediction against a rival, in the '
@@ -66,7 +83,8 @@ def decided_class(x):
     """B5: 'decided' split by the written expectation: as expected / against expectation / no expectation."""
     e = expectation(x['round'], x['id'])
     if e is None: return 'no expectation'
-    return 'as expected' if str(x['verdict']).split(' ')[0].startswith(e[0]) and not str(x['verdict']).startswith('parts') else 'against expectation'
+    tok = str(x['verdict']).split(' ')[0]; ok = tok == e[0] if e[0] == 'can' else tok.startswith(e[0])      # 'cannot' is not 'can'
+    return 'as expected' if ok and not str(x['verdict']).startswith('parts') else 'against expectation'
 
 
 SKIP = {'cells', 'table', 'observed', 'S2_table', 'S3_cells', 'verdicts', 'per_seed', 'exploratory', 'lock', 'admission', 'confirm_geometry', 'consistency', 'g60'}
@@ -123,7 +141,7 @@ def v8_rows(d):
     for dm in pr['demotions']:
         if dm.startswith(('N4/', 'G3/')): out.append(dict(id=dm.split(':')[0], verdict='dropped before the lock', outcome='demoted'))
     g = [p['N']['per_backbone'][bb]['N1']['R2N'] for bb in ('bart', 't5')] + [p['G']['cells'][f'{dm}/F_empty/plus']['obs_rate'] for dm in ('weekday', 'month')]
-    out.append(dict(id='G8_0 (post-lock gate, AMENDMENT_03)', verdict=min(g) >= .95, outcome=tf(min(g) >= .95)))
+    out.append(dict(id='G8_0 (post-lock gate, third amendment)', verdict=min(g) >= .95, outcome=tf(min(g) >= .95)))
     return out
 
 
@@ -250,6 +268,7 @@ def main():
         else:
             note = NONE_EXACT.get((x["round"], x["id"])) or next((v for (r, k), v in NONE_NOTE.items() if r == x["round"] and x["id"].startswith(k + "/")), None)
             x["expected"], x["expected_source"] = ("prediction", "the locked rule (Table 8)") if x["outcome"] in ("confirmed", "failed") else ("none", note or "")
+        if any(x["id"].startswith(k) for k in EXCLUDED.get(x["round"], ())): x["outcome"], x["excluded"] = EXCLUDED_OUTCOME, True
         if x["outcome"] == "decided": x["decided_class"] = decided_class(x)
     (PAPER / 'generated').mkdir(exist_ok=True); (PAPER / 'generated/predictions_all.json').write_text(json.dumps(rows_, indent=1, ensure_ascii=False, default=str))
     L = ['% generated by paper/scripts/predictions_table.py', '\\begin{longtable}{lp{0.26\\linewidth}p{0.2\\linewidth}p{0.13\\linewidth}p{0.22\\linewidth}}',
@@ -258,8 +277,9 @@ def main():
     brk = lambda k, v: v.replace('/', '/\\allowbreak{}') if k in ('id', 'verdict') else v
     for x in rows_:
         oc = x['outcome'] + (f", {x['decided_class']}" if x['outcome'] == 'decided' else '')
-        ex = x['expected'] + (f" ({x['expected_source']})" if x['expected'] not in ('prediction',) and x['expected_source'] else '')
-        L.append(' & '.join([x['round'], brk('id', tex_escape(x['id'])), brk('verdict', tex_escape(x['verdict'])), oc, tex_escape(ex)]) + ' \\\\')
+        ex = x['expected'] + (f" ({render_source(x['round'], x['id'], x['expected_source'])})" if x['expected'] not in ('prediction',) and x['expected_source'] else '')
+        vd = {True: 'holds', False: 'does not hold', None: 'not evaluable'}.get(x['verdict'], x['verdict']) if not isinstance(x['verdict'], (dict, list)) else x['verdict']   # B29: no Python booleans
+        L.append(' & '.join([x['round'], brk('id', tex_escape(x['id'])), brk('verdict', tex_escape(vd)), oc, tex_escape(ex)]) + ' \\\\')
     L += ['\\bottomrule', '\\end{longtable}']; (PAPER / 'generated/tables').mkdir(parents=True, exist_ok=True); (PAPER / 'generated/tables/predictions_all.tex').write_text('\n'.join(L) + '\n')
     cls = ['confirmed', 'decided, as expected', 'decided, against expectation', 'decided, no expectation', 'failed', 'mixed', 'not evaluable', 'demoted']
     key = lambda x: x['outcome'] + (f", {x['decided_class']}" if x['outcome'] == 'decided' else '')
@@ -269,16 +289,17 @@ def main():
     exp = dict(rule=EXPECT_RULE, rounds={})
     for r in sorted({x['round'] for x in rows_}, key=lambda r: int(r[1:])):
         c = [sum(1 for x in rows_ if x['round'] == r and key(x) == k) for k in cls]; T.append(f'{r} & ' + ' & '.join(map(str, c)) + f' & {sum(c)} \\\\')
-        rr = [x for x in rows_ if x['round'] == r]
+        rr = [x for x in rows_ if x['round'] == r and not x.get('excluded')]
         exp['rounds'][r] = dict(total=len(rr), written=sum(1 for x in rr if x['expected'] not in ('none', 'prediction')), **{k.replace(', ', '_').replace(' ', '_'): v for k, v in zip(cls, c)})
     c = [sum(1 for x in rows_ if key(x) == k) for k in cls]; T += ['\\midrule', 'all & ' + ' & '.join(map(str, c)) + f' & {sum(c)} \\\\', '\\bottomrule', '\\end{tabular}}']
     (PAPER / 'generated/tables/table2.tex').write_text('\n'.join(T) + '\n')
     tot = dict(zip([k.replace(', ', '_').replace(' ', '_') for k in cls], c)); n = sum(c); ne = tot['decided_no_expectation']
-    tot.update(total=n, written=sum(1 for x in rows_ if x['expected'] not in ('none', 'prediction')),
+    tot.update(total=n, written=sum(1 for x in rows_ if not x.get('excluded') and x['expected'] not in ('none', 'prediction')),
                rate_published=(tot['confirmed'] + tot['decided_as_expected'] + tot['decided_against_expectation'] + ne) / n,
                rate_expected=(tot['confirmed'] + tot['decided_as_expected']) / n,
                rate_expected_excl_none=(tot['confirmed'] + tot['decided_as_expected']) / (n - ne),
-               strict_written=sum(1 for x in rows_ if x['expected'] not in ('none', 'prediction') and x['expected_source'].startswith(STRICT)))
+               strict_written=sum(1 for x in rows_ if not x.get('excluded') and x['expected'] not in ('none', 'prediction') and x['expected_source'].startswith(STRICT)),
+               excluded=sum(1 for x in rows_ if x.get('excluded')))
     exp['all'] = tot; (PAPER / 'generated/expectations.json').write_text(json.dumps(exp, indent=1, ensure_ascii=False))
     print('predictions', len(rows_), {k: sum(1 for x in rows_ if x['outcome'] == k) for k in cls}, flush=True)
 

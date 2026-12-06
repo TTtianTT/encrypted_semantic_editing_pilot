@@ -1,4 +1,5 @@
-"""Figure 4 of the main text (round 7 B14): panel (b) of Figure 5 alone, single column - step-1 disagreement D against one-way R_2N per
+"""Round 9 (LEAD_ROUND9 B33): not part of the build any more (the main text cites the appendix panel); kept to regenerate figs/fig5b.pdf.
+Figure 4 of the main text (round 7 B14): panel (b) of Figure 5 alone, single column - step-1 disagreement D against one-way R_2N per
 (editor, domain, direction) (v5 L3). The two-panel fig5.pdf is kept for the appendix."""
 from _style import *
 from make_fig5 import P5, panel_b

@@ -21,8 +21,10 @@ def panel_b(ax, ch, title="(b) month, one-way plus", legend_fs=7.5):
 
 
 def main():
-    require_slurm(); ch = chains(V5); fig, axs = plt.subplots(1, 2, figsize=(7, 2.6))
+    require_slurm(); ch = chains(V5); fig, axs = plt.subplots(1, 2, figsize=(7, 3.1))
     panel_a(axs[0], ch); panel_b(axs[1], ch)
+    for ax, nc in zip(axs, (2, 1)):   # round 9 (B33): legends below the axes, so that the curves of each panel stay visible on their own
+        ax.legend(fontsize=6.5, loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=nc, frameon=False, columnspacing=1.0, handlelength=1.8)
     finish(fig, 'fig2', [V5])
 
 

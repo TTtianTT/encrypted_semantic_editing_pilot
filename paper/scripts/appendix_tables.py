@@ -33,7 +33,7 @@ MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-alloc': 'In the locked cells (rank $\\geq N-1$), keeping the fundamental repairs the full-sequence operator (fundamental-first fit FF-$r$ against RRR-$r$).',
     'H-readout': 'After decoupling, results still differ from the idealized prediction: the discrepancy is in the readout.',
     'H-general': 'The mechanisms hold on unseen templates.',
-    'H-closure': 'A two-layer attention editor learns the two-hop pointer and composes past its horizon (v6 K2; not replicated in v7).',
+    'H-closure': 'A two-layer attention editor learns the two-hop pointer and composes past its horizon (v6 K2; superseded: not replicated in v7 (K5/K7)).',
     'H-unrepresentable': 'Even oracle routing does not compose binding past its horizon.',
     'H-inspan': 'The predictor over-estimates because the slot is not far enough along in its plane (under-written). Proposed reason; its replication was unstable.',
     'H-nofix': 'Adding margin and off-manifold checks does not fix the predictor.',
