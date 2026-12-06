@@ -1089,6 +1089,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortythreeMinusBartWeekday` = 5 — greedy, one-way minus R_2N >= 0.90
    - `\CLfortythreeMinusBartMonth` = 2
    - `\CLfortythreeMinusTfiveMonth` = 3
+   - `\CLfortythreeMinusFailLo` = 13 — first step below 0.90 on the minus path, failing seeds of the five further C3-U4 seeds (month, greedy), min
+   - `\CLfortythreeMinusFailHi` = 23 — as above, max
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 

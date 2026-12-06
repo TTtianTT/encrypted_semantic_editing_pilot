@@ -6437,6 +6437,8 @@ claims:
   lock_commits:
     v11: 8758530e3e63cb9c41551c8eca50d61f2175d0a9
   evidence:
+    experiments/composability_mechanisms_v10/results/ds_bart.json: c68ae24bf90caffb9885de6a286c947211dd401ff774e023e65ba56a700764c4
+    experiments/composability_mechanisms_v10/results/ds_t5.json: 884ca131a4f44965d39bf51a52c4e9c0f0ff6a1de004fbf85b2838e1e80a6e23
     experiments/composability_mechanisms_v10/results/predictions.json: 78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf
     experiments/composability_mechanisms_v6/data/weekday/worlds.jsonl: 0db96ea2928bb460cd39e2cadfa77a5c1649730b1537ffbb7e1e6423ed298cd7
   numbers:
@@ -6502,6 +6504,21 @@ claims:
     source: derived:v11_ds_c3_minus_t5_month
     path: null
     note: null
+    pending: false
+  - macro: CLfortythreeMinusFailLo
+    value: 13
+    text: '13'
+    source: derived:v11_ds_c3_minus_fail_lo
+    path: null
+    note: first step below 0.90 on the minus path, failing seeds of the five further
+      C3-U4 seeds (month, greedy), min
+    pending: false
+  - macro: CLfortythreeMinusFailHi
+    value: 23
+    text: '23'
+    source: derived:v11_ds_c3_minus_fail_hi
+    path: null
+    note: as above, max
     pending: false
 - id: CL44
   zh: D 换读出：线性探针与等权读出稳健；不用读出的 D_re 在锁定阈值下误标 12%（v11 DX）
