@@ -38,7 +38,7 @@ $D\le\Dlo$ a state write.
 \paragraph{Protocol.}
 The work ran in \CLmetaRounds{} rounds, each planned after the previous round's report. In each, predictions, thresholds and decision
 rules were committed before the round decoded any confirmation chain; confirmation worlds were freshly generated (from the third round
-on, deduplicated against all earlier renders; the rank and fit-versus-apply tests of the last two rounds reused earlier rounds' worlds),
+on, deduplicated against all earlier renders; the rank, fit-versus-apply and warm-start tests of the last three rounds reused earlier rounds' worlds),
 and sanity gates had to pass first. In the eleventh round the dev chains of the label-target and target-free editors were decoded before
 the lock and every confirmation verdict equals its dev verdict, so those units replicate dev results; its optional re-encoding unit was
 specified after the lock and is exploratory. Of the \CLthirtysevenPredictions{} predictions locked in the first nine rounds,
@@ -51,5 +51,6 @@ hypothesis, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided te
 and \CLthirtyeightNone{} had no recorded expectation (Table~\ref{tab:table2}); of the eleventh round's \CLthirtyeightElevenTests{} locked
 tests, \CLthirtyeightElevenAsExpected{} went as expected, \CLthirtyeightElevenAgainst{} against (\CLthirtyeightElevenAgainstMixed{} with a
 mixed verdict, and the label-only unit decision, which its cell expectations implied) and \CLthirtyeightElevenNone{} had none.
-\vXII{the twelfth round's counts.} Table~\ref{tab:claims} lists every claim with its status; results that were not locked are labelled
+Of the twelfth round's \CLthirtyeightTwelveTests, \CLthirtyeightTwelveAsExpected{} went as expected,
+\CLthirtyeightTwelveAgainst{} against and \CLthirtyeightTwelveNone{} had none. Table~\ref{tab:claims} lists every claim with its status; results that were not locked are labelled
 exploratory or descriptive.

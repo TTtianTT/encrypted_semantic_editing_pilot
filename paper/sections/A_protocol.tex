@@ -72,6 +72,11 @@ partially fitted cells reach median ratios of \CLfortyfourReOtherLo--\CLfortyfou
 (Appendix~\ref{app:deviations}), so we report it as exploratory and do not count its two entries in Table~\ref{tab:table2}.
 \item v10 and v11, rank and fit-versus-apply: hour and compass8 had no newer confirmation set, so these tests reused the fifth round's
 confirmation worlds, and the T5Gemma month test reused the seventh round's; the new operators had not been decoded on them.
+\item v12: before the lock we decoded no dev chain past its first step. The warm-start test reused the fifth round's month worlds, since
+no fresh month contexts were left; its unrolled objective was admitted at the first step like the others, because an admission at
+the fourth step would have removed exactly the editors that leave the state write early. The population of the minus-path screen was
+narrowed before any of its predictions was computed, to seed-cells that compose on the plus path, and one 9B--9B seed-cell was
+excluded because its stored prediction had been printed while the inventory was compiled.
 
 \end{itemize}
 

@@ -143,6 +143,41 @@ compose on the plus path ($\Rk{2N}=\CLfortysixTfivePlusMin$ for each), but only 
 so on T5Gemma the unit does not separate re-encoded from clean targets. Both outcomes went against our expectation. The unit is
 exploratory: it was trained after the lock and its operational choices were written then (Appendix~\ref{app:deviations}).
 
+\subsection{The twelfth round in full}\label{app:v12}
+
+\input{generated/tables/v12.tex}
+
+\paragraph{Warm starts.}\claim{CL47}
+Each objective was trained from the rank-16 closed-form operator of Table~\ref{tab:table1}, factored into the editor's form, with the
+recipe of the round that introduced it (C1-U4 trains its plus and minus editors together), on the fifth round's confirmation worlds;
+all editors passed admission at the first step. The constraint editors keep more of the write in the slot's planes than C1, whose
+share falls to at most \CLfortysevenCOneInplaneMax{} from \CLfortysevenRefInplaneLo--\CLfortysevenRefInplaneHi{} for the operator it starts
+from, but they leave the state write all the same. Started from half of the write, C1 fails on every path as well
+($\Rk{2N}\le\CLfortysevenHalfMax$; descriptive). Per-seed values, distances from the start and write locations are in
+Table~\ref{tab:v12-all}.
+
+\paragraph{The minus-path inventory and the screen.}\claim{CL48}
+The inventory lists every state-supervised seed-cell of all rounds with its one-way plus and minus $\Rk{2N}$, decoding the minus chains
+that had not been decoded (descriptive). The locked screen covers the \CLfortyeightPop{} unique seed-cells that compose on the plus path
+in domains with a vote readout; it predicted \CLfortyeightCaught{} of the \CLfortyeightFail{} failures and all \CLfortyeightComposingOk{}
+successes. Of the two failures it missed, one decodes at \CLfortyeightMissedMaxDec, just below the threshold, and one, at 9B--9B,
+decodes at \CLfortyeightMissedMinDec{} while the readout returns the gold state at every step. Over every seed-cell with a readout,
+whether or not it composes on the plus path, the screen predicted \CLfortyeightAllCaught{} of \CLfortyeightAllFail{} failures and
+\CLfortyeightAllComposingOk{} of \CLfortyeightAllComposing{} successes (descriptive). Domains without a readout (those with no cycle,
+and the two-attribute sentences) appear in the inventory only.
+
+\paragraph{Other readouts on the label-target cells.}\claim{CL49}
+The three readouts were applied to the eleventh round's confirmation chains of the \CLfortynineN{} locked label-target cells, with $D$
+pooled over the two one-way paths as in Section~\ref{sec:prediction}. Equal weights flag the two T5Gemma cells at the smallest weight, mostly
+through the minus path. $D_{\mathrm{re}}$ flags every cell, and also \CLfortyfourReOther{} of the \CLfortyfourOther{} other cells of the
+tenth round's grid at the same threshold (descriptive).
+
+\paragraph{Two attributes over two cycles.}\claim{CL50}
+The chains alternate the two attributes for 48 steps, 24 each, with both moved up, both down, or the month up and the weekday down, on
+the eleventh round's two-attribute worlds and editors. On BART-base the reader's weekday accuracy for RRR-16 falls gradually over the
+chain, while its month accuracy stays at least \CLfiftyReadMonthStateMin{} and every chain decodes correctly; on T5Gemma it reads
+RRR-16's states perfectly (\CLfiftyReadRRRTfiveMin). C1 fails in every direction (\CLfiftyCOneMax).
+
 \subsection{Further analyses}
 
 \paragraph{The readout model.}\claim{CL6}

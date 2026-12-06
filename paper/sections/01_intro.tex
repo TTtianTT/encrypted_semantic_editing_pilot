@@ -26,11 +26,10 @@ this: low-rank, full-rank, MLP and LoReFT editors, and a single constant vector 
 Training along longer chains yields a step counter, and a closure constraint without a target encoding is satisfied by cycling an
 instruction. The target state's label, read from the slot by a frozen probe, does not help: chains still break, those of
 editors trained on four-step chains within three steps past the fourth. With a month and a weekday editor applied in turn, instruction
-writes fail by the time an attribute is edited again, whereas state writes compose for 24 steps when decoded, although a learned reader
-of the edited states can still misread them. Editors trained with the state target can compose: unrolled ones do on the plus path for every seed of
-the main combinations, but not on every path, domain and seed \vXII{counts over all state-supervised editors}
-(Section~\ref{sec:instructions}).
-\vXII{warm starts: the objective or the path from the identity.}
+writes fail by the time an attribute is edited again, whereas state writes still decode correctly after 24 steps per attribute,
+although a learned reader of the edited states can misread them. Editors trained with the state target can compose, though \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells
+that compose on the plus path fail on the minus path, mostly on month and hour. Started from a closed-form state write, the objectives
+without a state target leave it, a constraint keeping at most the chains it constrains (locked; Section~\ref{sec:instructions}).
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
 The slot's states lie on harmonic planes, and the slowest, the fundamental, changes least from one state to the next
@@ -42,12 +41,13 @@ fundamental breaks one-way chains at large displacements while alternating chain
 appears; the locked tests found it in their main cells, and Section~\ref{sec:fourier} lists the exceptions.
 
 \paragraph{One decoded step reveals instruction writes.}\claim{CL9}\claim{CL36}\claim{CL34}
-Comparing a readout of the edited slot with the decoded output after one step flags every editor trained with the decoder objective
-alone that takes the decoded step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells in one round) and none of the
+Comparing a readout of the edited slot with the decoded output after one step flags every editor trained from the identity with the
+decoder objective alone that takes the decoded step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells in one round) and none of the
 \CLthirtysixFalseAlarmN{} closed-form, state-supervised and frozen-plane cells (with a linear probe or equal plane weights as the
 readout, at most \CLfortyfourOtherMax{} of them; without a readout, \CLfortyfourReOther), but it cannot certify composition: \CLthirtysixFalseAccept{} of the
-\CLthirtysixFalseAcceptN{} cells it accepts do not compose, and an editor trained against a probe of the slot passes it without
-composing (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at the level of whole cells.
+\CLthirtysixFalseAcceptN{} cells it accepts do not compose, and editors trained against a probe of the slot or started from a state
+write pass it without composing (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
+the level of whole cells, including \CLfortyeightCaught{} of the \CLfortyeightFail{} minus-path failures above (locked).
 
 \paragraph{Protocol and scope.}\claim{CL37}
 All confirmatory tests were preregistered in \CLmetaRounds{} rounds, each planned after the previous round's results. We report every

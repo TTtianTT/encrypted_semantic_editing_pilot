@@ -16,6 +16,7 @@ rounds:
   v9: {dir: experiments/composability_mechanisms_v8, predictions: results/predictions.json}
   v10: {dir: experiments/composability_mechanisms_v9, predictions: results/predictions.json}
   v11: {dir: experiments/composability_mechanisms_v10, predictions: results/predictions.json}
+  v12: {dir: experiments/composability_mechanisms_v11, predictions: results/predictions.json}
 
 claims:
   - id: CL1
@@ -1129,6 +1130,10 @@ claims:
       - {macro: CLthirtyeightElevenAgainstMixed, derived: v11_against_mixed, fmt: '{:d}', note: 'of the v11 tests against expectation, those with a mixed verdict'}
       - {macro: CLthirtyeightElevenNone, derived: v11_none, fmt: '{:d}', note: 'round 9: the PC unit decision is counted against expectation (its cell expectations implied it), not here'}
       - {macro: CLthirtyeightElevenOptional, derived: v11_dr_against, fmt: '{:d}', note: 'the optional DR unit: both verdicts against the expectation'}
+      - {macro: CLthirtyeightTwelveTests, derived: v12_tests, fmt: '{:d}', note: 'v12: locked tests classified under rule 8 (analyze12 counts)'}
+      - {macro: CLthirtyeightTwelveAsExpected, derived: v12_as_expected, fmt: '{:d}'}
+      - {macro: CLthirtyeightTwelveAgainst, derived: v12_against, fmt: '{:d}'}
+      - {macro: CLthirtyeightTwelveNone, derived: v12_none, fmt: '{:d}'}
   - id: CL39
     zh: 只给状态标签（冻结探针）的目标不产生可组合的编辑器（v11 PC）
     en: A state target given only as a label, through a frozen probe on the slot, does not yield composing editors; unrolled ones compose only within their training horizon.
@@ -1277,6 +1282,81 @@ claims:
       - {macro: CLfortysixTfiveMinusHi, derived: v11_dr_t5_minus_hi, fmt: '{:.2f}'}
       - {macro: CLfortysixYneBart, derived: v11_dr_yne_bart, fmt: '{:.2f}'}
       - {macro: CLfortysixYneTfive, derived: v11_dr_yne_t5, fmt: '{:.2f}'}
+  - id: CL47
+    zh: 从状态写入（RRR-16）出发训练，不含状态目标的目标函数会离开状态写入；闭合或互逆约束只保住它惩罚的那一种链（v12 WS）
+    en: Started from a closed-form state write, editors trained without a state target leave it; a closure or inverse constraint keeps only the chains it constrains, and every warm-started editor still writes the state at the first step.
+    nature: decided (twelfth round, WS); C1, C1-U4, PC1 and TFinv leave on both backbones, TFcyc mixed (one-way chains kept, alternating chains broken); against the authors' expectation for TFcyc and TFinv, no expectation for the others
+    predictions: [v12/WS/WS-C1/bart, v12/WS/WS-C1U4/bart, v12/WS/WS-TFcyc/bart, v12/WS/WS-TFinv/bart, v12/WS/WS-PC1/bart, v12/WS/WS-C1/t5, v12/WS/WS-C1U4/t5, v12/WS/WS-TFcyc/t5, v12/WS/WS-TFinv/t5, v12/WS/WS-PC1/t5]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLfortysevenLeaveObjs, derived: v12_ws_leave_objs, fmt: '{:d}', note: 'objectives with H-ws-leave on both backbones'}
+      - {macro: CLfortysevenSeeds, derived: v12_ws_seeds, fmt: '{:d}', note: 'admitted seeds per (objective, backbone), min'}
+      - {macro: CLfortysevenROneMin, derived: v12_ws_r1_min, fmt: '{:.2f}', note: 'R_1 of every warm-started editor on every path, min'}
+      - {macro: CLfortysevenDMax, derived: v12_ws_d_max, fmt: '{:.2f}', note: 'step-1 disagreement D, max over warm-started editors'}
+      - {macro: CLfortysevenNoStateMax, derived: v12_ws_nostate_max, fmt: '{:.2f}', note: 'C1, C1-U4, PC1: R_2N on all three paths, max over seeds and backbones'}
+      - {macro: CLfortysevenTFcycOneWayMin, derived: v12_ws_tfcyc_oneway_min, fmt: '{:.2f}'}
+      - {macro: CLfortysevenTFcycAltMax, derived: v12_ws_tfcyc_alt_max, fmt: '{:.2f}'}
+      - {macro: CLfortysevenTFinvOneWayMax, derived: v12_ws_tfinv_oneway_max, fmt: '{:.2f}'}
+      - {macro: CLfortysevenTFinvAltTfiveLo, derived: v12_ws_tfinv_alt_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLfortysevenTFinvAltTfiveHi, derived: v12_ws_tfinv_alt_t5_hi, fmt: '{:.2f}'}
+      - {macro: CLfortysevenTFinvAltBartMax, derived: v12_ws_tfinv_alt_bart_max, fmt: '{:.2f}'}
+      - {macro: CLfortysevenCOneInplaneMax, derived: v12_ws_c1_inplane_max, fmt: '{:.2f}', note: 'share of the step-1 write in the slot planes, WS-C1, max (descriptive)'}
+      - {macro: CLfortysevenRefInplaneLo, derived: v12_ws_ref_inplane_lo, fmt: '{:.2f}', note: 'the same share for the untrained RRR-16 start'}
+      - {macro: CLfortysevenRefInplaneHi, derived: v12_ws_ref_inplane_hi, fmt: '{:.2f}'}
+      - {macro: CLfortysevenHalfMax, derived: v12_ws_alpha_half_max, fmt: '{:.2f}', note: 'WS-C1 started from half the write (descriptive), R_2N max'}
+  - id: CL48
+    zh: minus 路径：plus 组合的状态监督编辑器中，有一部分在 minus 上不组合（多在 month 与 hour）；潜空间读出事先预测出其中大多数（v12 MP）
+    en: Of the state-supervised seed-cells that compose on the plus path in domains with a vote readout, some fail on the minus path, nearly all on month or hour, and the latent readout predicts most of these failures without decoding.
+    nature: decided (twelfth round, MP); H-screen-catch, against the authors' expectation (H-screen-miss); the locked population was amended before any prediction was computed; the inventory is descriptive
+    predictions: [v12/MP/screen]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLfortyeightPop, derived: v12_mp_pop, fmt: '{:d}'}
+      - {macro: CLfortyeightFail, derived: v12_mp_fail, fmt: '{:d}', note: 'decoded one-way minus R_2N < 0.90'}
+      - {macro: CLfortyeightCaught, derived: v12_mp_caught, fmt: '{:d}'}
+      - {macro: CLfortyeightComposing, derived: v12_mp_composing, fmt: '{:d}'}
+      - {macro: CLfortyeightComposingOk, derived: v12_mp_composing_ok, fmt: '{:d}'}
+      - {macro: CLfortyeightFailMonthHour, derived: v12_mp_fail_month_hour, fmt: '{:d}'}
+      - {macro: CLfortyeightMissedMinDec, derived: v12_mp_missed_min_dec, fmt: '{:.2f}', note: 'decoded R_2N of the failures the readout missed, min'}
+      - {macro: CLfortyeightMissedMaxDec, derived: v12_mp_missed_max_dec, fmt: '{:.2f}'}
+      - {macro: CLfortyeightAllFail, derived: v12_mp_all_fail, fmt: '{:d}', note: 'descriptive version: every seed-cell with a readout'}
+      - {macro: CLfortyeightAllCaught, derived: v12_mp_all_caught, fmt: '{:d}'}
+      - {macro: CLfortyeightAllComposing, derived: v12_mp_all_composing, fmt: '{:d}'}
+      - {macro: CLfortyeightAllComposingOk, derived: v12_mp_all_composing_ok, fmt: '{:d}'}
+  - id: CL49
+    zh: 只用标签训练的编辑器：线性探针或等权重读出下的 D 也不标出它们，不用读出的 D_re 全部标出（v12 DXP）
+    en: With a linear probe or equal plane weights as the readout, D misses the label-target editors as the vote model does; the readout-free D_re flags all of them.
+    nature: decided (twelfth round, DXP); all three as the authors expected; the cost of D_re on other cells is descriptive (tenth-round grid)
+    predictions: [v12/DXP/probe, v12/DXP/equal, v12/DXP/re]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLfortynineN, derived: v12_dxp_n, fmt: '{:d}'}
+      - {macro: CLfortynineProbe, derived: v12_dxp_probe, fmt: '{:d}'}
+      - {macro: CLfortynineEqual, derived: v12_dxp_equal, fmt: '{:d}'}
+      - {macro: CLfortynineRe, derived: v12_dxp_re, fmt: '{:d}'}
+  - id: CL50
+    zh: 两个属性各走 2N 步、含 minus 与混合方向：状态写入解码全对，冻结读取器在 BART 上读 weekday 逐步漂移（v12 CONS2）
+    en: Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday on BART-base.
+    nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation
+    predictions: [v12/CONS2/bart/C1/pp/decode, v12/CONS2/bart/C1/pp/read, v12/CONS2/bart/C1/mm/decode, v12/CONS2/bart/C1/mm/read, v12/CONS2/bart/C1/pm/decode, v12/CONS2/bart/C1/pm/read, v12/CONS2/bart/C3U4/pp/decode, v12/CONS2/bart/C3U4/pp/read, v12/CONS2/bart/C3U4/mm/decode, v12/CONS2/bart/C3U4/mm/read, v12/CONS2/bart/C3U4/pm/decode, v12/CONS2/bart/C3U4/pm/read, v12/CONS2/bart/RRR16/pp/decode, v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/decode, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/decode, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/decode, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/decode, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/decode, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/t5/C1/pp/decode, v12/CONS2/t5/C1/pp/read, v12/CONS2/t5/C1/mm/decode, v12/CONS2/t5/C1/mm/read, v12/CONS2/t5/C1/pm/decode, v12/CONS2/t5/C1/pm/read, v12/CONS2/t5/C3U4/pp/decode, v12/CONS2/t5/C3U4/pp/read, v12/CONS2/t5/C3U4/mm/decode, v12/CONS2/t5/C3U4/mm/read, v12/CONS2/t5/C3U4/pm/decode, v12/CONS2/t5/C3U4/pm/read, v12/CONS2/t5/RRR16/pp/decode, v12/CONS2/t5/RRR16/pp/read, v12/CONS2/t5/RRR16/mm/decode, v12/CONS2/t5/RRR16/mm/read, v12/CONS2/t5/RRR16/pm/decode, v12/CONS2/t5/RRR16/pm/read, v12/CONS2/t5/SRRR/pp/decode, v12/CONS2/t5/SRRR/pp/read, v12/CONS2/t5/SRRR/mm/decode, v12/CONS2/t5/SRRR/mm/read, v12/CONS2/t5/SRRR/pm/decode, v12/CONS2/t5/SRRR/pm/read]
+    counter_predictions: [v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/read]
+    figures: []
+    numbers:
+      - {macro: CLfiftyStateMin, derived: v12_c2_state_min, fmt: '{:.2f}', note: 'RRR-16 and S-RRR, R after 48 steps, min over backbones and direction pairs'}
+      - {macro: CLfiftyCThreeOtherMin, derived: v12_c2_c3_other_min, fmt: '{:.2f}', note: 'C3-U4 other than BART-base mm, min over seeds'}
+      - {macro: CLfiftyCThreeMMBartLo, derived: v12_c2_c3_mm_bart_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyCThreeMMBartHi, derived: v12_c2_c3_mm_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyCOneMax, derived: v12_c2_c1_max, fmt: '{:.2f}'}
+      - {macro: CLfiftyReadRRRBartLo, derived: v12_c2_read_rrr_bart_lo, fmt: '{:.2f}', note: 'reader, weekday head, step 48'}
+      - {macro: CLfiftyReadRRRBartHi, derived: v12_c2_read_rrr_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyReadSRRRBartLo, derived: v12_c2_read_srrr_bart_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyReadSRRRBartHi, derived: v12_c2_read_srrr_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyReadRRRTfiveMin, derived: v12_c2_read_rrr_t5_min, fmt: '{:.2f}'}
+      - {macro: CLfiftyReadMonthStateMin, derived: v12_c2_read_month_state_min, fmt: '{:.2f}'}
+      - {macro: CLfiftyAgainst, derived: v12_c2_against, fmt: '{:d}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

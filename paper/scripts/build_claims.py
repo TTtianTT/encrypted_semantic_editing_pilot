@@ -270,6 +270,8 @@ from derived_v10 import DERIVED_V10
 DERIVED.update(DERIVED_V10)
 from derived_v11 import DERIVED_V11          # round 8 (lead): the eleventh round
 DERIVED.update(DERIVED_V11)
+from derived_v12 import DERIVED_V12          # round 10 (lead): the twelfth round
+DERIVED.update(DERIVED_V12)
 
 # ---------------------------------------------------------------- round 7 (LEAD_ROUND7 B8): r*, protocol constants, item-19 numbers
 P8 = 'experiments/composability_mechanisms_v7/results/predictions.json'

@@ -8,16 +8,13 @@ decoded: on the slot an exact closed-form step needs rank $N-1$, as for an ideal
 spend rank on the context and, short of it, retain least the fundamental, the plane that only long chains test.
 
 Four consequences follow for latent edits. First, decoding one step is the wrong acceptance test for an edit that will be applied again;
-compared with a readout of the slot, one decoded step reveals the instruction writes of decoder-only objectives, but not an editor
-trained against a probe, and only chains of at least two cycles on both one-way paths and alternating, longer than any training horizon,
+compared with a readout of the slot, one decoded step reveals the instruction writes of decoder-only objectives trained from the
+identity, but not editors trained against a probe or started from a state write, and only chains of at least two cycles on both one-way paths and alternating, longer than any training horizon,
 show composition. Second, trained from the identity, only editors given targets that encode the next state composed, though not on
-every path and seed, whereas a probe's label and algebraic constraints did not \vXII{and whether these objectives keep a state write they start
-from}; pipelines that cannot supply such targets at inference time can still use them in training. Third, no constant steering vector
+every path and seed, whereas a probe's label and algebraic constraints did not, and started from a state write these objectives leave it; pipelines that cannot supply such targets at inference time can still use them in training. Third, no constant steering vector
 writes states exactly, so steering a variable that will be edited again needs a write that depends on the current state. Fourth, when rank is scarce, check the fundamental: its loss shows only at
 large displacements.
 
 The systems that motivate this work transform representations without decoding them. Our results do not transfer to them directly, but
-they name the property such systems need from any edit applied inside them, and the latent readout can screen editors for it during
-development, when the clean encodings of the candidate states can be computed. Section~\ref{sec:scope} lists the limits of the evidence;
-Appendix~\ref{app:protocol} lists every locked prediction, the \CLthirtysevenNotMet{} removed or demoted conditions that would not have
-been met, and every expectation that failed.
+they name the property such systems need from any edit applied inside them. Section~\ref{sec:scope} lists the limits of the evidence;
+Appendix~\ref{app:protocol} lists every locked prediction and every expectation that failed.

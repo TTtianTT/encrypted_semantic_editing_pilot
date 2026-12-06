@@ -10,7 +10,6 @@
 \usepackage{amsmath,amssymb,longtable,xcolor,float}
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\vXI}[1]{\textcolor{blue}{[v11: #1]}}   % placeholder for v11 and B-line results; none may remain at submission
-\newcommand{\vXII}[1]{\textcolor{blue}{[v12: #1]}}  % placeholder for the twelfth round (LEAD_ROUND9); none may remain at submission
 \newcommand{\claim}[1]{}          % claim-ledger anchor (checked by check.py), prints nothing
 \newcommand{\Rk}[1]{R_{#1}}
 \newcommand{\Dhi}{0.5}\newcommand{\Dlo}{0.2}   % locked D thresholds (v5 protocol, L3a-c)
@@ -37,13 +36,14 @@ Studying single-token attributes (weekdays, months, number words) of sentences t
 encoder states (BART-base; T5Gemma up to 9B--9B), we find that editors trained with the decoder objective alone pass the one-step test yet
 write an instruction that the decoder carries out rather than the next state, so their chains break within a few steps past the training horizon.
 This holds for low-rank, full-rank, MLP and LoReFT editors, for a single optimised vector, and for objectives with closure or inverse
-constraints; adding the target state's label, read by a frozen probe, does not make chains compose either. \vXII{one clause on the
-warm starts: whether these objectives keep a state write they start from.} Composable edits instead move the slot along its state code,
+constraints; adding the target state's label, read by a frozen probe, does not make chains compose either, and started from a
+state-writing editor these objectives leave the state write. Composable edits instead move the slot along its state code,
 harmonic for the cyclic attributes, and two such editors, for two attributes of one sentence, compose with each other when decoded. On
 the slot an exact step needs rank $N-1$, as for an ideal code, while operators fitted on all tokens mostly spend rank on the context and,
 when short of it, retain the slowest plane, the fundamental, least, as preregistered. Comparing a latent readout of the slot with the
-decoded output after one step flags every editor trained with the decoder objective alone that takes the step, but an editor trained
-against a probe of the slot passes it without composing, so the check is a screen, not a certificate. All confirmatory tests were
+decoded output after one step flags every editor trained from the identity with the decoder objective alone that takes the step, but
+editors trained against a probe of the slot or started from a state write pass it without composing, so the check is a screen, not a
+certificate. All confirmatory tests were
 preregistered in \CLmetaRounds{} sequential rounds; we report every locked prediction, the conditions removed before locking and the
 expectations that failed.
 \end{abstract}

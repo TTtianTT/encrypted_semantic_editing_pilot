@@ -15,15 +15,16 @@ state-supervised and frozen-plane cells. $D$ is not a certificate of composition
 with a plane frozen by construction, but the gap is not confined to them: all \CLthirtysixTrainedN{} cells of editors trained with the
 state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{} of them do not compose. An editor trained against a probe of the slot passes
 the check without writing the state: $D\ge\Dhi$ flags only \CLthirtynineFlagged{} of the \CLthirtynineCells{} label-target cells of
-Section~\ref{sec:instructions} ($D\le\CLthirtynineDTenMax$ at $\beta=10$), and none of them composes. $D$ tells whether the first step
-moved the slot's readout, not whether the chain will hold.
+Section~\ref{sec:instructions} ($D\le\CLthirtynineDTenMax$ at $\beta=10$), and none of them composes. Editors started from a state
+write pass as well ($D\le\CLfortysevenDMax$). $D$ tells whether the first step moved the slot's readout, not whether the chain will hold.
 
 \paragraph{Other readouts.}\claim{CL44}
 On the same grid (locked), a linear probe or equal plane weights in place of the vote model flag all \CLfortyfourCE{} decoder-trained
 cells and \CLfortyfourProbeOther{} and \CLfortyfourEqualOther{} of the \CLfortyfourOther{} others (AUROC \CLfortyfourProbeAuroc).
 Without any readout ($D_{\mathrm{re}}$: distance from the edited slot to the re-encoded decoded sentence, over the chord, flagged above
 one half), \CLfortyfourReOther{} others are flagged too, so the locked test decided, against our expectation, that this version
-depends on the readout (AUROC \CLfortyfourReAuroc; Appendix~\ref{app:v11}).
+depends on the readout (AUROC \CLfortyfourReAuroc). On the \CLfortynineN{} label-target cells, which the vote model misses, the probe and
+equal weights flag \CLfortynineProbe{} and \CLfortynineEqual{} and $D_{\mathrm{re}}$ all \CLfortynineRe{} (locked).\claim{CL49}
 
 \paragraph{Chains can be screened without decoding them, mostly at the level of cells.}\claim{CL8}\claim{CL34}\claim{CL15}
 Running a chain on encoder states only and reading the slot after every step predicts its decoded outcome: a world is predicted to
@@ -33,8 +34,8 @@ the decoded chain for \CLeightLatentBartVal{} [\CLeightLatentBartLo, \CLeightLat
 ($n=\CLeightLatentBartN$) and \CLeightLatentTfiveVal{} [\CLeightLatentTfiveLo, \CLeightLatentTfiveHi] on T5Gemma
 ($n=\CLeightLatentTfiveN$), against \CLeightNaiveBartVal{} and \CLeightNaiveTfiveVal{} for predicting from the first decoded step
 (Figure~\ref{fig:fig6}). This is a screen, not a certificate.
-On the tenth round's populations (descriptive), a linear probe on clean slot encodings does as well (within \CLthirtyfourProbeAbsMax{}
-on the four populations of the two main backbones), so the plane weights are not what makes it work. A baseline that predicts from the success rate of the same cell's dev chains comes within
+A linear probe on clean slot encodings does as well (within \CLthirtyfourProbeAbsMax{} on the tenth round's four populations of the two
+main backbones; descriptive). A baseline that predicts from the success rate of the same cell's dev chains comes within
 \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi, so most of the gain over the step-1 rule is at the level of whole cells. When the readout predicts
 that a chain composes, it does in \CLthirtyfourPrecLo--\CLthirtyfourPrecHi{} of the worlds (Table~\ref{tab:readout}); its errors are
 mostly over-estimates (post hoc, in the fifth and sixth rounds' state-supervised cells, \CLfifteenOver{} worlds predicted to compose that did not,
@@ -46,4 +47,8 @@ not have.
 $D$ needs one decoded step and tells whether an editor writes instructions; such an editor should not be chained. An editor that passes it
 can still fail later, so whether it composes has to be checked by decoding chains of at least two cycles ($2N$ steps), on both one-way
 paths and alternating, and longer than any horizon the editor was trained on; failures after a full cycle occur
-(Section~\ref{sec:instructions}). The latent readout can screen editors before that. \vXII{whether it caught the minus-path failures.}
+(Section~\ref{sec:instructions}). The latent readout can screen editors before that: on the minus path it predicted
+\CLfortyeightCaught{} of the \CLfortyeightFail{} failures and all \CLfortyeightComposingOk{} successes of the editors that compose on the plus
+path (locked, against our expectation), missing one chain that fails at \CLfortyeightMissedMinDec{} while the readout stays correct. For
+the warm-started editors it predicted that \CLfortysevenScreenPredOk{} of their \CLfortysevenScreenFail{} failing one-way chains compose
+(descriptive).
