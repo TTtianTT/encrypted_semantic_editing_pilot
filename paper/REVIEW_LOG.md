@@ -4049,3 +4049,182 @@ The problems are about status, scope and what is left out, not about wrong numbe
     - Table 1's latent row shows the pooled statistic (0.931), not the locked L1 statistic (0.922), without saying so.
     - Section 4 labels the M1–M3 cosines "exploratory" although the ledger counts them under decided tests (an under-claim).
     - Section 5 calls N4/G3 "failed" while predictions_all records them as confirmed after the condition removal (conservative).
+
+
+## 2026-12-07，审计复核（LEAD_ROUND11 B42）
+
+- **对象**：`cc/round12` 上 B40–B41 完成后的 tectonic 编译（75 页），即 lead/round11 的正文。
+- **范围**：
+  - 第五轮论断审计中判为 SCOPE、STATUS、UNSUPPORTED 的 27 行；
+  - `git diff lead/round10..lead/round11 -- paper/sections paper/main.tex` 中改过的每一句。
+- **不是**完整审稿。R6 等 v13 写入后再做。
+- **方式**：一个冷启动的 general-purpose 子代理，只拿 `paper/local_review/round5b/` 下的材料：
+  - `paper.pdf`；
+  - `flagged_rows.md`：27 行，照录第五轮审计原文；
+  - `changes.diff`：上述 diff，30 个 hunk；
+  - `FACTS.md`、`claims.yaml`、`predictions_all.json`。
+- **限制**：子代理用 `.venv` 中现成的 pypdf 与 yaml，经 srun 在 defq 上运行，没有安装软件包，也没有改论文。
+- **照录说明**：原文中会话 scratchpad 的绝对路径缩写为 "the session scratchpad `round5b_audit/`"，此外未改一字。
+- **结论**：
+  - **27 行**：
+    - 原 STATUS 4 行：3 行改判 SUPPORTED（A4、6-16、8-6），1 行改判 SCOPE（S3-5）；
+    - 原 UNSUPPORTED 1 行（T1-5，表 1 的 0.80）：改判 SUPPORTED，现由 CL4 的新宏支持；
+    - 原 SCOPE 22 行：5 行改判 SUPPORTED，17 行仍为 SCOPE，其中 13 行正文未改；
+    - 合计 SUPPORTED 9、SCOPE 18，没有 STATUS 或 UNSUPPORTED。
+  - **改过的句子**：另有 35 行。SUPPORTED 31 行；SCOPE 4 行：
+    - N19：训练长度与 ORD 的 slot-only 拟合未标注；
+    - N22：C1 的平面内份额与交叉熵是描述性的，但放在标 "locked" 的段落里；
+    - N40："G2-0 to G12-0, one per round"；
+    - N41：附录 A 的 "known from earlier rounds"。
+  - **剩余问题前三项**：
+    1. "fail" 有两种口径（< 0.90 与 ≤ 0.20）；第 6 节只写了 MP 筛查两个漏判中的一个；
+    2. 标签目标编辑器中有 2/18 被 D 标出，而摘要、引言、第 4 节写 "pass it"、"misses"；第 7 页的 6-9 与上一句相互矛盾；
+    3. CONS2 中 BART C3-U4 mm 为 mixed（0.44–0.98），另有一个 seed 为 0.85，正文没有写 mixed。
+
+### Claude 的核实备注（只陈述事实，不是回应）
+
+1. **MP 锁定总体是否"锁定后修改"**（剩余问题第 4 项，A10、S3-5）：
+   - v12 的 `DEVIATIONS.md` 第 15 项写明，总体（含"不计 9B-9B month C3U4 seed 50"等约定）写在 `results/mp_population.json`，"锁定前提交，lock12.py 记录其哈希"。
+   - `claims.yaml` CL48 的原文是 "the locked population was amended before any prediction was computed"，没有写"锁定之后"。
+2. **N41（"known from earlier rounds"）**：
+   - `mp_population.json` 锁定总体中有 3 个 seed-格子的 minus 链在 v12 锁定后才解码：Gemma weekday C3U4 s45–47，字段 `minus_scheduled` 为 true。
+   - 这 3 个格子的解码结果在锁定时并非已知。
+3. **N40（各轮闸门）**：`predictions_all.json` 中的闸门条目只有 G8_0（"third amendment"）、G9_0、G10_0、G11_0、G12_0。
+
+### 审计复核原文（照录）
+
+# Round-5b re-audit: 27 flagged rows and the revision's changed sentences
+
+Materials checked: `paper.pdf` (75 pages, main text pp. 1–8), `changes.diff`, `FACTS.md`, `claims.yaml` and `predictions_all.json`. Ledger counts were recomputed from `predictions_all.json` (370 entries). Extracted text and scripts are in the session scratchpad `round5b_audit/`.
+
+## (a) Counts
+
+**The 27 flagged rows**
+
+| original → new | SUPPORTED | SCOPE | STATUS | UNSUPPORTED | REMOVED | total |
+|---|---|---|---|---|---|---|
+| STATUS (4) | 3 (A4, 6-16, 8-6) | 1 (S3-5) | 0 | 0 | 0 | 4 |
+| UNSUPPORTED (1) | 1 (T1-5) | 0 | 0 | 0 | 0 | 1 |
+| SCOPE (22) | 5 (I17, 4-31, 4-32, 4-34, 8-5) | 17 | 0 | 0 | 0 | 22 |
+| **total** | **9** | **18** | **0** | **0** | **0** | **27** |
+
+- No row is left as STATUS or UNSUPPORTED.
+- 13 of the 27 rows were not edited at all: A6, A9, A10, I8, 4-11, 4-18, 4-23, 4-26, 4-30, 6-9, 6-15, 7-9, 8-3. All of them stay SCOPE. I8 and 6-15 were re-wrapped in the source, but their wording did not change.
+
+**Changed sentences**
+
+There are 35 new rows (14 further changed sentences point to one of the 27 rows instead):
+
+| verdict | count |
+|---|---|
+| SUPPORTED | 31 |
+| SCOPE | 4 (N19, N22, N40, N41) |
+| STATUS | 0 |
+| UNSUPPORTED | 0 |
+
+## (b) The 27 flagged rows
+
+| # | orig | new | Revised sentence (page) | Basis |
+|---|---|---|---|---|
+| A4 | ST | **SUPPORTED** | "started from a state-writing editor these objectives do not keep the state write" (p1) | CL47 en: "do not keep it". The sentence now only rules out H-ws-stay. That is true for all five objectives, and it is compatible with TFcyc being mixed (v12 WS/WS-TFcyc/bart and /t5 are mixed; TFcycOneWayMin 1.00, TFcycAltMax 0.00). It no longer claims H-ws-leave. |
+| A6 | SC | SC | "On the slot an exact step needs rank N−1, as for an ideal code" (p1; unchanged) | CL31: slot r* = N−1 is descriptive (CLthirtyoneSlotCells 8). Still stated without qualification. |
+| A9 | SC | SC | "editors trained against a probe of the slot or started from a state write pass it without composing, so the check is a screen, not a certificate" (p1; unchanged) | CLthirtynineFlagged = 2 of 18, so "pass it" holds for 16 of 18 cells. The warm-start part holds (CLfortysevenDMax 0.00). |
+| A10 | SC | SC | "All confirmatory tests were preregistered in 12 sequential rounds; we report every locked prediction, the conditions removed before locking and the expectations that failed." (p1; unchanged) | CLmetaRounds 12 and CL37 (17) hold. Residual: CL48's locked population "was amended" after the lock, and the MP and DXP re-analyses ran on chains already decoded. Both are disclosed only in §3 and App. A, not here. Weaker than before. |
+| I7 | SC | SC | "With a month and a weekday editor applied in turn, state writes still decode correctly after 24 steps per attribute, though a learned reader of the edited states can misread them." (p1) | The instruction-write half was removed. The state-write half is unchanged in substance: v12 CONS2/bart/C3U4/mm/decode is **mixed** (0.44–0.98), CLfiftyCThreeOtherMin = 0.85, and Fig. 1 treats C3-U4 as a state write. |
+| I8 | SC | SC | "Editors trained with the state target can compose, though 12 of the 97 seed-cells that compose on the plus path fail on the minus path, mostly on month and hour." (pp1–2; re-wrapped only) | CL48: 97/12/11 hold. But "fail" here means R2N < 0.90 (CLfortyeightFail note), while §3 (p3) defines failure as ≤ 20%. The set includes 0.48 (CL4) and 0.89 (CLfortyeightMissedMaxDec). |
+| I16 | SC | SC | "92 of the 157 cells it accepts in that round do not compose, and editors trained against a probe of the slot or started from a state write pass it without composing" (p2) | "in that round" now scopes 92/157 correctly (CL36, descriptive, one grid). The probe part still conflicts with CLthirtynineFlagged = 2 of 18. |
+| I17 | SC | **SUPPORTED** | "it caught 10 of the 12 minus-path failures above (locked), but predicted that 10 of the 48 failing chains of warm-started editors would compose (post hoc)" (p2) | CL48 (v12 MP/screen decided H-screen-catch) gives 10/12. CLfortysevenScreenPredOk/Fail = 10/48, post hoc. The omission flagged last round is fixed. The amended population is disclosed in App. A (p13). |
+| S3-5 | ST | **SC** | "…committed before the round decoded any confirmation chain; … Two twelfth-round tests, the minus-path screen and the readout comparison, were locked before any of their predictions was computed but on chains whose decoded outcomes were already known." (p3) | Conflict (3) is fixed. Conflict (1) does not hold up: G11_0 and G12_0 are gates run after the lock, which matches "sanity gates had to pass first". Residual: CL48's "locked population was amended" (after the lock, before predictions) is not mentioned here, only in App. A (p13). "Locked before any prediction was computed" reads as if the locked population was used. |
+| S3-11 | SC | SC | "Table 9 lists every claim with its status; results that were not locked are labelled exploratory or descriptive." (p3; unchanged) | Improved: the WS screen is now "post hoc", R7 is labelled "descriptive", and "into the context" was removed. Still unlabelled in the main text: the training-length need (CL4, exploratory; p5 "one-step C3 needs enough training"), the ORD slot-only fit (CL41, descriptive; p5), and the new C1 in-plane / cross-entropy numbers (CL47, descriptive) inside the "locked" WS paragraph (p6). |
+| 4-11 | SC | SC | "(C1-U4: one-way R2N = 0.00 and 0.00, n = 480 and 320), a step counter; longer horizons do not help (Appendix D)" (p4; unchanged) | CL3 holds. CL22 is decided only on BART weekday; the other combinations are descriptive (< 2 admitted editors). |
+| 4-18 | SC | SC | "…so they are not instruction writes in the sense of Section 6, and the step-1 check misses them." (p4; unchanged) | CLthirtynineFlagged 2 of 18. |
+| 4-23 | SC | SC | "over 24 steps per attribute in either direction, RRR-16 and S-RRR still decode correctly (1.00), as does C3-U4 except with both attributes moved down on BART-base (0.44–0.98; locked)" (pp4–5; unchanged) | CLfiftyStateMin 1.00 holds. The exception's verdict is **mixed** (CONS2/bart/C3U4/mm/decode) and is not named. CLfiftyCThreeOtherMin 0.85 is below 0.90. |
+| 4-26 | SC | SC | "12 of the 97 … fail there, 11 of them on month or hour, among them 1 of the 3 seeds of Table 1 on BART-base (descriptive; …)" (p5; unchanged) | Counts hold (CL48, CL4). "Fail" still means < 0.90, not the §3 definition (≤ 0.20); the Table 1 seed is at 0.48. |
+| 4-30 | SC | SC | "Trained from the identity, every editor that composed was given clean encodings … re-encoding the editor's own decoded output as the target was not learned on BART-base (exploratory, Appendix D.2)." (p5; unchanged) | CL46: on T5Gemma the re-encoding editor composed on the plus path (minus path within the seed spread). This is still omitted. |
+| 4-31 | SC | **SUPPORTED** | "Trained from RRR-16 instead of the identity (locked; BART-base and T5Gemma month, 3 seeds each), the same objectives do not keep the state write, although each editor still takes the first step as one (D ≤ 0.00)" (p5) | CL47 en "do not keep it"; CLfortysevenSeeds 3; CLfortysevenDMax 0.00. Consistent with 8 H-ws-leave verdicts plus 2 mixed. |
+| 4-32 | SC | **SUPPORTED** | "C1, C1-U4 and PC1 fail on every path (R2N ≤ 0.00);" (p5) | CLfortysevenNoStateMax 0.00. "Into the context" was removed; the in-plane share moved to N22. |
+| 4-34 | SC | **SUPPORTED** | "TFcyc keeps the one-way chains (1.00) but not the alternating ones (0.00), and TFinv no one-way chain and the alternating ones only on T5Gemma (0.86–1.00), although we had expected both constraints to keep the state write." (pp5–6) | TFcycOneWayMin 1.00, TFcycAltMax 0.00, TFinvOneWayMax 0.00, TFinvAltTfive 0.86–1.00. Expectation: H-ws-stay for TFcyc and TFinv (against expectation, or mixed). The overbroad "keeps only what it constrains" is gone. |
+| T1-5 | U | **SUPPORTED** | Table 1: "Unrolled CE + L2 C3-U4, one-way minus R2N 0.80 [0.77, 0.83] (480) / 1.00 [0.977, 1]† (320), descriptive" (p5) | New macros: CLfourCThreeMinusBartPooled 0.80, Lo 0.77, Hi 0.83, N 480; CLfourCThreeMinusTfivePooled 1.00, Lo 0.977, N 320. The status (descriptive) matches CL4's nature. |
+| 6-9 | SC | SC | "On the 18 label-target cells, which the vote model misses, the probe and equal weights flag 0 and 2 and Dre all 18 (locked)." (p7; unchanged) | CL49 0/2/18 holds (3 decided, as expected). "Which the vote model misses" contradicts the paragraph above on the same page ("D ≥ 0.5 flags only 2 of the 18", CL39). The known-chain reuse is now disclosed in §3. |
+| 6-15 | SC | SC | "on the minus path it predicted 10 of the 12 failures and all 85 successes … (locked, against our expectation), missing one chain that fails at 0.00 while the readout stays correct." (p7; re-wrapped only) | CL48 10/12 and 85/85 hold. Two failures were missed (MissedMinDec 0.00, MaxDec 0.89), but the main text describes one; App. G (p60) describes both. "Failures" means < 0.90. The population amendment appears in App. A only. |
+| 6-16 | ST | **SUPPORTED** | "For the warm-started editors it predicted that 10 of their 48 failing one-way chains compose (post hoc)." (p7) | CLfortysevenScreenFail/PredOk 48/10, "post hoc, descriptive", α = 1 warm starts (the editors of §4's WS paragraph). |
+| 7-9 | SC | SC | "The main trained-editor results rest on eight seeds in 3 combinations … the rest use three, except T5Gemma TFcycU on month (one admitted seed) and the slot readouts of Section 4 (one)." (p8; unchanged) | Units with fewer than three seeds are still not listed: CL22 (fewer than 2 admitted outside BART weekday), CL30 BART TFcycU (0 of 6), CL46 BART DR (0 admitted). |
+| 8-1 | SC | SC | "Trained from the identity with the decoder objective alone, editors of every form we tested write an instruction that the decoder carries out, over one step or several and with closure or inverse constraints…" (p8) | The "from the identity" qualifier fixes the warm-start case. Still overbroad for configurations that never learn the step: CL29 CV at the C1 setting, CL30 BART TFcycU 0/6, CL22 18 of 21 not admitted, CL42 R1 ≤ 0.55. |
+| 8-3 | SC | SC | "editors of different attributes that do so compose with each other when decoded" (p8; unchanged) | CL50: BART C3-U4 mm mixed (0.44–0.98); one seed at 0.85 elsewhere. |
+| 8-5 | SC | **SUPPORTED** | "compared with a readout of the slot it reveals instruction writes but not every edit that fails" (p8) | CL36 (33/33; 92/157 accepted without composing). Label-target editors are not instruction writes by §4's definition, so the 2 of 18 cells no longer conflict. |
+| 8-6 | ST | **SUPPORTED** | "a probe's label and algebraic constraints did not suffice, and from a state write they kept at most the chains they constrain" (p8) | CL47: PC1 0.00 on all paths, TFcyc keeps one-way, TFinv alternating on T5 only (BART 0.04). "At most" covers all of these. |
+
+## (c) Changed sentences in changes.diff
+
+Rows that coincide with a flagged row are given by reference only.
+
+| # | Location (file / hunk; PDF page) | New sentence (shortened) | Verdict | Basis |
+|---|---|---|---|---|
+| N1 | main.tex @@-34 (abstract; p1) | "editors trained from the identity with the decoder objective alone pass the one-step test yet write an instruction … chains break within a few steps past the training horizon" | SUPPORTED | CL1, CL3, CL21. The qualifier is correct now that WS exists. |
+| N2 | main.tex @@-34 (p1) | "This holds for low-rank, full-rank, MLP and LoReFT editors, a single optimised vector, and closure or inverse constraints; the target state's label read by a frozen probe does not make chains compose either" | SUPPORTED | CL21 (4/4), CL29 CV-best (4/4, 12/12 seeds), CL30 (10/10 judged cells), CL39 (R2N max 0.00, 63 editors). The sentence is conditioned on editors that pass the one-step test. |
+| — | main.tex @@-34 (p1) | "started from a state-writing editor these objectives do not keep the state write" | → A4 | |
+| N4 | 01_intro @@-24 (p1) | "Training along longer chains yields a step counter, a closure constraint without a target encoding is satisfied by cycling an instruction, and the target state's label … does not help either." | SUPPORTED | CL3 (confirmed), CL30, CL39. The removed "within three steps past the fourth" detail is now in §4 as descriptive. |
+| — | 01_intro @@-24 (p1) | "state writes still decode correctly after 24 steps per attribute, though a learned reader … can misread them" | → I7 | |
+| — | 01_intro @@-24 (pp1–2) | "12 of the 97 seed-cells … fail on the minus path" (re-wrap) | → I8 | |
+| N7 | 01_intro @@-24 (p2) | "Started from a closed-form state write, the objectives without a state target do not keep it (locked)." | SUPPORTED | CL47, same basis as A4. The locked WS unit has 8 H-ws-leave and 2 mixed verdicts, none H-ws-stay. |
+| N8 | 01_intro @@-41 (p2) | Header "One decoded step flags instruction writes, not all failures." | SUPPORTED | CL36 (92 of 157 accepted cells fail). |
+| N9 | 01_intro @@-41 (p2) | "…flags every editor trained from the identity … (33 of 33 cells in one round) and none of the 165 closed-form, state-supervised and frozen-plane cells, but it cannot certify composition" | SUPPORTED | CL36: Detect 33/33, FalseAlarm 0/165 (descriptive grid). The probe / equal-weights parenthetical was removed. |
+| — | 01_intro @@-41 (p2) | "92 of the 157 cells it accepts in that round … pass it without composing" | → I16 | |
+| — | 01_intro @@-41 (p2) | "it caught 10 of the 12 … (locked), but predicted that 10 of the 48 … (post hoc)" | → I17 | |
+| N12 | 03_setup @@-19 (p3) | "Editors are trained from the identity unless stated." | SUPPORTED | Method statement. The only non-identity start is the WS unit (CL47), and it is stated. |
+| N13 | 03_setup @@-34 (p3) | "…D ≤ 0.2 a state write at the first step, which says nothing about later steps." | SUPPORTED | CL36 (D ≤ 0.20 does not imply composition). |
+| — | 03_setup @@-42 (p3) | "Two twelfth-round tests … were locked before any of their predictions was computed but on chains whose decoded outcomes were already known." | → S3-5 | |
+| N15 | 03_setup @@-49 (p3) | "75 of the 160 decided tests went as expected, 19 against and 66 had no recorded expectation (Table 4 gives them by round)." | SUPPORTED | CL38: AsExpected 75, Against 19, None 66, Decided 160. Recomputed from predictions_all, including v12 (32/9/18). |
+| — | 03_setup @@-49 (p3) | "results that were not locked are labelled exploratory or descriptive" | → S3-11 | |
+| N17 | 04_instr @@-73 (p4) | "unrolled editors succeed for their four training steps (R4 ≥ 0.95) and fail within three more (R7 = 0.00; descriptive), although we had expected them to compose at β ≥ 1." | SUPPORTED | CLthirtynineUfourRfourMin 0.95, UfourRsevenMax 0.00. v11 PC/PCU4/b1 and b10 are against expectation. The chain failure itself is locked (CL39). |
+| N18 | 04_instr @@-81 (p5) | "a frozen two-headed reader …, which reads RRR-16's states after the first step (1.00), reads the weekday after 24 steps per attribute in only 0.82–0.88 … for RRR-16 and 0.77–0.82 for S-RRR on BART-base (against our expectation), 0.74–0.76 for S-RRR on T5Gemma and as few as 0.16 for C3-U4 (chance: 1/7); only RRR-16 on T5Gemma is still read correctly (1.00)." | SUPPORTED | CL50: ReadRRRBartStepOne 1.00 (BART control), ReadRRRBart 0.825–0.875, ReadSRRRBart 0.769–0.819, ReadSRRRTfive 0.74–0.76, ReadCThreeWdMin 0.156, ReadRRRTfiveMin 1.00. "Against expectation" matches the six counter_predictions (BART RRR16 and SRRR read). |
+| N19 | 04_instr @@-94 (p5) | "The state target is not always sufficient: one-step C3 needs enough training, and LoReFT trained with it composes in three of four combinations but not on T5Gemma month (0.00, a condition removed before its lock; Appendix D)." | **SCOPE** | The LoReFT part holds (CL21: LCthreeMin 1.00, LCthreeTfive 0.00; dropped condition in CL37). The training-length part is exploratory (CL4 nature) and unlabelled. The ORD slot-only fit in the same line is descriptive (CL41) and also unlabelled. |
+| — | 04_instr @@-103 (p5) | "Trained from RRR-16 … do not keep the state write, although … (D ≤ 0.00)" | → 4-31 | |
+| — | 04_instr @@-103 (pp5–6) | "C1, C1-U4 and PC1 fail on every path …; TFcyc keeps …, TFinv …, although we had expected both constraints to keep the state write." | → 4-32, 4-34 | |
+| N22 | 04_instr @@-103 (p6) | "C1 keeps at most 0.07 of its write's energy in the slot's planes (RRR-16: 0.86–0.92) while its training cross-entropy falls by at least 3 orders of magnitude: the decoder objective leaves a state write even when started at one, so C1's failure from the identity is not only one of the path." | **SCOPE** | The numbers hold: CLfortysevenCOneInplaneMax 0.07, RefInplane 0.86–0.92, CEOrders 3. But all three are *descriptive* in the ledger and unlabelled inside a paragraph opened with "(locked; …)". The conclusion "leaves a state write even when started at one" rests on the locked WS-C1 H-ws-leave (bart, t5) and holds. |
+| N23 | 05_state @@-24 (p6) | "On T5Gemma month the full-sequence fit already captures much of the code at N−1 (0.59 and 0.67 when applied to the slot), so that combination is mixed." (re-wrap; the slot-fit-on-all-tokens sentence was deleted) | SUPPORTED | CLfortyoneTfiveMonthPlus 0.59, Minus 0.67. CL41 nature: T5Gemma month mixed. |
+| N24 | 05_state @@-24 (p6) | "the fit retains 0.12–0.89 of the fundamental's one-step change, in each combination less than of any other plane (at least 0.53)" | SUPPORTED | CL32 (confirmed, v10 RK_fund 5 of 5): RhoOne 0.12–0.89, RhoOtherMin 0.53, Fund 5. The per-combination ordering is what was locked. "At least 0.53" is a pooled minimum below 0.89, but "in each combination" makes the sentence correct. |
+| N25 | 06_detect @@-1 (p6) | Header "One decoded step flags instruction writes, not all failures." | SUPPORTED | CL36 and CL9. |
+| N26 | 06_detect @@-12 (p7) | "92 of the 157 cells of that grid with D ≤ 0.2 do not compose." | SUPPORTED | CL36 FalseAccept 92/157 (descriptive; the grid is labelled descriptive in the preceding sentence). |
+| N27 | 06_detect @@-39 (p7) | "its errors are mostly over-estimates (post hoc; Appendix D)." | SUPPORTED | CL15: Over 6,601 vs Under 2,656; T5 482 vs 27. |
+| N28 | 06_detect @@-39 (p7) | "D … tells whether an editor's first step leaves the slot at the source, as an instruction write does; such an editor should not be chained." | SUPPORTED | CL9 and CL36. The readout returns the source state in 160/160 worlds (p4). |
+| N29 | 06_detect @@-39 (p7) | "failures after a full cycle occur (Section 4), and we have not tested whether two cycles suffice." | SUPPORTED | CL43 (minus-path drops at step 13 or later), CL48. A limitation, honestly stated. |
+| — | 06_detect @@-39 (p7) | "on the minus path it predicted 10 of the 12 failures … missing one chain that fails at 0.00" (re-wrap) | → 6-15 | |
+| — | 06_detect @@-39 (p7) | "…10 of their 48 failing one-way chains compose (post hoc)." | → 6-16 | |
+| N32 | 07_scope @@-6 (p8) | "four of six locked tests hold under the original thresholds, five of six after the removal of one condition: instruction writes, the spectrum, the latent prediction (0.929 against 0.603) and C3-U4 on the plus path; the freeze test fails on month, and operators below the predicted rank do not all fail (RRR-9 0.62)" | SUPPORTED | CL18 (mixed, v8 Q25): G1 and G3–G6 hold, G/month/G2 failed, G3 month F1 dropped before the lock. CLeighteenAgree 0.929, Naive 0.603, RnineMonth 0.62. The numbers were only removed, not changed. |
+| — | 08_concl @@-1 (p8) | "Trained from the identity … editors of every form we tested write an instruction…" | → 8-1 (8-3 unchanged) | |
+| — | 08_concl @@-1 (p8) | "it reveals instruction writes but not every edit that fails" | → 8-5 | |
+| — | 08_concl @@-1 (p8) | "…from a state write they kept at most the chains they constrain." | → 8-6 | |
+| N38 | 09_statements @@-10 (p9) | "…committed before its confirmation data were decoded (two re-analyses of earlier chains aside; Section 3)." | SUPPORTED | Matches the new §3 and App. A disclosures (MP and DXP on known chains). The population amendment concerns the content of the lock, not its timing. |
+| N39 | A_protocol @@-2 (p11) | "The work consists of 12 preregistered rounds, labelled v1–v12 in the tables" | SUPPORTED | CLmetaRounds 12; lock_commits v1–v12. |
+| N40 | A_protocol @@-28 (p11) | "Every round opens its post-lock runs with a sanity gate … (gates G2-0 to G12-0, one per round …)" | **SCOPE** | The G12-0 extension holds (G12_0 confirmed). But predictions_all has no G3_0 (and no v1 gate), so "every round … one per round" is broader than the ledger. This problem predates the revision. |
+| N41 | A_protocol @@-77 (p13) | "Its two re-analyses, the minus-path screen and the readout comparison, ran on chains whose decoded outcomes were known from earlier rounds; only their predictions were new." | **SCOPE** | Holds for DXP (v11 confirmation chains, CL49). For MP, App. G (p60) says the inventory decoded "the minus chains that had not been decoded" (CL48: inventory descriptive). The ledger does not record when, so "known from earlier rounds" is not established for those chains. §3's "already known" is the safer wording. |
+| N42 | A_protocol @@-77 (p13) | "the eleventh round's 43 locked tests split into 24 as expected, 8 against (3 of them mixed) and 11 without an expectation, and the twelfth round's 62 (its gate aside) into 32, 11 and 19" | SUPPORTED | Recomputed. v11: 24/5/7 decided plus 7 mixed (3 with an expectation → against, 4 → none) = 24/8/11 of 43. v12: 32/9/18 plus 3 mixed (both TFcyc have an expectation → against; CONS2 C3U4 mm has none) = 32/11/19 of 62. Matches CLthirtyeightEleven* and CLthirtyeightTwelve*. |
+| N43 | C_theory @@-38 (p43) | Prop. 1: "If T(c(x)) = c(x+1) for every x, the successor being cyclic (N−1 ↦ 0), then r ≥ dim S" | SUPPORTED | Math clarification; the statement is correct with the cyclic successor made explicit. |
+| N44 | C_theory @@-130 (p44) | "…2cos(πgcd(k,N)/(2N)), slightly less, otherwise; comparisons of ηk across planes allow for this." | SUPPORTED | Ceiling checked: max over t of \|e^{iθt} − 1\| is 2 iff N/gcd is even, else 2cos(π gcd/(2N)). Wording change only. |
+| N45 | C_theory @@-149/157/167 (p45) | Prop. 3(c): "wrong at step t ≢ 0 (mod N) whenever λjδj(t) ≥ Λ¬j(t), … start state then scores at least as high as the gold state (a tie counts as an error)"; (f) with "≤"; proof of (c) "…which is at least −λjδj(t), the gold state's score." | SUPPORTED | Checked: start score −Λ¬j(t) ≥ gold score −λjδj(t) iff λjδj(t) ≥ Λ¬j(t). In (f), start −λjδj(1) vs gold −Λ¬j(1). The tie convention is now stated consistently. |
+| N46 | C_theory @@-203 (Remark 1; p46) | "…so does a minimizer of Proposition 2 with A = 0, such as the minimum-norm one; a general minimizer also carries such an error ϵ forward but adds P_U Aϵ to it. Minimizers cannot themselves create errors B±, since their range lies in S" | SUPPORTED | Consistent with Prop. 2(a), where Δ = P_U(Ω−I)P_S + P_U A(I−P_S): for ε ⊥ S, Δε = P_U Aε ∈ U ⊆ S. This fixes the R5 math issue. |
+| N47 | D_impl @@-220 (p74) | GPU hours "… 30.7 and 6.00 for the first to the twelfth round, 125.4 in total" | SUPPORTED | CLmetaGpuVtwelve 6.00. The sum of v1–v12 is 125.4 = CLmetaGpuTotal. Cosmetic: "6.00" has two decimals, the others one. |
+| N48 | G_analyses @@-108 (p55) | "These chains have 12 plus steps per attribute; the twelfth round ran 2N steps per attribute in both directions (Section 4)." | SUPPORTED | CL50 ran 24 steps per attribute with pp/mm/pm. Minor: 24 equals 2N for month but exceeds 2N for weekday (N = 7), so "at least 2N" would be exact. |
+| N49 | G_analyses @@-150 (p60) | "…(C1-U4 trains its plus and minus editors together; TFcyc with β = 10⁻¹ on BART-base and 1 on T5Gemma, TFinv with 1 and 10, PC1 with 1), and tested on the fifth round's confirmation worlds; all editors passed admission at the first step." | SUPPORTED | Admission: CLfortysevenROneMin 1.00, Seeds 3. The β values are a method detail with no ledger entry: nothing contradicts them, but they cannot be checked against the ledger. |
+| N50 | G_analyses @@-150 (p60) | "As C1 moved away from its start, its training cross-entropy fell by at least 3 orders of magnitude." | SUPPORTED | CLfortysevenCEOrders 3 (descriptive; this is the appendix analysis paragraph). |
+
+(Numbering follows the source order. N3, N5, N6, N10, N11, N14, N16, N20, N21, N30, N31, N33–N37 are the references marked "—". Pure re-wraps without claims and deletions, such as the conclusion's last sentence and the old "§3 v11/v12 counts", have no row.)
+
+## (d) Remaining problems, ranked
+
+1. **Two meanings of "fail" in the minus-path screen, and one of its two misses left out (I8, 4-26, 6-15).** "12 … fail" uses R2N < 0.90, but §3 defines failure as ≤ 0.20. The set includes 0.48 and 0.89, and App. G itself says three chains end "between the two thresholds of Section 3". §6 says "missing one chain that fails at 0.00", but CL48 records two misses; the other is at 0.89. App. G (p60) states both. Suggested fix: say "do not compose (R2N < 0.90)" and "missing two chains, one at 0.89 and one at 0.00".
+2. **The step-1 check and the label-target editors: "pass it" or "misses" against 2 of 18 flagged (A9, I16, 4-18, 6-9).** The conclusion is fixed (8-5), but the abstract, intro and §4 still say probe-trained editors pass. 6-9 ("which the vote model misses") contradicts the sentence just above it on p7 ("flags only 2 of the 18"). Suggested wording: "16 of 18 … pass".
+3. **The two-editor result (CONS2) shown cleaner than its verdict (I7, 4-23, 8-3).** The BART C3-U4 both-minus verdict is *mixed* (0.44–0.98) and never called mixed, and one C3-U4 seed elsewhere is at 0.85 (< 0.90). Meanwhile the intro and conclusion say state writes "still decode correctly" and "compose with each other", with C3-U4 counted as a state write in Fig. 1.
+4. **Minus-path screen protocol (S3-5, A10, 6-15, N41).** The post-lock amendment of the locked population (CL48 nature) appears only in App. A. §3 says "locked before any of their predictions was computed", which suggests the population was untouched. N41's "known from earlier rounds" sits uneasily with App. G's statement that the inventory decoded minus chains not decoded before.
+5. **Unlabelled non-locked results in the main text (S3-11, N19, N22).**
+   - Training length (CL4, exploratory), p5.
+   - The number-words (ORD) slot-only fit (CL41, descriptive), p5.
+   - The C1 in-plane share and cross-entropy drop (CL47, descriptive), p6: unlabelled inside a paragraph marked "locked".
+6. **Generalisations over configurations that never learned the step (8-1, 4-11, 7-9).** "Editors of every form we tested write an instruction" and "longer horizons do not help" leave out the unadmitted or unlearned cells: CL22 (3 of 21 admitted), CL30 BART TFcycU (0/6), CL29 CV at the C1 setting, CL42 (R1 ≤ 0.55). The seed-count list in §7 does not mention these thin units either.
+7. **The T5Gemma re-encoding success is still omitted (4-30).** CL46: the re-encoding editor composed on the plus path on T5Gemma. This bears on "every editor that composed was given clean encodings".
+8. **Abstract states the slot rank N−1 without qualification (A6).** It is descriptive (CL31).
+9. **Minor.**
+   - "Gates G2-0 to G12-0, one per round" has no G3-0 (or v1 gate) in the ledger (N40).
+   - "6.00" GPU hours has a different number of decimals from the other rounds (N47).
+   - "2N steps per attribute" is exact only for month (N48).
