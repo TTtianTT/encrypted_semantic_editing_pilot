@@ -11,7 +11,7 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v5', 'composability_mechanisms_v4', 'results/predictions.json'), ('v6', 'composability_mechanisms_v5', 'results/predictions.json'),
           ('v7', 'composability_mechanisms_v6', 'results/predictions.json'), ('v8', 'composability_mechanisms_v7', 'results/predictions.json'),
           ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json'),
-          ('v11', 'composability_mechanisms_v10', 'results/predictions.json')]
+          ('v11', 'composability_mechanisms_v10', 'results/predictions.json'), ('v12', 'composability_mechanisms_v11', 'results/predictions.json')]
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
 NOTES = {('v6', 'K/K2'): '(superseded: not replicated in v7 (K5/K7))', ('v6', 'K/Q17prime'): '(K2 not replicated in v7)'}   # B28
 CONTROL = {('v2', 'B1'), ('v3', 'B/B1p'), ('v4', 'X/X1'), ('v5', 'B/B1'), ('v6', 'K/K4'), ('v7', 'K9 (secondary)')}   # name3 / bind3fix: no routing (a(i))
@@ -68,7 +68,7 @@ def render_source(r, pid, s):
 EXPECT_RULE = ('written = an explicit expectation or a prediction table that names one hypothesis as the prediction against a rival, in the '
                'plan at the lock commit; a table listing the hypotheses side by side = none; directional predictions = prediction')
 STRICT = ('v3 plan l. 323', 'v10 plan l. 110', 'v10 plan l. 133', 'v11 plan l. 108', 'v11 plan l. 132', 'v11 plan l. 181', 'v11 plan l. 225',
-          'v11 plan l. 246', 'v11 plan l. 263', 'v11 plan l. 272')   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
+          'v11 plan l. 246', 'v11 plan l. 263', 'v11 plan l. 272', 'v12 plan l. 105', 'v12 plan l. 136', 'v12 plan l. 151', 'v12 plan l. 168')   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
 
 
 def expectation(r, pid):
@@ -231,6 +231,23 @@ def v11_rows(d):
     return out
 
 
+V12_SOURCE = {'WS': 'v12 plan l. 105-107', 'MP': 'v12 plan l. 136', 'DXP': 'v12 plan l. 151-153', 'CONS2': 'v12 plan l. 168-172'}
+
+
+def v12_rows(d):
+    """v12 (LEAD_ROUND10 B35): G12_0, then one entry per test of analyze12's predictions.json (id = the tests key, cited as v12/<key>):
+    WS per (objective, backbone), MP/screen, DXP per readout, CONS2 per (backbone, family, direction, decode / read). The expectation and its
+    three-way class are the ones analyze12 recorded from the locked plan (cls); a named hypothesis = decided, mixed = mixed."""
+    p = read(f"experiments/{d}/results/predictions.json"); out = []
+    g = all(v['holds'] for v in p['gate'].values()); out.append(dict(id='G12_0 (post-lock gate)', verdict=g, outcome='confirmed' if g else 'failed'))
+    cls = {'as expected': 'as expected', 'against expectation': 'against expectation', 'no expectation': 'no expectation'}
+    for k, t in p['tests'].items():
+        v = t['verdict']; oc = 'mixed' if v == 'mixed' else 'not evaluable' if str(v).startswith('not evaluable') else 'decided'
+        src = V12_SOURCE[k.split('/')[0]]
+        out.append(dict(id=k, verdict=v, outcome=oc, v12_expected=(t['expected'], src) if t['expected'] else ('none', src), v12_cls=cls[t['cls']]))
+    return out
+
+
 def walk(node, path, out):
     if isinstance(node, dict):
         if path and (any(k in node for k in ("verdict", "pass_", "holds")) or isinstance(node.get("frozen"), bool) or "winner" in node): out.append((path, node))
@@ -251,8 +268,8 @@ def main():
         if not p.exists(): continue
         lock = __import__('subprocess').run(['git', '-C', str(REPO), 'show', '-s', '--format=%cs', read(f"experiments/{d}/protocol_lock.json")["lock_commit"]],
                                             capture_output=True, text=True, check=True).stdout.strip()          # B2: the lock date, not the hash
-        if r in ("v7", "v8", "v9", "v10", "v11"):                     # one entry per locked prediction, with its kind
-            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
+        if r in ("v7", "v8", "v9", "v10", "v11", "v12"):                     # one entry per locked prediction, with its kind
+            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows, "v12": v12_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
             continue
         found = []; walk(read(p), "", found)
         for path, node in found:
@@ -263,13 +280,14 @@ def main():
     for x in rows_:
         if (x["round"], x["id"]) in NOTES: x["id"] = x["id"] + " " + NOTES[x["round"], x["id"]]
         if (x["round"], x["id"]) in CONTROL: x["id"] = x["id"] + " (control, no routing)"
-        e = expectation(x["round"], x["id"])
+        e = x.pop("v12_expected", None) or expectation(x["round"], x["id"])
         if e: x["expected"], x["expected_source"] = e
         else:
             note = NONE_EXACT.get((x["round"], x["id"])) or next((v for (r, k), v in NONE_NOTE.items() if r == x["round"] and x["id"].startswith(k + "/")), None)
             x["expected"], x["expected_source"] = ("prediction", "the locked rule (Table 8)") if x["outcome"] in ("confirmed", "failed") else ("none", note or "")
         if any(x["id"].startswith(k) for k in EXCLUDED.get(x["round"], ())): x["outcome"], x["excluded"] = EXCLUDED_OUTCOME, True
-        if x["outcome"] == "decided": x["decided_class"] = decided_class(x)
+        c12 = x.pop("v12_cls", None)
+        if x["outcome"] == "decided": x["decided_class"] = c12 or decided_class(x)
     (PAPER / 'generated').mkdir(exist_ok=True); (PAPER / 'generated/predictions_all.json').write_text(json.dumps(rows_, indent=1, ensure_ascii=False, default=str))
     L = ['% generated by paper/scripts/predictions_table.py', '\\begin{longtable}{lp{0.26\\linewidth}p{0.2\\linewidth}p{0.13\\linewidth}p{0.22\\linewidth}}',
          '\\caption{Every locked prediction of every round with its verdict (generated from the results file of each round). Outcome classes: confirmed (pass), failed, decided (one of the named hypotheses won; split by the expectation written in the plan at the lock: as expected, against expectation, no expectation), mixed, not evaluable, demoted (made exploratory or descriptive before the lock). Expected: the hypothesis the plan named as its prediction, with the line of the plan at the lock; ``prediction\'\' for a directional prediction (its rule is in Table~\\ref{tab:thresholds}); ``none\'\' when the plan listed the hypotheses side by side. Controls on name3 and bind3fix need no routing.}\\label{tab:predictions-all} \\\\',

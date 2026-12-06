@@ -11,6 +11,7 @@ lock_commits:
   v9: 6ca34f01e5923fe5b2a05749bef6a80a85e08926
   v10: b7fc35924e4008c45622415dd6e07443c0338025
   v11: 8758530e3e63cb9c41551c8eca50d61f2175d0a9
+  v12: 915a9b751252835e258924780c68c79d7e2e9072
 claims:
 - id: CL1
   zh: 单步解码正确 ≠ 可组合
@@ -2443,6 +2444,8 @@ claims:
     experiments/composability_mechanisms_v1/run_ledger.json: 48151b48196ccaedda5e22f6b03af2bb4fa1f58ba487faf479372882bf0b4e67
     experiments/composability_mechanisms_v10/protocol_lock.json: d9c22adfa152b42c47caf0ac7fd395c05ff809682ed0eade8ad8355eeaf6fd1c
     experiments/composability_mechanisms_v10/run_ledger.json: 4850ec40e2211922c534050ad6018018ba54599dea3a2ea76a1dda745b219561
+    experiments/composability_mechanisms_v11/protocol_lock.json: 3b31a66f1970490358abe954e12008ddc5991bda889f440c4b6a1288e2b2e809
+    experiments/composability_mechanisms_v11/run_ledger.json: dc769198779a25e134235e67db71d0ff24c2aed3608dc5e766d47c5ed90776cc
     experiments/composability_mechanisms_v2/data/audit.json: 990e4a7e126d4867ebac5cc22e7fe07c9da4d2b48b534d1726de00dd17661e67
     experiments/composability_mechanisms_v2/protocol.json: d15fc2a4ca05b8c2427aadd742345655d86c19aa6fa96d072e0d0a740d11a5c6
     experiments/composability_mechanisms_v2/protocol_lock.json: 243843c87ada9ad4bbda95a7d173a0da51a579d1532bab77cc030c6f0b176c65
@@ -2549,15 +2552,15 @@ claims:
     note: null
     pending: false
   - macro: CLmetaGpuTotal
-    value: 119.36
-    text: '119.4'
+    value: 125.35916666666667
+    text: '125.4'
     source: derived:gpu_total
     path: null
     note: null
     pending: false
   - macro: CLmetaRounds
-    value: 11
-    text: '11'
+    value: 12
+    text: '12'
     source: derived:rounds_locked
     path: null
     note: preregistered rounds with a lock commit; regenerate after v8
@@ -2575,6 +2578,13 @@ claims:
     source: experiments/composability_mechanisms_v10/run_ledger.json
     path: total_gpu_hours
     note: null
+    pending: false
+  - macro: CLmetaGpuVtwelve
+    value: 5.9991666666666665
+    text: '6.00'
+    source: experiments/composability_mechanisms_v11/run_ledger.json
+    path: total_gpu_hours
+    note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'
     pending: false
   - macro: CLmetaUpdatesOneStep
     value: 600
@@ -6438,81 +6448,82 @@ claims:
     experiments/composability_mechanisms_v10/results/dr_bart.json: 84b115096261ee242cc53618e755c846808aede188c0197eaa68e628b319242f
     experiments/composability_mechanisms_v10/results/dr_t5.json: 2c9fad2087dce199748f27f54a995b29aaf2f4104080d825b570f640d580413c
     experiments/composability_mechanisms_v10/results/predictions.json: 78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf
-    paper/generated/expectations.json: 7fd673aad782c810b6180b24d55b0e5e5cf581b57f3a03651b81346e20fc42a3
+    experiments/composability_mechanisms_v11/results/predictions.json: 98cb5c158146b523c5391207bcf3ef5f4cf492602df4cfd2e72b06738c644f23
+    paper/generated/expectations.json: fcfc28d8b476a0750f4832ef9d3e4b9c5d7149bc6a5171a0ad8dd8ae49bdfe79
   numbers:
   - macro: CLthirtyeightTotal
-    value: 305
-    text: '305'
+    value: 368
+    text: '368'
     source: paper/generated/expectations.json
     path: all/total
     note: null
     pending: false
   - macro: CLthirtyeightDecided
-    value: 101
-    text: '101'
+    value: 160
+    text: '160'
     source: derived:r7_decided_total
     path: null
     note: null
     pending: false
   - macro: CLthirtyeightAsExpected
-    value: 43
-    text: '43'
+    value: 75
+    text: '75'
     source: paper/generated/expectations.json
     path: all/decided_as_expected
     note: null
     pending: false
   - macro: CLthirtyeightAgainst
-    value: 10
-    text: '10'
+    value: 19
+    text: '19'
     source: paper/generated/expectations.json
     path: all/decided_against_expectation
     note: null
     pending: false
   - macro: CLthirtyeightNone
-    value: 48
-    text: '48'
+    value: 66
+    text: '66'
     source: paper/generated/expectations.json
     path: all/decided_no_expectation
     note: null
     pending: false
   - macro: CLthirtyeightConfirmed
-    value: 116
-    text: '116'
+    value: 117
+    text: '117'
     source: paper/generated/expectations.json
     path: all/confirmed
     note: null
     pending: false
   - macro: CLthirtyeightWritten
-    value: 76
-    text: '76'
+    value: 119
+    text: '119'
     source: paper/generated/expectations.json
     path: all/written
     note: entries whose plan named a hypothesis (any outcome)
     pending: false
   - macro: CLthirtyeightStrict
-    value: 48
-    text: '48'
+    value: 91
+    text: '91'
     source: paper/generated/expectations.json
     path: all/strict_written
     note: null
     pending: false
   - macro: CLthirtyeightRatePublished
-    value: 0.7114754098360656
-    text: '0.71'
+    value: 0.7527173913043478
+    text: '0.75'
     source: paper/generated/expectations.json
     path: all/rate_published
     note: (confirmed + decided) / all
     pending: false
   - macro: CLthirtyeightRateExpected
-    value: 0.521311475409836
+    value: 0.5217391304347826
     text: '0.52'
     source: paper/generated/expectations.json
     path: all/rate_expected
     note: (confirmed + decided as expected) / all
     pending: false
   - macro: CLthirtyeightRateExpectedExcl
-    value: 0.6186770428015564
-    text: '0.62'
+    value: 0.6357615894039735
+    text: '0.64'
     source: paper/generated/expectations.json
     path: all/rate_expected_excl_none
     note: as above, without the decided entries that had no expectation
@@ -6559,6 +6570,34 @@ claims:
     source: derived:v11_dr_against
     path: null
     note: 'the optional DR unit: both verdicts against the expectation'
+    pending: false
+  - macro: CLthirtyeightTwelveTests
+    value: 62
+    text: '62'
+    source: derived:v12_tests
+    path: null
+    note: 'v12: locked tests classified under rule 8 (analyze12 counts)'
+    pending: false
+  - macro: CLthirtyeightTwelveAsExpected
+    value: 32
+    text: '32'
+    source: derived:v12_as_expected
+    path: null
+    note: null
+    pending: false
+  - macro: CLthirtyeightTwelveAgainst
+    value: 11
+    text: '11'
+    source: derived:v12_against
+    path: null
+    note: null
+    pending: false
+  - macro: CLthirtyeightTwelveNone
+    value: 19
+    text: '19'
+    source: derived:v12_none
+    path: null
+    note: null
     pending: false
 - id: CL39
   zh: 只给状态标签（冻结探针）的目标不产生可组合的编辑器（v11 PC）
@@ -7351,6 +7390,463 @@ claims:
     value: 0.15209736317638642
     text: '0.15'
     source: derived:v11_dr_yne_t5
+    path: null
+    note: null
+    pending: false
+- id: CL47
+  zh: 从状态写入（RRR-16）出发训练，不含状态目标的目标函数会离开状态写入；闭合或互逆约束只保住它惩罚的那一种链（v12 WS）
+  en: Started from a closed-form state write, editors trained without a state target
+    leave it; a closure or inverse constraint keeps only the chains it constrains,
+    and every warm-started editor still writes the state at the first step.
+  nature: decided (twelfth round, WS); C1, C1-U4, PC1 and TFinv leave on both backbones,
+    TFcyc mixed (one-way chains kept, alternating chains broken); against the authors'
+    expectation for TFcyc and TFinv, no expectation for the others
+  predictions:
+  - v12/WS/WS-C1/bart
+  - v12/WS/WS-C1U4/bart
+  - v12/WS/WS-TFinv/bart
+  - v12/WS/WS-PC1/bart
+  - v12/WS/WS-C1/t5
+  - v12/WS/WS-C1U4/t5
+  - v12/WS/WS-TFinv/t5
+  - v12/WS/WS-PC1/t5
+  counter_predictions:
+  - v12/WS/WS-TFcyc/bart
+  - v12/WS/WS-TFcyc/t5
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v12: 915a9b751252835e258924780c68c79d7e2e9072
+  evidence:
+    experiments/composability_mechanisms_v11/results/predictions.json: 98cb5c158146b523c5391207bcf3ef5f4cf492602df4cfd2e72b06738c644f23
+    experiments/composability_mechanisms_v11/results/ws_bart.json: b287eda06eb1f4b41c417008cbf36befe91e4b4a21602217687aa8364eb4749f
+    experiments/composability_mechanisms_v11/results/ws_screen.json: 34cc8596f98c216dc44bc4783242add477733fdf2d44f064b8622ea75ac8d954
+    experiments/composability_mechanisms_v11/results/ws_t5.json: 774fb1f7c3d5e7f581d1ac10528f97f39a25827a6473b848362cd64ee3805531
+  numbers:
+  - macro: CLfortysevenLeaveObjs
+    value: 4
+    text: '4'
+    source: derived:v12_ws_leave_objs
+    path: null
+    note: objectives with H-ws-leave on both backbones
+    pending: false
+  - macro: CLfortysevenSeeds
+    value: 3
+    text: '3'
+    source: derived:v12_ws_seeds
+    path: null
+    note: admitted seeds per (objective, backbone), min
+    pending: false
+  - macro: CLfortysevenROneMin
+    value: 1.0
+    text: '1.00'
+    source: derived:v12_ws_r1_min
+    path: null
+    note: R_1 of every warm-started editor on every path, min
+    pending: false
+  - macro: CLfortysevenDMax
+    value: 0.0
+    text: '0.00'
+    source: derived:v12_ws_d_max
+    path: null
+    note: step-1 disagreement D, max over warm-started editors
+    pending: false
+  - macro: CLfortysevenNoStateMax
+    value: 0.0
+    text: '0.00'
+    source: derived:v12_ws_nostate_max
+    path: null
+    note: 'C1, C1-U4, PC1: R_2N on all three paths, max over seeds and backbones'
+    pending: false
+  - macro: CLfortysevenTFcycOneWayMin
+    value: 1.0
+    text: '1.00'
+    source: derived:v12_ws_tfcyc_oneway_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortysevenTFcycAltMax
+    value: 0.0
+    text: '0.00'
+    source: derived:v12_ws_tfcyc_alt_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortysevenTFinvOneWayMax
+    value: 0.0
+    text: '0.00'
+    source: derived:v12_ws_tfinv_oneway_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortysevenTFinvAltTfiveLo
+    value: 0.8625
+    text: '0.86'
+    source: derived:v12_ws_tfinv_alt_t5_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortysevenTFinvAltTfiveHi
+    value: 1.0
+    text: '1.00'
+    source: derived:v12_ws_tfinv_alt_t5_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortysevenTFinvAltBartMax
+    value: 0.04375
+    text: '0.04'
+    source: derived:v12_ws_tfinv_alt_bart_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortysevenCOneInplaneMax
+    value: 0.06796628816498343
+    text: '0.07'
+    source: derived:v12_ws_c1_inplane_max
+    path: null
+    note: share of the step-1 write in the slot planes, WS-C1, max (descriptive)
+    pending: false
+  - macro: CLfortysevenRefInplaneLo
+    value: 0.8623692065851114
+    text: '0.86'
+    source: derived:v12_ws_ref_inplane_lo
+    path: null
+    note: the same share for the untrained RRR-16 start
+    pending: false
+  - macro: CLfortysevenRefInplaneHi
+    value: 0.923346862463017
+    text: '0.92'
+    source: derived:v12_ws_ref_inplane_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortysevenHalfMax
+    value: 0.0
+    text: '0.00'
+    source: derived:v12_ws_alpha_half_max
+    path: null
+    note: WS-C1 started from half the write (descriptive), R_2N max
+    pending: false
+  - macro: CLfortysevenScreenFail
+    value: 48
+    text: '48'
+    source: derived:v12_ws_screen_fail
+    path: null
+    note: 'post hoc, descriptive: alpha-1 WS (editor, one-way path) pairs on both
+      backbones with decoded R_2N < 0.90 (ws_screen.json, round 11 B37)'
+    pending: false
+  - macro: CLfortysevenScreenPredOk
+    value: 10
+    text: '10'
+    source: derived:v12_ws_screen_predok
+    path: null
+    note: 'post hoc, descriptive: of those, pairs whose latent prediction (locked
+      month vote readout) is R_2N >= 0.90'
+    pending: false
+- id: CL48
+  zh: minus 路径：plus 组合的状态监督编辑器中，有一部分在 minus 上不组合（多在 month 与 hour）；潜空间读出事先预测出其中大多数（v12
+    MP）
+  en: Of the state-supervised seed-cells that compose on the plus path in domains
+    with a vote readout, some fail on the minus path, nearly all on month or hour,
+    and the latent readout predicts most of these failures without decoding.
+  nature: decided (twelfth round, MP); H-screen-catch, against the authors' expectation
+    (H-screen-miss); the locked population was amended before any prediction was computed;
+    the inventory is descriptive
+  predictions:
+  - v12/MP/screen
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v12: 915a9b751252835e258924780c68c79d7e2e9072
+  evidence:
+    experiments/composability_mechanisms_v11/results/predictions.json: 98cb5c158146b523c5391207bcf3ef5f4cf492602df4cfd2e72b06738c644f23
+  numbers:
+  - macro: CLfortyeightPop
+    value: 97
+    text: '97'
+    source: derived:v12_mp_pop
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightFail
+    value: 12
+    text: '12'
+    source: derived:v12_mp_fail
+    path: null
+    note: decoded one-way minus R_2N < 0.90
+    pending: false
+  - macro: CLfortyeightCaught
+    value: 10
+    text: '10'
+    source: derived:v12_mp_caught
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightComposing
+    value: 85
+    text: '85'
+    source: derived:v12_mp_composing
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightComposingOk
+    value: 85
+    text: '85'
+    source: derived:v12_mp_composing_ok
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightFailMonthHour
+    value: 11
+    text: '11'
+    source: derived:v12_mp_fail_month_hour
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightMissedMinDec
+    value: 0.0
+    text: '0.00'
+    source: derived:v12_mp_missed_min_dec
+    path: null
+    note: decoded R_2N of the failures the readout missed, min
+    pending: false
+  - macro: CLfortyeightMissedMaxDec
+    value: 0.89375
+    text: '0.89'
+    source: derived:v12_mp_missed_max_dec
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightAllFail
+    value: 50
+    text: '50'
+    source: derived:v12_mp_all_fail
+    path: null
+    note: 'descriptive version: every seed-cell with a readout'
+    pending: false
+  - macro: CLfortyeightAllCaught
+    value: 48
+    text: '48'
+    source: derived:v12_mp_all_caught
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightAllComposing
+    value: 94
+    text: '94'
+    source: derived:v12_mp_all_composing
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortyeightAllComposingOk
+    value: 93
+    text: '93'
+    source: derived:v12_mp_all_composing_ok
+    path: null
+    note: null
+    pending: false
+- id: CL49
+  zh: 只用标签训练的编辑器：线性探针或等权重读出下的 D 也不标出它们，不用读出的 D_re 全部标出（v12 DXP）
+  en: With a linear probe or equal plane weights as the readout, D misses the label-target
+    editors as the vote model does; the readout-free D_re flags all of them.
+  nature: decided (twelfth round, DXP); all three as the authors expected; the cost
+    of D_re on other cells is descriptive (tenth-round grid)
+  predictions:
+  - v12/DXP/probe
+  - v12/DXP/equal
+  - v12/DXP/re
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v12: 915a9b751252835e258924780c68c79d7e2e9072
+  evidence:
+    experiments/composability_mechanisms_v11/results/predictions.json: 98cb5c158146b523c5391207bcf3ef5f4cf492602df4cfd2e72b06738c644f23
+  numbers:
+  - macro: CLfortynineN
+    value: 18
+    text: '18'
+    source: derived:v12_dxp_n
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortynineProbe
+    value: 0
+    text: '0'
+    source: derived:v12_dxp_probe
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortynineEqual
+    value: 2
+    text: '2'
+    source: derived:v12_dxp_equal
+    path: null
+    note: null
+    pending: false
+  - macro: CLfortynineRe
+    value: 18
+    text: '18'
+    source: derived:v12_dxp_re
+    path: null
+    note: null
+    pending: false
+- id: CL50
+  zh: 两个属性各走 2N 步、含 minus 与混合方向：状态写入解码全对，冻结读取器在 BART 上读 weekday 逐步漂移（v12 CONS2）
+  en: Over 24 steps per attribute in either direction, state writes of two attributes
+    still decode correctly, while a frozen reader of the edited states misreads the
+    weekday on BART-base.
+  nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4
+    with both attributes moved down (mixed, no expectation); the reader drift of RRR-16
+    and S-RRR on BART-base is against the authors' expectation
+  predictions:
+  - v12/CONS2/bart/C1/pp/decode
+  - v12/CONS2/bart/C1/pp/read
+  - v12/CONS2/bart/C1/mm/decode
+  - v12/CONS2/bart/C1/mm/read
+  - v12/CONS2/bart/C1/pm/decode
+  - v12/CONS2/bart/C1/pm/read
+  - v12/CONS2/bart/C3U4/pp/decode
+  - v12/CONS2/bart/C3U4/pp/read
+  - v12/CONS2/bart/C3U4/mm/read
+  - v12/CONS2/bart/C3U4/pm/decode
+  - v12/CONS2/bart/C3U4/pm/read
+  - v12/CONS2/bart/RRR16/pp/decode
+  - v12/CONS2/bart/RRR16/pp/read
+  - v12/CONS2/bart/RRR16/mm/decode
+  - v12/CONS2/bart/RRR16/mm/read
+  - v12/CONS2/bart/RRR16/pm/decode
+  - v12/CONS2/bart/RRR16/pm/read
+  - v12/CONS2/bart/SRRR/pp/decode
+  - v12/CONS2/bart/SRRR/pp/read
+  - v12/CONS2/bart/SRRR/mm/decode
+  - v12/CONS2/bart/SRRR/mm/read
+  - v12/CONS2/bart/SRRR/pm/decode
+  - v12/CONS2/bart/SRRR/pm/read
+  - v12/CONS2/t5/C1/pp/decode
+  - v12/CONS2/t5/C1/pp/read
+  - v12/CONS2/t5/C1/mm/decode
+  - v12/CONS2/t5/C1/mm/read
+  - v12/CONS2/t5/C1/pm/decode
+  - v12/CONS2/t5/C1/pm/read
+  - v12/CONS2/t5/C3U4/pp/decode
+  - v12/CONS2/t5/C3U4/pp/read
+  - v12/CONS2/t5/C3U4/mm/decode
+  - v12/CONS2/t5/C3U4/mm/read
+  - v12/CONS2/t5/C3U4/pm/decode
+  - v12/CONS2/t5/C3U4/pm/read
+  - v12/CONS2/t5/RRR16/pp/decode
+  - v12/CONS2/t5/RRR16/pp/read
+  - v12/CONS2/t5/RRR16/mm/decode
+  - v12/CONS2/t5/RRR16/mm/read
+  - v12/CONS2/t5/RRR16/pm/decode
+  - v12/CONS2/t5/RRR16/pm/read
+  - v12/CONS2/t5/SRRR/pp/decode
+  - v12/CONS2/t5/SRRR/pp/read
+  - v12/CONS2/t5/SRRR/mm/decode
+  - v12/CONS2/t5/SRRR/mm/read
+  - v12/CONS2/t5/SRRR/pm/decode
+  - v12/CONS2/t5/SRRR/pm/read
+  counter_predictions:
+  - v12/CONS2/bart/RRR16/pp/read
+  - v12/CONS2/bart/RRR16/mm/read
+  - v12/CONS2/bart/RRR16/pm/read
+  - v12/CONS2/bart/SRRR/pp/read
+  - v12/CONS2/bart/SRRR/mm/read
+  - v12/CONS2/bart/SRRR/pm/read
+  - v12/CONS2/bart/C3U4/mm/decode
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v12: 915a9b751252835e258924780c68c79d7e2e9072
+  evidence:
+    experiments/composability_mechanisms_v11/results/cons2_bart.json: d0376fcf55e2f8db1fa4b2b1ed0511ddf4b3eaf935367c01145cf69b02593042
+    experiments/composability_mechanisms_v11/results/cons2_t5.json: e746b7099c0c34fa3e1e7e7f3541e0da6f10d1fc20819a0f494e9a4dae71e306
+    experiments/composability_mechanisms_v11/results/predictions.json: 98cb5c158146b523c5391207bcf3ef5f4cf492602df4cfd2e72b06738c644f23
+  numbers:
+  - macro: CLfiftyStateMin
+    value: 1.0
+    text: '1.00'
+    source: derived:v12_c2_state_min
+    path: null
+    note: RRR-16 and S-RRR, R after 48 steps, min over backbones and direction pairs
+    pending: false
+  - macro: CLfiftyCThreeOtherMin
+    value: 0.85
+    text: '0.85'
+    source: derived:v12_c2_c3_other_min
+    path: null
+    note: C3-U4 other than BART-base mm, min over seeds
+    pending: false
+  - macro: CLfiftyCThreeMMBartLo
+    value: 0.4375
+    text: '0.44'
+    source: derived:v12_c2_c3_mm_bart_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyCThreeMMBartHi
+    value: 0.98125
+    text: '0.98'
+    source: derived:v12_c2_c3_mm_bart_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyCOneMax
+    value: 0.0
+    text: '0.00'
+    source: derived:v12_c2_c1_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyReadRRRBartLo
+    value: 0.825
+    text: '0.82'
+    source: derived:v12_c2_read_rrr_bart_lo
+    path: null
+    note: reader, weekday head, step 48
+    pending: false
+  - macro: CLfiftyReadRRRBartHi
+    value: 0.875
+    text: '0.88'
+    source: derived:v12_c2_read_rrr_bart_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyReadSRRRBartLo
+    value: 0.76875
+    text: '0.77'
+    source: derived:v12_c2_read_srrr_bart_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyReadSRRRBartHi
+    value: 0.81875
+    text: '0.82'
+    source: derived:v12_c2_read_srrr_bart_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyReadRRRTfiveMin
+    value: 1.0
+    text: '1.00'
+    source: derived:v12_c2_read_rrr_t5_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyReadMonthStateMin
+    value: 1.0
+    text: '1.00'
+    source: derived:v12_c2_read_month_state_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLfiftyAgainst
+    value: 6
+    text: '6'
+    source: derived:v12_c2_against
     path: null
     note: null
     pending: false

@@ -1005,23 +1005,27 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 305
-   - `\CLthirtyeightDecided` = 101
-   - `\CLthirtyeightAsExpected` = 43
-   - `\CLthirtyeightAgainst` = 10
-   - `\CLthirtyeightNone` = 48
-   - `\CLthirtyeightConfirmed` = 116
-   - `\CLthirtyeightWritten` = 76 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 48
-   - `\CLthirtyeightRatePublished` = 0.71 — (confirmed + decided) / all
+   - `\CLthirtyeightTotal` = 368
+   - `\CLthirtyeightDecided` = 160
+   - `\CLthirtyeightAsExpected` = 75
+   - `\CLthirtyeightAgainst` = 19
+   - `\CLthirtyeightNone` = 66
+   - `\CLthirtyeightConfirmed` = 117
+   - `\CLthirtyeightWritten` = 119 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 91
+   - `\CLthirtyeightRatePublished` = 0.75 — (confirmed + decided) / all
    - `\CLthirtyeightRateExpected` = 0.52 — (confirmed + decided as expected) / all
-   - `\CLthirtyeightRateExpectedExcl` = 0.62 — as above, without the decided entries that had no expectation
+   - `\CLthirtyeightRateExpectedExcl` = 0.64 — as above, without the decided entries that had no expectation
    - `\CLthirtyeightElevenTests` = 43 — v11: locked tests classified under its rule 8 (analyze11 class_counts)
    - `\CLthirtyeightElevenAsExpected` = 24
    - `\CLthirtyeightElevenAgainst` = 8
    - `\CLthirtyeightElevenAgainstMixed` = 3 — of the v11 tests against expectation, those with a mixed verdict
    - `\CLthirtyeightElevenNone` = 11 — round 9: the PC unit decision is counted against expectation (its cell expectations implied it), not here
    - `\CLthirtyeightElevenOptional` = 2 — the optional DR unit: both verdicts against the expectation
+   - `\CLthirtyeightTwelveTests` = 62 — v12: locked tests classified under rule 8 (analyze12 counts)
+   - `\CLthirtyeightTwelveAsExpected` = 32
+   - `\CLthirtyeightTwelveAgainst` = 11
+   - `\CLthirtyeightTwelveNone` = 19
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
    - Notes: Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.
@@ -1203,6 +1207,95 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL47
+
+1. **Statement.** Started from a closed-form state write, editors trained without a state target leave it; a closure or inverse constraint keeps only the chains it constrains, and every warm-started editor still writes the state at the first step.
+2. **Status.** decided (twelfth round, WS); C1, C1-U4, PC1 and TFinv leave on both backbones, TFcyc mixed (one-way chains kept, alternating chains broken); against the authors' expectation for TFcyc and TFinv, no expectation for the others
+   - Supporting predictions: v12/WS/WS-C1/bart (decided, H-ws-leave); v12/WS/WS-C1U4/bart (decided, H-ws-leave); v12/WS/WS-TFinv/bart (decided, H-ws-leave); v12/WS/WS-PC1/bart (decided, H-ws-leave); v12/WS/WS-C1/t5 (decided, H-ws-leave); v12/WS/WS-C1U4/t5 (decided, H-ws-leave); v12/WS/WS-TFinv/t5 (decided, H-ws-leave); v12/WS/WS-PC1/t5 (decided, H-ws-leave)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortysevenLeaveObjs` = 4 — objectives with H-ws-leave on both backbones
+   - `\CLfortysevenSeeds` = 3 — admitted seeds per (objective, backbone), min
+   - `\CLfortysevenROneMin` = 1.00 — R_1 of every warm-started editor on every path, min
+   - `\CLfortysevenDMax` = 0.00 — step-1 disagreement D, max over warm-started editors
+   - `\CLfortysevenNoStateMax` = 0.00 — C1, C1-U4, PC1: R_2N on all three paths, max over seeds and backbones
+   - `\CLfortysevenTFcycOneWayMin` = 1.00
+   - `\CLfortysevenTFcycAltMax` = 0.00
+   - `\CLfortysevenTFinvOneWayMax` = 0.00
+   - `\CLfortysevenTFinvAltTfiveLo` = 0.86
+   - `\CLfortysevenTFinvAltTfiveHi` = 1.00
+   - `\CLfortysevenTFinvAltBartMax` = 0.04
+   - `\CLfortysevenCOneInplaneMax` = 0.07 — share of the step-1 write in the slot planes, WS-C1, max (descriptive)
+   - `\CLfortysevenRefInplaneLo` = 0.86 — the same share for the untrained RRR-16 start
+   - `\CLfortysevenRefInplaneHi` = 0.92
+   - `\CLfortysevenHalfMax` = 0.00 — WS-C1 started from half the write (descriptive), R_2N max
+   - `\CLfortysevenScreenFail` = 48 — post hoc, descriptive: alpha-1 WS (editor, one-way path) pairs on both backbones with decoded R_2N < 0.90 (ws_screen.json, round 11 B37)
+   - `\CLfortysevenScreenPredOk` = 10 — post hoc, descriptive: of those, pairs whose latent prediction (locked month vote readout) is R_2N >= 0.90
+5. **Counter-predictions and failed predictions.** v12/WS/WS-TFcyc/bart (mixed, mixed); v12/WS/WS-TFcyc/t5 (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL48
+
+1. **Statement.** Of the state-supervised seed-cells that compose on the plus path in domains with a vote readout, some fail on the minus path, nearly all on month or hour, and the latent readout predicts most of these failures without decoding.
+2. **Status.** decided (twelfth round, MP); H-screen-catch, against the authors' expectation (H-screen-miss); the locked population was amended before any prediction was computed; the inventory is descriptive
+   - Supporting predictions: v12/MP/screen (decided, H-screen-catch)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortyeightPop` = 97
+   - `\CLfortyeightFail` = 12 — decoded one-way minus R_2N < 0.90
+   - `\CLfortyeightCaught` = 10
+   - `\CLfortyeightComposing` = 85
+   - `\CLfortyeightComposingOk` = 85
+   - `\CLfortyeightFailMonthHour` = 11
+   - `\CLfortyeightMissedMinDec` = 0.00 — decoded R_2N of the failures the readout missed, min
+   - `\CLfortyeightMissedMaxDec` = 0.89
+   - `\CLfortyeightAllFail` = 50 — descriptive version: every seed-cell with a readout
+   - `\CLfortyeightAllCaught` = 48
+   - `\CLfortyeightAllComposing` = 94
+   - `\CLfortyeightAllComposingOk` = 93
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL49
+
+1. **Statement.** With a linear probe or equal plane weights as the readout, D misses the label-target editors as the vote model does; the readout-free D_re flags all of them.
+2. **Status.** decided (twelfth round, DXP); all three as the authors expected; the cost of D_re on other cells is descriptive (tenth-round grid)
+   - Supporting predictions: v12/DXP/probe (decided, H-dxp-miss); v12/DXP/equal (decided, H-dxp-miss); v12/DXP/re (decided, H-dxp-flag)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortynineN` = 18
+   - `\CLfortynineProbe` = 0
+   - `\CLfortynineEqual` = 2
+   - `\CLfortynineRe` = 18
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL50
+
+1. **Statement.** Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday on BART-base.
+2. **Status.** decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation
+   - Supporting predictions: v12/CONS2/bart/C1/pp/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/pp/read (decided, H-read-drift); v12/CONS2/bart/C1/mm/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/mm/read (decided, H-read-drift); v12/CONS2/bart/C1/pm/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/pm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/pp/decode (decided, H-cons2-state); v12/CONS2/bart/C3U4/pp/read (decided, H-read-drift); v12/CONS2/bart/C3U4/mm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/pm/decode (decided, H-cons2-state); v12/CONS2/bart/C3U4/pm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pp/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/pp/read (decided, H-read-drift); v12/CONS2/bart/RRR16/mm/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/mm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pm/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/pm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pp/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/pp/read (decided, H-read-drift); v12/CONS2/bart/SRRR/mm/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/mm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pm/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/pm/read (decided, H-read-drift); v12/CONS2/t5/C1/pp/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/pp/read (decided, H-read-drift); v12/CONS2/t5/C1/mm/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/mm/read (decided, H-read-drift); v12/CONS2/t5/C1/pm/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/pm/read (decided, H-read-drift); v12/CONS2/t5/C3U4/pp/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/pp/read (decided, H-read-drift); v12/CONS2/t5/C3U4/mm/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/mm/read (decided, H-read-drift); v12/CONS2/t5/C3U4/pm/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/pm/read (decided, H-read-drift); v12/CONS2/t5/RRR16/pp/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/pp/read (decided, H-read-ok); v12/CONS2/t5/RRR16/mm/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/mm/read (decided, H-read-ok); v12/CONS2/t5/RRR16/pm/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/pm/read (decided, H-read-ok); v12/CONS2/t5/SRRR/pp/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/pp/read (decided, H-read-drift); v12/CONS2/t5/SRRR/mm/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/mm/read (decided, H-read-drift); v12/CONS2/t5/SRRR/pm/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/pm/read (decided, H-read-drift)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftyStateMin` = 1.00 — RRR-16 and S-RRR, R after 48 steps, min over backbones and direction pairs
+   - `\CLfiftyCThreeOtherMin` = 0.85 — C3-U4 other than BART-base mm, min over seeds
+   - `\CLfiftyCThreeMMBartLo` = 0.44
+   - `\CLfiftyCThreeMMBartHi` = 0.98
+   - `\CLfiftyCOneMax` = 0.00
+   - `\CLfiftyReadRRRBartLo` = 0.82 — reader, weekday head, step 48
+   - `\CLfiftyReadRRRBartHi` = 0.88
+   - `\CLfiftyReadSRRRBartLo` = 0.77
+   - `\CLfiftyReadSRRRBartHi` = 0.82
+   - `\CLfiftyReadRRRTfiveMin` = 1.00
+   - `\CLfiftyReadMonthStateMin` = 1.00
+   - `\CLfiftyAgainst` = 6
+5. **Counter-predictions and failed predictions.** v12/CONS2/bart/RRR16/pp/read (decided, H-read-drift); v12/CONS2/bart/RRR16/mm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pp/read (decided, H-read-drift); v12/CONS2/bart/SRRR/mm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/mm/decode (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
@@ -1241,10 +1334,11 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVseven` = 4.2
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
-   - `\CLmetaGpuTotal` = 119.4
-   - `\CLmetaRounds` = 11 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaGpuTotal` = 125.4
+   - `\CLmetaRounds` = 12 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
+   - `\CLmetaGpuVtwelve` = 6.00 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
    - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
    - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
    - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)

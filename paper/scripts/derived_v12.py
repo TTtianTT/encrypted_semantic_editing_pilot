@@ -10,6 +10,7 @@ E12 = 'experiments/composability_mechanisms_v11/results'
 P12 = f'{E12}/predictions.json'
 WS12 = {bb: f'{E12}/ws_{bb}.json' for bb in ('bart', 't5')}
 C212 = {bb: f'{E12}/cons2_{bb}.json' for bb in ('bart', 't5')}
+WSS12 = f'{E12}/ws_screen.json'      # B37 (round 11): post hoc, descriptive latent screen of the WS editors
 BB = ('bart', 't5')
 NO_STATE_OBJ = ('WS-C1', 'WS-C1U4', 'WS-PC1')   # no constraint term
 PATHS = ('plus', 'minus', 'alt')
@@ -60,6 +61,12 @@ def _mp_fail_domain(domains):
 
 def _mp_missed():
     return [v for v in _mp_fail_cells().values() if v['predicted'] >= .90]
+
+
+def _ws_screen_fail():
+    """B37: alpha-1 WS editors, both backbones, one-way plus and minus paths, (editor, path) pairs whose decoded R_2N < 0.90."""
+    return [v for B in read(WSS12)['backbones'].values() for c in B.values() if c['alpha'] == 1.0
+            for p, v in c['paths'].items() if p in ('plus', 'minus') and v['R2N_decoded'] < .90]
 
 
 def _dxp(x):
@@ -142,4 +149,7 @@ DERIVED_V12 = {
     'v12_c2_read_rrr_t5_min': (lambda: min(_c2_read(('RRR16',), a, min, ('t5',)) for a in ('weekday', 'month')), [C212['t5']]),
     'v12_c2_read_month_state_min': (lambda: _c2_read(('RRR16', 'SRRR'), 'month', min), list(C212.values())),
     'v12_c2_against': (lambda: _c2_cls('against expectation'), [P12]),
+    # B37 (round 11): WS latent screen, post hoc and descriptive
+    'v12_ws_screen_fail': (lambda: len(_ws_screen_fail()), [WSS12]),
+    'v12_ws_screen_predok': (lambda: sum(1 for v in _ws_screen_fail() if v['R2N_predicted'] >= .90), [WSS12]),
 }

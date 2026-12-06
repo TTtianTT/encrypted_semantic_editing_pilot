@@ -453,6 +453,7 @@ claims:
       - {macro: CLmetaRounds, derived: rounds_locked, fmt: '{:d}', note: 'preregistered rounds with a lock commit; regenerate after v8'}
       - {macro: CLmetaGpuVten, file: experiments/composability_mechanisms_v9/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
       - {macro: CLmetaGpuVeleven, file: experiments/composability_mechanisms_v10/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
+      - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
       - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
       - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
       - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
@@ -1286,8 +1287,8 @@ claims:
     zh: 从状态写入（RRR-16）出发训练，不含状态目标的目标函数会离开状态写入；闭合或互逆约束只保住它惩罚的那一种链（v12 WS）
     en: Started from a closed-form state write, editors trained without a state target leave it; a closure or inverse constraint keeps only the chains it constrains, and every warm-started editor still writes the state at the first step.
     nature: decided (twelfth round, WS); C1, C1-U4, PC1 and TFinv leave on both backbones, TFcyc mixed (one-way chains kept, alternating chains broken); against the authors' expectation for TFcyc and TFinv, no expectation for the others
-    predictions: [v12/WS/WS-C1/bart, v12/WS/WS-C1U4/bart, v12/WS/WS-TFcyc/bart, v12/WS/WS-TFinv/bart, v12/WS/WS-PC1/bart, v12/WS/WS-C1/t5, v12/WS/WS-C1U4/t5, v12/WS/WS-TFcyc/t5, v12/WS/WS-TFinv/t5, v12/WS/WS-PC1/t5]
-    counter_predictions: []
+    predictions: [v12/WS/WS-C1/bart, v12/WS/WS-C1U4/bart, v12/WS/WS-TFinv/bart, v12/WS/WS-PC1/bart, v12/WS/WS-C1/t5, v12/WS/WS-C1U4/t5, v12/WS/WS-TFinv/t5, v12/WS/WS-PC1/t5]
+    counter_predictions: [v12/WS/WS-TFcyc/bart, v12/WS/WS-TFcyc/t5]
     figures: []
     numbers:
       - {macro: CLfortysevenLeaveObjs, derived: v12_ws_leave_objs, fmt: '{:d}', note: 'objectives with H-ws-leave on both backbones'}
@@ -1305,6 +1306,8 @@ claims:
       - {macro: CLfortysevenRefInplaneLo, derived: v12_ws_ref_inplane_lo, fmt: '{:.2f}', note: 'the same share for the untrained RRR-16 start'}
       - {macro: CLfortysevenRefInplaneHi, derived: v12_ws_ref_inplane_hi, fmt: '{:.2f}'}
       - {macro: CLfortysevenHalfMax, derived: v12_ws_alpha_half_max, fmt: '{:.2f}', note: 'WS-C1 started from half the write (descriptive), R_2N max'}
+      - {macro: CLfortysevenScreenFail, derived: v12_ws_screen_fail, fmt: '{:d}', note: 'post hoc, descriptive: alpha-1 WS (editor, one-way path) pairs on both backbones with decoded R_2N < 0.90 (ws_screen.json, round 11 B37)'}
+      - {macro: CLfortysevenScreenPredOk, derived: v12_ws_screen_predok, fmt: '{:d}', note: 'post hoc, descriptive: of those, pairs whose latent prediction (locked month vote readout) is R_2N >= 0.90'}
   - id: CL48
     zh: minus 路径：plus 组合的状态监督编辑器中，有一部分在 minus 上不组合（多在 month 与 hour）；潜空间读出事先预测出其中大多数（v12 MP）
     en: Of the state-supervised seed-cells that compose on the plus path in domains with a vote readout, some fail on the minus path, nearly all on month or hour, and the latent readout predicts most of these failures without decoding.
@@ -1341,8 +1344,8 @@ claims:
     zh: 两个属性各走 2N 步、含 minus 与混合方向：状态写入解码全对，冻结读取器在 BART 上读 weekday 逐步漂移（v12 CONS2）
     en: Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday on BART-base.
     nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation
-    predictions: [v12/CONS2/bart/C1/pp/decode, v12/CONS2/bart/C1/pp/read, v12/CONS2/bart/C1/mm/decode, v12/CONS2/bart/C1/mm/read, v12/CONS2/bart/C1/pm/decode, v12/CONS2/bart/C1/pm/read, v12/CONS2/bart/C3U4/pp/decode, v12/CONS2/bart/C3U4/pp/read, v12/CONS2/bart/C3U4/mm/decode, v12/CONS2/bart/C3U4/mm/read, v12/CONS2/bart/C3U4/pm/decode, v12/CONS2/bart/C3U4/pm/read, v12/CONS2/bart/RRR16/pp/decode, v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/decode, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/decode, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/decode, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/decode, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/decode, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/t5/C1/pp/decode, v12/CONS2/t5/C1/pp/read, v12/CONS2/t5/C1/mm/decode, v12/CONS2/t5/C1/mm/read, v12/CONS2/t5/C1/pm/decode, v12/CONS2/t5/C1/pm/read, v12/CONS2/t5/C3U4/pp/decode, v12/CONS2/t5/C3U4/pp/read, v12/CONS2/t5/C3U4/mm/decode, v12/CONS2/t5/C3U4/mm/read, v12/CONS2/t5/C3U4/pm/decode, v12/CONS2/t5/C3U4/pm/read, v12/CONS2/t5/RRR16/pp/decode, v12/CONS2/t5/RRR16/pp/read, v12/CONS2/t5/RRR16/mm/decode, v12/CONS2/t5/RRR16/mm/read, v12/CONS2/t5/RRR16/pm/decode, v12/CONS2/t5/RRR16/pm/read, v12/CONS2/t5/SRRR/pp/decode, v12/CONS2/t5/SRRR/pp/read, v12/CONS2/t5/SRRR/mm/decode, v12/CONS2/t5/SRRR/mm/read, v12/CONS2/t5/SRRR/pm/decode, v12/CONS2/t5/SRRR/pm/read]
-    counter_predictions: [v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/read]
+    predictions: [v12/CONS2/bart/C1/pp/decode, v12/CONS2/bart/C1/pp/read, v12/CONS2/bart/C1/mm/decode, v12/CONS2/bart/C1/mm/read, v12/CONS2/bart/C1/pm/decode, v12/CONS2/bart/C1/pm/read, v12/CONS2/bart/C3U4/pp/decode, v12/CONS2/bart/C3U4/pp/read, v12/CONS2/bart/C3U4/mm/read, v12/CONS2/bart/C3U4/pm/decode, v12/CONS2/bart/C3U4/pm/read, v12/CONS2/bart/RRR16/pp/decode, v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/decode, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/decode, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/decode, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/decode, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/decode, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/t5/C1/pp/decode, v12/CONS2/t5/C1/pp/read, v12/CONS2/t5/C1/mm/decode, v12/CONS2/t5/C1/mm/read, v12/CONS2/t5/C1/pm/decode, v12/CONS2/t5/C1/pm/read, v12/CONS2/t5/C3U4/pp/decode, v12/CONS2/t5/C3U4/pp/read, v12/CONS2/t5/C3U4/mm/decode, v12/CONS2/t5/C3U4/mm/read, v12/CONS2/t5/C3U4/pm/decode, v12/CONS2/t5/C3U4/pm/read, v12/CONS2/t5/RRR16/pp/decode, v12/CONS2/t5/RRR16/pp/read, v12/CONS2/t5/RRR16/mm/decode, v12/CONS2/t5/RRR16/mm/read, v12/CONS2/t5/RRR16/pm/decode, v12/CONS2/t5/RRR16/pm/read, v12/CONS2/t5/SRRR/pp/decode, v12/CONS2/t5/SRRR/pp/read, v12/CONS2/t5/SRRR/mm/decode, v12/CONS2/t5/SRRR/mm/read, v12/CONS2/t5/SRRR/pm/decode, v12/CONS2/t5/SRRR/pm/read]
+    counter_predictions: [v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/bart/C3U4/mm/decode]
     figures: []
     numbers:
       - {macro: CLfiftyStateMin, derived: v12_c2_state_min, fmt: '{:.2f}', note: 'RRR-16 and S-RRR, R after 48 steps, min over backbones and direction pairs'}
