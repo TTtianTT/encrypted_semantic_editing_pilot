@@ -9,7 +9,8 @@ from common import *
 
 LOCK = {r: f'experiments/{d}/protocol_lock.json' for r, d in (('v1', 'symmetry_composability_v1'), ('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'),
                                                              ('v4', 'composability_mechanisms_v3'), ('v5', 'composability_mechanisms_v4'), ('v6', 'composability_mechanisms_v5'), ('v7', 'composability_mechanisms_v6'),
-                                                             ('v8', 'composability_mechanisms_v7'), ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'))}
+                                                             ('v8', 'composability_mechanisms_v7'), ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'),
+                                                             ('v11', 'composability_mechanisms_v10'))}
 P = {r: f'experiments/{d}/results/predictions.json' for r, d in (('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
                                                                 ('v5', 'composability_mechanisms_v4'))}
 P['v1'] = 'experiments/symmetry_composability_v1/results/e1_predictions.json'
@@ -33,7 +34,7 @@ _s9 = lambda: [v['S'] for bb in ('bart', 't5') for v in read(P9R)['B'][bb].value
 _do9 = lambda: read(P9R)['DO']['gemma']['weekday']
 P5B = 'experiments/composability_mechanisms_v3/results/patch/p5_transplant_bart.json'; P5T = 'experiments/composability_mechanisms_v3/results/patch/p5_transplant_t5.json'
 V3AUD = 'experiments/composability_mechanisms_v2/data/audit.json'
-ROUND_DIRS = ['symmetry_composability_v1', 'composability_mechanisms_v1', 'composability_mechanisms_v2', 'composability_mechanisms_v3', 'composability_mechanisms_v4', 'composability_mechanisms_v5', 'composability_mechanisms_v6', 'composability_mechanisms_v7', 'composability_mechanisms_v8', 'composability_mechanisms_v9']
+ROUND_DIRS = ['symmetry_composability_v1', 'composability_mechanisms_v1', 'composability_mechanisms_v2', 'composability_mechanisms_v3', 'composability_mechanisms_v4', 'composability_mechanisms_v5', 'composability_mechanisms_v6', 'composability_mechanisms_v7', 'composability_mechanisms_v8', 'composability_mechanisms_v9', 'composability_mechanisms_v10']
 
 
 def _v3_sk():
@@ -267,6 +268,8 @@ DERIVED = {
 
 from derived_v10 import DERIVED_V10
 DERIVED.update(DERIVED_V10)
+from derived_v11 import DERIVED_V11          # round 8 (lead): the eleventh round
+DERIVED.update(DERIVED_V11)
 
 # ---------------------------------------------------------------- round 7 (LEAD_ROUND7 B8): r*, protocol constants, item-19 numbers
 P8 = 'experiments/composability_mechanisms_v7/results/predictions.json'

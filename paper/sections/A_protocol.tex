@@ -1,7 +1,7 @@
 \section{Preregistered protocol and all predictions}\label{app:protocol}
 % protocol summary (all claims); design flaws of earlier plans (PLAN A6)
 \paragraph{Rounds.}
-The work consists of \CLmetaRounds{} preregistered rounds, labelled v1--v10 in the tables; Table~\ref{tab:rounds} lists the lock and the units of each round.
+The work consists of \CLmetaRounds{} preregistered rounds, labelled v1--v11 in the tables; Table~\ref{tab:rounds} lists the lock and the units of each round.
 Each round started from a written plan, committed verbatim before any data of the round existed. The plan states the questions, the
 competing hypotheses, every prediction with its threshold and decision rule, the gates, the statistics and the stop rules.
 
@@ -27,7 +27,7 @@ correction of a statement in a report); locked verdicts are never re-decided (Ap
 \end{table}
 
 \paragraph{Gates and statistics.}
-Every round opens its post-lock runs with a sanity gate on the confirmation worlds (gates G2-0 to G10-0, one per round: the closed-form base operator must compose
+Every round opens its post-lock runs with a sanity gate on the confirmation worlds (gates G2-0 to G11-0, one per round: the closed-form base operator must compose
 there); a failed gate stops the round. Confidence intervals are world-cluster bootstraps: worlds are resampled with all their records
 (all steps, paths and seeds), 2000 resamples with a fixed seed. Rates are reported with the number of worlds.
 
@@ -60,6 +60,16 @@ and some cells were duplicates.
 round (three of the five did not reach it), and no seed composed over 100 steps.
 \item The seventh round adds the corresponding design rules (discriminability pre-checks, relative thresholds, a seed registry,
 horizon-matched diagnostics, validated grouping, duplicate detection before any interval).
+\item v11, PC: the lead's expectations were written for aggregates (the unrolled editors at two weights in at least two of three
+combinations; one-step editors at one weight on one combination) rather than per cell, so \CLthirtyeightElevenNone{} tests, the unit decision
+among them, carry no expectation, although the expectations for the unrolled editors implied a positive unit decision.
+\item v11, DS: the invariance test compared beam and greedy decoding against the same fixed threshold, so a cell at
+\CLfortythreeGreedy{} under greedy decoding changed category on \CLfortythreeWorlds{} of \CLfortythreeN{} worlds; the rule needed a
+tolerance.
+\item v11, DX: the threshold of the readout-free $D_{\mathrm{re}}$ (one half) was carried over from $D$ without calibration on dev;
+partially fitted cells reach median ratios of \CLfortyfourReOtherLo--\CLfortyfourReOtherHi.
+\item v11, DR: the optional unit was trained after the lock, and its operational choices were written after the lock
+(Appendix~\ref{app:deviations}).
 
 \end{itemize}
 
@@ -71,7 +81,7 @@ the named competing hypotheses won by the locked rule, split by what the plan at
 the winning hypothesis as its prediction against a rival), \emph{against} (it named the other one) and \emph{no expectation} (it listed the
 hypotheses side by side). Of the \CLthirtyeightDecided{} decided entries, \CLthirtyeightAsExpected{} were as expected,
 \CLthirtyeightAgainst{} against and \CLthirtyeightNone{} without an expectation; only the tenth round's plan states the lead's
-expectation for every test in so many words.
+expectation for every test in so many words, and the eleventh states it for every unit.
 \emph{Demoted}: made exploratory or descriptive before the lock (Table~\ref{tab:removed}). Rows count every locked entry, including per-backbone
 sub-predictions and summary verdicts of the same question, so the counts are not counts of independent hypotheses. Every entry is listed in
 Table~\ref{tab:predictions-all}.}

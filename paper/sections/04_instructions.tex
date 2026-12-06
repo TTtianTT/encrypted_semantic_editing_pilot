@@ -29,8 +29,7 @@ application adds the instruction to a latent that is no longer a clean encoding,
 
 \begin{table*}[t]\centering\scriptsize
 \input{generated/tables/instr.tex}
-\caption{Editors trained through the decoder (one-step or unrolled CE, with or without closure and inverse constraints), month unless
-stated. Values are pooled over worlds, seeds and cells, with 95\% intervals ($^\dagger$: Clopper--Pearson, the value being exactly 0
+\caption{Editors trained through the decoder, month unless stated. Values are pooled over worlds, seeds and cells, with 95\% intervals ($^\dagger$: Clopper--Pearson, the value being exactly 0
 or 1) and, in parentheses, the range over cells where it is not a single value. $D$: step-1 disagreement between the readout and the
 decoded state. CV uses C1's training setting, CV-best the learning rate chosen on dev. Target-free rows
 include admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr}
@@ -48,7 +47,7 @@ own setting it learns less, Appendix~\ref{app:analyses}). No constant vector can
 state code sum to zero over a cycle, while a constant $b\ne0$ sums to $Nb$. A vector chosen by the state read from the slot is a state write and composes (one-way
 $\Rk{2N}=\CLtwentyBonecMin$ in all four combinations).
 
-\paragraph{Longer horizons and algebraic constraints.}\claim{CL3}\claim{CL22}\claim{CL30}\claim{CL35}
+\paragraph{Longer horizons and algebraic constraints.}\claim{CL3}\claim{CL22}\claim{CL30}\claim{CL35}\claim{CL42}\claim{CL45}
 Training along chains of four steps with the decoder objective alone yields editors that are exact inside the horizon and fail within a
 few steps past it (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal, $n=\CLthreeCOneUfourBartN$ and
 \CLthreeCOneUfourTfiveN), a step counter; with longer
@@ -58,23 +57,41 @@ closure, $\|T^N(h)-h\|$ (TFcyc, and TFcycU along four-step chains), or inversion
 (TFinv). At the weight chosen on dev, the relative residuals fall to at most \CLthirtyResidMax, yet in none of the \CLthirtyCells{}
 combinations with an admitted editor do the chains compose (one-way $\Rk{2N}=\CLthirtyRtwoNMax$); TFcyc and TFinv fail at the second step
 ($D\ge\CLthirtyDMin$). The closure editors satisfy closure by cycling an instruction: the slot stays at the source code (median distance
-\CLthirtyfiveSrcCyc{} against a chord of \CLthirtyfiveChordRef; descriptive). \vXI{TF$\beta$: the trade-off between residual, $R_1$ and
-$\Rk{2N}$ over $\beta$; WL: where these writes live.}
+\CLthirtyfiveSrcCyc{} against a chord of \CLthirtyfiveChordRef; descriptive). No weight of the constraint changes this: over
+$\beta\in\{10^{-1},\dots,10^{3}\}$ on month (locked, both objectives and backbones), every
+admitted editor takes the decoded step and fails at the second ($R_1\ge\CLfortytwoROneMin$, $\Rk{2}=\CLfortytwoRtwoMax$,
+$D\ge\CLfortytwoDMin$), and the others do not learn the step ($R_1\le\CLfortytwoUnadmittedROneMax$). The constraint holds in latent space
+(cell-median residuals \CLfortytwoResidLo--\CLfortytwoResidHi), but the write is not the code: at most \CLfortyfiveTFMax{} of its energy
+lies in the slot's harmonic planes, against \CLfortyfiveStateLo--\CLfortyfiveStateHi{} for RRR-16 and C3-U4 (descriptive).
 
-\paragraph{A label-only state target.}
-\vXI{PC: what an editor writes when given only the target state's label, through a frozen probe on the slot; with and without the decoder
-objective.}
+\paragraph{A label-only state target.}\claim{CL39}
+Given only the target state's label, through a linear probe on the slot that is frozen during training (PC: C1's cross-entropy plus
+$\beta\in\{10^{-1},1,10\}$ times the probe's, one-step or unrolled over four steps, or the probe's term alone, unrolled), no editor
+composes: one-way and alternating $\Rk{2N}$ is \CLthirtynineRtwoNMax{} for all \CLthirtynineEditors{} editors on BART weekday and month
+and T5Gemma month (locked). After one step a second probe, fitted on
+other worlds, reads the target state (\CLthirtyninePevalMin{} in every cell), and the step-1 readout agrees with the decoded state
+($D\le\CLthirtynineDTenMax$ at $\beta=10$), so these are not instruction writes in the sense of Section~\ref{sec:prediction}; but at most
+\CLfortyfivePCMax{} of the write's energy lies in the slot's planes, and unrolled editors succeed for their four training steps
+($R_4\ge\CLthirtynineUfourRfourMin$) and fail within three more ($R_7=\CLthirtynineUfourRsevenMax$). We had expected the unrolled editors
+to compose at $\beta\ge1$; they did not.
 
-\paragraph{A second editor.}
-\vXI{CONS: two independently trained editors, one for the month and one for the weekday of the same sentence, applied in turn without
-decoding; what instruction writes do to the second editor, and what a frozen downstream reader sees.}
+\paragraph{Two editors in alternation.}\claim{CL40}
+On a template with two attributes (``\{name\} met us on \{weekday\} in \{month\}.''), a month editor and a weekday editor, each fitted
+or trained alone, are applied in turn for 24 steps ($n=\CLfortyWorlds$ worlds per pair). Editors that write states compose with each other: RRR-16, S-RRR and C3-U4 reach
+$\Rk{24}=\CLfortyStateMin$ on both backbones for every seed. C1 fails as soon as an attribute is edited a second time
+($\Rk{3}=\CLfortyCOneThreeMax$); after one edit of each attribute it is still correct in \CLfortyCOneTwoTfiveLo--\CLfortyCOneTwoTfiveHi{}
+of the worlds on T5Gemma and \CLfortyCOneTwoBartLo--\CLfortyCOneTwoBartHi{} on BART-base (descriptive). All eight locked tests went as
+expected.
 
-\paragraph{What composes.}\claim{CL4}\claim{CL21}\claim{CL33}
+\paragraph{What composes.}\claim{CL4}\claim{CL21}\claim{CL33}\claim{CL43}
 Given the state target, unrolled editors compose: C3-U4 reaches one-way $\Rk{2N}$ of \CLfourCThreeUfourBartVal{} and
 \CLfourCThreeUfourTfiveVal{} ($n=\CLfourCThreeUfourBartN$ and \CLfourCThreeUfourTfiveN), at least \CLtwentyfourCThreeMin{} per seed on
-five further seeds, and \CLeighteenNineBCThreeMin{} at 9B--9B. On number words, which have no cycle, C1 again writes an instruction
+the plus path for five further seeds, and \CLeighteenNineBCThreeMin{} at 9B--9B. On the minus path, first run in the eleventh round,
+\CLfortythreeMinusBartWeekday, \CLfortythreeMinusBartMonth{} and \CLfortythreeMinusTfiveMonth{} of those \CLfortythreeSeeds{} seeds
+compose on BART weekday, BART month and T5Gemma month (descriptive). On number words, which have no cycle, C1 again writes an instruction
 ($\Rk{2}=\CLthirtythreeCOneRTwo$, $D=\CLthirtythreeCOneD$ on both backbones) and C3-U4 composes (seed median $R_6$
 \CLthirtythreeCThreeMed). The state target is not always sufficient. One-step C3 needs enough training to compose (Appendix~\ref{app:analyses}),
 and under state supervision the form can matter: LoReFT composes in three of four combinations but not on T5Gemma month (observed
 \CLtwentyoneLCthreeTfive, a condition removed before its lock), although its rank of 16 exceeds the 13 that a closed-form operator needs
-there. \vXI{rephrase after PC: every editor that composed was given the state, as a clean encoding \dots}
+there. Every editor that composed was given clean encodings of the states, as its training target, as the data of a closed-form fit, or
+through the readout that selects a vector; a probe's label and constraints without a target were not enough.

@@ -23,25 +23,27 @@ fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited slot sti
 \emph{instruction} that the decoder carries out, not the next state (Section~\ref{sec:instructions}). The editor's form does not change
 this: low-rank, full-rank, MLP and LoReFT editors, and a single constant vector optimised through the decoder, all write instructions.
 Training along longer chains yields a step counter, and closure or inverse constraints without a target encoding are satisfied by
-cycling an instruction. \vXI{PC: what a label-only state target writes. CONS: what an instruction write does to a second, independently
-trained editor applied after it.}
+cycling an instruction. The target state's label, read from the slot by a frozen probe, does not help: chains still break, those of
+editors trained on four-step chains within three steps past the fourth. With a month and a weekday editor applied in turn, instruction
+writes fail as soon as an attribute is edited again, whereas state writes compose for 24 steps.
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
 The slot's states lie on harmonic planes, and the slowest, the fundamental, changes least from one state to the next
 (Section~\ref{sec:fourier}). Fitted on the slot alone, closed-form operators compose at rank $N-1$, the bound for an exact step on an
 ideal code, and fail one rank below in all eight backbone--domain combinations tested (descriptive). Fitted on all tokens they often
-need more rank \vXI{FA: why}, and the plane they then retain least is the fundamental, as preregistered (five of five). Freezing the
+need more rank, because the fit spends directions on the context, and the plane they then retain least is the fundamental, as
+preregistered (five of five). Freezing the
 fundamental breaks one-way chains at large displacements while alternating chains survive. We give conditions under which this signature
 appears; the locked tests found it in their main cells, and Section~\ref{sec:fourier} lists the exceptions.
 
 \paragraph{One decoded step reveals instruction writes.}\claim{CL9}\claim{CL36}\claim{CL34}
 Comparing a readout of the edited slot with the decoded output after one step flags every decoder-trained editor that takes the decoded
 step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells) and none of the \CLthirtysixFalseAlarmN{} closed-form and state-supervised
-cells, but it cannot certify composition: \CLthirtysixFalseAccept{} of the \CLthirtysixFalseAcceptN{} cells it accepts do not compose
-(Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at the level of whole cells.
+cells (with a linear probe or equal plane weights as the readout, at most \CLfortyfourOtherMax{} of them), but it cannot certify
+composition: \CLthirtysixFalseAccept{} of the \CLthirtysixFalseAcceptN{} cells it accepts do not compose (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at the level of whole cells.
 
 \paragraph{Protocol and scope.}\claim{CL37}
 All confirmatory tests were preregistered in \CLmetaRounds{} rounds, each planned after the previous round's results. We report every
-locked prediction, including the \CLthirtysevenConditions{} removed or demoted before or at their lock (Section~\ref{sec:setup},
-Appendix~\ref{app:protocol}). The evidence covers single-token attributes, two encoder--decoder families, and one decoder-only model on
+locked prediction, including the \CLthirtysevenConditions{} removed or demoted before or at their lock, and how often our own
+expectations failed (Section~\ref{sec:setup}, Appendix~\ref{app:protocol}). The evidence covers single-token attributes, two encoder--decoder families, and one decoder-only model on
 one domain; binding edits, which must look content up elsewhere in the sentence, did not compose (Section~\ref{sec:scope}).

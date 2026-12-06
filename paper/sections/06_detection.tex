@@ -1,6 +1,6 @@
 \section{Detecting instruction writes and predicting composition}\label{sec:prediction}
 
-\paragraph{One decoded step detects instruction writes.}\claim{CL9}\claim{CL36}
+\paragraph{One decoded step detects instruction writes.}\claim{CL9}\claim{CL36}\claim{CL39}
 Because an instruction leaves the slot at the source while the decoder outputs the target, the step-1 disagreement $D$ between the
 readout and the decoded state exposes it. In the locked tests of all rounds, every decoder-trained cell had $D\ge\Dhi$ and failed, and
 every state-supervised cell had $D\le\Dlo$ (Figure~\ref{fig:fig5}): the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is
@@ -12,11 +12,19 @@ added later (the optimised vector, the admitted target-free editors and C1 on nu
 closed-form, state-supervised and frozen-plane cells. $D$ is not a certificate of composition: \CLthirtysixFalseAccept{} of the
 \CLthirtysixFalseAcceptN{} cells with $D\le\Dlo$ do not compose. Most of these are closed-form operators below their rank threshold or
 with a plane frozen by construction, but the gap is not confined to them: all \CLthirtysixTrainedN{} cells of editors trained with the
-state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{} of them do not compose. \vXI{DX: $D$ with a linear probe, with equal plane
-weights, and without any readout ($D_{\mathrm{re}}$, the distance between the edited slot and the re-encoded decoded sentence).} $D$
-tells whether the first step moved the slot, not whether the chain will hold.
+state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{} of them do not compose; the editors trained with a probe's label have
+$D\le\CLthirtynineDTenMax$ at $\beta=10$, and none composes (Section~\ref{sec:instructions}). $D$ tells whether the first step moved the
+slot, not whether the chain will hold.
 
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig5b.pdf}
+\paragraph{The check does not depend on the readout.}\claim{CL44}
+On the same grid (locked), a linear probe or equal plane weights in place of the vote model flag all \CLfortyfourCE{} decoder-trained
+cells and \CLfortyfourProbeOther{} and \CLfortyfourEqualOther{} of the \CLfortyfourOther{} others (AUROC \CLfortyfourProbeAuroc). Without
+any readout ($D_{\mathrm{re}}$: distance from the edited slot to the re-encoded decoded sentence, over the chord, flagged above one half),
+all \CLfortyfourCE{} and \CLfortyfourReOther{} others are flagged, so that test failed (AUROC \CLfortyfourReAuroc), although the median
+ratios of the two groups do not overlap (\CLfortyfourReOtherLo--\CLfortyfourReOtherHi{} against \CLfortyfourReCELo--\CLfortyfourReCEHi;
+post hoc).
+
+\begin{figure}[t]\centering\includegraphics[width=0.95\linewidth]{figs/fig5b.pdf}
 \caption{Step-1 disagreement $D$ against one-way $\Rk{2N}$ in the locked tests: decoder-trained and state-supervised editors are
 completely separated. Unrolled CE editors: Figure~\ref{fig:fig5full}a.}\label{fig:fig5}\end{figure}
 
@@ -37,5 +45,5 @@ not have.
 
 \paragraph{Using the two checks.}
 $D$ needs one decoded step and tells whether an editor writes instructions; such an editor should not be chained. An editor that passes it
-can still fail later, so whether it composes has to be checked by decoding chains over a full cycle, one-way and alternating; the latent
-readout can screen editors before that.
+can still fail later, so whether it composes has to be checked by decoding chains over a full cycle, one-way and alternating, and longer
+than any horizon the editor was trained on; the latent readout can screen editors before that.

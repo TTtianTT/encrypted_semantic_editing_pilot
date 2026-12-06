@@ -2,19 +2,21 @@
 
 An edit of encoder representations that decodes correctly after one step need not compose. In every form we tested, editors trained
 through the decoder write an instruction that the decoder carries out, over one step or several and with closure or inverse constraints;
-the edited slot does not move to the next state. \vXI{one sentence on PC and CONS.} Editors that compose move the slot along its code: on
-the slot an exact closed-form step needs rank $N-1$, as for an ideal harmonic code, and operators fitted on all tokens often need more
-rank and, short of it, retain least the fundamental, the plane that only long chains test.
+the edited slot does not move to the next state, and adding a probe's label of the target state does not make chains compose. Editors
+that compose move the slot along its code, and editors of different attributes that do so compose with each other: on the slot an exact
+closed-form step needs rank $N-1$, as for an ideal harmonic code, and operators fitted on all tokens spend rank on the context and,
+short of it, retain least the fundamental, the plane that only long chains test.
 
 Four consequences follow for latent edits. First, decoding one step is the wrong acceptance test for an edit that will be applied again;
 compared with a readout of the slot, one decoded step reveals instruction writes, but only chains over a full cycle, one-way and
-alternating, show composition. Second, the objective decides what is written \vXI{PC}; pipelines that cannot supply state targets at
-inference time can still use them in training. Third, no constant steering vector writes states, so steering a variable that will be
+alternating and longer than any training horizon, show composition. Second, the objective decides what is written: targets that encode
+the next state gave trained editors that compose, a probe's label and algebraic constraints did not, and pipelines that cannot supply
+such targets at inference time can still use them in training. Third, no constant steering vector writes states, so steering a variable that will be
 edited again needs a write that depends on the current state. Fourth, when rank is scarce, check the fundamental: its loss shows only at
 large displacements.
 
 The systems that motivate this work transform representations without decoding them. Our results do not transfer to them directly, but
 they name the property such systems need from any edit applied inside them, and the latent readout can screen editors for it during
-development, when the clean encodings of the candidate states can be computed. Section~\ref{sec:scope} lists the limits of the evidence,
-and Appendix~\ref{app:protocol} lists every locked prediction, including the \CLthirtysevenNotMet{} removed or demoted conditions that
-would not have been met.
+development, when the clean encodings of the candidate states can be computed. Section~\ref{sec:scope} lists the limits of the evidence;
+Appendix~\ref{app:protocol} lists every locked prediction, the \CLthirtysevenNotMet{} removed or demoted conditions that would not have
+been met, and every expectation that failed.

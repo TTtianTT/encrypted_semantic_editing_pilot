@@ -28,10 +28,42 @@ One-step C3 composes only once trained long enough (on weekday, seed-median one-
 against \CLfourWeekFourFifty{} after 450; exploratory). A locked prediction that on BART-base it would reach $\Rk{N}\ge70\%$ on every
 weekday and month seed failed on one of the three month seeds (Appendix~\ref{app:protocol}).
 
-\paragraph{Number words.}\claim{CL33}
+\paragraph{Number words.}\claim{CL33}\claim{CL41}
 RRR-16 composes on BART-base ($R_6\ge\CLthirtythreeRRRBart$) but not on T5Gemma ($R_6=\CLthirtythreeRRRTfive$), although its first step
-is correct and reads as a state write ($R_1=\CLthirtythreeRRRTfiveROne$, $D=\CLthirtythreeRRRTfiveD$). \vXI{FA: the slot-only fit on
-number words.}
+is correct and reads as a state write ($R_1=\CLthirtythreeRRRTfiveROne$, $D=\CLthirtythreeRRRTfiveD$). Fitted on the slot alone, the
+operator composes on T5Gemma at ranks 11, 12 and 16 (both paths, \CLfortyoneOrdSlotMin), while the full-sequence fit fails at all three
+ranks, applied to every token or to the slot only (\CLfortyoneOrdFullMax{} at each; eleventh round, descriptive): as on the cyclic domains,
+the full-sequence fit spends its rank on the context.
+
+\paragraph{Fit and apply.}\claim{CL41}
+In the eleventh round's fit-and-apply test, the slot-only fit applied to the slot (FA-ss) composes in all five combinations
+($\Rk{2N}=\CLfortyoneSsMin$ in each), as in Figure~\ref{fig:fig4}. Applied to every token instead (FA-sa), it fails on hour on both backbones
+(\CLfortyoneSaHourMax) and partly on T5Gemma month and compass8 (\CLfortyoneSaTfiveLo--\CLfortyoneSaTfiveHi): a map fitted on the slot
+should be applied there only (descriptive).
+
+\paragraph{Label-only state targets.}\claim{CL39}
+Without C1's cross-entropy, the probe's term alone (unrolled) still makes the decoder output the target after one step in
+\CLthirtyninePConlyROneLo--\CLthirtyninePConlyROneHi{} of the worlds, and these editors fail too (descriptive). Of the locked cells, those
+at $\beta=10^{-1}$ were H-label-instr as expected except one (BART weekday PC1, mixed); BART weekday PC1 at $\beta=10$, which we had expected
+to write states, was mixed; the unrolled cells at $\beta\ge1$ were H-label-instr, against our expectation (Table~\ref{tab:predictions-all}).
+
+\paragraph{Two editors in alternation: a downstream reader.}\claim{CL40}
+A frozen two-headed reader, trained on mean-pooled clean encodings of the two-attribute template, reads both attributes after 24
+alternating steps for RRR-16 (at least \CLfortyReaderRRRMin), but reads the weekday in only
+\CLfortyReaderCThreeBartLo--\CLfortyReaderCThreeBartHi{} of the worlds for BART-base C3-U4, whose decoded chains are all correct: a learned
+downstream component can be less tolerant of drift than the decoder (descriptive).
+
+\paragraph{Re-encoding the decoded output as the target.}\claim{CL46}
+The eleventh round's optional unit replaced C3-U4's state target by the encoding of the editor's own greedy decoded output at each
+training step, which needs no gold target. On BART-base month no seed was admitted, even after retraining with
+\CLfortysixBartUpdates{} updates: the plus editor does not learn the step (dev $R_1\le\CLfortysixBartDevROne$,
+$\Rk{2}=\CLfortysixBartRtwoPlus$ on the confirmation worlds). A possible explanation, not tested, is a fixed point: while the editor is
+close to the identity, the decoded output is the source sentence, and the $L_2$ term pulls the editor back (the decoded output differed
+from the gold sentence in \CLfortysixYneBart{} of the training steps). On T5Gemma month all \CLfortysixSeeds{} seeds were admitted and
+compose on the plus path ($\Rk{2N}=\CLfortysixTfivePlusMin$ for each), but only \CLfortysixTfiveMinusOK{} composes on the minus path
+(\CLfortysixTfiveMinusLo--\CLfortysixTfiveMinusHi), within the spread of C3-U4's own minus-path seeds there (Section~\ref{sec:instructions}).
+Both verdicts went against our expectation. The unit was trained after the lock and its operational choices were written then
+(Appendix~\ref{app:deviations}).
 
 \paragraph{Fundamental-first repair.}\claim{CL10}\claim{CL18}
 FF-$r$ reserves two of its $r$ output directions for the slot plane of the fundamental (Appendix~\ref{app:implementation}). In the
@@ -189,5 +221,6 @@ name3 one sixth-round seed reaches only \CLthirteenNameSeedB{}.
 The eighth round's exploratory month pilot gave the same picture (rank \CLnineteenRstar{}; freeze
 \CLnineteenFonePlus{} one-way, \CLnineteenFoneAlt{} alternating). The second decoder-only family could not be tested: Qwen2.5,
 OLMo-2, Phi-{3.5} and SmolLM2 either split the state words into several tokens or do not repeat the clean sentences exactly (they
-paraphrase digits and words), and Gemma itself does not repeat the natural sentences exactly often enough, so the decoder-only evidence
-rests on one model and one domain.
+paraphrase digits and words), and Gemma itself does not repeat the natural sentences exactly often enough. Two further candidates could
+not be run: the 1B Llama model is a gated repository, and the 7B Mistral model exceeded our disk quota. The decoder-only evidence
+therefore rests on one model and one domain.

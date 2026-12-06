@@ -11,7 +11,7 @@ smaller amplitude (Proposition~2(c)). Measured, $s_1$ is the smallest in \CLseve
 of \CLsevenCellsVthree{} exploratory) and in both domains of a second locked test at 9B--9B, whereas $a_1$ is the largest in only
 \CLsevenAoneLargestAll{} of \CLsevenACellsAll{} cells, so the locked test failed on its amplitude condition.
 
-\paragraph{Rank.}\claim{CL5}\claim{CL31}\claim{CL32}\claim{CL10}
+\paragraph{Rank.}\claim{CL5}\claim{CL31}\claim{CL32}\claim{CL10}\claim{CL41}
 For an ideal code, an affine map that sends every state exactly to the next needs rank at least the dimension of the centred code,
 $N-1$ when all harmonics are present (Proposition~1, Appendix~\ref{app:theory}). Fitted on the slot alone, closed-form operators compose
 at rank $N-1$ and fail one rank below in all \CLthirtyoneSlotCells{} backbone--domain combinations tested (one-way $\Rk{2N}$ at rank $N-2$
@@ -20,7 +20,11 @@ hour and \CLthirtyoneRstarBartCompass{} for compass8 on BART-base, and \CLthirty
 \CLthirtyoneRstarTfiveCompass{} for month, hour and compass8 on T5Gemma. In \CLthirtyoneTokens{} of the
 \CLthirtyoneJudged{} combinations where the full-sequence operator needs more than $N-1$, the slot-only operator composes at $N-1$ while
 the full-sequence one fails there (decided; on T5Gemma month the full-sequence operator reaches \CLthirtyoneTfiveMonthFull, so that test
-is mixed). \vXI{FA: whether the extra rank is spent on fitting the context or lost by applying the map to every context token.} When rank
+is mixed). The extra rank is spent on fitting the context, not lost by applying the map there (locked; \CLfortyoneHfit{} of
+\CLfortyoneCombos{} combinations): at rank $N-1$ the full-sequence fit, applied to the slot alone, still fails (one-way
+$\Rk{2N}\le\CLfortyoneAsMax$), while the same fit with the slot weighted as much as the context composes in all \CLfortyoneCombos{}
+($\Rk{2N}=\CLfortyoneWMin$; descriptive). On T5Gemma month the full-sequence fit already captures much of the code at $N-1$
+(\CLfortyoneTfiveMonthPlus{} and \CLfortyoneTfiveMonthMinus{} when applied to the slot), so that combination is mixed. When rank
 is short, a least-squares fit keeps directions in order of their one-step energy and so retains the fundamental least
 (Proposition~2). We preregistered this for the full-sequence fits at rank $N-1$, and it held in all \CLthirtytwoCells{} combinations: the
 fit retains \CLthirtytwoRhoOneLo--\CLthirtytwoRhoOneHi{} of the fundamental's one-step change and at least \CLthirtytwoRhoOtherMin{} of
@@ -30,9 +34,8 @@ exploratory run had shown the repair there; on the other \CLtenOtherN{} cells of
 (Appendix~\ref{app:analyses}).
 
 \begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig4_main.pdf}
-\caption{One-way $\Rk{2N}$ against the rank for closed-form operators fitted on all tokens (RRR-$r$) and on the slot only (S-RRR-$r$), on
-the same confirmation worlds; dash-dotted line: $N-1$. FF-$r$ (earlier fits) is drawn where it was evaluated on the same worlds.
-Month and hour; all eight panels in Figure~\ref{fig:fig4full}.}
+\caption{One-way $\Rk{2N}$ against the rank for closed-form operators fitted on all tokens (RRR-$r$) or on the slot only (S-RRR-$r$), on
+the same worlds; dash-dotted: $N-1$; FF-$r$ (earlier fits) where evaluated on the same worlds. All eight panels: Figure~\ref{fig:fig4full}.}
 \label{fig:fig4}\end{figure*}
 
 \paragraph{Freezing the fundamental.}\claim{CL5}\claim{CL12}\claim{CL14}\claim{CL17}\claim{CL18}
@@ -49,7 +52,7 @@ conditions had been removed before the lock (observed \CLfiveDroppedNat{} and \C
 alternating chains missed their threshold on weekday (\CLfourteenFoneAltWeekday; Section~\ref{sec:scope}). The mirror half was mixed: it
 held in \CLtwelveMirrorHeld{} of the \CLtwelveMirrorN{} locked cells and fell short on hour on both backbones.
 
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/fig2b.pdf}
+\begin{figure}[t]\centering\includegraphics[width=0.95\linewidth]{figs/fig2b.pdf}
 \caption{Freezing the fundamental and freezing every other plane give mirror-image curves on both backbones (month). RRR below
 $r^\star$: Figure~\ref{fig:fig2full}a.}\label{fig:fig2}
 \end{figure}

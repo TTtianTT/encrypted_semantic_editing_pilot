@@ -34,14 +34,15 @@ Edits of a model's internal representations are usually accepted when the edited
 that pass representations on without decoding them need edits that compose, moving a variable by $k$ steps when applied $k$ times.
 Studying single-token attributes (weekdays, months, number words) of sentences that frozen encoder--decoder models reconstruct from their
 encoder states (BART-base; T5Gemma up to 9B--9B), we find that editors trained through the decoder pass the one-step test yet write an
-instruction that the decoder carries out rather than the next state, so their chains break within a few steps past the training horizon;
-this holds for low-rank, full-rank, MLP and LoReFT editors, for a single optimised vector, and for objectives with closure or inverse
-constraints. \vXI{one sentence on the label-only state target (PC) and on stacking a second editor (CONS).} Composable edits instead move
-the slot along its harmonic state code: on the slot an exact step needs rank $N-1$, as for an ideal code, while operators fitted on all
-tokens often need more rank and, when short of it, retain the slowest plane, the fundamental, least, as preregistered. Comparing a latent
-readout of the slot with the decoded output after one step flags every decoder-trained editor that takes the step, though it cannot
-certify composition. All confirmatory tests were preregistered in \CLmetaRounds{} sequential rounds, and we report every locked
-prediction, including the conditions removed before locking.
+instruction that the decoder carries out rather than the next state, so their chains break within a few steps past the training horizon.
+This holds for low-rank, full-rank, MLP and LoReFT editors, for a single optimised vector, and for objectives with closure or inverse
+constraints; adding the target state's label, read by a frozen probe, does not make chains compose either. Composable edits instead move
+the slot along its harmonic state code, and two such editors, for two attributes of one sentence, compose with each other. On the slot an
+exact step needs rank $N-1$, as for an ideal code, while operators fitted on all tokens spend rank on the context and, when short of it,
+retain the slowest plane, the fundamental, least, as preregistered. Comparing a latent readout of the slot with the decoded output after
+one step flags every decoder-trained editor that takes the step, with each readout we tried, though it cannot certify composition. All
+confirmatory tests were preregistered in \CLmetaRounds{} sequential rounds; we report every locked prediction, the conditions removed
+before locking and the expectations that failed.
 \end{abstract}
 
 \input{sections/01_intro}

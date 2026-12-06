@@ -15,6 +15,7 @@ rounds:
   v8: {dir: experiments/composability_mechanisms_v7, predictions: results/predictions.json}
   v9: {dir: experiments/composability_mechanisms_v8, predictions: results/predictions.json}
   v10: {dir: experiments/composability_mechanisms_v9, predictions: results/predictions.json}
+  v11: {dir: experiments/composability_mechanisms_v10, predictions: results/predictions.json}
 
 claims:
   - id: CL1
@@ -113,7 +114,7 @@ claims:
   - id: CL4
     zh: 加上状态监督就可组合
     en: Adding state supervision makes the editors compose.
-    nature: confirmed (C3-U4); exploratory (training length)
+    nature: confirmed (C3-U4, one-way plus path); exploratory (training length); the minus path of the five further C3-U4 seeds composes for 5, 2 and 3 of 5 seeds (v11 DS, descriptive)
     predictions: [v5/L4]
     counter_predictions: [v1/P5]
     numbers:
@@ -445,6 +446,7 @@ claims:
       - {macro: CLmetaGpuTotal, derived: gpu_total, fmt: '{:.1f}'}
       - {macro: CLmetaRounds, derived: rounds_locked, fmt: '{:d}', note: 'preregistered rounds with a lock commit; regenerate after v8'}
       - {macro: CLmetaGpuVten, file: experiments/composability_mechanisms_v9/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
+      - {macro: CLmetaGpuVeleven, file: experiments/composability_mechanisms_v10/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
       - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
       - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
       - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
@@ -729,7 +731,7 @@ claims:
   - id: CL24
     zh: 主要编辑器在 8 个 seed 上稳定（v9 S）
     en: The main editor results hold on eight seeds.
-    nature: confirmed (v9 S, 5 of 5 new seeds in every cell)
+    nature: confirmed (v9 S, 5 of 5 new seeds in every cell, one-way plus path); minus path run in v11 DS (descriptive, CL43)
     predictions: [v9/S/bart/weekday/C1, v9/S/bart/month/C1, v9/S/t5/month/C1, v9/S/bart/weekday/C3U4, v9/S/bart/month/C3U4, v9/S/t5/month/C3U4]
     figures: []
     numbers:
@@ -1055,6 +1057,148 @@ claims:
       - {macro: CLthirtyeightRatePublished, file: paper/generated/expectations.json, path: all/rate_published, fmt: '{:.2f}', note: '(confirmed + decided) / all'}
       - {macro: CLthirtyeightRateExpected, file: paper/generated/expectations.json, path: all/rate_expected, fmt: '{:.2f}', note: '(confirmed + decided as expected) / all'}
       - {macro: CLthirtyeightRateExpectedExcl, file: paper/generated/expectations.json, path: all/rate_expected_excl_none, fmt: '{:.2f}', note: 'as above, without the decided entries that had no expectation'}
+      - {macro: CLthirtyeightElevenTests, derived: v11_tests, fmt: '{:d}', note: 'v11: locked tests classified under its rule 8 (analyze11 class_counts)'}
+      - {macro: CLthirtyeightElevenAsExpected, derived: v11_as_expected, fmt: '{:d}'}
+      - {macro: CLthirtyeightElevenAgainst, derived: v11_against, fmt: '{:d}'}
+      - {macro: CLthirtyeightElevenAgainstMixed, derived: v11_against_mixed, fmt: '{:d}', note: 'of the v11 tests against expectation, those with a mixed verdict'}
+      - {macro: CLthirtyeightElevenNone, derived: v11_none, fmt: '{:d}', note: 'includes the PC unit decision, which the lead expectation for PC-U4 implied (lead note, LEAD_ROUND8 1.2)'}
+      - {macro: CLthirtyeightElevenOptional, derived: v11_dr_against, fmt: '{:d}', note: 'the optional DR unit: both verdicts against the expectation'}
+  - id: CL39
+    zh: 只给状态标签（冻结探针）的目标不产生可组合的编辑器（v11 PC）
+    en: A state target given only as a label, through a frozen probe on the slot, does not yield composing editors; unrolled ones compose only within their training horizon.
+    nature: decided (v11 PC unit - no cell supports state writes); against the lead's expectation for PC-U4 at beta 1 and 10
+    predictions: [v11/PC/unit, v11/PC/PCU4/b1/2of3, v11/PC/PCU4/b10/2of3]
+    notes: ['The PC unit decision is classified "no expectation" by the round (analyze11); the lead expectation that PC-U4 would give state writes at beta 1 and 10 implied the opposite unit decision (LEAD_ROUND8 1.2).']
+    figures: []
+    numbers:
+      - {macro: CLthirtynineEditors, derived: v11_pc_editors, fmt: '{:d}', note: 'PC1, PC-U4 and PC-only-U4 editors, all betas and seeds'}
+      - {macro: CLthirtynineRtwoNMax, derived: v11_pc_r2n_max, fmt: '{:.2f}', note: 'max over all PC editors of one-way plus, minus and alternating R_2N'}
+      - {macro: CLthirtyninePevalMin, derived: v11_pc_peval_min, fmt: '{:.2f}', note: 'frozen evaluation probe reads the target after step 1 (PC1, PC-U4), min over cells and seeds'}
+      - {macro: CLthirtynineROneMin, derived: v11_pc_r1_min, fmt: '{:.2f}'}
+      - {macro: CLthirtynineUfourRfourMin, derived: v11_pcu4_r4_min, fmt: '{:.2f}', note: 'PC-U4, min over cells, seeds and the two one-way paths of R_4'}
+      - {macro: CLthirtynineUfourRsevenMax, derived: v11_pcu4_r7_max, fmt: '{:.2f}'}
+      - {macro: CLthirtynineDTenMax, derived: v11_pc_d10_max, fmt: '{:.2f}', note: 'PC1 and PC-U4 at beta 10, max D over combinations and seeds'}
+      - {macro: CLthirtyninePConlyROneLo, derived: v11_pconly_r1_min, fmt: '{:.2f}', note: 'PC-only-U4 (descriptive)'}
+      - {macro: CLthirtyninePConlyROneHi, derived: v11_pconly_r1_max, fmt: '{:.2f}'}
+  - id: CL40
+    zh: 两个属性的编辑器交替施加：状态写入互相可组合，指令写入在同一属性第二次编辑时失败（v11 CONS）
+    en: Editors for two attributes of one sentence, applied in alternation, compose for 24 steps when they write states; instruction writers fail when an attribute is edited a second time.
+    nature: decided (v11 CONS, 8 of 8 as expected); C1 R_het(2) and the frozen reader descriptive
+    predictions: [v11/CONS/bart/RRR16, v11/CONS/bart/SRRR, v11/CONS/bart/C1, v11/CONS/bart/C3U4, v11/CONS/t5/RRR16, v11/CONS/t5/SRRR, v11/CONS/t5/C1, v11/CONS/t5/C3U4]
+    figures: []
+    numbers:
+      - {macro: CLfortyStateMin, derived: v11_cons_state_min, fmt: '{:.2f}', note: 'RRR-16, S-RRR and C3-U4 on both backbones, R_het(24), min over seeds'}
+      - {macro: CLfortyCOneThreeMax, derived: v11_cons_c1_r3_max, fmt: '{:.2f}'}
+      - {macro: CLfortyCOneTwoBartLo, derived: v11_cons_c1_r2_bart_lo, fmt: '{:.2f}'}
+      - {macro: CLfortyCOneTwoBartHi, derived: v11_cons_c1_r2_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfortyCOneTwoTfiveLo, derived: v11_cons_c1_r2_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLfortyCOneTwoTfiveHi, derived: v11_cons_c1_r2_t5_hi, fmt: '{:.2f}'}
+      - {macro: CLfortyWorlds, derived: v11_cons_worlds, fmt: '{:d}'}
+      - {macro: CLfortyReaderRRRMin, derived: v11_cons_reader_rrr_min, fmt: '{:.2f}', note: 'frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)'}
+      - {macro: CLfortyReaderCThreeBartLo, derived: v11_cons_reader_c3_bart_wd_lo, fmt: '{:.2f}', note: 'frozen reader after step 24, BART C3-U4, weekday, range over seeds'}
+      - {macro: CLfortyReaderCThreeBartHi, derived: v11_cons_reader_c3_bart_wd_hi, fmt: '{:.2f}'}
+  - id: CL41
+    zh: 全序列闭式算子缺的秩花在拟合上下文上，而不是因为作用到上下文（v11 FA）
+    en: Where a full-sequence closed-form operator needs more than N - 1 directions, the shortfall is in the fit (rank spent on the context), not in applying the map to the context tokens.
+    nature: decided (v11 FA unit H-fit, 4 of 5 combinations; T5Gemma month mixed); weighted fit and number words descriptive
+    predictions: [v11/FA/unit, v11/FA/bart/hour, v11/FA/bart/compass8, v11/FA/t5/hour, v11/FA/t5/compass8]
+    counter_predictions: [v11/FA/t5/month]
+    figures: []
+    numbers:
+      - {macro: CLfortyoneCombos, derived: v11_fa_combos, fmt: '{:d}'}
+      - {macro: CLfortyoneHfit, derived: v11_fa_hfit, fmt: '{:d}'}
+      - {macro: CLfortyoneAsMax, derived: v11_fa_as_max_hfit, fmt: '{:.2f}', note: 'FA-as one-way R_2N at r = N - 1, max over the H-fit combinations and both paths'}
+      - {macro: CLfortyoneSsMin, derived: v11_fa_ss_min, fmt: '{:.2f}'}
+      - {macro: CLfortyoneWMin, derived: v11_fa_w_min, fmt: '{:.2f}', note: 'FA-w (slot weighted like the context), every rank tested, min'}
+      - {macro: CLfortyoneTfiveMonthPlus, derived: v11_fa_t5_month_as_plus, fmt: '{:.2f}'}
+      - {macro: CLfortyoneTfiveMonthMinus, derived: v11_fa_t5_month_as_minus, fmt: '{:.2f}'}
+      - {macro: CLfortyoneSaHourMax, derived: v11_fa_sa_hour_max, fmt: '{:.2f}', note: 'FA-sa (slot fit applied to all tokens), hour on both backbones, r = N - 1'}
+      - {macro: CLfortyoneSaTfiveLo, derived: v11_fa_sa_t5_lo, fmt: '{:.2f}', note: 'FA-sa, T5Gemma month and compass8, r = N - 1'}
+      - {macro: CLfortyoneSaTfiveHi, derived: v11_fa_sa_t5_hi, fmt: '{:.2f}'}
+      - {macro: CLfortyoneOrdSlotMin, derived: v11_fa_ord_slot_min, fmt: '{:.2f}', note: 'ORD x T5Gemma (descriptive): slot-only fit, ranks 11, 12, 16'}
+      - {macro: CLfortyoneOrdFullMax, derived: v11_fa_ord_full_max, fmt: '{:.2f}', note: 'ORD x T5Gemma: full-sequence fit applied to all tokens or to the slot only'}
+  - id: CL42
+    zh: 无目标约束的权重 beta 只给出取舍，不给出状态写入（v11 TFbeta）
+    en: Over the whole grid of constraint weights, target-free editors either take the decoded step and fail at the second or do not learn the step.
+    nature: decided (v11 TFbeta H-tradeoff in 4 of 4 (objective, combination))
+    predictions: [v11/TFB/bart/month/TFcyc, v11/TFB/bart/month/TFinv, v11/TFB/t5/month/TFcyc, v11/TFB/t5/month/TFinv]
+    figures: []
+    numbers:
+      - {macro: CLfortytwoTradeoff, derived: v11_tfb_tradeoff, fmt: '{:d}'}
+      - {macro: CLfortytwoROneMin, derived: v11_tfb_r1_min, fmt: '{:.2f}', note: 'admitted seeds at the judged betas'}
+      - {macro: CLfortytwoRtwoMax, derived: v11_tfb_r2_max, fmt: '{:.2f}'}
+      - {macro: CLfortytwoDMin, derived: v11_tfb_d_min, fmt: '{:.2f}'}
+      - {macro: CLfortytwoUnadmittedROneMax, derived: v11_tfb_unadmitted_r1_max, fmt: '{:.2f}', note: 'editors that failed admission (descriptive)'}
+      - {macro: CLfortytwoResidLo, derived: v11_tfb_resid_lo, fmt: '{:.2f}', note: 'relative closure or inverse residual, cell median, confirmation worlds (descriptive)'}
+      - {macro: CLfortytwoResidHi, derived: v11_tfb_resid_hi, fmt: '{:.2f}'}
+  - id: CL43
+    zh: 换解码策略（beam 4）只在一个格子上跨过阈值（v11 DS）；C3-U4 新 seed 的 minus 路径
+    en: Beam search leaves every locked verdict unchanged except one cell, which crosses the threshold by three worlds; the minus path of the five further C3-U4 seeds composes only for some seeds on month.
+    nature: decided (v11 DS - depends on the decoding strategy, one cell; against the lead's expectation); C3-U4 minus path descriptive
+    predictions: [v11/DS]
+    figures: []
+    numbers:
+      - {macro: CLfortythreeGreedy, derived: v11_ds_greedy, fmt: '{:.3f}'}
+      - {macro: CLfortythreeBeam, derived: v11_ds_beam, fmt: '{:.3f}'}
+      - {macro: CLfortythreeWorlds, derived: v11_ds_worlds, fmt: '{:d}'}
+      - {macro: CLfortythreeN, derived: v11_ds_n, fmt: '{:d}'}
+      - {macro: CLfortythreeCOneBeamMax, derived: v11_ds_c1_beam_max, fmt: '{:.3f}'}
+      - {macro: CLfortythreeSeeds, derived: v11_ds_c3_seeds, fmt: '{:d}'}
+      - {macro: CLfortythreeMinusBartWeekday, derived: v11_ds_c3_minus_bart_weekday, fmt: '{:d}', note: 'greedy, one-way minus R_2N >= 0.90'}
+      - {macro: CLfortythreeMinusBartMonth, derived: v11_ds_c3_minus_bart_month, fmt: '{:d}'}
+      - {macro: CLfortythreeMinusTfiveMonth, derived: v11_ds_c3_minus_t5_month, fmt: '{:d}'}
+  - id: CL44
+    zh: D 换读出：线性探针与等权读出稳健；不用读出的 D_re 在锁定阈值下误标 12%（v11 DX）
+    en: The step-1 check does not depend on the readout - a linear probe or equal plane weights separate the two families; without any readout it flags all decoder-trained cells but also some others at the locked threshold.
+    nature: decided (v11 DX - D_probe and D_equal H-dx-robust; D_re depends on the readout, against the lead's expectation)
+    predictions: [v11/DX/D_probe, v11/DX/D_equal, v11/DX/D_re]
+    figures: []
+    numbers:
+      - {macro: CLfortyfourCE, derived: v11_dx_ce, fmt: '{:d}'}
+      - {macro: CLfortyfourOther, derived: v11_dx_other, fmt: '{:d}'}
+      - {macro: CLfortyfourCEFlagged, derived: v11_dx_ce_flagged_min, fmt: '{:d}', note: 'min over the three readouts'}
+      - {macro: CLfortyfourProbeOther, derived: v11_dx_probe_other, fmt: '{:d}'}
+      - {macro: CLfortyfourEqualOther, derived: v11_dx_equal_other, fmt: '{:d}'}
+      - {macro: CLfortyfourOtherMax, derived: v11_dx_probe_equal_other_max, fmt: '{:d}', note: 'max over the linear probe and equal weights of the other cells flagged'}
+      - {macro: CLfortyfourReOther, derived: v11_dx_re_other, fmt: '{:d}'}
+      - {macro: CLfortyfourProbeAuroc, derived: v11_dx_probe_auroc, fmt: '{:.2f}', note: 'min of the two readouts'}
+      - {macro: CLfortyfourReAuroc, derived: v11_dx_re_auroc, fmt: '{:.2f}'}
+      - {macro: CLfortyfourReOtherLo, derived: v11_dx_re_ratio_other_lo, fmt: '{:.2f}', note: 'median ratio of the other cells flagged by D_re (descriptive)'}
+      - {macro: CLfortyfourReOtherHi, derived: v11_dx_re_ratio_other_hi, fmt: '{:.2f}'}
+      - {macro: CLfortyfourReCELo, derived: v11_dx_re_ratio_ce_lo, fmt: '{:.2f}', note: 'median ratio of the decoder-trained cells'}
+      - {macro: CLfortyfourReCEHi, derived: v11_dx_re_ratio_ce_hi, fmt: '{:.2f}'}
+  - id: CL45
+    zh: 第 1 步写入的能量在哪里（v11 WL，描述性）
+    en: Composing editors put most of the step-1 write into the slot's harmonic planes; instruction writers, label-target and target-free editors put little or none there.
+    nature: descriptive (v11 WL)
+    predictions: []
+    figures: []
+    numbers:
+      - {macro: CLfortyfiveStateLo, derived: v11_wl_state_lo, fmt: '{:.2f}', note: 'RRR-16 and C3-U4, world median, both backbones'}
+      - {macro: CLfortyfiveStateHi, derived: v11_wl_state_hi, fmt: '{:.2f}'}
+      - {macro: CLfortyfiveInstrMax, derived: v11_wl_instr_max, fmt: '{:.2f}', note: 'C1 and CV-best'}
+      - {macro: CLfortyfivePCMax, derived: v11_wl_pc_max, fmt: '{:.2f}', note: 'PC1, PC-U4 and PC-only-U4, every beta'}
+      - {macro: CLfortyfiveTFMax, derived: v11_wl_tf_max, fmt: '{:.2f}', note: 'TFcyc and TFinv, every beta'}
+  - id: CL46
+    zh: 解码再重编码的状态目标不能替代干净编码（v11 DR，可选，附录）
+    en: Using the encoding of the editor's own decoded output as the state target does not replace the clean encoding of the target.
+    nature: failed (v11 DR, optional - BART-base month not learned, T5Gemma month not H-dr-state; both against the lead's expectation); trained after the lock with operational choices written after the lock (DEVIATIONS 11)
+    predictions: []
+    counter_predictions: [v11/DR/bart/month, v11/DR/t5/month]
+    figures: []
+    numbers:
+      - {macro: CLfortysixSeeds, derived: v11_dr_seeds, fmt: '{:d}'}
+      - {macro: CLfortysixBartAdmitted, derived: v11_dr_bart_admitted, fmt: '{:d}'}
+      - {macro: CLfortysixBartUpdates, derived: v11_dr_bart_updates, fmt: '{:,d}'}
+      - {macro: CLfortysixBartRtwoPlus, derived: v11_dr_bart_r2_plus_max, fmt: '{:.2f}'}
+      - {macro: CLfortysixBartDevROne, derived: v11_dr_bart_dev_r1_max, fmt: '{:.2f}', note: 'dev step-1 success of the plus editor after retraining, max over seeds'}
+      - {macro: CLfortysixTfiveAdmitted, derived: v11_dr_t5_admitted, fmt: '{:d}'}
+      - {macro: CLfortysixTfivePlusMin, derived: v11_dr_t5_plus_min, fmt: '{:.2f}'}
+      - {macro: CLfortysixTfiveMinusOK, derived: v11_dr_t5_minus_ok, fmt: '{:d}'}
+      - {macro: CLfortysixTfiveMinusLo, derived: v11_dr_t5_minus_lo, fmt: '{:.2f}'}
+      - {macro: CLfortysixTfiveMinusHi, derived: v11_dr_t5_minus_hi, fmt: '{:.2f}'}
+      - {macro: CLfortysixYneBart, derived: v11_dr_yne_bart, fmt: '{:.2f}'}
+      - {macro: CLfortysixYneTfive, derived: v11_dr_yne_t5, fmt: '{:.2f}'}
   - id: THEORY
     zh: 命题 1–4 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of propositions 1-4 (v7 unit T).

@@ -29,9 +29,7 @@ one intermediate layer, every locked test held on weekday: the operator of the p
 (\CLtwentyfiveFoneAlt), a decoder-trained editor writes an instruction ($\Rk{2}=\CLtwentyfiveCOneRtwoVal$, $D=\CLtwentyfiveCOneD$), the
 state-supervised one composes (\CLtwentyfiveCThreeVal), and the readout agrees with decoding for \CLtwentyfiveAgree{} of chains against
 \CLtwentyfiveNaive{} for the step-1 rule. \CLtwentyfiveOtherModels{} models of other families failed our tokenization or exact-repetition
-gates, and two could not be run (the 1B Llama model is a gated repository, and the 7B Mistral model exceeded
-our disk quota), so this evidence rests
-on one model and one domain.
+gates and two could not be run (Appendix~\ref{app:analyses}), so this evidence rests on one model and one domain.
 
 \paragraph{Binding.}\claim{CL13}
 Edits that must look content up elsewhere in the sentence did not compose. In the binding edits we tested, the slot points to the next
@@ -40,7 +38,10 @@ of three listed participants; a two-layer attention editor trained with multi-st
 [\CLthirteenBindRhundredLo, \CLthirteenBindRhundredHi], $n=\CLthirteenBindRhundredN$). An editor given oracle routing also decays by 30
 steps (median $\Rk{30}=\CLthirteenOrEightThirty$), so the decay is not only a routing error (Appendix~\ref{app:analyses}).
 
-\paragraph{Other limits.}\claim{CL28}
-States are single tokens and the decoder reconstructs the sentence; natural text covers months only; decoding is greedy \vXI{DS}. The
+\paragraph{Other limits.}\claim{CL28}\claim{CL43}
+States are single tokens and the decoder reconstructs the sentence; natural text covers months only. Decoding is greedy; with beam
+search (width 4) C1 still fails at the second step ($\Rk{2}\le\CLfortythreeCOneBeamMax$) and RRR-16 still composes, but one C3-U4 cell
+falls from \CLfortythreeGreedy{} to \CLfortythreeBeam{} (\CLfortythreeWorlds{} of \CLfortythreeN{} worlds), so the locked test records a
+dependence on the decoding strategy. The
 main trained-editor results rest on eight seeds in \CLtwentyfourCells{} combinations and the binding results on eight seeds; the rest use
 three seeds, except T5Gemma TFcycU on month (one admitted seed) and the slot readouts of Section~\ref{sec:instructions} (one seed).
