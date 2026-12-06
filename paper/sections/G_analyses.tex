@@ -95,6 +95,13 @@ alternating steps for RRR-16 (at least \CLfortyReaderRRRMin), but reads the week
 \CLfortyReaderCThreeBartLo--\CLfortyReaderCThreeBartHi{} of the worlds for BART-base C3-U4, whose decoded chains are all correct: a learned
 downstream component can be less tolerant of drift than the decoder (descriptive).
 
+\paragraph{The minus path of the five further C3-U4 seeds.}\claim{CL43}
+The ninth round admitted these editor pairs on the plus path only (dev $R_4$; every pair was admitted at its first training) and decoded
+its confirmation chains on the plus path only, so their minus chains were first decoded in the eleventh round's decoding-strategy unit.
+Where a minus chain fails, it first drops below 90\% at step \CLfortythreeMinusFailLo{} or later, after a full cycle; on BART-base the
+failures come late in the second cycle, a slow drift that beam search partly recovers. The pairs' training losses do not single out the
+seeds that fail (descriptive; per-seed values in Table~\ref{tab:v11-all}).
+
 \paragraph{Re-encoding the decoded output as the target.}\claim{CL46}
 The eleventh round's optional unit replaced C3-U4's state target by the encoding of the editor's own greedy decoded output at each
 training step, which needs no gold target. On BART-base month no seed was admitted, even after retraining with

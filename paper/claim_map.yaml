@@ -1147,6 +1147,8 @@ claims:
       - {macro: CLfortythreeMinusBartWeekday, derived: v11_ds_c3_minus_bart_weekday, fmt: '{:d}', note: 'greedy, one-way minus R_2N >= 0.90'}
       - {macro: CLfortythreeMinusBartMonth, derived: v11_ds_c3_minus_bart_month, fmt: '{:d}'}
       - {macro: CLfortythreeMinusTfiveMonth, derived: v11_ds_c3_minus_t5_month, fmt: '{:d}'}
+      - {macro: CLfortythreeMinusFailLo, derived: v11_ds_c3_minus_fail_lo, fmt: '{:d}', note: 'first step below 0.90 on the minus path, failing seeds of the five further C3-U4 seeds (month, greedy), min'}
+      - {macro: CLfortythreeMinusFailHi, derived: v11_ds_c3_minus_fail_hi, fmt: '{:d}', note: 'as above, max'}
   - id: CL44
     zh: D 换读出：线性探针与等权读出稳健；不用读出的 D_re 在锁定阈值下误标 12%（v11 DX）
     en: The step-1 check does not depend on the readout - a linear probe or equal plane weights separate the two families; without any readout it flags all decoder-trained cells but also some others at the locked threshold.

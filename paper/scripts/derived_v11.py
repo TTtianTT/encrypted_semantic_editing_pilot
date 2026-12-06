@@ -88,6 +88,18 @@ def _ds_minus_ok(combo):
     return sum(1 for k, e in _ds().items() if k.startswith(combo + '/C3U4v9_') and k.endswith('/greedy/minus') and e['R_last'] >= .90)
 
 
+def _ds_curve_first_fail(fn):
+    """Five further C3-U4 seeds (C3U4v9_s45-49), month, greedy, one-way minus: first step whose trajectory success falls below 0.90,
+    over the seeds that fail within 2N steps (ds_<bb>.json, per-step R on confirm7)."""
+    out = []
+    for bb in BB:
+        for k, e in read(f'{E11}/ds_{bb}.json')['month'].items():
+            if k.startswith('C3U4v9_') and k.endswith('/greedy/minus'):
+                first = next((i + 1 for i, r in enumerate(e['R']) if r < .90), None)
+                if first is not None: out.append(first)
+    return fn(out)
+
+
 # ---------- DX (CL44) ----------
 def _dx(readout, field): return read(P11)['DX'][readout][field]
 
@@ -173,6 +185,8 @@ DERIVED_V11 = {
     'v11_ds_c3_minus_bart_month': (lambda: _ds_minus_ok('bart/month'), [P11]),
     'v11_ds_c3_minus_t5_month': (lambda: _ds_minus_ok('t5/month'), [P11]),
     'v11_ds_c3_seeds': (lambda: len({k.split('/')[2] for k in _ds() if k.startswith('t5/month/C3U4v9_')}), [P11]),
+    'v11_ds_c3_minus_fail_lo': (lambda: _ds_curve_first_fail(min), [f'{E11}/ds_{bb}.json' for bb in BB]),
+    'v11_ds_c3_minus_fail_hi': (lambda: _ds_curve_first_fail(max), [f'{E11}/ds_{bb}.json' for bb in BB]),
     # CL44 DX
     'v11_dx_ce': (lambda: _dx('D_probe', 'n_ce'), [P11]),
     'v11_dx_other': (lambda: _dx('D_probe', 'n_other'), [P11]),

@@ -43,7 +43,7 @@ EXPECT = {
     ('v11', 'CONS/bart/C1'): ('H-het-instr', 'v11 plan l. 225, 227'), ('v11', 'CONS/t5/C1'): ('H-het-instr', 'v11 plan l. 225, 227'),
     ('v11', 'DS'): ('H-ds-same', 'v11 plan l. 246'), ('v11', 'DX'): ('H-dx-robust', 'v11 plan l. 263'), ('v11', 'DR'): ('H-dr-state', 'v11 plan l. 272'),
 }
-NONE_NOTE = {('v10', 'TF'): 'none (two-sided, v10 plan l. 135)', ('v10', 'RK'): 'none (v10 plan l. 156-159: the hypotheses side by side)',
+NONE_NOTE = {('v10', 'TF'): 'two-sided, v10 plan l. 135', ('v10', 'RK'): 'v10 plan l. 156-159: the hypotheses side by side',   # round 8: the renderer adds 'none (...)'
              ('v11', 'PC'): 'v11 plan l. 108-112'}
 NONE_EXACT = {('v11', 'PC/unit'): 'v11 plan l. 104-112: none for the unit decision; the PC-U4 expectation implied "can", LEAD_ROUND8 1.2'}
 

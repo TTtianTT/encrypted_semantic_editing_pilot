@@ -2,11 +2,10 @@
 
 \begin{table*}[t]\centering\small
 \input{generated/tables/table1.tex}
-\caption{Main results, month, template 0 unless stated. Values are pooled over the worlds and seeds of one set of confirmation worlds
-per row, with 95\% world-cluster bootstrap intervals ($^\dagger$: Clopper--Pearson, the value being exactly 0 or 1) and the number $n$
-of world--seed records. \emph{Status}: confirmed (a directional prediction held),
-decided (the named hypothesis won the locked test; codes in Table~\ref{tab:hypotheses}), gate, or reference; the locked test behind a
-row may have used other worlds or seeds.}\label{tab:table1}
+\caption{Main results, month, template 0 unless stated, pooled over the worlds and seeds of one confirmation set per row: value, 95\%
+world-cluster bootstrap interval ($^\dagger$: Clopper--Pearson, the value being 0 or 1) and number $n$ of world--seed records.
+\emph{Status}: confirmed (a directional prediction held), decided (the named hypothesis won; Table~\ref{tab:hypotheses}), gate or
+reference; the locked test may have used other worlds or seeds.}\label{tab:table1}
 \end{table*}
 
 \paragraph{One decoded step does not certify composition.}\claim{CL1}\claim{CL24}
@@ -29,10 +28,9 @@ application adds the instruction to a latent that is no longer a clean encoding,
 
 \begin{table*}[t]\centering\scriptsize
 \input{generated/tables/instr.tex}
-\caption{Editors trained through the decoder, month unless stated. Values are pooled over worlds, seeds and cells, with 95\% intervals ($^\dagger$: Clopper--Pearson, the value being exactly 0
-or 1) and, in parentheses, the range over cells where it is not a single value. $D$: step-1 disagreement between the readout and the
-decoded state. CV uses C1's training setting, CV-best the learning rate chosen on dev. Target-free rows
-include admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr}
+\caption{Editors trained through the decoder, month unless stated, pooled over worlds, seeds and cells; intervals as in
+Table~\ref{tab:table1}, ranges over cells in parentheses. $D$: step-1 disagreement. Target-free rows: admitted seeds only. ORD-C1
+chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr}
 \end{table*}
 
 \paragraph{The editor's form does not change what the one-step objective writes.}\claim{CL21}\claim{CL20}\claim{CL29}
@@ -88,10 +86,10 @@ Given the state target, unrolled editors compose: C3-U4 reaches one-way $\Rk{2N}
 \CLfourCThreeUfourTfiveVal{} ($n=\CLfourCThreeUfourBartN$ and \CLfourCThreeUfourTfiveN), at least \CLtwentyfourCThreeMin{} per seed on
 the plus path for five further seeds, and \CLeighteenNineBCThreeMin{} at 9B--9B. On the minus path, first run in the eleventh round,
 \CLfortythreeMinusBartWeekday, \CLfortythreeMinusBartMonth{} and \CLfortythreeMinusTfiveMonth{} of those \CLfortythreeSeeds{} seeds
-compose on BART weekday, BART month and T5Gemma month (descriptive). On number words, which have no cycle, C1 again writes an instruction
+compose on BART weekday, BART month and T5Gemma month; the others fail only after \CLfortythreeMinusFailLo{} to
+\CLfortythreeMinusFailHi{} steps, far past the training horizon (descriptive). On number words, which have no cycle, C1 again writes an instruction
 ($\Rk{2}=\CLthirtythreeCOneRTwo$, $D=\CLthirtythreeCOneD$ on both backbones) and C3-U4 composes (seed median $R_6$
 \CLthirtythreeCThreeMed). The state target is not always sufficient. One-step C3 needs enough training to compose (Appendix~\ref{app:analyses}),
-and under state supervision the form can matter: LoReFT composes in three of four combinations but not on T5Gemma month (observed
-\CLtwentyoneLCthreeTfive, a condition removed before its lock), although its rank of 16 exceeds the 13 that a closed-form operator needs
-there. Every editor that composed was given clean encodings of the states, as its training target, as the data of a closed-form fit, or
+and under state supervision the form can matter: LoReFT composes in three of four combinations but not on T5Gemma month
+(\CLtwentyoneLCthreeTfive, a condition removed before its lock), although its rank of 16 exceeds the 13 a closed-form operator needs. Every editor that composed was given clean encodings of the states, as its training target, as the data of a closed-form fit, or
 through the readout that selects a vector; a probe's label and constraints without a target were not enough.

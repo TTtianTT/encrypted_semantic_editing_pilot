@@ -215,3 +215,88 @@ ID 方案（claim_map 按这些 ID 引用，check.py 的 resolve 会用到）：
    - 复现审计；
    - 匿名补充材料；
    - 匿名性检查。
+
+## 7. 对第八轮 B 线报告的答复（2026-12-06）
+
+`cc/round8`（24a7a7b）已经快进合并进 `lead/round8`。核对结果：
+
+- 新宏 89 个，与我本地预览逐个比对，全部一致；
+- 表 4 中 v11 那一行、rounds 与 timeline 的 v11 行，都与第 3 节一致；
+- G_analyses 的重排（5 段非 v11 内容移到新小节之前）接受；
+- check.py 中"图的尺寸不算裸小数"的改动接受，尺寸是排版，不是结果。
+
+### 7.1 编译差异：确认是引擎不同
+
+- tectonic 基于 XeTeX。XeTeX 下 microtype 只做 protrusion，不做字体伸缩，所以同一份稿子比 pdfLaTeX 多排出约 4 行。
+- 我本地用 xelatex 重现了 tectonic 的版面：正文到第 8 页右栏下部，余约 2 行，Impact Statement 在第 9 页。
+- **以 tectonic（REPRODUCE.md 的配方）为准**。我之后用 xelatex 预览版面。
+- 为留余量，本轮又压缩了两处：
+  - 表 1、表 2 的标题（表 2 去掉与行标签重复的 CV 说明）；
+  - LoReFT 一句。
+- 压缩后，xelatex 下正文在第 8 页右栏结束，余约 5 行；pdfLaTeX 下余量更大。
+
+### 7.2 A 线结果写进正文与附录
+
+- 新宏 `CLfortythreeMinusFailLo/Hi`（派生量 `v11_ds_c3_minus_fail_lo/hi`，读 ds_<bb>.json 的逐步曲线），本地值为 13 与 23，与 V9S_MINUS.md 一致。
+- 第 4 节 "What composes" 补半句：其余 seed 要到第 13–23 步才失败，远在训练长度之外。
+- app:v11 新增一段 "The minus path of the five further C3-U4 seeds"，内容：
+  - 准入与 v9 的确认链都只看 plus 路径；
+  - 失败都在一个整周期之后；BART 上是第二周期末的缓慢漂移，beam 4 能挽回一部分；
+  - 训练损失看不出哪个 seed 会失败。
+- 注意：这段标题原来以 "Minus" 开头，TeX 把它当成 glue 的 minus 关键字，编译报错，已改为 "The minus path …"。以后段首标题不要以 plus 或 minus 开头。
+
+### 7.3 其余
+
+- `predictions_table.py` 的 NONE_NOTE 已由我修正：v10 的说明文字不再自带 "none ("，表中不会再出现 "none (none (…))"。需要重新生成。
+- 区间（规则 9）见 B25c。
+
+## 8. B 线追加（B25）与第四轮审稿（R4）
+
+**B25a 重新生成**
+
+- 在 lead/round8 的最新提交上重新运行 predictions_table.py（NONE_NOTE 已修正）、build_claims.py、claim_table.py、facts.py 与 check.py，再用 tectonic 编译。
+- 报告：
+  - `CLfortythreeMinusFailLo/Hi` 是否为 13 与 23；
+  - predictions_all.tex 中是否还有 "none (none"；
+  - 正文最后一行在第 8 页的位置；我用 xelatex 估计余约 5 行。
+
+**B25b 表 12 的版式**
+
+- 现在第一列与 "CP 95%" 列大量折行，表长约 4.5 页。改法：
+  - 按组合分组，组名单独一行，例如 "BART weekday"；
+  - 格子行只写分支与 β，例如 "PC1, β = 0.1"，做到每格一行；
+  - CP 列去掉 "(n = …)"，在标题里写明区间合并了全部记录（seed 数 × n）。
+- 内容不删。
+
+**B25c 规则 9**
+
+- 先查集群上是否还留有逐 world 的链记录（chains11 的 shard 等）。
+- 有的话，给表 12 中锁定度量里严格介于 0 与 1 之间的比例，补 world 聚类 bootstrap 95% 区间：2000 次重采样，seed 3101；多个 seed 的格子把 seed 合并后按 world 聚类。至少要覆盖单个闭式算子或单个编辑器的格子：FA、CONS 的闭式族、DS 的逐编辑器逐路径。
+- 没有的话，在标题里写明："values strictly between 0 and 1 are ranges over seeds without intervals (per-world records were not kept)"。
+
+**B25d** 结果推到新分支 `cc/round8b`，不合并。
+
+**R4 第四轮对抗审稿**
+
+做法同第三轮（REVIEW_LOG 2026-12-05 一节）：在 B25 完成后，用 cc/round8b 的 tectonic 编译开审。开三个冷启动的 general-purpose 子代理，各自只拿 `paper/local_review/round4/` 下自己那一份副本，不打开仓库里的其他文件，不装任何包。
+
+1. **审稿**（`review/`）
+   - 材料：`paper.pdf` 与 `REQUIREMENTS.md`。
+   - REQUIREMENTS.md 包括：
+     1. 第三轮的审稿表格式（主要意见、次要意见、最可能导致拒稿的三点、缺失的基线、可能夸大的主张、打分与置信度）与必查项 a(i)–a(iv)；
+     2. 第三轮 M1–M8 的原文（照录 REVIEW_LOG 中第三轮审稿的 "Major comments"），逐条判断是否解决；
+     3. 新要求：
+        - ICML 2027 第一阶段的判断：格式、正文 8 页、匿名、Impact Statement 与 AI Disclosure Statement 是否齐全；
+        - 第十一轮新增的单元（只给标签的状态目标、两个编辑器交替、拟合与作用、β 扫描、解码策略、换读出、可选的再编码目标）的设计与报告是否站得住，"违背预期"的部分是否如实写出；
+        - 第 4 节关于 C3-U4 minus 路径的限定，是否与摘要、引言、结论的说法相容；
+        - 若要再压篇幅，正文里什么最该移到附录。
+   - 打分仍用 1–10。
+2. **数学核对**（`math/`）
+   - 材料：只拿 `C_theory.tex`，数值宏替换成取值。
+   - 方式：逐行检查引理 1、命题 1–3、"When the signature appears" 一段与 Remark 1。可以在 defq 上用 srun 跑只用 CPU 的小检查。
+3. **论断审计**（`audit/`）
+   - 材料：`paper.pdf`、`FACTS.md`、`claims.yaml`、`predictions_all.json`。
+   - 范围：摘要、引言、第 3–8 节中每个带数字或比较的句子，含图表标题；第十一轮的句子要全部覆盖。
+   - 判定：SUPPORTED、SCOPE、STATUS 或 UNSUPPORTED。
+
+三份原文照录进 REVIEW_LOG（"2026-12-0x，第四轮对抗审稿"），可以附"核实备注"，只陈述事实。正文一字不改，由负责人逐条决定。
