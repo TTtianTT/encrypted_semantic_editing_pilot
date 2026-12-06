@@ -10,7 +10,8 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v3', 'composability_mechanisms_v2', 'results/predictions.json'), ('v4', 'composability_mechanisms_v3', 'results/predictions.json'),
           ('v5', 'composability_mechanisms_v4', 'results/predictions.json'), ('v6', 'composability_mechanisms_v5', 'results/predictions.json'),
           ('v7', 'composability_mechanisms_v6', 'results/predictions.json'), ('v8', 'composability_mechanisms_v7', 'results/predictions.json'),
-          ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json')]
+          ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json'),
+          ('v11', 'composability_mechanisms_v10', 'results/predictions.json')]
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
 NOTES = {('v6', 'K/K2'): '(not replicated in v7)', ('v6', 'K/Q17prime'): '(K2 not replicated in v7)'}
 CONTROL = {('v2', 'B1'), ('v3', 'B/B1p'), ('v4', 'X/X1'), ('v5', 'B/B1'), ('v6', 'K/K4'), ('v7', 'K9 (secondary)')}   # name3 / bind3fix: no routing (a(i))
@@ -33,13 +34,24 @@ EXPECT = {
     ('v10', 'TF/bart/month/TFcyc'): ('H-target-needed', 'v10 plan l. 133-134'), ('v10', 'TF/bart/month/TFinv'): ('H-target-needed', 'v10 plan l. 133-134'),
     ('v10', 'TF/t5/weekday/TFcyc'): ('H-target-needed', 'v10 plan l. 133-134'), ('v10', 'TF/t5/weekday/TFinv'): ('H-target-needed', 'v10 plan l. 133-134'),
     ('v10', 'TF/t5/month/TFcyc'): ('H-target-needed', 'v10 plan l. 133-134'), ('v10', 'TF/t5/month/TFinv'): ('H-target-needed', 'v10 plan l. 133-134'),
+    # v11 (LEAD_ROUND8 B19): the lead's expectations in the locked PLAN.md (git show 8758530:experiments/composability_mechanisms_v10/PLAN.md)
+    ('v11', 'PC/PCU4/b1/2of3'): ('>= 2 of 3 state', 'v11 plan l. 108-109'), ('v11', 'PC/PCU4/b10/2of3'): ('>= 2 of 3 state', 'v11 plan l. 108-109'),
+    **{('v11', f'PC/{c}/{b}/b0.1'): ('H-label-instr', 'v11 plan l. 108, 111') for c in ('bart/weekday', 'bart/month', 't5/month') for b in ('PC1', 'PCU4')},
+    ('v11', 'PC/bart/weekday/PC1/b10'): ('H-label-state', 'v11 plan l. 108, 110'),
+    ('v11', 'TFB'): ('H-tradeoff', 'v11 plan l. 132'), ('v11', 'FA'): ('H-fit', 'v11 plan l. 181'),
+    **{('v11', f'CONS/{bb}/{f}'): ('H-het-state', 'v11 plan l. 225-226') for bb in ('bart', 't5') for f in ('RRR16', 'SRRR', 'C3U4')},
+    ('v11', 'CONS/bart/C1'): ('H-het-instr', 'v11 plan l. 225, 227'), ('v11', 'CONS/t5/C1'): ('H-het-instr', 'v11 plan l. 225, 227'),
+    ('v11', 'DS'): ('H-ds-same', 'v11 plan l. 246'), ('v11', 'DX'): ('H-dx-robust', 'v11 plan l. 263'), ('v11', 'DR'): ('H-dr-state', 'v11 plan l. 272'),
 }
-NONE_NOTE = {('v10', 'TF'): 'none (two-sided, v10 plan l. 135)', ('v10', 'RK'): 'none (v10 plan l. 156-159: the hypotheses side by side)'}
+NONE_NOTE = {('v10', 'TF'): 'none (two-sided, v10 plan l. 135)', ('v10', 'RK'): 'none (v10 plan l. 156-159: the hypotheses side by side)',
+             ('v11', 'PC'): 'v11 plan l. 108-112'}
+NONE_EXACT = {('v11', 'PC/unit'): 'v11 plan l. 104-112: none for the unit decision; the PC-U4 expectation implied "can", LEAD_ROUND8 1.2'}
 
 
 EXPECT_RULE = ('written = an explicit expectation or a prediction table that names one hypothesis as the prediction against a rival, in the '
                'plan at the lock commit; a table listing the hypotheses side by side = none; directional predictions = prediction')
-STRICT = ('v3 plan l. 323', 'v10 plan l. 110', 'v10 plan l. 133')   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
+STRICT = ('v3 plan l. 323', 'v10 plan l. 110', 'v10 plan l. 133', 'v11 plan l. 108', 'v11 plan l. 132', 'v11 plan l. 181', 'v11 plan l. 225',
+          'v11 plan l. 246', 'v11 plan l. 263', 'v11 plan l. 272')   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
 
 
 def expectation(r, pid):
@@ -173,6 +185,34 @@ def v10_rows(d):
     return out
 
 
+def v11_rows(d):
+    """v11 (LEAD_ROUND8 B19): G11_0; the 18 PC cells (PC1, PC-U4; PC-only-U4 is descriptive), the two PC-U4 aggregates (>= 2 of 3
+    combinations H-label-state at beta 1 and 10) and the PC unit decision; TFbeta per (backbone, objective); FA per combination and the
+    unit; CONS per (backbone, family); DS; DX per readout; the optional DR per backbone ('not learned' = not evaluable, otherwise a
+    named non-H-dr-state verdict = failed). A named hypothesis = decided; mixed = mixed."""
+    p = read(f"experiments/{d}/results/predictions.json"); out = []
+    tf = lambda v: 'confirmed' if v is True else 'failed' if v is False else 'not evaluable'
+    hyp = lambda v: 'mixed' if str(v).startswith('mixed') else 'not evaluable' if v in (None, 'not learned') else 'decided'
+    b = lambda s: s.replace('b1.0', 'b1').replace('b10.0', 'b10')
+    out.append(dict(id='G11_0 (post-lock gate)', verdict=p['G11_0']['holds'], outcome=tf(p['G11_0']['holds'])))
+    for k, r in p['PC']['cells'].items():
+        if '/PConly/' not in k: out.append(dict(id=f'PC/{b(k)}', verdict=r['verdict'], outcome=hyp(r['verdict'])))
+    for beta in ('b1', 'b10'):
+        n = p['PC']['decision']['state_combos'][f'PCU4/{beta}']; out.append(dict(id=f'PC/PCU4/{beta}/2of3', verdict=f'{n} of 3', outcome='decided'))
+    out.append(dict(id='PC/unit', verdict=p['PC']['decision']['decision'], outcome='decided'))
+    for k, r in p['TFB'].items(): out.append(dict(id=f'TFB/{k}', verdict=r['verdict'], outcome=hyp(r['verdict'])))
+    for k, r in p['FA']['combos'].items(): out.append(dict(id=f'FA/{k}', verdict=r['verdict'], outcome=hyp(r['verdict'])))
+    out.append(dict(id='FA/unit', verdict=p['FA']['unit'], outcome=hyp(p['FA']['unit'])))
+    for bb, r in p['CONS'].items():
+        for f, x in r['families'].items(): out.append(dict(id=f'CONS/{bb}/{f}', verdict=x['verdict'], outcome=hyp(x['verdict'])))
+    out.append(dict(id='DS', verdict=p['DS']['verdict'], outcome=hyp(p['DS']['verdict'])))
+    for k in ('D_probe', 'D_equal', 'D_re'): out.append(dict(id=f'DX/{k}', verdict=p['DX'][k]['verdict'], outcome=hyp(p['DX'][k]['verdict'])))
+    for bb in ('bart', 't5'):
+        r = read(f"experiments/{d}/results/dr_{bb}.json"); v = r['verdict']
+        out.append(dict(id=f"DR/{bb}/{r['domain']} (optional)", verdict=v, outcome='not evaluable' if v == 'not learned' else 'decided' if v == 'H-dr-state' else 'failed'))
+    return out
+
+
 def walk(node, path, out):
     if isinstance(node, dict):
         if path and (any(k in node for k in ("verdict", "pass_", "holds")) or isinstance(node.get("frozen"), bool) or "winner" in node): out.append((path, node))
@@ -193,8 +233,8 @@ def main():
         if not p.exists(): continue
         lock = __import__('subprocess').run(['git', '-C', str(REPO), 'show', '-s', '--format=%cs', read(f"experiments/{d}/protocol_lock.json")["lock_commit"]],
                                             capture_output=True, text=True, check=True).stdout.strip()          # B2: the lock date, not the hash
-        if r in ("v7", "v8", "v9", "v10"):                     # one entry per locked prediction, with its kind
-            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
+        if r in ("v7", "v8", "v9", "v10", "v11"):                     # one entry per locked prediction, with its kind
+            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
             continue
         found = []; walk(read(p), "", found)
         for path, node in found:
@@ -208,7 +248,7 @@ def main():
         e = expectation(x["round"], x["id"])
         if e: x["expected"], x["expected_source"] = e
         else:
-            note = next((v for (r, k), v in NONE_NOTE.items() if r == x["round"] and x["id"].startswith(k + "/")), None)
+            note = NONE_EXACT.get((x["round"], x["id"])) or next((v for (r, k), v in NONE_NOTE.items() if r == x["round"] and x["id"].startswith(k + "/")), None)
             x["expected"], x["expected_source"] = ("prediction", "the locked rule (Table 8)") if x["outcome"] in ("confirmed", "failed") else ("none", note or "")
         if x["outcome"] == "decided": x["decided_class"] = decided_class(x)
     (PAPER / 'generated').mkdir(exist_ok=True); (PAPER / 'generated/predictions_all.json').write_text(json.dumps(rows_, indent=1, ensure_ascii=False, default=str))

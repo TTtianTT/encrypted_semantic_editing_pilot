@@ -30,5 +30,11 @@ H-const-instr & v10 & A single constant vector takes one step from every state b
 H-fund-first-real & v10 & At rank $N-1$ the full-sequence operator sacrifices the fundamental plane. \\
 H-target-needed & v10 & Closure or inverse constraints without a target code do not produce state writes: one-way $\Rk{2N} \leq 0.20$. \\
 H-tokens & v10 & The extra rank a full-sequence operator needs is used by the context tokens (the slot-only fit composes at $N-1$). \\
+H-dx-robust & v11 & The detection check $D$ separates decoder-trained editors from the others whichever readout of the edited state it uses. \\
+H-fit & v11 & A full-sequence operator at rank $N-1$ fails because its rank is spent fitting the context tokens: fitted on all tokens and applied to the slot it does not compose, fitted on the slot it does. \\
+H-het-instr & v11 & Instruction writers of two different attributes fail in alternation by the third step ($R_{\mathrm{het}}(3) \leq 0.20$). \\
+H-het-state & v11 & Editors of two different attributes, applied in alternation, compose over 24 steps ($R_{\mathrm{het}}(24) \geq 0.90$). \\
+H-label-instr & v11 & With the target state's label read by a frozen probe added to the CE objective, chains still do not compose (PC1: $R_2 \leq 0.20$; PC-U4: one-way $\Rk{2N} \leq 0.20$). \\
+H-tradeoff & v11 & A target-free closure or inverse constraint gives only a trade-off over its weight $\beta$: no $\beta$ yields composing chains. \\
 \bottomrule
 \end{longtable}

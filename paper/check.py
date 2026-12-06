@@ -5,7 +5,7 @@
 3b. every cited prediction resolves to a row of the predictions table (generated/predictions_all.json); a prediction cited as support is
     confirmed or decided (failed, mixed, not evaluable or demoted ones go to counter_predictions); a claim marked confirmed or decided has
     at least one confirmed or decided supporting prediction;
-4. no bare decimal numbers in the section text outside macros (numbers come from numbers.tex), except in comments;
+4. no bare decimal numbers in the section text outside macros (numbers come from numbers.tex), except in comments and figure sizes;
 5. every "`\\macro` = value" in paper/FACTS.md equals the macro in generated/numbers.tex.
 Exit status 1 on failure."""
 import re
@@ -27,7 +27,7 @@ def main():
         for cid in set(re.findall(r'%\s*(CL\d+b?)', t)) | set(re.findall(r'\\claim\{(CL\d+b?)\}', t)):
             if cid not in claims: errs.append(f'{name}: unknown claim id {cid}')
         for i, line in enumerate(t.split('\n'), 1):
-            body = line.split('%')[0]
+            body = re.sub(r'\\includegraphics\[[^\]]*\]', r'\\includegraphics', line.split('%')[0])   # figure sizes are layout, not numbers
             if name.startswith('sections/') and re.search(r'(?<![\\\w{])\d+\.\d+', body): errs.append(f'{name}:{i}: bare decimal number outside a macro: {body.strip()[:80]}')
     rows = json.loads((PAPER / "generated/predictions_all.json").read_text())
     def resolve(pid):

@@ -10,14 +10,15 @@ from locked_en import LOCKED_EN
 
 ROUNDS = [('v1', 'symmetry_composability_v1'), ('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
           ('v5', 'composability_mechanisms_v4'), ('v6', 'composability_mechanisms_v5'), ('v7', 'composability_mechanisms_v6'), ('v8', 'composability_mechanisms_v7'),
-          ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9')]
+          ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'), ('v11', 'composability_mechanisms_v10')]
 UNITS = {  # one line per round: the units of the plan (from each round's protocol predictions and plan)
     'v1': 'rank threshold, symmetry, write geometry (P1--P8)', 'v2': 'gate, scrambled cycles (A), binding (B), write geometry (M), rank (R), questions Q1--Q4',
     'v3': 'gate, harmonic freezes (H), binding (B), native operations (N), token writes (T)', 'v4': 'gate, spectrum and multi-scale readout (V), allocation (R), unrolled CE (U), attention editors (X), long chains (S)',
     'v5': 'gate, latent prediction and D (L), oracle decoupling (D), fundamental-first fits (F), binding (B), multi-template (N)',
     'v6': 'gate, unseen templates (M), context readout (C), binding closure (K)', 'v7': 'gate, repairs (R), predictor fix (U), cycle accumulation (A), binding (K)',
     'v8': 'natural text (N), 9B-9B (G); exploratory: size ladder, decoder-only Gemma (D), E1, E2', 'v9': 'baselines (B1--B6), seeds (S), decoder-only (DO), gate',
-    'v10': 'gate, constant vectors (CV, CV-best), target-free constraints (TF), rank split (RK, RK\\_fund), ordinal attribute (ORD); descriptive: HP, PB, DA, DR, ST'}
+    'v10': 'gate, constant vectors (CV, CV-best), target-free constraints (TF), rank split (RK, RK\\_fund), ordinal attribute (ORD); descriptive: HP, PB, DA, DR, ST',
+    'v11': 'gate (G11-0), label-only state targets (PC), target-free weight $\\beta$ (TF$\\beta$), fit and apply (FA), two attributes in alternation (CONS), decoding strategy (DS), readouts of $D$ (DX); descriptive: write location (WL); optional: decoded and re-encoded targets (DR)'}
 MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-slot': 'v2: is symmetry necessary? On a single-token slot every cyclic permutation is implemented and composed by a linear edit. v4: no long-range symmetry effect at a composable rank. v6: a context term does not repair the readout.',
     'H-bind': 'Failures come from binding: the target token depends on other positions, which a per-token shared linear map cannot read.',
@@ -50,6 +51,17 @@ MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-target-needed': 'Closure or inverse constraints without a target code do not produce state writes: one-way $\\Rk{2N} \\leq 0.20$.',
     'H-tokens': 'The extra rank a full-sequence operator needs is used by the context tokens (the slot-only fit composes at $N-1$).',
     'H-fund-first-real': 'At rank $N-1$ the full-sequence operator sacrifices the fundamental plane.',
+    'H-label-state': '(rival of H-label-instr) Adding the target state\'s label, read by a frozen probe, to the CE objective yields state writes: one-way $\\Rk{2N} \\geq 0.90$ on both paths and $D \\leq 0.20$.',
+    'H-label-instr': 'With the target state\'s label read by a frozen probe added to the CE objective, chains still do not compose (PC1: $R_2 \\leq 0.20$; PC-U4: one-way $\\Rk{2N} \\leq 0.20$).',
+    'H-tradeoff': 'A target-free closure or inverse constraint gives only a trade-off over its weight $\\beta$: no $\\beta$ yields composing chains.',
+    'H-tf-state': '(rival of H-tradeoff) Some weight $\\beta$ of a target-free constraint yields state writes.',
+    'H-fit': 'A full-sequence operator at rank $N-1$ fails because its rank is spent fitting the context tokens: fitted on all tokens and applied to the slot it does not compose, fitted on the slot it does.',
+    'H-apply': '(rival of H-fit) The full-sequence operator fits the slot but fails because it is applied to the context tokens.',
+    'H-het-state': 'Editors of two different attributes, applied in alternation, compose over 24 steps ($R_{\\mathrm{het}}(24) \\geq 0.90$).',
+    'H-het-instr': 'Instruction writers of two different attributes fail in alternation by the third step ($R_{\\mathrm{het}}(3) \\leq 0.20$).',
+    'H-ds-same': 'The composition verdicts do not depend on greedy decoding: under beam 4, C1 still fails at step 2 and the editors that compose under greedy decoding still compose.',
+    'H-dx-robust': 'The detection check $D$ separates decoder-trained editors from the others whichever readout of the edited state it uses.',
+    'H-dr-state': 'An unrolled editor whose state target is the re-encoded greedy decode composes on both paths.',
 }
 
 

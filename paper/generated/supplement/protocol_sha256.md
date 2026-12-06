@@ -28,3 +28,5 @@ lock file without its `lock_commit` field, used if the repository is not private
 | v9 | 2026-11-28 | `rounds/v9/protocol_lock.json` | `0f303e977ed3821aeb4e73ec7747f4ba90bc845b581e1544437c0e5d09242318` | same | `89fcc93736e2fd5a99439b00d26b9041a4ec3d85b450def8942ef206189768f4` |
 | v10 | 2026-12-04 | `rounds/v10/protocol.json` | `e250f59336a5cfa508f0f371b82eb7f578ad0a4699720f7916d8faf8c6829123` | same | -- |
 | v10 | 2026-12-04 | `rounds/v10/protocol_lock.json` | `46b00874d20357075b0397377bc0248f7ae6ef279b029b2859bb5895627efc83` | same | `ae9146063ce8286585e255e45fdd1dcf842db0ccf1a96afb9ef37d8a9a083118` |
+| v11 | 2026-12-06 | `rounds/v11/protocol.json` | `47e193dfb02bb198d3aea47b1cbac70b886bbd4cdb7a6ee77aafe917cd3f260d` | same | -- |
+| v11 | 2026-12-06 | `rounds/v11/protocol_lock.json` | `d9c22adfa152b42c47caf0ac7fd395c05ff809682ed0eade8ad8355eeaf6fd1c` | same | `fabaabef671f3caf17c3bd8060cb60f340996e050cde0815ff841e521fb8aacd` |

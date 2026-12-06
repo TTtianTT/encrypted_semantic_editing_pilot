@@ -82,7 +82,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL4
 
 1. **Statement.** Adding state supervision makes the editors compose.
-2. **Status.** confirmed (C3-U4); exploratory (training length)
+2. **Status.** confirmed (C3-U4, one-way plus path); exploratory (training length); the minus path of the five further C3-U4 seeds composes for 5, 2 and 3 of 5 seeds (v11 DS, descriptive)
    - Supporting predictions: v5/L4 (decided, H-shortcut)
 3. **Cells and n.** v5 L4 (T5Gemma month C3-U4); v6 C exploratory (training length); ST: v5 L month C3-U4, both backbones. n per ST cell: `\CLfourCThreeUfourBartN` = 480; `\CLfourCThreeUfourTfiveN` = 320
 4. **Key numbers.**
@@ -645,7 +645,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL24
 
 1. **Statement.** The main editor results hold on eight seeds.
-2. **Status.** confirmed (v9 S, 5 of 5 new seeds in every cell)
+2. **Status.** confirmed (v9 S, 5 of 5 new seeds in every cell, one-way plus path); minus path run in v11 DS (descriptive, CL43)
    - Supporting predictions: v9/S/bart/weekday/C1 (confirmed); v9/S/bart/month/C1 (confirmed); v9/S/t5/month/C1 (confirmed); v9/S/bart/weekday/C3U4 (confirmed); v9/S/bart/month/C3U4 (confirmed); v9/S/t5/month/C3U4 (confirmed)
 3. **Cells and n.** v9 S (BART weekday, BART month, T5Gemma month; five new seeds plus three earlier); ST: per combination, the five new seeds. n per ST cell: `\CLtwentyfourSBartWeekdayCOneRtwoN` = 800; `\CLtwentyfourSBartWeekdayCThreeN` = 800; `\CLtwentyfourSBartMonthCOneRtwoN` = 800; `\CLtwentyfourSBartMonthCThreeN` = 800; `\CLtwentyfourSTfiveMonthCOneRtwoN` = 800; `\CLtwentyfourSTfiveMonthCThreeN` = 800
 4. **Key numbers.**
@@ -968,20 +968,190 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (round 7 B5; expectations extracted from each round's plan at its lock commit)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 261
-   - `\CLthirtyeightDecided` = 65
-   - `\CLthirtyeightAsExpected` = 19
-   - `\CLthirtyeightAgainst` = 5
-   - `\CLthirtyeightNone` = 41
-   - `\CLthirtyeightConfirmed` = 115
-   - `\CLthirtyeightWritten` = 44 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 17
-   - `\CLthirtyeightRatePublished` = 0.69 — (confirmed + decided) / all
-   - `\CLthirtyeightRateExpected` = 0.51 — (confirmed + decided as expected) / all
-   - `\CLthirtyeightRateExpectedExcl` = 0.61 — as above, without the decided entries that had no expectation
+   - `\CLthirtyeightTotal` = 307
+   - `\CLthirtyeightDecided` = 101
+   - `\CLthirtyeightAsExpected` = 43
+   - `\CLthirtyeightAgainst` = 9
+   - `\CLthirtyeightNone` = 49
+   - `\CLthirtyeightConfirmed` = 116
+   - `\CLthirtyeightWritten` = 77 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 50
+   - `\CLthirtyeightRatePublished` = 0.71 — (confirmed + decided) / all
+   - `\CLthirtyeightRateExpected` = 0.52 — (confirmed + decided as expected) / all
+   - `\CLthirtyeightRateExpectedExcl` = 0.62 — as above, without the decided entries that had no expectation
+   - `\CLthirtyeightElevenTests` = 43 — v11: locked tests classified under its rule 8 (analyze11 class_counts)
+   - `\CLthirtyeightElevenAsExpected` = 24
+   - `\CLthirtyeightElevenAgainst` = 7
+   - `\CLthirtyeightElevenAgainstMixed` = 3 — of the v11 tests against expectation, those with a mixed verdict
+   - `\CLthirtyeightElevenNone` = 12 — includes the PC unit decision, which the lead expectation for PC-U4 implied (lead note, LEAD_ROUND8 1.2)
+   - `\CLthirtyeightElevenOptional` = 2 — the optional DR unit: both verdicts against the expectation
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
    - Notes: Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.
+7. **Relations.** 
+
+## CL39
+
+1. **Statement.** A state target given only as a label, through a frozen probe on the slot, does not yield composing editors; unrolled ones compose only within their training horizon.
+2. **Status.** decided (v11 PC unit - no cell supports state writes); against the lead's expectation for PC-U4 at beta 1 and 10
+   - Supporting predictions: v11/PC/unit (decided, cannot); v11/PC/PCU4/b1/2of3 (decided, 0 of 3); v11/PC/PCU4/b10/2of3 (decided, 0 of 3)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLthirtynineEditors` = 63 — PC1, PC-U4 and PC-only-U4 editors, all betas and seeds
+   - `\CLthirtynineRtwoNMax` = 0.00 — max over all PC editors of one-way plus, minus and alternating R_2N
+   - `\CLthirtyninePevalMin` = 1.00 — frozen evaluation probe reads the target after step 1 (PC1, PC-U4), min over cells and seeds
+   - `\CLthirtynineROneMin` = 1.00
+   - `\CLthirtynineUfourRfourMin` = 0.95 — PC-U4, min over cells, seeds and the two one-way paths of R_4
+   - `\CLthirtynineUfourRsevenMax` = 0.00
+   - `\CLthirtynineDTenMax` = 0.02 — PC1 and PC-U4 at beta 10, max D over combinations and seeds
+   - `\CLthirtyninePConlyROneLo` = 0.71 — PC-only-U4 (descriptive)
+   - `\CLthirtyninePConlyROneHi` = 0.99
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+   - Notes: The PC unit decision is classified "no expectation" by the round (analyze11); the lead expectation that PC-U4 would give state writes at beta 1 and 10 implied the opposite unit decision (LEAD_ROUND8 1.2).
+7. **Relations.** 
+
+## CL40
+
+1. **Statement.** Editors for two attributes of one sentence, applied in alternation, compose for 24 steps when they write states; instruction writers fail when an attribute is edited a second time.
+2. **Status.** decided (v11 CONS, 8 of 8 as expected); C1 R_het(2) and the frozen reader descriptive
+   - Supporting predictions: v11/CONS/bart/RRR16 (decided, H-het-state); v11/CONS/bart/SRRR (decided, H-het-state); v11/CONS/bart/C1 (decided, H-het-instr); v11/CONS/bart/C3U4 (decided, H-het-state); v11/CONS/t5/RRR16 (decided, H-het-state); v11/CONS/t5/SRRR (decided, H-het-state); v11/CONS/t5/C1 (decided, H-het-instr); v11/CONS/t5/C3U4 (decided, H-het-state)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortyStateMin` = 1.00 — RRR-16, S-RRR and C3-U4 on both backbones, R_het(24), min over seeds
+   - `\CLfortyCOneThreeMax` = 0.00
+   - `\CLfortyCOneTwoBartLo` = 0.11
+   - `\CLfortyCOneTwoBartHi` = 0.21
+   - `\CLfortyCOneTwoTfiveLo` = 0.88
+   - `\CLfortyCOneTwoTfiveHi` = 1.00
+   - `\CLfortyWorlds` = 160
+   - `\CLfortyReaderRRRMin` = 0.98 — frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
+   - `\CLfortyReaderCThreeBartLo` = 0.30 — frozen reader after step 24, BART C3-U4, weekday, range over seeds
+   - `\CLfortyReaderCThreeBartHi` = 0.62
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL41
+
+1. **Statement.** Where a full-sequence closed-form operator needs more than N - 1 directions, the shortfall is in the fit (rank spent on the context), not in applying the map to the context tokens.
+2. **Status.** decided (v11 FA unit H-fit, 4 of 5 combinations; T5Gemma month mixed); weighted fit and number words descriptive
+   - Supporting predictions: v11/FA/unit (decided, H-fit); v11/FA/bart/hour (decided, H-fit); v11/FA/bart/compass8 (decided, H-fit); v11/FA/t5/hour (decided, H-fit); v11/FA/t5/compass8 (decided, H-fit)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortyoneCombos` = 5
+   - `\CLfortyoneHfit` = 4
+   - `\CLfortyoneAsMax` = 0.10 — FA-as one-way R_2N at r = N - 1, max over the H-fit combinations and both paths
+   - `\CLfortyoneSsMin` = 1.00
+   - `\CLfortyoneWMin` = 1.00 — FA-w (slot weighted like the context), every rank tested, min
+   - `\CLfortyoneTfiveMonthPlus` = 0.59
+   - `\CLfortyoneTfiveMonthMinus` = 0.67
+   - `\CLfortyoneSaHourMax` = 0.00 — FA-sa (slot fit applied to all tokens), hour on both backbones, r = N - 1
+   - `\CLfortyoneSaTfiveLo` = 0.68 — FA-sa, T5Gemma month and compass8, r = N - 1
+   - `\CLfortyoneSaTfiveHi` = 0.81
+   - `\CLfortyoneOrdSlotMin` = 1.00 — ORD x T5Gemma (descriptive): slot-only fit, ranks 11, 12, 16
+   - `\CLfortyoneOrdFullMax` = 0.00 — ORD x T5Gemma: full-sequence fit applied to all tokens or to the slot only
+5. **Counter-predictions and failed predictions.** v11/FA/t5/month (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL42
+
+1. **Statement.** Over the whole grid of constraint weights, target-free editors either take the decoded step and fail at the second or do not learn the step.
+2. **Status.** decided (v11 TFbeta H-tradeoff in 4 of 4 (objective, combination))
+   - Supporting predictions: v11/TFB/bart/month/TFcyc (decided, H-tradeoff); v11/TFB/bart/month/TFinv (decided, H-tradeoff); v11/TFB/t5/month/TFcyc (decided, H-tradeoff); v11/TFB/t5/month/TFinv (decided, H-tradeoff)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortytwoTradeoff` = 4
+   - `\CLfortytwoROneMin` = 0.97 — admitted seeds at the judged betas
+   - `\CLfortytwoRtwoMax` = 0.00
+   - `\CLfortytwoDMin` = 0.97
+   - `\CLfortytwoUnadmittedROneMax` = 0.55 — editors that failed admission (descriptive)
+   - `\CLfortytwoResidLo` = 0.02 — relative closure or inverse residual, cell median, confirmation worlds (descriptive)
+   - `\CLfortytwoResidHi` = 0.21
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL43
+
+1. **Statement.** Beam search leaves every locked verdict unchanged except one cell, which crosses the threshold by three worlds; the minus path of the five further C3-U4 seeds composes only for some seeds on month.
+2. **Status.** decided (v11 DS - depends on the decoding strategy, one cell; against the lead's expectation); C3-U4 minus path descriptive
+   - Supporting predictions: v11/DS (decided, depends on the decoding strategy)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortythreeGreedy` = 0.906
+   - `\CLfortythreeBeam` = 0.887
+   - `\CLfortythreeWorlds` = 3
+   - `\CLfortythreeN` = 160
+   - `\CLfortythreeCOneBeamMax` = 0.006
+   - `\CLfortythreeSeeds` = 5
+   - `\CLfortythreeMinusBartWeekday` = 5 — greedy, one-way minus R_2N >= 0.90
+   - `\CLfortythreeMinusBartMonth` = 2
+   - `\CLfortythreeMinusTfiveMonth` = 3
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL44
+
+1. **Statement.** The step-1 check does not depend on the readout - a linear probe or equal plane weights separate the two families; without any readout it flags all decoder-trained cells but also some others at the locked threshold.
+2. **Status.** decided (v11 DX - D_probe and D_equal H-dx-robust; D_re depends on the readout, against the lead's expectation)
+   - Supporting predictions: v11/DX/D_probe (decided, H-dx-robust); v11/DX/D_equal (decided, H-dx-robust); v11/DX/D_re (decided, depends on the readout)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortyfourCE` = 33
+   - `\CLfortyfourOther` = 165
+   - `\CLfortyfourCEFlagged` = 33 — min over the three readouts
+   - `\CLfortyfourProbeOther` = 3
+   - `\CLfortyfourEqualOther` = 2
+   - `\CLfortyfourOtherMax` = 3 — max over the linear probe and equal weights of the other cells flagged
+   - `\CLfortyfourReOther` = 20
+   - `\CLfortyfourProbeAuroc` = 1.00 — min of the two readouts
+   - `\CLfortyfourReAuroc` = 0.97
+   - `\CLfortyfourReOtherLo` = 0.50 — median ratio of the other cells flagged by D_re (descriptive)
+   - `\CLfortyfourReOtherHi` = 0.73
+   - `\CLfortyfourReCELo` = 1.19 — median ratio of the decoder-trained cells
+   - `\CLfortyfourReCEHi` = 3.62
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL45
+
+1. **Statement.** Composing editors put most of the step-1 write into the slot's harmonic planes; instruction writers, label-target and target-free editors put little or none there.
+2. **Status.** descriptive (v11 WL)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortyfiveStateLo` = 0.86 — RRR-16 and C3-U4, world median, both backbones
+   - `\CLfortyfiveStateHi` = 0.97
+   - `\CLfortyfiveInstrMax` = 0.00 — C1 and CV-best
+   - `\CLfortyfivePCMax` = 0.30 — PC1, PC-U4 and PC-only-U4, every beta
+   - `\CLfortyfiveTFMax` = 0.01 — TFcyc and TFinv, every beta
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL46
+
+1. **Statement.** Using the encoding of the editor's own decoded output as the state target does not replace the clean encoding of the target.
+2. **Status.** failed (v11 DR, optional - BART-base month not learned, T5Gemma month not H-dr-state; both against the lead's expectation); trained after the lock with operational choices written after the lock (DEVIATIONS 11)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfortysixSeeds` = 3
+   - `\CLfortysixBartAdmitted` = 0
+   - `\CLfortysixBartUpdates` = 2,400
+   - `\CLfortysixBartRtwoPlus` = 0.00
+   - `\CLfortysixBartDevROne` = 0.16 — dev step-1 success of the plus editor after retraining, max over seeds
+   - `\CLfortysixTfiveAdmitted` = 3
+   - `\CLfortysixTfivePlusMin` = 1.00
+   - `\CLfortysixTfiveMinusOK` = 1
+   - `\CLfortysixTfiveMinusLo` = 0.49
+   - `\CLfortysixTfiveMinusHi` = 0.93
+   - `\CLfortysixYneBart` = 0.83
+   - `\CLfortysixYneTfive` = 0.15
+5. **Counter-predictions and failed predictions.** v11/DR/bart/month (not evaluable, not learned); v11/DR/t5/month (failed, not H-dr-state)
+6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
 ## THEORY
@@ -1022,9 +1192,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVseven` = 4.2
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
-   - `\CLmetaGpuTotal` = 88.6
-   - `\CLmetaRounds` = 10 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaGpuTotal` = 119.4
+   - `\CLmetaRounds` = 11 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
+   - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
    - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
    - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)
