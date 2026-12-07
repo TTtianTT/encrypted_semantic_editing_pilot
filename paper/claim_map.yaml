@@ -1703,6 +1703,37 @@ claims:
       - {macro: CLsixtythreeAuAltAgree, derived: v14_svd_au_alt_lo, fmt: '{:.2f}'}
       - {macro: CLsixtythreeWlAltAgree, derived: v14_svd_wl2_alt_lo, fmt: '{:.2f}'}
       - {macro: CLsixtythreeSimOkMax, derived: v14_svd_simok_decfail_max, fmt: '{:d}', note: 'largest count of worlds simulated to succeed but decoded to fail, any editor and path'}
+  - id: CL64
+    zh: 更多数据（第六轮 M2）：在多模板训练池上训练的 C1 在四个组合上 R_2 都是 0，D 接近 1；BART 的 R_1 不到 0.90，锁定判定为 neither
+    en: More training data does not rescue C1 - trained on the multi-template pool it still writes instructions (R_2 = 0, high D) on every combination.
+    nature: descriptive (v6 M2, locked, verdict neither (BART R1 < 0.90))
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtyfourCombos, derived: v6_m2_combos, fmt: '{:d}', note: 'v6 M2, locked, verdict neither (BART R1 < 0.90): BART weekday / month / hour and T5Gemma month, multi-template pool'}
+      - {macro: CLsixtyfourRtwoMax, derived: v6_m2_r2_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyfourDMin, derived: v6_m2_d_min, fmt: '{:.2f}'}
+      - {macro: CLsixtyfourDMax, derived: v6_m2_d_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyfourROneBartLo, derived: v6_m2_r1_bart_min, fmt: '{:.2f}'}
+      - {macro: CLsixtyfourROneBartHi, derived: v6_m2_r1_bart_max, fmt: '{:.2f}'}
+  - id: CL65
+    zh: 只改槽位的 state target（第六轮 M5 与探索）：SC3U4 的 18 个单向单元 R_2N 都至少 0.99，D 为 0；交替链按领域分化（weekday 高，month、hour 低）
+    en: A state target written to the slot alone (SC3U4) keeps every one-way chain, minus included, with D = 0; on alternating chains it splits by domain.
+    nature: descriptive (v6 M5 (D side locked), alternating exploratory)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtyfiveUnits, derived: v6_m5_sc_units, fmt: '{:d}', note: 'v6 M5 (D side locked), alternating exploratory: SC3U4, BART, three multi-template domains, seeds 42-44, plus and minus'}
+      - {macro: CLsixtyfiveOneWayMin, derived: v6_m5_sc_oneway_min, fmt: '{:.2f}'}
+      - {macro: CLsixtyfiveDMax, derived: v6_m5_sc_d_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyfiveAltWeekdayLo, derived: v6_m5_sc_alt_weekday_min, fmt: '{:.2f}', note: 'M/exploratory/SC3U4'}
+      - {macro: CLsixtyfiveAltWeekdayHi, derived: v6_m5_sc_alt_weekday_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyfiveAltMonthLo, derived: v6_m5_sc_alt_month_min, fmt: '{:.2f}'}
+      - {macro: CLsixtyfiveAltMonthHi, derived: v6_m5_sc_alt_month_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyfiveAltHourLo, derived: v6_m5_sc_alt_hour_min, fmt: '{:.2f}'}
+      - {macro: CLsixtyfiveAltHourHi, derived: v6_m5_sc_alt_hour_max, fmt: '{:.2f}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

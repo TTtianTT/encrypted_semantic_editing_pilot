@@ -2,7 +2,9 @@
 drawn as rows of token boxes with the slot highlighted and labelled with the slot readout. Top, instruction write (C1): the slot readout
 stays "Mar", an added instruction arrow sits beside the latent; h1 decodes to "April" (correct), h2 is wrong. Bottom, state write (RRR-16 /
 C3-U4): the slot reads Mar -> Apr -> May and both decodes are correct. Intermediate decodes in dashed boxes, "decoded here only to score".
-(b) BART-base, month, one-way plus R_k of v1 C1 (CE), the closed-form RRR-16 and v4 C3-U4 on v5 confirm5 (v5 L cells)."""
+(b) BART-base, month, one-way plus R_k of v1 C1 (CE), the closed-form RRR-16 and v4 C3-U4 on v5 confirm5 (v5 L cells).
+Round 19 B59: in (b) RRR-16 is drawn thick and light underneath and C3-U4 dashed with open markers on top, labelled at the curve ends
+(they coincide at 1.00); panel (b) text >= 8 pt at the printed width; Okabe-Ito colours; data unchanged."""
 from matplotlib.patches import FancyArrowPatch, Rectangle
 from _style import *
 V5 = 'experiments/composability_mechanisms_v4/results/chains.csv'
@@ -46,14 +48,20 @@ def main():
     row(ax, -.45, 'state write (RRR-16 / C3-U4)', ['Mar', 'Apr', 'May'], [('April', True), ('May', True)], False)
     ax.text(3.68, -.92, 'dashed: decoded here only to score', ha='right', fontsize=5.5, style='italic')
     ax.set_title('(a) same edit rank, different writes', fontsize=8)
-    ax = axs[1]
-    for stem, lab, c, ls in (('C1v1', 'C1 (CE, one-step)', '#9467bd', '-'), ('C3U4v4', 'C3-U4 (state-supervised, unrolled)', '#2ca02c', '-')):
-        x = seed_median(ch, 'bart', 'month', stem, 'plus')
-        if x: ax.plot(*x, c=c, ls=ls, label=f'{lab}, seed median')
+    ax = axs[1]; FS = 9          # round 19 B59: text of panel (b) >= 8 pt at the printed width (the figure is scaled to 6.75 in)
+    # RRR-16 thick and light underneath; C3-U4 dashed with open markers on top (both at 1.00, so they overlap); labels at the curve ends.
+    # Okabe-Ito colours (colour-blind safe). Data unchanged.
     x = curve(ch, ('bart', 'month', 'F_empty', 'plus'))
-    if x: ax.plot(*x, c='k', ls='--', label='RRR-16 (closed form)')
-    ax.set_xlabel('chain length $k$'); ax.set_ylabel('$R_k$ (trajectory success)'); ax.set_ylim(-.03, 1.03); ax.set_title('(b) BART-base, month, one-way plus')
-    ax.legend(loc='center right', fontsize=5.5)
+    if x: ax.plot(*x, c='#b3b3b3', lw=5, solid_capstyle='butt', zorder=1)
+    ends = {}
+    for stem, c, kw in (('C1v1', '#CC79A7', dict(ls='-', lw=1.6)), ('C3U4v4', '#009E73', dict(ls='--', lw=1.4, marker='o', mfc='white', ms=3.5, markevery=2))):
+        y = seed_median(ch, 'bart', 'month', stem, 'plus')
+        if y: ax.plot(*y, c=c, zorder=3, **kw); ends[stem] = (y[0][-1], y[1][-1])
+    xe = max(v[0] for v in ends.values())
+    ax.text(xe, ends['C3U4v4'][1] - .07, 'C3-U4 (dashed, seed median)\nand RRR-16 (thick grey):\nboth 1.00, the lines overlap', ha='right', va='top', fontsize=FS, color='#1a1a1a')
+    ax.text(xe, ends['C1v1'][1] + .05, 'C1 (one-step CE, seed median)', ha='right', va='bottom', fontsize=FS, color='#a0527f')
+    ax.set_xlabel('chain length $k$', fontsize=FS); ax.set_ylabel('$R_k$ (trajectory success)', fontsize=FS); ax.set_ylim(-.03, 1.06)
+    ax.tick_params(labelsize=FS); ax.set_title('(b) BART-base, month, one-way plus', fontsize=FS)
     finish(fig, 'fig1', [V5])
 
 

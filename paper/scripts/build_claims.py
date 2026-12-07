@@ -278,6 +278,8 @@ from derived_v13 import DERIVED_V13          # round 13 (lead): the thirteenth r
 DERIVED.update(DERIVED_V13)
 from derived_v14 import DERIVED_V14          # round 18 (lead): the fourteenth round
 DERIVED.update(DERIVED_V14)
+from derived_r19 import DERIVED_R19          # round 19 B56: sixth-round evidence (M2, M5 SC3U4)
+DERIVED.update(DERIVED_R19)
 
 # ---------------------------------------------------------------- round 7 (LEAD_ROUND7 B8): r*, protocol constants, item-19 numbers
 P8 = 'experiments/composability_mechanisms_v7/results/predictions.json'

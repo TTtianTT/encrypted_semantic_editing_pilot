@@ -1,0 +1,2555 @@
+{
+ "note": "Round 19 B55 (LEAD_ROUND19 section 2): seed-level uncertainty of the trained-editor results.\nRows: Table 1 (the 13 rows of table1.tex, both backbones; records as experiments/composability_mechanisms_v9/st.py and, for the C3-U4\nminus row, c3u4_minus_v5.py), Table 2 (instr_compact.tex: C1, CV-best, LoReFT-C1, TFcyc, TFinv; R_1, R_2, D; records as st3.py), the\nthirteenth round's locked WS units (WSC, WSP, WSD; admitted seeds; plus, minus, alternating R_2N) and the fourteenth round's locked AU and\nWL2-ws units (admitted seeds; plus, minus, alternating R_2N).\nPer row: the pooled value over (seed, world) records; the value of each seed; the world-cluster interval used in the main text (Table 1:\nst.json, Table 2: st3.json, both with the Clopper-Pearson interval over the distinct worlds at 0 or 1 as table1.py / v10_tables.py print it;\nv13 / v14 units: the same world-cluster bootstrap, lcore.cluster_boot, 2000, seed 3101, worlds clustered across seeds); and a two-level\ninterval: resample seeds with replacement, then worlds with replacement within each drawn seed, pooled mean over the drawn records, 2000\nresamples, numpy default_rng(3101), 95% quantiles. Where every seed is exactly 0 (or every seed exactly 1) the interval is the Clopper-Pearson\ninterval over the distinct worlds (rule 11) and the row says 'every seed'. A row with only per-seed values recorded would resample seeds\nonly (dagger); every row here has per-world records. The 'seed' level is the editor seed; for the latent-agreement row (records = (world,\nL cell)) it is the editor seed of the cell (closed-form operators count as one unit each).\nPer-world records come from the gitignored shards of the main checkout (as c3u4_minus_v5.py); st.py, st3.py and lcore.py are imported\nfrom the main checkout's experiments/composability_mechanisms_v9 so that their shard paths resolve there.\nWrites generated/seed_ci.json and generated/tables/seed_ci.tex (table [H], tab:seed-ci); records the inputs in generated/tables/manifest.json.",
+ "reps": 2000,
+ "seed": 3101,
+ "rows": [
+  {
+   "source": "Table 1",
+   "editor": "closed-form RRR-16",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_empty": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "closed-form RRR-16",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_empty": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C1v1_s42": 1.0,
+    "C1v1_s43": 1.0,
+    "C1v1_s44": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C1v1_s42": 0.0,
+    "C1v1_s43": 0.0,
+    "C1v1_s44": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C1-U4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C1U4v4_s42": 0.0,
+    "C1U4v4_s43": 0.0,
+    "C1U4v4_s44": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C3-U4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C3U4v4_s42": 1.0,
+    "C3U4v4_s43": 1.0,
+    "C3U4v4_s44": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C3-U4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.8,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C3U4v4_s42": 1.0,
+    "C3U4v4_s43": 0.48125,
+    "C3U4v4_s44": 0.91875
+   },
+   "world_ci": [
+    0.76875,
+    0.8313020833333331
+   ],
+   "seed_ci": [
+    0.48744791666666665,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "frozen $F\\{1\\}$",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_{1}": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "frozen $F\\{1\\}$",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "alt. $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_{1}": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "latent prediction",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "agreement",
+   "pooled": 0.9310329861111111,
+   "n_records": 46080,
+   "worlds": 960,
+   "seeds": 55,
+   "seed_values": {
+    "C3U4n_s42": 0.84375,
+    "C3U4n_s43": 0.8625,
+    "C3U4n_s44": 0.9729166666666667,
+    "C3U4v4_s42": 0.9770833333333333,
+    "C3U4v4_s43": 0.9708333333333333,
+    "C3U4v4_s44": 0.9729166666666667,
+    "C3l10v3_s42": 0.575,
+    "C3l10v3_s43": 0.79375,
+    "C3l10v3_s44": 0.8083333333333333,
+    "C3l3v3_s42": 0.8395833333333333,
+    "C3l3v3_s43": 0.8645833333333334,
+    "C3l3v3_s44": 0.9125,
+    "C3n1200_s42": 1.0,
+    "C3n1200_s43": 0.9958333333333333,
+    "C3n1200_s44": 1.0,
+    "C3n2400_s42": 1.0,
+    "C3n2400_s43": 1.0,
+    "C3n2400_s44": 1.0,
+    "C3rrrinitv3_s42": 1.0,
+    "C3rrrinitv3_s43": 1.0,
+    "C3rrrinitv3_s44": 1.0,
+    "C3v1_s42": 0.7854166666666667,
+    "C3v1_s43": 0.8125,
+    "C3v1_s44": 0.73125,
+    "FF10": 0.859375,
+    "FF3": 0.94375,
+    "FF4": 0.9791666666666666,
+    "FF5": 0.8822916666666667,
+    "FF6": 1.0,
+    "FF8": 0.9395833333333333,
+    "FF9": 0.9270833333333334,
+    "F_empty": 1.0,
+    "F_not1": 0.9913194444444444,
+    "F_{1}": 0.9618055555555556,
+    "F_{2}": 0.8583333333333333,
+    "F_{3}": 0.8890625,
+    "F_{4}": 0.8166666666666667,
+    "F_{5}": 0.9114583333333334,
+    "F_{6}": 0.9458333333333333,
+    "P2a_s42": 1.0,
+    "P2a_s43": 1.0,
+    "P2a_s44": 1.0,
+    "P2b_s42": 0.63125,
+    "P2b_s43": 0.6875,
+    "P2b_s44": 0.75,
+    "P2c_s42": 1.0,
+    "P2c_s43": 1.0,
+    "P2c_s44": 1.0,
+    "RRR10": 0.9770833333333333,
+    "RRR3": 1.0,
+    "RRR4": 0.9458333333333333,
+    "RRR5": 0.9479166666666666,
+    "RRR6": 0.9895833333333334,
+    "RRR8": 0.98125,
+    "RRR9": 0.9552083333333333
+   },
+   "world_ci": [
+    0.9281979059929052,
+    0.934033471876967
+   ],
+   "seed_ci": [
+    0.9066183449074074,
+    0.952885666314223
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "constant vector",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "$R_1$",
+   "pooled": 0.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "B1a": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "readout-indexed steering",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "B1c": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "LoReFT-C1",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.041666666666666664,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "LoReFTC1_s45": 0.0,
+    "LoReFTC1_s46": 0.125,
+    "LoReFTC1_s47": 0.0
+   },
+   "world_ci": [
+    0.025,
+    0.058333333333333334
+   ],
+   "seed_ci": [
+    0.0,
+    0.12291666666666666
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "closed-form RRR-16",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_empty": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "closed-form RRR-16",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_empty": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C1v3_s42": 1.0,
+    "C1v3_s43": 1.0,
+    "C1v3_s44": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C1v3_s42": 0.0,
+    "C1v3_s43": 0.0,
+    "C1v3_s44": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C1-U4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 320,
+   "worlds": 160,
+   "seeds": 2,
+   "seed_values": {
+    "C1U4n_s42": 0.0,
+    "C1U4n_s43": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C3-U4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 320,
+   "worlds": 160,
+   "seeds": 2,
+   "seed_values": {
+    "C3U4n_s42": 1.0,
+    "C3U4n_s43": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "C3-U4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 320,
+   "worlds": 160,
+   "seeds": 2,
+   "seed_values": {
+    "C3U4n_s42": 1.0,
+    "C3U4n_s43": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "frozen $F\\{1\\}$",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_{1}": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "frozen $F\\{1\\}$",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "alt. $\\Rk{2N}$",
+   "pooled": 0.9125,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "F_{1}": 0.9125
+   },
+   "world_ci": [
+    0.8625,
+    0.95625
+   ],
+   "seed_ci": [
+    0.8625,
+    0.95625
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "latent prediction",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "agreement",
+   "pooled": 0.9590881642512077,
+   "n_records": 33120,
+   "worlds": 640,
+   "seeds": 30,
+   "seed_values": {
+    "C3U4n_s42": 0.95625,
+    "C3U4n_s43": 0.9458333333333333,
+    "FF10": 0.9652777777777778,
+    "FF11": 0.990625,
+    "FF12": 0.9739583333333334,
+    "FF13": 0.9979166666666667,
+    "FF14": 0.9677083333333333,
+    "FF5": 0.9354166666666667,
+    "FF6": 0.9677083333333333,
+    "FF7": 0.9604166666666667,
+    "FF8": 0.9625,
+    "FF9": 0.9364583333333333,
+    "F_empty": 0.9895833333333334,
+    "F_not1": 1.0,
+    "F_{1}": 0.9807291666666667,
+    "F_{2}": 0.9260416666666667,
+    "F_{3}": 0.9026041666666667,
+    "F_{4}": 0.8819444444444444,
+    "F_{5}": 0.8239583333333333,
+    "F_{6}": 0.8416666666666667,
+    "RRR10": 0.9972222222222222,
+    "RRR11": 0.9760416666666667,
+    "RRR12": 0.9770833333333333,
+    "RRR13": 0.99375,
+    "RRR14": 0.9854166666666667,
+    "RRR5": 0.9729166666666667,
+    "RRR6": 0.9697916666666667,
+    "RRR7": 0.9958333333333333,
+    "RRR8": 0.9979166666666667,
+    "RRR9": 1.0
+   },
+   "world_ci": [
+    0.9563493816966879,
+    0.9618043426122022
+   ],
+   "seed_ci": [
+    0.9411182383040936,
+    0.9749365234375
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "constant vector",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "$R_1$",
+   "pooled": 0.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "B1a": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "readout-indexed steering",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 160,
+   "worlds": 160,
+   "seeds": 1,
+   "seed_values": {
+    "B1c": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 1",
+   "editor": "LoReFT-C1",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "LoReFTC1_s45": 0.0,
+    "LoReFTC1_s46": 0.0,
+    "LoReFTC1_s47": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 1600,
+   "worlds": 320,
+   "seeds": 5,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0,
+    "s48": 1.0,
+    "s49": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 1600,
+   "worlds": 320,
+   "seeds": 5,
+   "seed_values": {
+    "s45": 0.0,
+    "s46": 0.0,
+    "s47": 0.0,
+    "s48": 0.0,
+    "s49": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 1600,
+   "worlds": 320,
+   "seeds": 5,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0,
+    "s48": 1.0,
+    "s49": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "CV-best",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 0.9989583333333333,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 0.996875
+   },
+   "world_ci": [
+    0.9973958333333334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9963541666666667,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "CV-best",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.0,
+    "s51": 0.0,
+    "s52": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "CV-best",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "LoReFT-C1",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 960,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "LoReFT-C1",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.057291666666666664,
+   "n_records": 960,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s45": 0.0,
+    "s46": 0.16875,
+    "s47": 0.003125
+   },
+   "world_ci": [
+    0.04375,
+    0.071875
+   ],
+   "seed_ci": [
+    0.0,
+    0.16770833333333332
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "LoReFT-C1",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 960,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFcyc",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFcyc",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.0,
+    "s51": 0.0,
+    "s52": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFcyc",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFinv",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 0.996875,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.996875,
+    "s51": 0.99375,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9942708333333333,
+    0.9989583333333333
+   ],
+   "seed_ci": [
+    0.9927083333333333,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFinv",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.0,
+    "s51": 0.0,
+    "s52": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFinv",
+   "backbone": "bart",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 0.996875,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.996875,
+    "s51": 0.99375,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9942708333333333,
+    0.9989583333333333
+   ],
+   "seed_ci": [
+    0.9927083333333333,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 800,
+   "worlds": 160,
+   "seeds": 5,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0,
+    "s48": 1.0,
+    "s49": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 800,
+   "worlds": 160,
+   "seeds": 5,
+   "seed_values": {
+    "s45": 0.0,
+    "s46": 0.0,
+    "s47": 0.0,
+    "s48": 0.0,
+    "s49": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 800,
+   "worlds": 160,
+   "seeds": 5,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0,
+    "s48": 1.0,
+    "s49": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "CV-best",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "CV-best",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.0,
+    "s51": 0.0,
+    "s52": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "CV-best",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "LoReFT-C1",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 960,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "LoReFT-C1",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 960,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s45": 0.0,
+    "s46": 0.0,
+    "s47": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "LoReFT-C1",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 960,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s45": 1.0,
+    "s46": 1.0,
+    "s47": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFcyc",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 0.9994791666666667,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 0.9984375,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9984375,
+    1.0
+   ],
+   "seed_ci": [
+    0.9979166666666667,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFcyc",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.0,
+    "s51": 0.0,
+    "s52": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFcyc",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 0.9994791666666667,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 0.9984375,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9984375,
+    1.0
+   ],
+   "seed_ci": [
+    0.9979166666666667,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFinv",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$R_1$",
+   "pooled": 1.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFinv",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$\\Rk{2}$",
+   "pooled": 0.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 0.0,
+    "s51": 0.0,
+    "s52": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "seed_ci": [
+    0.0,
+    0.011461558388074885
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "Table 2",
+   "editor": "TFinv",
+   "backbone": "t5",
+   "domain": "weekday, month",
+   "path": "$D$",
+   "pooled": 1.0,
+   "n_records": 1920,
+   "worlds": 320,
+   "seeds": 3,
+   "seed_values": {
+    "s50": 1.0,
+    "s51": 1.0,
+    "s52": 1.0
+   },
+   "world_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "seed_ci": [
+    0.9885384416119251,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSC",
+   "editor": "C3U4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_month_s59": 1.0,
+    "WS-C3U4_month_s60": 1.0,
+    "WS-C3U4_month_s61": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSC",
+   "editor": "C3U4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_month_s59": 1.0,
+    "WS-C3U4_month_s60": 1.0,
+    "WS-C3U4_month_s61": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSC",
+   "editor": "C3U4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.5791666666666667,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_month_s59": 0.71875,
+    "WS-C3U4_month_s60": 0.69375,
+    "WS-C3U4_month_s61": 0.325
+   },
+   "world_ci": [
+    0.5270833333333333,
+    0.63125
+   ],
+   "seed_ci": [
+    0.33125,
+    0.7333333333333333
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSP",
+   "editor": "PCU4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-PCU4_month_s59": 0.0,
+    "WS-PCU4_month_s60": 0.0,
+    "WS-PCU4_month_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSP",
+   "editor": "PCU4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-PCU4_month_s59": 0.0,
+    "WS-PCU4_month_s60": 0.0,
+    "WS-PCU4_month_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSP",
+   "editor": "PCU4",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-PCU4_month_s59": 0.0,
+    "WS-PCU4_month_s60": 0.0,
+    "WS-PCU4_month_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "weekday",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C1_weekday_s59": 0.0,
+    "WS-C1_weekday_s60": 0.0,
+    "WS-C1_weekday_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "weekday",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C1_weekday_s59": 0.0,
+    "WS-C1_weekday_s60": 0.0,
+    "WS-C1_weekday_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C1",
+   "backbone": "bart",
+   "domain": "weekday",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C1_weekday_s59": 0.0,
+    "WS-C1_weekday_s60": 0.0,
+    "WS-C1_weekday_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C3U4",
+   "backbone": "bart",
+   "domain": "weekday",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_weekday_s59": 1.0,
+    "WS-C3U4_weekday_s60": 1.0,
+    "WS-C3U4_weekday_s61": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C3U4",
+   "backbone": "bart",
+   "domain": "weekday",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_weekday_s59": 1.0,
+    "WS-C3U4_weekday_s60": 1.0,
+    "WS-C3U4_weekday_s61": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C3U4",
+   "backbone": "bart",
+   "domain": "weekday",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_weekday_s59": 1.0,
+    "WS-C3U4_weekday_s60": 1.0,
+    "WS-C3U4_weekday_s61": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v14 AU",
+   "editor": "AU",
+   "backbone": "bart",
+   "domain": "hour",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "AU_bart_hour_s62": 1.0,
+    "AU_bart_hour_s63": 1.0,
+    "AU_bart_hour_s64": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v14 AU",
+   "editor": "AU",
+   "backbone": "bart",
+   "domain": "hour",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.6666666666666666,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "AU_bart_hour_s62": 0.0,
+    "AU_bart_hour_s63": 1.0,
+    "AU_bart_hour_s64": 1.0
+   },
+   "world_ci": [
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "seed_ci": [
+    0.0,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v14 AU",
+   "editor": "AU",
+   "backbone": "bart",
+   "domain": "hour",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.06041666666666667,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "AU_bart_hour_s62": 0.09375,
+    "AU_bart_hour_s63": 0.0375,
+    "AU_bart_hour_s64": 0.05
+   },
+   "world_ci": [
+    0.03744791666666667,
+    0.0875
+   ],
+   "seed_ci": [
+    0.03119791666666667,
+    0.09791666666666667
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v14 WL2-ws",
+   "editor": "WL2-ws",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WL2-ws_bart_month_s62": 1.0,
+    "WL2-ws_bart_month_s63": 1.0,
+    "WL2-ws_bart_month_s64": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v14 WL2-ws",
+   "editor": "WL2-ws",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WL2-ws_bart_month_s62": 1.0,
+    "WL2-ws_bart_month_s63": 1.0,
+    "WL2-ws_bart_month_s64": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v14 WL2-ws",
+   "editor": "WL2-ws",
+   "backbone": "bart",
+   "domain": "month",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.7583333333333333,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WL2-ws_bart_month_s62": 0.825,
+    "WL2-ws_bart_month_s63": 0.65,
+    "WL2-ws_bart_month_s64": 0.8
+   },
+   "world_ci": [
+    0.73125,
+    0.7854166666666667
+   ],
+   "seed_ci": [
+    0.6479166666666667,
+    0.8354166666666667
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSC",
+   "editor": "C3U4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.9583333333333334,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_month_s59": 1.0,
+    "WS-C3U4_month_s60": 0.875,
+    "WS-C3U4_month_s61": 1.0
+   },
+   "world_ci": [
+    0.9395833333333333,
+    0.975
+   ],
+   "seed_ci": [
+    0.875,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSC",
+   "editor": "C3U4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.79375,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_month_s59": 1.0,
+    "WS-C3U4_month_s60": 0.4875,
+    "WS-C3U4_month_s61": 0.89375
+   },
+   "world_ci": [
+    0.7624479166666667,
+    0.8229687499999997
+   ],
+   "seed_ci": [
+    0.48333333333333334,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSC",
+   "editor": "C3U4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.3333333333333333,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_month_s59": 0.15625,
+    "WS-C3U4_month_s60": 0.31875,
+    "WS-C3U4_month_s61": 0.525
+   },
+   "world_ci": [
+    0.3,
+    0.36875
+   ],
+   "seed_ci": [
+    0.16458333333333333,
+    0.5146354166666663
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSP",
+   "editor": "PCU4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-PCU4_month_s59": 0.0,
+    "WS-PCU4_month_s60": 0.0,
+    "WS-PCU4_month_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSP",
+   "editor": "PCU4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-PCU4_month_s59": 0.0,
+    "WS-PCU4_month_s60": 0.0,
+    "WS-PCU4_month_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSP",
+   "editor": "PCU4",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-PCU4_month_s59": 0.0,
+    "WS-PCU4_month_s60": 0.0,
+    "WS-PCU4_month_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "weekday",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 0.9291666666666667,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C1_weekday_s59": 0.83125,
+    "WS-C1_weekday_s60": 0.95625,
+    "WS-C1_weekday_s61": 1.0
+   },
+   "world_ci": [
+    0.9020833333333333,
+    0.9541666666666667
+   ],
+   "seed_ci": [
+    0.84375,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "weekday",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.3770833333333333,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C1_weekday_s59": 0.24375,
+    "WS-C1_weekday_s60": 0.6625,
+    "WS-C1_weekday_s61": 0.225
+   },
+   "world_ci": [
+    0.32708333333333334,
+    0.42916666666666664
+   ],
+   "seed_ci": [
+    0.20833333333333334,
+    0.6604166666666667
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C1",
+   "backbone": "t5",
+   "domain": "weekday",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C1_weekday_s59": 0.0,
+    "WS-C1_weekday_s60": 0.0,
+    "WS-C1_weekday_s61": 0.0
+   },
+   "world_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "seed_ci": [
+    0.0,
+    0.022791749455466522
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C3U4",
+   "backbone": "t5",
+   "domain": "weekday",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_weekday_s59": 1.0,
+    "WS-C3U4_weekday_s60": 1.0,
+    "WS-C3U4_weekday_s61": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C3U4",
+   "backbone": "t5",
+   "domain": "weekday",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_weekday_s59": 1.0,
+    "WS-C3U4_weekday_s60": 1.0,
+    "WS-C3U4_weekday_s61": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v13 WSD",
+   "editor": "C3U4",
+   "backbone": "t5",
+   "domain": "weekday",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.8083333333333333,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WS-C3U4_weekday_s59": 1.0,
+    "WS-C3U4_weekday_s60": 0.79375,
+    "WS-C3U4_weekday_s61": 0.63125
+   },
+   "world_ci": [
+    0.7770833333333333,
+    0.8375
+   ],
+   "seed_ci": [
+    0.6333333333333333,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v14 AU",
+   "editor": "AU",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "AU_t5_month_s62": 1.0,
+    "AU_t5_month_s63": 1.0,
+    "AU_t5_month_s64": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v14 AU",
+   "editor": "AU",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 0.56875,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "AU_t5_month_s62": 0.9125,
+    "AU_t5_month_s63": 0.05,
+    "AU_t5_month_s64": 0.74375
+   },
+   "world_ci": [
+    0.53125,
+    0.6020833333333333
+   ],
+   "seed_ci": [
+    0.05,
+    0.9041666666666667
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v14 AU",
+   "editor": "AU",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.09375,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "AU_t5_month_s62": 0.0875,
+    "AU_t5_month_s63": 0.075,
+    "AU_t5_month_s64": 0.11875
+   },
+   "world_ci": [
+    0.06458333333333334,
+    0.125
+   ],
+   "seed_ci": [
+    0.0625,
+    0.12916666666666668
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  },
+  {
+   "source": "v14 WL2-ws",
+   "editor": "WL2-ws",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "plus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WL2-ws_t5_month_s62": 1.0,
+    "WL2-ws_t5_month_s63": 1.0,
+    "WL2-ws_t5_month_s64": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v14 WL2-ws",
+   "editor": "WL2-ws",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "minus $\\Rk{2N}$",
+   "pooled": 1.0,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WL2-ws_t5_month_s62": 1.0,
+    "WL2-ws_t5_month_s63": 1.0,
+    "WL2-ws_t5_month_s64": 1.0
+   },
+   "world_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "seed_ci": [
+    0.9772082505445334,
+    1.0
+   ],
+   "every_seed_boundary": true,
+   "interval": "Clopper-Pearson over the distinct worlds (every seed)",
+   "seed_only": false
+  },
+  {
+   "source": "v14 WL2-ws",
+   "editor": "WL2-ws",
+   "backbone": "t5",
+   "domain": "month",
+   "path": "alt $\\Rk{2N}$",
+   "pooled": 0.76875,
+   "n_records": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "WL2-ws_t5_month_s62": 0.61875,
+    "WL2-ws_t5_month_s63": 0.6875,
+    "WL2-ws_t5_month_s64": 1.0
+   },
+   "world_ci": [
+    0.7375,
+    0.8020833333333334
+   ],
+   "seed_ci": [
+    0.6104166666666667,
+    1.0
+   ],
+   "every_seed_boundary": false,
+   "interval": "world-cluster bootstrap / seed-then-world bootstrap",
+   "seed_only": false
+  }
+ ]
+}

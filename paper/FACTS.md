@@ -1632,6 +1632,41 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL64
+
+1. **Statement.** More training data does not rescue C1 - trained on the multi-template pool it still writes instructions (R_2 = 0, high D) on every combination.
+2. **Status.** descriptive (v6 M2, locked, verdict neither (BART R1 < 0.90))
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtyfourCombos` = 4 — v6 M2, locked, verdict neither (BART R1 < 0.90): BART weekday / month / hour and T5Gemma month, multi-template pool
+   - `\CLsixtyfourRtwoMax` = 0.00
+   - `\CLsixtyfourDMin` = 0.85
+   - `\CLsixtyfourDMax` = 1.00
+   - `\CLsixtyfourROneBartLo` = 0.65
+   - `\CLsixtyfourROneBartHi` = 0.78
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL65
+
+1. **Statement.** A state target written to the slot alone (SC3U4) keeps every one-way chain, minus included, with D = 0; on alternating chains it splits by domain.
+2. **Status.** descriptive (v6 M5 (D side locked), alternating exploratory)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtyfiveUnits` = 18 — v6 M5 (D side locked), alternating exploratory: SC3U4, BART, three multi-template domains, seeds 42-44, plus and minus
+   - `\CLsixtyfiveOneWayMin` = 0.99
+   - `\CLsixtyfiveDMax` = 0.00
+   - `\CLsixtyfiveAltWeekdayLo` = 0.96 — M/exploratory/SC3U4
+   - `\CLsixtyfiveAltWeekdayHi` = 1.00
+   - `\CLsixtyfiveAltMonthLo` = 0.62
+   - `\CLsixtyfiveAltMonthHi` = 0.78
+   - `\CLsixtyfiveAltHourLo` = 0.34
+   - `\CLsixtyfiveAltHourHi` = 0.59
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
