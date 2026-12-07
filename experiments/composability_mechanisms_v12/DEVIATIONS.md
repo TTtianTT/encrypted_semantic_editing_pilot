@@ -21,3 +21,25 @@
 8. **冒烟测试的输出**：
    - 在 local/smoke/ 下，不入库；lock13.py 记录其哈希。
    - LC 冒烟用 bart_month_n9_C3U4_s46_minus：前 8 个 confirm7 world，24 步（= 2N），与已存记录逐 world 一致，0 处不一致。这 8 个 world 的结果此前已知。
+9. **区分力预检与第 1 节的澄清**（PLAN v13 第 5 节第 4 项）：
+   - 锁定前的区分力预检（ws13_precheck.py）在 32 个 dev world 上，对全部 24 个新编辑器做了潜空间模拟（第 3 节第 1 步允许）；
+   - WSS 在确认集 confirm5 上的预测没有计算；
+   - 因此第 1 节"锁定前不得计算新编辑器的潜空间预测"只指确认集。
+10. **新增描述性单元 WSC-ref 与 ALT**（PLAN v13 第 5 节第 3、7 项；不是锁定检验）：
+    - 代码在 desc13.py。按第 5 节第 8 项，锁定后在 WSS 之后跑 WSC-ref，在 RC 之后跑 ALT。
+    - **WSC-ref**：
+      - 对象是表 1 C3-U4 行所用的第五轮编辑器（BART-base C3U4v4 s42–44、T5Gemma C3U4n s42–43，month）。第五轮没有同配方的 weekday C3-U4 编辑器。
+      - 第五轮的 confirm5 month world 文件就是 v13 读的 confirm5，160 个 world 都有三条路径的逐 world 记录，所以全部重用，不解码。
+      - 锁定前核对重用条件时，我读过这些记录第 24 步的值，交替链为：
+        - BART 0.838、0.963、1.00；
+        - T5Gemma 0.019、0.131。
+      - 这些都是第五轮的已有结果，与负责人在第 5 节第 3 项列出的数值属于同一类。
+    - **ALT**：
+      - 对象是 LC 状态监督单元的编辑器，每个（骨干，领域，轮次，编辑器，seed，确认集）一个。
+      - 有覆盖全部 world 与第 1–2N 步的交替链逐 world 记录就重用，没有就按 LC 的链在原确认集上解码。
+      - 锁定前只清点记录覆盖（results/alt_inventory.json），不读数值。
+    - 清点结果：89 个 seed-格子，80 个重用，9 个解码。
+      - 需要解码的 9 个是 v1 的 C3（compass、egoside、weekday 各 3 个 seed）。
+      - v1 存的交替链从状态 0 出发（`alternating_from_0`），不是从各 world 的起点出发，不是同一条链，所以不重用。
+      - 解码估计约 0.01 GPU 小时。
+    - 重用前另核对已存交替链第 1 步是 plus、第 2 步是 minus（记录中有 operation 字段时）。
