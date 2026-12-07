@@ -202,12 +202,9 @@ R7 审稿推迟到改写轮之后。
 | 1 月 14 日 AoE | 摘要截止 |
 | 1 月 22 日 AoE | 全文截止 |
 
-## 5. 等作者决定
+## 5. 作者的决定（2026-12-07 21:09）
 
-1. **标题**。
-2. **AI Disclosure 的措辞**：负责人可以先起草一版供修改。
-3. **审稿期间的仓库**：
-   - 仓库目前公开，且带作者信息；
-   - 论文与补充材料中不放链接；
-   - 代码用 `supplement_anon.py` 生成的匿名副本。
-4. `.git/objects/4e/` 下 0 字节的 `tmp_obj`，可随时删除。
+1. **标题**：由负责人选定，改为 *Decodable Is Not Composable: When Can Latent Edits Be Chained?*。
+2. **AI Disclosure**：已定稿，占位符已去掉。
+3. **仓库**：审稿期间保持公开；论文与补充材料不放链接，代码用 `supplement_anon.py` 生成的匿名副本。
+4. `.git/objects/4e/` 下 0 字节的 `tmp_obj`：可随时删除，仍待批准。

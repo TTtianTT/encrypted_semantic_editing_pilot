@@ -378,3 +378,14 @@
 8. **其他**：
    - R7 推迟到改写轮之后；
    - 改写时不再用"preregistered"，改为"在解码前用 git tag 锁定"。
+9. **标题**：作者授权负责人从候选中选定，改为 *Decodable Is Not Composable: When Can Latent Edits Be Chained?*。
+   - 理由：
+     - 保留用了 18 轮的 "Decodable Is Not Composable"；
+     - 副题用 latent 与 chained，是当下讨论潜变量推理与多步管线时最常见的说法；
+     - 不再限定 encoder，v15 加入 decoder-only 后依然准确。
+   - 版面：标题由两行变为一行，第 8 页的余量从 12.4 行增至 17.8 行（xelatex）。
+10. **AI Disclosure 定稿**：
+    - 作者说明 AI 主要用于跑实验；
+    - ICML 2027 要求披露全部实质性使用（设计、代码、数据分析、写作），所以以代码与实验为首，其余各用半句带过；
+    - 占位符 `\vXI` 已去掉。
+11. **仓库**：审稿期间保持公开。论文与补充材料中不放链接，补充材料用匿名副本。
