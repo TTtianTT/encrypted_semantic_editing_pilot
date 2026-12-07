@@ -238,6 +238,18 @@ with the decoded state on \CLsixFullBart{} (BART) and \CLsixFullTfive{} (T5Gemma
 plane weights give \CLsixEqualBart{} and \CLsixEqualTfive{}, the fundamental alone only \CLsixFundBart{} and \CLsixFundTfive{}. The
 multi-scale reading of these weights is exploratory.
 
+\paragraph{The step-1 check across rounds.}
+Table~\ref{tab:d-accept} applies $D\le\Dlo$ as an acceptance rule to the one-way chains of every round that recorded $D$ (descriptive).
+
+\IfFileExists{generated/tables/d_accept.tex}{%
+\begin{table}[H]\centering\small
+\input{generated/tables/d_accept.tex}
+\caption{The step-1 check $D\le\Dlo$ used as an acceptance rule, by round and editor group. Units: a cell, or one seed's cell where a
+round reports seeds separately, on one one-way path; accepted units and, of these, units that do not compose (one-way $\Rk{2N}$ below
+90\%). On the plus path the fifth round's cells give the \CLthirtysixFalseAccept{} of \CLthirtysixFalseAcceptN{} of
+Section~\ref{sec:prediction}; the tenth round's rank grid did not record $D$.}\label{tab:d-accept}
+\end{table}}{}
+
 \paragraph{An equal-weight readout (exploratory).}\claim{CL8b}
 Replacing the fitted plane weights by equal weights barely changes the agreement (\CLeightbEqualBart{} and \CLeightbEqualTfive{}), so the
 predictor does not need decoder calibration.
@@ -332,7 +344,16 @@ plane, after whitening each plane with the world's clean codes, and leaves every
 (\CLtwentythreeRotTzero{} on templates, $n=\CLtwentythreeRotTzeroN$ worlds per cell, and \CLtwentythreeRotNat{} on natural text,
 $n=\CLtwentythreeRotNatN$; descriptive, since the readout is exact by construction;
 the decoder's success is not). It uses the clean codes of the confirmation world it is applied to, so it is an oracle construction that shows what the
-decoder does with an exact in-plane rotation, not a held-out evaluation.
+decoder does with an exact in-plane rotation, not a held-out evaluation. As everywhere, the planes are orthonormalized in order of $k$
+(Appendix~\ref{app:implementation}); before that step they are not orthogonal (Table~\ref{tab:plane-angles}).
+
+\IfFileExists{generated/tables/plane_angles.tex}{%
+\begin{table}[H]\centering\small
+\input{generated/tables/plane_angles.tex}
+\caption{Harmonic planes before orthonormalization: for each backbone and domain, the largest cosine of the principal angles between
+two different planes of the train slot code and the pair of planes where it occurs (descriptive). After orthonormalization every such
+cosine is zero to numerical precision.}\label{tab:plane-angles}
+\end{table}}{}
 
 \paragraph{Binding in detail.}\claim{CL13}
 Binding domains, where the slot must point to the next of three listed participants, were the hardest case in earlier rounds: the best
