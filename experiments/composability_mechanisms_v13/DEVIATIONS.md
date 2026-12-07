@@ -1,0 +1,23 @@
+# v14 偏离与实现说明（锁定前）
+
+1. **AU BART-base hour 更新数加倍为 2400（计划允许的一次加倍）。**
+   - 计划第 2 节 AU："若锁定前发现长 S 下不收敛，可把更新数加倍一次，在锁定前报告中写明。"
+   - 1200 次更新时（作业 77438），3 个 seed 都未通过准入：dev 第 1 步 plus 0.995 / 1.0 / 1.0，minus 0.539 / 0.667 / 0.560。
+   - 训练项仍在下降：每 100 次更新的 L2 均值由约 1.2 降到 0.60，CE 由 0.23 降到 0.014，最后一个窗口相对前一个仍明显下降（见 `results/prelock14_summary.json` 的 `_s6X` 记录）。
+   - 因此 BART hour 改训 2400 次更新（`lib14.UPD_UNIT`；作业 77449），3 个 seed 都通过准入（plus 与 minus 都是 1.0）。
+   - 1200 次的编辑器与记录保留不删（`local/AU_bart_hour_s6X_u1200.pt`、`results/train14/AU_bart_hour_s6X.json`），只作说明；锁定的对象是 2400 次的编辑器（`results/train14/AU_bart_hour_s6X_u2400.json`）。
+   - T5Gemma month 仍是 1200 次（是否收敛见锁定前报告）。
+2. **WL2 的 CE 只作监测。**
+   - 目标里没有 CE；每 25 次更新在 no_grad 下算一次链上的 CE（`lib14.CE_EVERY`），不进梯度。
+   - 训练项起点 / 终点改为按更新步计（`train14.term_ends_steps`：前 50 次与后 50 次更新内记录值的均值）。原来按记录条数取前后 50 条，CE 只有 48 条记录，前后重合。
+   - BART 的 WL2 记录写于修正之前，`summary14.py` 从逐次历史（`results/train_new/*.jsonl`）按步重算，报告用重算值。
+3. **时间估计偏高。**
+   - `--time` 的单次更新计时包含每次调用的准备开销（缓存、编辑器构造），按 1200 次线性外推时被放大。
+   - 实际：BART AU 1200 次 391–571 s（估计 954 s），BART WL2-ws 10–12 s（估计 118 s）。
+   - GPU 预算用实际用时（sacct）计。
+4. **LC2 的成本模型。**
+   - 用 v13 LC 的实际用时除以解码的 world-步数：BART 0.000719 s，T5Gemma 0.005925 s 每 world-步。
+   - (a) 按把交替链从 0 跑到 4N 计（前 2N 步要与已存记录逐 world 核对，所以重跑）；(b) 按 10N 计，另列只算超出 4N 部分的数。
+5. **AU 的参照与预检。**
+   - 预检对 BART hour 只模拟 2400 次的编辑器（锁定对象）。
+   - 原 C3-U4 参照：BART hour 用第五轮 C3U4n s42–44，T5Gemma month 用 s42–43（与 ALT 的记录同一批；ALT 中 BART hour 只有 s42、s44 的交替记录）。

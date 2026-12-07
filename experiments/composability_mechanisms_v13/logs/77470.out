@@ -1,0 +1,21 @@
+=== dre14.py --backbone bart --smoke
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5826.73it/s]
+dre bart WS-C1_s56 {"plus": {"worlds": 8, "excluded": 0.0, "evaluable": true, "D_re": 0.375, "ratio_median": 0.4794163703918457, "ratio_q90": 0.5377765834331513, "split": "dev", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 8, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.6042563915252686, "ratio_q90": 0.7155277252197265, "split": "dev", "D_path": 0.0, "R2N_path": 0.0}}
+=== sm14.py --backbone bart --smoke
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5069.89it/s]
+sm bart 59 [[1, 0.687, 1.0, 0.054], [2, 0.866, 1.0, 0.078], [3, 1.058, 1.0, 0.129], [4, 0.937, 1.0, 0.188], [5, 1.147, 1.0, 0.187], [6, 1.363, 1.0, 0.172], [7, 1.647, 1.0, 0.197], [8, 1.916, 1.0, 0.259], [9, 2.143, 1.0, 0.27], [10, 2.407, 1.0, 0.309], [11, 2.34, 1.0, 0.309], [12, 2.562, 1.0, 0.28], [13, 2.8, 1.0, 0.266], [14, 3.078, 1.0, 0.253]]
+=== precheck14.py --backbone bart
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 3513.14it/s]
+ref bart n_bart_C3U4n_hour_s42_u1200 {'plus': 1.0, 'minus': 0.312, 'alt': 0.562}
+ref bart n_bart_C3U4n_hour_s43_u1200 {'plus': 1.0, 'minus': 0.0, 'alt': 0.312}
+ref bart n_bart_C3U4n_hour_s44_u1200 {'plus': 1.0, 'minus': 0.0, 'alt': 0.219}
+precheck14 bart AU/bart/hour 62 {'plus': 1.0, 'minus': 0.312, 'alt': 0.062}
+precheck14 bart AU/bart/hour 63 {'plus': 1.0, 'minus': 1.0, 'alt': 0.094}
+precheck14 bart AU/bart/hour 64 {'plus': 1.0, 'minus': 1.0, 'alt': 0.062}
+precheck14 bart WL2-ws/bart/month 62 {'plus': 1.0, 'minus': 1.0, 'alt': 0.875}
+precheck14 bart WL2-ws/bart/month 63 {'plus': 1.0, 'minus': 1.0, 'alt': 0.75}
+precheck14 bart WL2-ws/bart/month 64 {'plus': 1.0, 'minus': 1.0, 'alt': 0.938}
+precheck14 bart WL2-id/bart/month 62 {'plus': 1.0, 'minus': 1.0, 'alt': 0.938}
+precheck14 bart WL2-id/bart/month 63 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0}
+precheck14 bart WL2-id/bart/month 64 {'plus': 1.0, 'minus': 1.0, 'alt': 0.969}
+precheck14 summary bart {"AU/bart/hour": {"seeds": 3, "admitted": 3, "implied_on_dev": "H-au-noalt", "alt_R2N_sim": [0.0625, 0.0938, 0.0625], "plus_R2N_sim": [1.0, 1.0, 1.0]}, "WL2-ws/bart/month": {"seeds": 3, "admitted": 3, "implied_on_dev": "mixed", "alt_R2N_sim": [0.875, 0.75, 0.9375], "plus_R2N_sim": [1.0, 1.0, 1.0]}, "WL2-id/bart/month": {"seeds": 3, "admitted": 3, "implied_on_dev": "descriptive", "alt_R2N_sim": [0.9375, 1.0, 0.9688], "plus_R2N_sim": [1.0, 1.0, 1.0]}}
