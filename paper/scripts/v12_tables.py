@@ -43,14 +43,14 @@ def rng(v, f='{:.2f}'):
 
 def boot_ci(p, n=N_WORLDS):
     k = round(p * n); b = np.random.default_rng(3101).binomial(n, k / n, 2000) / n
-    return fmt_ci(float(np.quantile(b, .025)), float(np.quantile(b, .975)))
+    return fmt_ci(float(np.quantile(b, .025)), float(np.quantile(b, .975)), nd=pdec(p))   # round 15 B47 (D1)
 
 
 def note(name, p, n=N_WORLDS):
     """Registers a locked or descriptive proportion; entries strictly between 0 and 1 get a bootstrap interval in the last panel."""
     assert n == N_WORLDS, (name, n)
     if p is not None and 0 < round(p * n) < n: BOOT.append((name, p))
-    return f2(p)
+    return "--" if p is None else pnum(p)   # round 15 B47 (LEAD_ROUND15 D1)
 
 
 def tex(s): return str(s).replace('_', '\\_').replace('&', '\\&').replace('%', '\\%')
@@ -237,7 +237,7 @@ def intervals():
     L, nc = panel('World-cluster bootstrap 95\\% intervals', 'Every entry above strictly between 0 and 1, in order of appearance (value and 95\\% interval; 2000 resamples of the 160 worlds, seed 3101).',
                   ['entry', 'value [95\\% interval]'] * K)
     L[0] = '\\begin{longtable}{' + 'p{0.16\\linewidth}l' * K + '}'          # entry names wrap
-    cells = [[tex(name), f'{f2(p)} {boot_ci(p)}'] for name, p in BOOT]
+    cells = [[tex(name), f'{pnum(p)} {boot_ci(p)}'] for name, p in BOOT]
     for i in range(0, len(cells), K):
         chunk = cells[i:i + K]; chunk += [['', '']] * (K - len(chunk)); L.append(row([x for c in chunk for x in c]))
     return L + end()

@@ -995,9 +995,9 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtysevenMet` = 9
    - `\CLthirtysevenNotMet` = 5
    - `\CLthirtysevenNotEval` = 3
-   - `\CLthirtysevenRateTable` = 0.692
-   - `\CLthirtysevenRateAll` = 0.732
-   - `\CLthirtysevenPredictions` = 224
+   - `\CLthirtysevenRateTable` = 0.693 — round 15 B47: (confirmed + decided) / all locked rows of v1-v9 in predictions_all (G3_0 included)
+   - `\CLthirtysevenRateAll` = 0.733 — round 15 B47: as RateTable plus the demoted rows that meet their original threshold
+   - `\CLthirtysevenPredictions` = 225 — round 15 B47: locked rows of v1-v9 in predictions_all
    - `\CLthirtysevenDevNfour` = 0.592 — round 9 (B30): reason for dropping v8 N4 T5Gemma natural text F{1} one-way: the dev latent prediction fell on the other side of the threshold
    - `\CLthirtysevenDevGthree` = 0.750 — reason for dropping v8 G3 9B-9B month F{1} one-way: the dev latent prediction fell on the other side of the threshold
    - `\CLthirtysevenDevLoReFT` = 0.000 — reason for dropping v9 B2 T5Gemma month LoReFT-C3U4: the dev latent simulation gave this value
@@ -1326,6 +1326,19 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiftyoneMixed` = 4
    - `\CLfiftyoneAllTests` = 18 — locked warm-start tests of the twelfth and thirteenth rounds
    - `\CLfiftyoneAllMixed` = 6
+   - `\CLfiftyoneAllAgainst` = 8 — warm-start tests of both rounds against the authors expectation (mixed included)
+   - `\CLfiftyoneDistAllLo` = 0.11 — relative distance from the start, plus and minus editors, every alpha-1 warm start of both rounds (descriptive)
+   - `\CLfiftyoneDistAllHi` = 0.73
+   - `\CLfiftyoneDistCThreeLo` = 0.18 — WS-C3U4, both editors
+   - `\CLfiftyoneDistCThreeHi` = 0.48
+   - `\CLfiftyoneTFinvInplane` = 0.78 — v12 WS-TFinv BART-base in-plane share, min
+   - `\CLfiftyoneTFcycInplaneLo` = 0.62
+   - `\CLfiftyoneTFcycInplaneHi` = 0.68
+   - `\CLfiftyoneCOneTfiveInplane` = 0.01 — WS-C1 T5Gemma weekday in-plane share, max
+   - `\CLfiftyoneCThreeAltBartMonthLo` = 0.33
+   - `\CLfiftyoneCThreeAltBartMonthHi` = 0.72
+   - `\CLfiftyoneCThreeAltTfiveMonthLo` = 0.16
+   - `\CLfiftyoneCThreeAltTfiveMonthHi` = 0.53
    - `\CLfiftyoneSeeds` = 3 — admitted seeds per (objective, domain, backbone), min
    - `\CLfiftyoneDMax` = 0.00
    - `\CLfiftyoneROneMin` = 1.00
@@ -1373,6 +1386,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiftytwoCOneCaught` = 1
    - `\CLfiftytwoComposing` = 23
    - `\CLfiftytwoComposingOk` = 23
+   - `\CLfiftytwoPCUfourDec` = 0.00 — the one PC-U4 pair the screen missed: decoded R_2N
+   - `\CLfiftytwoPCUfourPred` = 0.94
 5. **Counter-predictions and failed predictions.** v13/WSS (mixed, mixed)
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1406,7 +1421,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL54
 
-1. **Statement.** On alternating chains, state-supervised editors trained along unrolled one-way chains often do not compose, while those trained on single steps almost always do.
+1. **Statement.** On alternating chains over two cycles, state-supervised editors trained over unrolled chains of up to four steps (plus, minus and alternating paths) often do not compose, while those trained on single steps almost always do; the difference is not explained by the path types seen in training.
 2. **Status.** descriptive (thirteenth round, ALT; not a locked test); stored decoded records reused where they exist on the same worlds, the rest decoded after the lock
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1418,6 +1433,45 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiftyfourOneStepFail` = 1
    - `\CLfiftyfourTfiveMonthN` = 7
    - `\CLfiftyfourTfiveMonthMax` = 0.34
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL55
+
+1. **Statement.** Used as an acceptance rule across the rounds that recorded D per path, the step-1 check D <= 0.20 accepts many units that do not compose
+2. **Status.** descriptive (all rounds with per-path D; not a locked test); unit = (cell or seed-cell, one-way path); composes = one-way R_2N >= 0.90 (R_6 on the ordinal chain); paper/scripts/d_accept.py
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftyfiveUnits` = 808
+   - `\CLfiftyfiveAccepted` = 589
+   - `\CLfiftyfiveFail` = 413
+   - `\CLfiftyfiveAcceptedFive` = 314
+   - `\CLfiftyfiveFailFive` = 186
+   - `\CLfiftyfiveAcceptedTen` = 69
+   - `\CLfiftyfiveFailTen` = 56
+   - `\CLfiftyfiveAcceptedEleven` = 86
+   - `\CLfiftyfiveFailEleven` = 86
+   - `\CLfiftyfiveAcceptedTwelve` = 72
+   - `\CLfiftyfiveFailTwelve` = 60
+   - `\CLfiftyfiveAcceptedThirteen` = 48
+   - `\CLfiftyfiveFailThirteen` = 25
+   - `\CLfiftyfiveTrainedAccepted` = 349 — trained editors only (closed-form operators and frozen planes excluded)
+   - `\CLfiftyfiveTrainedFail` = 250
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL56
+
+1. **Statement.** The measured harmonic planes (raw DFT planes of the train slot code) are not mutually orthogonal; after orthonormalization in order of k they are
+2. **Status.** descriptive (encoding caches of composability_mechanisms_v4, lib5.planes / lib5.gram_planes; not a locked test); paper/scripts/plane_angles.py
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftysixCosMax` = 0.45
+   - `\CLfiftysixCosMaxBart` = 0.33
+   - `\CLfiftysixCosMaxTfive` = 0.45
+   - `\CLfiftysixCells` = 10 — backbone-domain combinations
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1479,6 +1533,38 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaThrDHigh` = 0.5 — instruction flag D >= this; source: fifth-round protocol (composability_mechanisms_v4/protocol.json, predictions L3a, L3b)
    - `\CLmetaThrDLow` = 0.2 — state-writer D <= this; source: fifth-round protocol (predictions L3c)
    - `\CLmetaThrRstar` = 0.95 — r* = smallest rank with one-way R_2N >= this; source: second-round protocol (composability_mechanisms_v1/protocol.json, predictions R1)
+   - `\CLseedTabOneCOneROneBartLo` = 1.00
+   - `\CLseedTabOneCOneROneBartHi` = 1.00
+   - `\CLseedTabOneCOneROneTfiveLo` = 1.00
+   - `\CLseedTabOneCOneROneTfiveHi` = 1.00
+   - `\CLseedTabOneCOneRTwoNBartLo` = 0.00
+   - `\CLseedTabOneCOneRTwoNBartHi` = 0.00
+   - `\CLseedTabOneCOneRTwoNTfiveLo` = 0.00
+   - `\CLseedTabOneCOneRTwoNTfiveHi` = 0.00
+   - `\CLseedTabOneCOneUFourRTwoNBartLo` = 0.00
+   - `\CLseedTabOneCOneUFourRTwoNBartHi` = 0.00
+   - `\CLseedTabOneCOneUFourRTwoNTfiveLo` = 0.00
+   - `\CLseedTabOneCOneUFourRTwoNTfiveHi` = 0.00
+   - `\CLseedTabOneCThreeUFourRTwoNBartLo` = 1.00
+   - `\CLseedTabOneCThreeUFourRTwoNBartHi` = 1.00
+   - `\CLseedTabOneCThreeUFourRTwoNTfiveLo` = 1.00
+   - `\CLseedTabOneCThreeUFourRTwoNTfiveHi` = 1.00
+   - `\CLseedTabOneCThreeUFourMinusBartLo` = 0.48
+   - `\CLseedTabOneCThreeUFourMinusBartHi` = 1.00
+   - `\CLseedTabOneCThreeUFourMinusTfiveLo` = 1.00
+   - `\CLseedTabOneCThreeUFourMinusTfiveHi` = 1.00
+   - `\CLseedTabOneLoReFTRTwoBartLo` = 0.00
+   - `\CLseedTabOneLoReFTRTwoBartHi` = 0.12
+   - `\CLseedTabOneLoReFTRTwoTfiveLo` = 0.00
+   - `\CLseedTabOneLoReFTRTwoTfiveHi` = 0.00
+   - `\CLseedTabOneNatCOneRTwoBartLo` = 0.00
+   - `\CLseedTabOneNatCOneRTwoBartHi` = 0.00
+   - `\CLseedTabOneNatCOneRTwoTfiveLo` = 0.00
+   - `\CLseedTabOneNatCOneRTwoTfiveHi` = 0.00
+   - `\CLseedTabOneBindRThirtyBartLo` = 0.08
+   - `\CLseedTabOneBindRThirtyBartHi` = 1.00
+   - `\CLseedTabOneBindRHundredBartLo` = 0.00
+   - `\CLseedTabOneBindRHundredBartHi` = 0.06
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Bookkeeping.

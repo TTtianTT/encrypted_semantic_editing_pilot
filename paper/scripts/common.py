@@ -40,6 +40,22 @@ def macro_name(s):
     return s
 
 
+def pnum(v, nd=2):
+    """Round 15 (LEAD_ROUND15 D1): a proportion that is not exactly 0 or 1 but prints as 0.00 or 1.00 gets three decimals, and four if it
+    still prints as 0.000 or 1.000; anything else prints with nd decimals. Use pdec(v) for the matching interval decimals."""
+    s = f'{v:.{nd}f}'
+    if v in (0, 1) or float(s) not in (0.0, 1.0): return s
+    for k in (3, 4):
+        s = f'{v:.{k}f}'
+        if float(s) not in (0.0, 1.0): break
+    return s
+
+
+def pdec(v, nd=2):
+    """Decimals pnum(v, nd) uses."""
+    s = pnum(v, nd); return len(s.split('.')[1]) if '.' in s else 0
+
+
 def fmt_ci(lo, hi, value=None, cp=False, nd=2):
     """Round 7 B15: interval text. A Clopper-Pearson interval at a boundary proportion prints its trivial end as 0 or 1 and its non-trivial
     end with three decimals ([0.998, 1], [0, 0.002]); any other interval whose ends would print equal at nd decimals gets more decimals

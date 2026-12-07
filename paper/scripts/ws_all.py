@@ -58,7 +58,7 @@ def editors():
                     s = int(str(e['seed']).lstrip('s')); t = tr[f'{obj}/s{s}' + ('' if alpha == 1.0 else '/a0.5')]
                     assert t['objective'] == obj and t['alpha'] == alpha
                     terms = dict(ce=t['train_ce'], l2=None, probe=None, cons=None)
-                    out.append(('twelfth', bb, obj, 'month', f'{s}' + ('' if alpha == 1.0 else ' ($\\alpha=0.5$)'), e, terms))
+                    out.append(('twelfth', bb, obj, 'month', f'{s}', f'{alpha:g}', e, terms))
     for bb in ('bart', 't5'):
         w = read(WS13[bb])['editors']
         for obj, dom in (('WS-C3U4', 'month'), ('WS-PCU4', 'month'), ('WS-C1', 'weekday'), ('WS-C3U4', 'weekday')):
@@ -67,32 +67,32 @@ def editors():
                 s = int(str(e['seed']).lstrip('s')); t = read(f'{E13}/ws13_train/{bb}_{obj}_{dom}_s{s}.json')
                 assert t['objective'] == obj and t['domain'] == dom and t['seed'] == s
                 tt = t['train_terms']; terms = dict(ce=tt['ce'], l2=tt['l2'], probe=tt['probe'], cons=None)
-                out.append(('thirteenth', bb, obj, dom, f'{s}', e, terms))
+                out.append(('thirteenth', bb, obj, dom, f'{s}', '1', e, terms))
     return out
 
 
 def main():
     require_slurm()
     E = editors()
-    cap = ('Every warm-started editor of the twelfth and thirteenth rounds, one row per editor (values; their intervals are in Tables~\\ref{tab:v12-all} '
-           'and~\\ref{tab:v13-all}). Every $R$ is a share of 160 confirmation worlds.')
-    A, nc = panel('(a) Outcomes', 'Each editor started from the closed-form RRR-16 write of its domain (twelfth-round C1 also from half of it, $\\alpha = 0.5$; its distance is from that start). '
-                  '$\\delta$: relative distance of the trained plus / minus operator from its start. In-plane: share of the step-1 write energy in the slot planes (world median). '
-                  '$R_1$: plus / minus. $\\Rk{2N}$: plus / minus / alternating. $D$: step-1 disagreement, mean of the two one-way paths.',
-                  ['round', 'objective', 'backbone', 'domain', 'seed', '$\\delta$ (+ / $-$)', 'in-plane', '$R_1$', '$\\Rk{2N}$', '$D$'])
+    # Round 15 B48 (LEAD_ROUND15 section 4): the caption is the lead's text, verbatim.
+    cap = ('All warm-started editors of the twelfth and thirteenth rounds, one row per editor and seed. $\\alpha$: the starting update is $\\alpha$ times '
+           'that of RRR-16. (a) Relative distance from the start on the plus and minus editors, share of the step-1 write in the slot\'s planes, $R_1$, '
+           'one-way and alternating $\\Rk{2N}$, and $D$. (b) Training loss per term, mean over the first and the last 50 updates; n.r.: not recorded '
+           '(the twelfth round logged only the cross-entropy term).')
+    A, nc = panel('(a) Outcomes', '$\\delta$: plus / minus. $R_1$: plus / minus. $\\Rk{2N}$: plus / minus / alternating. $D$: mean of the two one-way paths.',
+                  ['round', 'objective', 'backbone', 'domain', 'seed', '$\\alpha$', '$\\delta$ (+ / $-$)', 'in-plane', '$R_1$', '$\\Rk{2N}$', '$D$'])
     A[1:1] = [f'\\caption{{{cap}}}\\label{{{LABEL}}} \\\\', '\\toprule \\endfirsthead']
-    B, nb = panel('(b) Training losses', 'Mean of the first / last 50 updates of each term of the objective: cross-entropy of the decoded target (CE), $L_2$ distance to the '
-                  'target state (C3-U4), probe cross-entropy (PC), closure or inverse constraint (TF). --: not part of the objective. n.r.: not recorded (the twelfth round '
-                  'kept only the CE term).',
-                  ['round', 'objective', 'backbone', 'domain', 'seed', 'CE first', 'CE last', '$L_2$ first', '$L_2$ last', 'probe first', 'probe last', 'constraint first', 'constraint last'])
+    B, nb = panel('(b) Training losses', 'CE: cross-entropy of the decoded target; $L_2$: distance to the target state (C3-U4); probe: probe cross-entropy (PC); '
+                  'constraint: closure or inverse term (TF). --: not part of the objective.',
+                  ['round', 'objective', 'backbone', 'domain', 'seed', '$\\alpha$', 'CE first', 'CE last', '$L_2$ first', '$L_2$ last', 'probe first', 'probe last', 'constraint first', 'constraint last'])
     last = None
-    for rnd, bb, obj, dom, s, e, terms in E:
+    for rnd, bb, obj, dom, s, alpha, e, terms in E:
         c = e['chains']
         for p in ('plus', 'minus', 'alt'): assert c[p]['worlds'] == N_WORLDS, (rnd, bb, obj, s, p)
         if (rnd, bb) != last and last is not None: A.append('\\addlinespace'); B.append('\\addlinespace')
-        last = (rnd, bb); dfi = e['dist_from_init']; idc = [rnd, OBJN[obj], BBN[bb], dom, s]
-        A.append(row(idc + [f"{f2(dfi['plus']['delta'])} / {f2(dfi['minus']['delta'])}", f2(e['wl']['slot_in_plane']),
-                            f"{f2(c['plus']['R1'])} / {f2(c['minus']['R1'])}", ' / '.join(f2(c[p]['R2N']) for p in ('plus', 'minus', 'alt')), f2(c['D'])]))
+        last = (rnd, bb); dfi = e['dist_from_init']; idc = [rnd, OBJN[obj], BBN[bb], dom, s, alpha]
+        A.append(row(idc + [f"{f2(dfi['plus']['delta'])} / {f2(dfi['minus']['delta'])}", f2(e['wl']['slot_in_plane']),     # proportions: pnum (round 15 D1)
+                            f"{pnum(c['plus']['R1'])} / {pnum(c['minus']['R1'])}", ' / '.join(pnum(c[p]['R2N']) for p in ('plus', 'minus', 'alt')), pnum(c['D'])]))
         def tc(term):
             if term not in TERMS[obj]: return ['--', '--']
             x = terms[term]

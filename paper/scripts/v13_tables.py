@@ -43,13 +43,13 @@ def regime(name): return 'unrolled' if re.search(r'c3u4', name.lower()) else 'on
 
 def boot_ci(p, n):
     k = round(p * n); b = np.random.default_rng(3101).binomial(n, k / n, 2000) / n
-    return fmt_ci(float(np.quantile(b, .025)), float(np.quantile(b, .975)))
+    return fmt_ci(float(np.quantile(b, .025)), float(np.quantile(b, .975)), nd=pdec(p))   # round 15 B47 (D1)
 
 
 def note(name, p, n=N_WORLDS):
     """A proportion of n distinct worlds; entries strictly between 0 and 1 get a bootstrap interval in the last panel, 0 and 1 on n != 160 too."""
     if p is not None and (0 < round(p * n) < n or n != N_WORLDS): BOOT.append((name, p, n))
-    return f2(p)
+    return "--" if p is None else pnum(p)   # round 15 B47 (LEAD_ROUND15 D1)
 
 
 def panel(title, text, head):
@@ -177,7 +177,7 @@ def intervals():
         k = round(p * n)
         if 0 < k < n: return boot_ci(p, n)
         return fmt_ci(0.0 if k == 0 else float(_beta.ppf(.025, k, n - k + 1)), 1.0 if k == n else float(_beta.ppf(.975, k + 1, n - k)), p, cp=True)
-    cells = [[tex(name) + ('' if n == N_WORLDS else f' ($n={n}$)'), f'{f2(p)} {ci(p, n)}'] for name, p, n in BOOT]
+    cells = [[tex(name) + ('' if n == N_WORLDS else f' ($n={n}$)'), f'{pnum(p)} {ci(p, n)}'] for name, p, n in BOOT]
     for i in range(0, len(cells), K):
         chunk = cells[i:i + K]; chunk += [['', '']] * (K - len(chunk)); L.append(row([x for c in chunk for x in c]))
     return L + end()

@@ -388,6 +388,20 @@ def _v19(which):
 DERIVED.update({'v19_predictions': (lambda: _v19('n'), [PALL]), 'v19_rate_without': (lambda: _v19('without'), [PALL]),
                 'v19_rate_with': (lambda: _v19('with'), [PALL, DR10F])})
 
+
+def _seed_derived():
+    """Round 15 B49 (LEAD_ROUND15 D4): per-seed ranges of the Table 1 rows (paper/scripts/seed_ranges.py), derived 'seed_<macro>'."""
+    import seed_ranges as SR
+    out = {}
+    for key in SR.TAB1_KEYS:
+        for bb in SR.BB:
+            for end, i in (('Lo', 0), ('Hi', 1)):
+                out[f'seed_{SR.macro(1, key, bb, end)}'] = ((lambda key=key, bb=bb, i=i: SR.seed_range(SR.tab1_seeds(bb, key))[i]), [SR.ST, SR.C3M])
+    return out
+
+
+DERIVED.update(_seed_derived())
+
 def cp_worlds(f, path, v):
     """Rule 11 (LEAD_ROUND9 B27): an interval end (path .../ci95/0 or /1) of a proportion that is exactly 0 or 1 is the exact
     Clopper-Pearson bound over the distinct worlds of that record (its 'worlds' field, else its n), not the stored bootstrap / Wilson end."""
