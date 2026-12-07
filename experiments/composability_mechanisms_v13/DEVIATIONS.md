@@ -31,3 +31,15 @@
    - PLAN 第 5 节第 4 条写"160 个训练 world"，但 hour 与 month 的训练集都只有 96 个 world。
    - 改为从训练池（96 个 world × N 个起点状态，与 `train_unrolled` 抽起点的池相同）中不放回抽 160 个（world, 起点）对，种子 3141，写进锁定文件。
    - 每条链从所抽的起点出发，交替 2N 步；同一 world 可出现不止一次，报告中注明不同 world 的个数。
+
+## 锁定后
+
+8. **G14-0 在 T5Gemma hour 上未过，按停止规则停下（作业 77499、77500）。**
+   - 结果：BART month / hour 的 plus、minus 都是 1.0；T5Gemma month 两条都是 1.0，T5Gemma hour plus 0.5875、minus 0.29375（160 个 world）。
+   - 已排队的运行（77504、77505）在 WL2 写出任何结果之前取消；之后没有解码任何单元。
+   - 诊断（`diag14_gate.py`，CPU，不解码；`results/g14_0_diag.json`）：
+     - G14-0 用的是 `lib12.rrr16_refit`（秩固定为 16，与 v13 的 G13-0 相同）。它与表 1 拟合文件中的秩 16 拟合完全一致（相对差 0.0）。
+     - 但表 1 在 T5Gemma hour 上的基算子是秩 32（`lib11.base_fit`：v4 GB 选出的秩，"T5Gemma hour 32"），秩 16 与秩 32 的 Delta 相对差 0.54（plus）/ 0.55（minus）。
+     - 其他三格（BART month、BART hour、T5Gemma month）表 1 的基算子都是秩 16，就是 G14-0 测的算子。
+     - 因此 T5Gemma hour 上 G14-0 测的不是表 1 / LC2 用的算子（LC2 的 RRR-16 单元用 `base_ops`，即秩 32）。这是我实现闸门时的疏漏：v13 的 G13-0 只在 month 与 weekday 上，秩都是 16，锁定前没有对 hour 做 refit_check。
+   - 未改动闸门，也没有用秩 32 重跑：是否改闸门的算子、是否继续，由负责人决定。
