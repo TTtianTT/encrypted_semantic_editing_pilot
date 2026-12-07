@@ -448,21 +448,21 @@ claims:
     numbers:
       - {macro: CLmetaReuseMin, derived: v2_reuse_min_pct, fmt: '{:.0f}', note: 'v2 confirm2 worlds whose text appears in v1 train/dev, percent, min over domains (v3 audit)'}
       - {macro: CLmetaReuseMax, derived: v2_reuse_max_pct, fmt: '{:.0f}'}
-      - {macro: CLmetaGpuVone, file: experiments/symmetry_composability_v1/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVtwo, file: experiments/composability_mechanisms_v1/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVthree, file: experiments/composability_mechanisms_v2/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVfour, file: experiments/composability_mechanisms_v3/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVfive, file: experiments/composability_mechanisms_v4/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVsix, file: experiments/composability_mechanisms_v5/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVseven, file: experiments/composability_mechanisms_v6/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVeight, file: experiments/composability_mechanisms_v7/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVnine, file: experiments/composability_mechanisms_v8/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuTotal, derived: gpu_total, fmt: '{:.1f}'}
+      - {macro: CLmetaGpuVone, file: experiments/symmetry_composability_v1/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVtwo, file: experiments/composability_mechanisms_v1/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVthree, file: experiments/composability_mechanisms_v2/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVfour, file: experiments/composability_mechanisms_v3/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVfive, file: experiments/composability_mechanisms_v4/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVsix, file: experiments/composability_mechanisms_v5/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVseven, file: experiments/composability_mechanisms_v6/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVeight, file: experiments/composability_mechanisms_v7/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVnine, file: experiments/composability_mechanisms_v8/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuTotal, derived: gpu_total, fmt: '{:.2f}'}
       - {macro: CLmetaRounds, derived: rounds_locked, fmt: '{:d}', note: 'preregistered rounds with a lock commit; regenerate after v8'}
-      - {macro: CLmetaGpuVten, file: experiments/composability_mechanisms_v9/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVeleven, file: experiments/composability_mechanisms_v10/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
-      - {macro: CLmetaGpuVthirteen, file: experiments/composability_mechanisms_v12/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v13: every c13 job in sacct (round 13 B45)'}
+      - {macro: CLmetaGpuVten, file: experiments/composability_mechanisms_v9/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVeleven, file: experiments/composability_mechanisms_v10/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}'}
+      - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
+      - {macro: CLmetaGpuVthirteen, file: experiments/composability_mechanisms_v12/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}', note: 'v13: every c13 job in sacct (round 13 B45)'}
       - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
       - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
       - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
@@ -1110,9 +1110,9 @@ claims:
       - {macro: CLthirtysevenMet, file: experiments/composability_mechanisms_v9/results/dr.json, path: counts/meets, fmt: '{:d}'}
       - {macro: CLthirtysevenNotMet, file: experiments/composability_mechanisms_v9/results/dr.json, path: counts/misses, fmt: '{:d}'}
       - {macro: CLthirtysevenNotEval, file: experiments/composability_mechanisms_v9/results/dr.json, path: counts/not_evaluable, fmt: '{:d}'}
-      - {macro: CLthirtysevenRateTable, file: experiments/composability_mechanisms_v9/results/dr.json, path: rate_without/rate, fmt: '{:.3f}'}
-      - {macro: CLthirtysevenRateAll, file: experiments/composability_mechanisms_v9/results/dr.json, path: rate_with/rate, fmt: '{:.3f}'}
-      - {macro: CLthirtysevenPredictions, file: experiments/composability_mechanisms_v9/results/dr.json, path: rate_with/n, fmt: '{:d}'}
+      - {macro: CLthirtysevenRateTable, derived: v19_rate_without, fmt: '{:.3f}', note: 'round 15 B47: (confirmed + decided) / all locked rows of v1-v9 in predictions_all (G3_0 included)'}
+      - {macro: CLthirtysevenRateAll, derived: v19_rate_with, fmt: '{:.3f}', note: 'round 15 B47: as RateTable plus the demoted rows that meet their original threshold'}
+      - {macro: CLthirtysevenPredictions, derived: v19_predictions, fmt: '{:d}', note: 'round 15 B47: locked rows of v1-v9 in predictions_all'}
       - {macro: CLthirtysevenDevNfour, derived: v10_dr_dev_n4, fmt: '{:.3f}', note: 'round 9 (B30): reason for dropping v8 N4 T5Gemma natural text F{1} one-way: the dev latent prediction fell on the other side of the threshold'}
       - {macro: CLthirtysevenDevGthree, derived: v10_dr_dev_g3, fmt: '{:.3f}', note: 'reason for dropping v8 G3 9B-9B month F{1} one-way: the dev latent prediction fell on the other side of the threshold'}
       - {macro: CLthirtysevenDevLoReFT, derived: v10_dr_dev_loreft, fmt: '{:.3f}', note: 'reason for dropping v9 B2 T5Gemma month LoReFT-C3U4: the dev latent simulation gave this value'}
