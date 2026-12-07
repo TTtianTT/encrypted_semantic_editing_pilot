@@ -8,7 +8,7 @@ P = 'experiments/composability_mechanisms_v8/results/p9e.json'
 
 
 def git_row(r, d, notes):
-    """Rounds after p9e.json (v9, v10, v11, v12): first commit, lock and report commit from the git history."""
+    """Rounds after p9e.json (v9 to v13; round 14 B45 added v13): first commit, lock and report commit from the git history."""
     import subprocess
     g = lambda *a: subprocess.run(['git', '-C', str(REPO), 'log', '--format=%h %cs', *a], capture_output=True, text=True, check=True).stdout.split('\n')
     first = [x for x in g('--reverse', '--', f'experiments/{d}') if x][0]; rep = [x for x in g('--', f'experiments/{d}/REPORT.md') if x][-1]
@@ -27,7 +27,8 @@ def main():
             num = ''.join(ch for ch in name if ch.isdigit()).lstrip('0'); out.append(f"{kind}{' ' + num if num else ''}{' (' + d + ')' if d else ''}")
         return '; '.join(out) or '--'
     for r in t + [git_row('v9', 'composability_mechanisms_v8', 'AMENDMENT_01.md AMENDMENT_02.md DEVIATIONS.md'), git_row('v10', 'composability_mechanisms_v9', 'DEVIATIONS.md'),
-              git_row('v11', 'composability_mechanisms_v10', 'DEVIATIONS.md'), git_row('v12', 'composability_mechanisms_v11', 'DEVIATIONS.md')]:
+              git_row('v11', 'composability_mechanisms_v10', 'DEVIATIONS.md'), git_row('v12', 'composability_mechanisms_v11', 'DEVIATIONS.md'),
+              git_row('v13', 'composability_mechanisms_v12', 'DEVIATIONS.md')]:
         L.append(f"{r['round']} & {date(r['first_commit'])} & {r['lock_date']} & {date(r['report_commit'])} & {notes(r['amendments_errata'])} \\\\")
     L += ['\\bottomrule', '\\end{tabular}}']; (PAPER / 'generated/tables/timeline.tex').write_text('\n'.join(L) + '\n')
     m = PAPER / 'generated/tables/manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}; man['timeline'] = dict(script='paper/scripts/timeline_table.py', inputs={P: sha(P)}); m.write_text(json.dumps(man, indent=1))
