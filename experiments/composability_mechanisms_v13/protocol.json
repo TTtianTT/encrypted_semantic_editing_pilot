@@ -1,0 +1,426 @@
+{
+  "experiment": "composability_mechanisms_v13 (v14)",
+  "plan_sha256": "0e0213f5d783482c197869d6a0b707fc8650e523af30e0554138b69cb5472c28",
+  "paper_plan_sha256": "0e0213f5d783482c197869d6a0b707fc8650e523af30e0554138b69cb5472c28",
+  "predictions_verbatim": {
+    "rules": "## 1. 执行规则（未列出的同 v13）\n\n- **提交与 GPU**：\n  - sbatch 提交，作业内 srun；入口调用 `require_slurm()`。\n  - **不得以任何方式绕过 `require_slurm()`**：不手动设置 SLURM 环境变量，不改代码去掉检查，不直接 import 内部函数在登录节点运行，只读脚本也不例外。\n  - 同时最多两张 GPU，每作业 `--gres=gpu:1`；没有 cpu 分区，用 defq。\n- **预算**：GPU 上限 9 小时，到 7 小时先报告。\n- **seed**：新编辑器用 62–64，seed_registry 断言不与 42–61 重合。\n- **数据**：\n  - AU、WL2：confirm5 上对应的领域；\n  - LC2：各单元原来的确认集；\n  - DRE、SM：v12 与 v13 热启动所用的 confirm5。\n- **规则 10**：\n  - AU、WL2：锁定前只解码 dev 第 1 步；\n  - LC2：锁定前不得解码或读出任何单元超出已存长度（交替 2N、单向 4N）的步；\n  - 冒烟测试 ≤ 8 个 world、一个格子。\n- **mixed 的归类**：同 v13。\n- **子代理**：不得安装软件包。\n",
+    "AU": "### AU：展开长度加长的 C3-U4（锁定）\n\n- **目标**：C3-U4 的原配方（交叉熵加 L2，三种路径等概率），只把长度 S 的抽取范围由 {1,…,4} 改为：\n  - BART-base hour：{1,…,2N}（2N = 24）；\n  - T5Gemma month：{1,…,N}（N = 12）。T5Gemma 上 2N 太贵；若锁定前估计的时间允许 {1,…,2N}，由负责人决定。\n- **为什么选这两个格子**：\n  - 原 C3-U4 在这两个格子上交替链失败最重：BART hour 为 0.19、0.21，T5Gemma month 为 0.02–0.34；\n  - BART month 的原 C3-U4 交替链多数已组合，信息量小，不做。\n- **训练**：从恒等映射出发，1200 次更新；AdamW，学习率同原配方。若锁定前发现长 S 下不收敛，可把更新数加倍一次，在锁定前报告中写明。\n- **范围**：seed 62–64，每格 3 个编辑器，共 6 个。\n- **准入**：同 C3-U4（dev 上 plus 与 minus 第 1 步 ≥ 0.90）。\n- **测量**（原确认集）：\n  - R_1；\n  - 三条路径的 R_2N；\n  - 单向与交替的 R_4N（描述）；\n  - D；\n  - 训练损失（CE 与 L2）的起点与终点。\n- **假设**（每个格子；以通过准入的 seed 为准，至少 2 个）：\n  - **H-au-alt**：至少 2 个 seed 的交替链 R_2N ≥ 0.90；\n  - **H-au-noalt**：至少 2 个 seed 的交替链 R_2N ≤ 0.50；\n  - 其余 mixed。\n- **负责人的预期**：\n  - BART hour：H-au-alt（训练覆盖了检验的长度与路径）；\n  - T5Gemma month：无（训练长度 N 仍短于检验长度 2N）。\n- **参照**（描述）：同一格子上原 C3-U4 的交替链（ALT 中的记录）。\n",
+    "WL2": "### WL2：只用 L2 的状态目标（锁定 + 描述）\n\n- **WL2-ws（锁定）**：\n  - 从 RRR-16 出发（初始化同 WS）；\n  - 目标只用 C3-U4 的 L2 项，不用 CE；展开同原 C3-U4（S ≤ 4，三种路径）；1200 次更新；\n  - 范围：BART-base 与 T5Gemma 的 month，seed 62–64。\n  - 测量、准入、假设同 WS 的 H-ws-stay / H-ws-leave / mixed；另报写入在平面内的份额与离起点的距离（两条路径）。\n  - 负责人的预期：两个骨干都是 H-ws-stay。理由：L2 的极小点在目标编码上，RRR-16 已经接近它。\n- **WL2-id（描述）**：同样的目标从恒等映射出发，同样的格子与 seed，报告三条路径的 R_2N 与 D。\n",
+    "LC2": "### LC2：更长的链（锁定 + 描述）\n\n- **(a) ALT4N（锁定）**：\n  - 总体（锁定前由 B 线只读结果文件列出，不解码）：\n    - ALT 中交替链 R_2N ≥ 0.90 的状态监督 seed-格子；\n    - 闭式 RRR-16 与 S-RRR（N−1）在 weekday、month、hour、compass8 上、两个主骨干、已存交替 R_2N ≥ 0.90 的单元。\n  - 做法：把交替链延长到 4N，每步贪心解码；前 2N 步逐 world 与已存记录核对。\n  - 假设：\n    - **H-alt4N-holds**：至少 90% 的单元 R_4N ≥ 0.90；\n    - **H-alt4N-fails**：少于 70%；\n    - 其余 mixed。\n  - 负责人的预期：无。\n- **(b) 10N（S-RRR 锁定，其余描述）**：\n  - 对象：\n    - S-RRR（N−1）的全部 16 个单向单元（LC 中的同一批）；\n    - RRR-16 的 16 个单向单元；\n    - 表 1 中 C3-U4 的编辑器（BART 3 个 seed、T5Gemma 2 个 seed，month，plus 与 minus）。\n  - 做法：链长 10N，每步贪心解码，逐步记录 R_k。\n  - 锁定的假设（只针对 S-RRR）：\n    - **H-exact-holds**：16 个单元的 R_10N 都 ≥ 0.90；\n    - **H-exact-fails**：至少 3 个单元 < 0.90；\n    - 其余 mixed。\n  - 负责人的预期：H-exact-holds。\n- **(c) 生存曲线与漂移（描述）**：\n  - 对 (b) 的全部单元，报告 R_k（k = 1,…,10N）；\n  - 对失败的单元，报告每步的风险（由 R_k 算出）；\n  - 报告槽位到金标准状态干净编码的距离随 k 的变化（中位数，按单元）。\n",
+    "DRE": "### DRE：热启动编辑器的 D_re（描述）\n\n- **对象**：v12 与 v13 的全部 α = 1 热启动编辑器（以及 v12 的 α = 0.5），两条单向路径。\n- **测量**：\n  - 第 1 步的 D_re，定义与锁定阈值（1/2）同第十一轮；\n  - 与 D 和各路径的解码 R_2N 并列。\n- **目的**：读出看不到写在槽位以外的东西，D_re 是否看得到。\n",
+    "SM": "### SM：T5Gemma weekday 上热启动 C1 的槽位运动（描述）\n\n- **对象**：v13 的 WS-C1 weekday（T5Gemma，seed 59–61），plus 路径；对照为 BART 上同一目标。\n- **测量**：沿链每一步：\n  - 槽位到金标准状态干净编码的距离（以弦长为单位）；\n  - 读出的状态；\n  - 写入在平面内与平面外的能量。\n",
+    "lock_and_jobs": "## 3. 锁定、作业与预算\n\n1. **锁定前**：\n   - 空间检查：可写空间 ≥ 30 GB；\n   - AU、WL2 的训练与 dev 准入（只解码第 1 步）；\n   - LC2 的总体清单（只读结果文件）与时间估计；\n   - DRE、SM 的代码与冒烟测试；\n   - 区分力预检（只用潜空间模拟；LC2 不超出已存长度）。\n2. **锁定前报告**：\n   - 训练损失曲线概要（AU 在长 S 下是否收敛）；\n   - 准入；\n   - LC2 清单：单元数，按族、领域、路径、骨干；\n   - GPU 估计与剩余预算；\n   - 预检。\n\n   负责人回复后才锁定。\n3. **`lock14.py`**：写入全部预测、阈值、判定规则与\"负责人的预期\"、seed 登记、数据与源码哈希，并做与 v13 相同的断言。锁定后建 tag `v14-lock`。\n4. **闸门 G14-0**（锁定后，解码前）：RRR-16 在 confirm5 month 与 hour 上的单向 R_2N 都 ≥ 0.95，两个骨干。\n5. **运行顺序**：G14-0 → WL2 → AU → LC2(b) S-RRR → LC2(a) → DRE → SM → LC2(b) 其余 → LC2(c)。预算不够时从后往前删。\n6. **报告**：中文 `REPORT.md`，内容同 v13 的格式。\n",
+    "pre_lock_decisions": "## 5. 锁定前的决定（第十六轮，负责人，2026-12-07 晚）\n\n锁定前报告：`experiments/composability_mechanisms_v13/PRELOCK_REPORT.md`（7c3b67f）。负责人核对了预检与准入的数值（`precheck14_*.json`），与报告一致。\n\n1. **T5Gemma AU 按 1200 次更新锁定，不加倍。**\n   - 计划只允许\"长 S 下不收敛\"时加倍。T5Gemma 上 3 个 seed 都过了准入，CE 已平（约 0.005），只有 L2 每 100 次仍降 5–7%。\n   - 现在加倍，等于看过预检之后再改配方；而且要 4–5.6 GPU 小时，超出上限。\n   - 论文如实写明：停止训练时 T5Gemma 的 L2 仍在缓慢下降。BART hour 训练到 2400 次、L2 已平，是更干净的检验。\n2. **预测与\"负责人的预期\"照原样锁定。**\n   - AU：BART hour 预期 H-au-alt，T5Gemma month 无预期；WL2-ws：两个骨干预期 H-ws-stay。\n   - 这些预期写于预检之前，看过预检再改，\"符合预期\"的计数就失去意义。\n   - 记录预检给出的预判（dev 32 个 world，只做潜空间模拟）：\n     - AU 两格都像 H-au-noalt（交替 0.03–0.16）；\n     - WL2-ws 两个骨干都像 mixed（交替 0.69–0.94）。\n   - AU 的预判有一个疑点：训练链（S 到 2N，含交替路径）上的 CE 已低到约 0.01，说明解码器在训练 world 的这些链上多半读对了，而槽位投票读出的模拟却在 2N 内失败。两者谁对，只有锁定后解码才知道。下面第 4 条的两项描述性测量就是为此加的。\n3. **T5Gemma AU 的 S 范围维持 {1,…,N}**（计划原样；{1,…,2N} 约需 5 GPU 小时）。\n4. **锁定前新增两项描述性测量**（写进 `lock14.py`，不判假设）：\n   - **AU-train**：对每个 AU 编辑器，以及同一格子上原 C3-U4 的参照编辑器（BART hour s42–44，T5Gemma month s42–43），在 160 个**训练** world（固定抽样，种子写进锁定文件）上解码 2N 步的交替链，报告 R_2N 与首次失败的步。用途：确认集上的失败在训练过的 world 上是否也出现。\n   - **SIM-vs-DEC**：对 AU 与 WL2 的全部编辑器，在 confirm5 上三条路径都同时记录潜空间模拟（投票读出）的 R_2N 与解码的 R_2N，以及逐 world 的一致率。用途：筛查是否漏看这些编辑器的写入（R6 的 M6）。\n   - 两项合计估计 ≤ 0.2 GPU 小时。\n5. **运行顺序**：G14-0 → WL2（含 SIM-vs-DEC）→ AU（含 AU-train 与 SIM-vs-DEC）→ LC2(b) S-RRR → LC2(a) → DRE → SM → LC2(b) 其余 → LC2(c)。\n6. **预算**：上限 9 小时、7 小时报告点都不变。锁定前已用 4.18 小时。\n7. **LC2 的总体**照报告锁定：(a) 79 个单元，(b) 42 个单元，其中锁定的是 S-RRR 的 16 个。\n   - (a) 中状态监督单元只有 BART（T5Gemma 的状态监督单元交替 R_2N 都没到 0.90），论文写明这一点。\n   - 锁定前没有解码任何确认集链，请在锁定文件中声明。\n"
+  },
+  "thresholds": {
+    "G14_0": "RRR-16 (refit) one-way plus and minus R_2N >= 0.95 on confirm5 month and confirm5 hour, both backbones; otherwise stop (run14 --part gate)",
+    "admission": "dev step 1, plus and minus single-step success both >= 0.90 (as C3-U4 / WS)",
+    "AU": "per cell (BART-base hour, T5Gemma month), admitted seeds, >= 2 needed: H-au-alt if >= 2 seeds alternating R_2N >= 0.90; H-au-noalt if >= 2 seeds alternating R_2N <= 0.50; else mixed. confirm5, chains of 4N decoded at every step, R_2N read at step 2N; R_1, plus / minus R_2N, one-way and alternating R_4N, D and training terms reported",
+    "WL2-ws": "per backbone (month), admitted seeds, >= 2 needed: H-ws-stay if >= 2 seeds with plus, minus and alternating R_2N >= 0.90; H-ws-leave if >= 2 seeds with plus R_2N <= 0.20; else mixed (v13 ws_verdict); in-plane share of the step-1 write and distance from the start reported",
+    "WL2-id": "descriptive: R_2N of the three paths and D",
+    "LC2a": "population results/lc2_population.json a (include; 79 units): alternating chain of 4N decoded at every step on the unit's original confirmation set; H-alt4N-holds if >= 90% of units (>= 72) have R_4N >= 0.90; H-alt4N-fails if fewer than 70% (< 56); else mixed. Steps 1..2N checked per world against the stored records",
+    "LC2b": "S-RRR (N-1), the 16 one-way units of v13 LC: one-way chain of 10N; H-exact-holds if all 16 R_10N >= 0.90; H-exact-fails if >= 3 units < 0.90; else mixed. RRR-16 (16 units) and Table-1 C3-U4 (10 units) descriptive",
+    "LC2c": "descriptive, all (b) units: R_k for k = 1..10N, the hazard per step ((R_{k-1} - R_k) / R_{k-1}), median slot distance to the gold state's clean encoding (chords) per step",
+    "DRE": "descriptive: v12 (alpha 1 and 0.5) and v13 warm-started editors, both one-way paths, step-1 D_re on confirm5 from the stored step-1 texts (ratio > 1/2; a cell with > 10% of worlds unlocatable is not evaluable), beside D and the decoded R_2N (dre14.py --run)",
+    "SM": "descriptive: v13 WS-C1 weekday seeds 59-61, T5Gemma (object) and BART-base (comparison), plus path, 2N steps on confirm5: slot distance (chords), readout, write energy in-plane / off-plane / context (sm14.py --run)",
+    "budget": "GPU cap 9 h (4.18 h used before the lock); report at 7 h if unfinished",
+    "run_order": "PLAN v14 section 5 item 5: G14-0 -> WL2 (with SIM-vs-DEC) -> AU (with AU-train and SIM-vs-DEC) -> LC2(b) S-RRR -> LC2(a) -> DRE -> SM -> LC2(b) rest -> LC2(c); if the budget is short, drop from the end",
+    "rule_9_11": "every proportion with n; 0 or 1: Clopper-Pearson with n = distinct worlds; otherwise world-cluster bootstrap (2000, seed 3101)"
+  },
+  "expectations_of_the_lead": {
+    "AU/bart/hour": "H-au-alt",
+    "AU/t5/month": "none",
+    "WL2-ws/bart/month": "H-ws-stay",
+    "WL2-ws/t5/month": "H-ws-stay",
+    "LC2a": "none",
+    "LC2b S-RRR": "H-exact-holds"
+  },
+  "expectations_note": "written before the pre-check; locked unchanged (PLAN v14 section 5 item 2)",
+  "precheck_implied_on_dev": {
+    "AU/bart/hour": {
+      "implied_on_dev": "H-au-noalt",
+      "alt_R2N_sim": [
+        0.0625,
+        0.0938,
+        0.0625
+      ],
+      "plus_R2N_sim": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "WL2-ws/bart/month": {
+      "implied_on_dev": "mixed",
+      "alt_R2N_sim": [
+        0.875,
+        0.75,
+        0.9375
+      ],
+      "plus_R2N_sim": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "WL2-id/bart/month": {
+      "implied_on_dev": "descriptive",
+      "alt_R2N_sim": [
+        0.9375,
+        1.0,
+        0.9688
+      ],
+      "plus_R2N_sim": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "AU/t5/month": {
+      "implied_on_dev": "H-au-noalt",
+      "alt_R2N_sim": [
+        0.1562,
+        0.0312,
+        0.0625
+      ],
+      "plus_R2N_sim": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "WL2-ws/t5/month": {
+      "implied_on_dev": "mixed",
+      "alt_R2N_sim": [
+        0.8438,
+        0.6875,
+        0.9375
+      ],
+      "plus_R2N_sim": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "WL2-id/t5/month": {
+      "implied_on_dev": "descriptive",
+      "alt_R2N_sim": [
+        0.5625,
+        0.4375,
+        0.75
+      ],
+      "plus_R2N_sim": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "precheck_note": "dev, 32 worlds, latent simulation only; recorded, not used for any decision (rule 1)",
+  "descriptive": {
+    "AU-train": {
+      "status": "descriptive, not a locked test (PLAN v14 section 5 item 4)",
+      "world_sample_seed": 3141,
+      "worlds": 160,
+      "object": "every AU editor and the original C3-U4 reference editors of the same cells (fifth round C3U4n: BART-base hour s42-44, T5Gemma month s42-43; the checkpoints of precheck14.REF_C3U4)",
+      "measure": "alternating chain of 2N decoded at every step from 160 (training world, start state) pairs drawn without replacement from the training pool (96 training worlds x N states; run14.aut_sample, the seed above): the training split has 96 worlds, not 160 (DEVIATIONS 7); R_2N and the first failing step per chain; the latent readout alongside",
+      "code": "run14.py --part aut",
+      "output": "results/aut_<bb>.json"
+    },
+    "SIM-vs-DEC": {
+      "status": "descriptive, not a locked test (PLAN v14 section 5 item 4)",
+      "object": "every AU and WL2 editor (and the RRR-16 reference of WL2), confirm5, the three paths",
+      "measure": "latent simulation R_2N (locked vote readout argmax_full of the chain latent at every step, recorded with each decoded step: the dynamics and readout of lib11.simulate_chain) beside the decoded R_2N, and the per-world agreement; AU also at 4N",
+      "code": "run14.py --part wl2 / au",
+      "output": "results/wl2_<bb>.json, results/au_<bb>.json (sim_vs_dec)"
+    }
+  },
+  "lead_decisions": "PLAN v14 section 5 (lead, round 16): T5Gemma AU at 1200 updates; expectations unchanged; T5Gemma AU S in {1..N}; AU-train and SIM-vs-DEC added; run order; budget; LC2 population as reported",
+  "no_confirmation_decode_before_lock": "No confirmation-set chain of any unit was decoded, and no latent readout of an LC2 unit was computed, before the lock. Decodes before the lock: dev step 1 of the AU and WL2 editors (admission) and the smoke tests (DRE: 8 dev worlds, step 1; SM: 8 dev worlds, latents only). The pre-check simulated latents on the 32 dev worlds only.",
+  "seed_registry": {
+    "new": [
+      62,
+      63,
+      64
+    ],
+    "historical": "42-61",
+    "clash": []
+  },
+  "admissions": {
+    "AU/bart/hour/s62": {
+      "admitted": true,
+      "updates": 2400,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/AU_bart_hour_s62_u2400.json",
+      "record_sha256": "32146882d847ee230d3e1396e7272963cbd637045dd467139ca074b3887ffb62",
+      "checkpoint": "local/AU_bart_hour_s62_u2400.pt"
+    },
+    "AU/bart/hour/s63": {
+      "admitted": true,
+      "updates": 2400,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/AU_bart_hour_s63_u2400.json",
+      "record_sha256": "44ada27e93b139e99422791b2c13815fba433cb5762e1c551db4008fea57fe42",
+      "checkpoint": "local/AU_bart_hour_s63_u2400.pt"
+    },
+    "AU/bart/hour/s64": {
+      "admitted": true,
+      "updates": 2400,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/AU_bart_hour_s64_u2400.json",
+      "record_sha256": "273085da1edddd9722210dc626db156ca7df5df6e6827061235d86523e2d95bb",
+      "checkpoint": "local/AU_bart_hour_s64_u2400.pt"
+    },
+    "AU/t5/month/s62": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 0.9973958333333334
+      },
+      "record": "results/train14/AU_t5_month_s62.json",
+      "record_sha256": "60ad718ac200f2a3af7a46599d941a1147aa2042e8ff5d0dc9bec7c2f097a345",
+      "checkpoint": "local/AU_t5_month_s62_u1200.pt"
+    },
+    "AU/t5/month/s63": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 0.9921875
+      },
+      "record": "results/train14/AU_t5_month_s63.json",
+      "record_sha256": "cf85c18f7d66795c0caa08b6bbeff9f0c25d72ff10a69f7c4b05315406e59839",
+      "checkpoint": "local/AU_t5_month_s63_u1200.pt"
+    },
+    "AU/t5/month/s64": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 0.9114583333333334
+      },
+      "record": "results/train14/AU_t5_month_s64.json",
+      "record_sha256": "c2babe57f487f6442140919132dad18760938e35617ede7c4c9ff271157dbb5c",
+      "checkpoint": "local/AU_t5_month_s64_u1200.pt"
+    },
+    "WL2-ws/bart/month/s62": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-ws_bart_month_s62.json",
+      "record_sha256": "fdd7d04b1adda3cd6e54a20ac0743a72c35a59054c3a72359fcc6e6dcb52f49c",
+      "checkpoint": "local/WL2-ws_bart_month_s62_u1200.pt"
+    },
+    "WL2-ws/bart/month/s63": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-ws_bart_month_s63.json",
+      "record_sha256": "e5b64b62e1a97a58bb71a56be764536b93f53d16a6700c6ba666c2ea1614e8ef",
+      "checkpoint": "local/WL2-ws_bart_month_s63_u1200.pt"
+    },
+    "WL2-ws/bart/month/s64": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-ws_bart_month_s64.json",
+      "record_sha256": "e7da2cce4d958135dd012b841ff4b66aea26ae511346783fc0ef0ff5d59f5eb4",
+      "checkpoint": "local/WL2-ws_bart_month_s64_u1200.pt"
+    },
+    "WL2-id/bart/month/s62": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-id_bart_month_s62.json",
+      "record_sha256": "011a0756469626d6ca31523782c2be12362b91588b2151322f56a75b2892fcb2",
+      "checkpoint": "local/WL2-id_bart_month_s62_u1200.pt"
+    },
+    "WL2-id/bart/month/s63": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-id_bart_month_s63.json",
+      "record_sha256": "d1d91ff569aa428e402778230f1ba5324e8e6c81c3e5a93a57332564e8d234f5",
+      "checkpoint": "local/WL2-id_bart_month_s63_u1200.pt"
+    },
+    "WL2-id/bart/month/s64": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-id_bart_month_s64.json",
+      "record_sha256": "24370cc791db46a3191ba766a677610f2d49f8f2a2d6f22410138f7fba7e8a51",
+      "checkpoint": "local/WL2-id_bart_month_s64_u1200.pt"
+    },
+    "WL2-ws/t5/month/s62": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-ws_t5_month_s62.json",
+      "record_sha256": "5c9b032b20232acecbd1bccf74d329237e4509d8f5b3b47f90570d1d803db740",
+      "checkpoint": "local/WL2-ws_t5_month_s62_u1200.pt"
+    },
+    "WL2-ws/t5/month/s63": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-ws_t5_month_s63.json",
+      "record_sha256": "4f9c0e7e3d33ce0a17cc0c9ee94aa6d94a95d5eb192db0a00f284a77d04ff18a",
+      "checkpoint": "local/WL2-ws_t5_month_s63_u1200.pt"
+    },
+    "WL2-ws/t5/month/s64": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-ws_t5_month_s64.json",
+      "record_sha256": "b8377eaaf3f46809d4efb1e51eed38c9690a4abd37538e545e47aadd0bb72f8c",
+      "checkpoint": "local/WL2-ws_t5_month_s64_u1200.pt"
+    },
+    "WL2-id/t5/month/s62": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-id_t5_month_s62.json",
+      "record_sha256": "9b15d144bfee9f1b0fcbfb3a8d738c881a1f1b1e61969c2957da775932cc9f3a",
+      "checkpoint": "local/WL2-id_t5_month_s62_u1200.pt"
+    },
+    "WL2-id/t5/month/s63": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-id_t5_month_s63.json",
+      "record_sha256": "34f0c330e827ce2c1e9eb84fda8846b006e7a4b81c074020191b7bfb7dc5a054",
+      "checkpoint": "local/WL2-id_t5_month_s63_u1200.pt"
+    },
+    "WL2-id/t5/month/s64": {
+      "admitted": true,
+      "updates": 1200,
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "record": "results/train14/WL2-id_t5_month_s64.json",
+      "record_sha256": "14e0736286966132c716286efdfeb387d9e0716a4e86a2f7fa84b03123c5a97b",
+      "checkpoint": "local/WL2-id_t5_month_s64_u1200.pt"
+    }
+  },
+  "lc2_population": {
+    "sha256": "7a89b1f0db5ccc2bc8ab2cadaaf72ffe74389604f8b1f204e071647a84fb23b9",
+    "a_units": 79,
+    "b_units": 42,
+    "b_locked": 16
+  },
+  "prelock": {
+    "lc2_population.json": "7a89b1f0db5ccc2bc8ab2cadaaf72ffe74389604f8b1f204e071647a84fb23b9",
+    "precheck14_bart.json": "40fabaf0d854a78af56a70b002818f50e407eac265767a020db19a0ed4df364f",
+    "precheck14_t5.json": "f194cd3702946fe8020b386e99fcca9c57ff18aa80ad460f29e2b32a099bca5e",
+    "prelock14_summary.json": "2b9a55f462a9fb9c0b9728a3742144cef5d9069c2ec56500167600fdd4f962cf",
+    "time14_bart.json": "1bdec23b9acd351569c1b6dd6d3afc44a2eb5b6a3d5d5696fadacf9686b8866e",
+    "time14_t5.json": "867f1a2ea2dc3d44a38dd3bddeff14ecd6840580676c45f0ea697bcde700bde3",
+    "train14_init_bart.json": "9bb9fc6e723e77864b644b7308ee6a9ee59105548a6e610b3b8059eef3e7f394",
+    "train14_init_t5.json": "8b26bbd2451825317cb30500706cd9c1ae0e0defbcde1399edfd74f1e641aaa0"
+  },
+  "smoke": {
+    "dre_smoke_bart.json": "4e257c97b5f57172050738971c4b8f49999858077f7765f872cf3b3e3bf93fd1",
+    "sm_smoke_bart.json": "33c3cb28151b730fe3df80aa7b9af1cccea36a179017e2a3d8cad48a49b0a6f5",
+    "dre_smoke_t5.json": "3a2253a60e792bd7275e05587c67e0e59a67b5837a16e5db42ea095a3a2f6098",
+    "sm_smoke_t5.json": "cf62045b27918978d6ba7a5fe8a649c61e662b6a0925ccc45d638aee6b7e6f1c"
+  },
+  "sources": {
+    "symutil.py": "605cc44a9efd865ff602c8255474d0e82f2eaffe45374f7b24160884c890f3f5",
+    "sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "lib13.py": "7d1e56b56a61f416b9946e5f7588cea93ae1aa8017c816836bbef6ebcd356f38",
+    "lib14.py": "e0c69d237b0dc6362bfc4cd5f3523e58f060ec7000acb394cd66985571167083",
+    "seed_registry.py": "255a5b11e7907fee02939675934e458a8722dd6d6e5302663377bff91350ef92",
+    "train14.py": "519873675fe6df419adda5086cf6b14ccefaf416d5f20ae1789633addee57f49",
+    "summary14.py": "8d1ce764f5d131fd98285324cfb96fd178dd43c68634fca10c8f4e601846e78e",
+    "lc2_inventory.py": "0b6f45090f27c3afae32eb1096fe1d68083d8e084d71710190aec52ded4e818f",
+    "precheck14.py": "1c9f3130e98a5d184935ffd4829f642bf5e7564f78c65f308bb4429ed66b883a",
+    "dre14.py": "0819c319cbd5ac05eef3a62ec851f4e03887eb5d35c87155c4b05d6ddb339f9d",
+    "sm14.py": "9e4fcac496f75ec3cd5b82360a923fea5ad2a2a4388cc981ed0575b0c56ee3f3",
+    "ws13_chains.py": "b7f9c7f343c0eb1fb084ae921dca2ba82dbad4f426e1d6abaf936c9c2ba05f12",
+    "lc.py": "6e9abed8c447f5098d071856bcef292392599d5fbb958063abcd5b5a651c7471",
+    "run14.py": "f45329948ba44803a8e1b66103aa428394beda7664f3f1fe1bcf03b484af1c32",
+    "lock14.py": "3c2f2f9eeb6442a4386128d8a76ee122e66927a956f88e29e8bea4f08c85cecf",
+    "job_gpu.slurm": "00b6fce5217412e5a908c63642ad42ba30f14b66aa15c1528a57877760b7485f",
+    "job_seq.slurm": "13413e47e4d4ff1f20169a67ba7d3546a52f9ad9e5488e1cde55c301719c45ca",
+    "job_cpu.slurm": "de0501c7707ad84edd3834ef5d821908d8242c20c230d2edbfc36975426dc069",
+    "gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "PLAN.md": "0e0213f5d783482c197869d6a0b707fc8650e523af30e0554138b69cb5472c28",
+    "DEVIATIONS.md": "dd4e7af3f661802273297254bd63a5d521f3c657cfb8140eb27a791d223e3365",
+    "PRELOCK_REPORT.md": "ccdb89b57f7d0a561e7b78ca824dcb2563e179e750feb7a82025b39fa5394ec2"
+  },
+  "data": {
+    "experiments/composability_mechanisms_v13/local/AU_bart_hour_s62_u1200.pt": "d8b96cbec66b2a0977323145388d8d1bdca97ee99c3cf469951b5b39257c24d6",
+    "experiments/composability_mechanisms_v13/local/AU_bart_hour_s62_u2400.pt": "06f98035e0f5b6e09ed88056370fff1d257ec572d597b27bf23e435b77a41b06",
+    "experiments/composability_mechanisms_v13/local/AU_bart_hour_s63_u1200.pt": "4090a9fa468acd64b6db174109c2093bb8ba2197b1fe29c7487f73b2ff8e6caa",
+    "experiments/composability_mechanisms_v13/local/AU_bart_hour_s63_u2400.pt": "03f22e05a92e727ffc4b0f6f5536d55f586e5d134e17a87d27dbe080b5f8fead",
+    "experiments/composability_mechanisms_v13/local/AU_bart_hour_s64_u1200.pt": "932dd8188e2d76d3f572bec9ccabcce2b806d1ea4f06bdd28c2a1f033427bd30",
+    "experiments/composability_mechanisms_v13/local/AU_bart_hour_s64_u2400.pt": "93524db5f3bd52440bcaae879a411f5555b3e911939cf4c4347e820dd027986e",
+    "experiments/composability_mechanisms_v13/local/AU_t5_month_s62_u1200.pt": "f35d32f0f5eee150a487db8f5a5c8a7f343d94a3c01b0cc7e0670408de7537cc",
+    "experiments/composability_mechanisms_v13/local/AU_t5_month_s63_u1200.pt": "b895028c83f031188e52a4d1d1cc8343699e874797c33fde15606dd199c862d3",
+    "experiments/composability_mechanisms_v13/local/AU_t5_month_s64_u1200.pt": "98efe48193870c2340e20ebb86b2f2c5e03037f327cee3170cc16a354739112e",
+    "experiments/composability_mechanisms_v13/local/WL2-id_bart_month_s62_u1200.pt": "e3826f892cab8538b2dbf9cc1659321ab781b1cf6ac52ca6039b7c0f3d162322",
+    "experiments/composability_mechanisms_v13/local/WL2-id_bart_month_s63_u1200.pt": "a4be29d70c7948e5761a3c0f79cd775ae4289b59e623a8c8efc28b83b5abc8a6",
+    "experiments/composability_mechanisms_v13/local/WL2-id_bart_month_s64_u1200.pt": "18ebaa658d38b2c1cd7243075f78f6fd71acfd39327b430d5004119812f12b4a",
+    "experiments/composability_mechanisms_v13/local/WL2-id_t5_month_s62_u1200.pt": "2981a00672eee635f06551b12736b723feb415d265a5bbf4a9cc99f2a137f47e",
+    "experiments/composability_mechanisms_v13/local/WL2-id_t5_month_s63_u1200.pt": "e0d83f4bc6cb2c83b67e8e85706bfa0458f0023c761b4adefb5f108c45f11505",
+    "experiments/composability_mechanisms_v13/local/WL2-id_t5_month_s64_u1200.pt": "a463a3727b31b1785d950b2dd8c5e318bd03437be5edfcd91ff709e872a2fb4a",
+    "experiments/composability_mechanisms_v13/local/WL2-ws_bart_month_s62_u1200.pt": "c5cc745c616b8cb0b726378c77954aab23e40743b2472febc67bd08a991fb35a",
+    "experiments/composability_mechanisms_v13/local/WL2-ws_bart_month_s63_u1200.pt": "3a44d46ee57b1b1c2cbb87f6a75bbb897f743f302661132e5dea81bcfbd6516a",
+    "experiments/composability_mechanisms_v13/local/WL2-ws_bart_month_s64_u1200.pt": "04a3877c0a005d90a00db65b1ad15f6edbf8a0b12864306aceaf89f6f21c5d97",
+    "experiments/composability_mechanisms_v13/local/WL2-ws_t5_month_s62_u1200.pt": "255355958f1b8b4ac0812e45149ca679ac82a458d7ed109b711da4e2ea2dc799",
+    "experiments/composability_mechanisms_v13/local/WL2-ws_t5_month_s63_u1200.pt": "f8eb8410da9e4f9c74a39a1ef10f23cfda5fc6de6b12535c2d0071f22108dd23",
+    "experiments/composability_mechanisms_v13/local/WL2-ws_t5_month_s64_u1200.pt": "be3f0c1a2333ff02ddc508c24e3a71bf7b6aa3c468925e14227bd53a6fcff51d",
+    "experiments/composability_mechanisms_v13/local/ws_rrr16_refit_bart_hour.pt": "0e1269e3ac4b62533427572cf2089b2e5d49f4aceb067e3e4f48655b7d46804f",
+    "experiments/composability_mechanisms_v13/local/ws_rrr16_refit_bart_month.pt": "61d1fc140ed8ffc9d319451204016890ffc9b99be913202f3a2e9775dea6e22a",
+    "experiments/composability_mechanisms_v13/local/ws_rrr16_refit_t5_month.pt": "3c0aae62197c830729be7bcdf23d99e895fb8bbc98efd48e155628af4aaf9ced"
+  },
+  "locked": true,
+  "locked_at": "2026-12-07T18:36:42"
+}
