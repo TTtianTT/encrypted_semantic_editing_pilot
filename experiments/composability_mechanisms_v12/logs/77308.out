@@ -1,0 +1,15 @@
+=== ws13_precheck.py --backbone t5
+Loading weights:   0%|          | 0/732 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 650/732 [00:00<00:00, 6499.05it/s]Loading weights: 100%|██████████| 732/732 [00:00<00:00, 7074.18it/s]
+ws13 precheck t5 WS-C1_weekday_s59 {'plus': 1.0, 'minus': 1.0, 'alt': 0.094}
+ws13 precheck t5 WS-C1_weekday_s60 {'plus': 1.0, 'minus': 1.0, 'alt': 0.188}
+ws13 precheck t5 WS-C1_weekday_s61 {'plus': 1.0, 'minus': 1.0, 'alt': 0.219}
+ws13 precheck t5 WS-C3U4_month_s59 {'plus': 1.0, 'minus': 1.0, 'alt': 0.625}
+ws13 precheck t5 WS-C3U4_month_s60 {'plus': 1.0, 'minus': 0.562, 'alt': 0.344}
+ws13 precheck t5 WS-C3U4_month_s61 {'plus': 1.0, 'minus': 1.0, 'alt': 0.438}
+ws13 precheck t5 WS-C3U4_weekday_s59 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0}
+ws13 precheck t5 WS-C3U4_weekday_s60 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0}
+ws13 precheck t5 WS-C3U4_weekday_s61 {'plus': 1.0, 'minus': 1.0, 'alt': 0.906}
+ws13 precheck t5 WS-PCU4_month_s59 {'plus': 0.0, 'minus': 0.0, 'alt': 0.125}
+ws13 precheck t5 WS-PCU4_month_s60 {'plus': 0.0, 'minus': 0.0, 'alt': 0.0}
+ws13 precheck t5 WS-PCU4_month_s61 {'plus': 0.0, 'minus': 0.219, 'alt': 0.156}
+ws13 precheck summary t5 {"WS-C3U4/month": {"unit": "WSC", "seeds": 3, "admitted": 3, "sim_stay_seeds": 0, "sim_leave_seeds": 0, "implied_on_dev": "mixed"}, "WS-PCU4/month": {"unit": "WSP", "seeds": 3, "admitted": 3, "sim_stay_seeds": 0, "sim_leave_seeds": 3, "implied_on_dev": "H-ws-leave"}, "WS-C1/weekday": {"unit": "WSD", "seeds": 3, "admitted": 3, "sim_stay_seeds": 0, "sim_leave_seeds": 0, "implied_on_dev": "mixed"}, "WS-C3U4/weekday": {"unit": "WSD", "seeds": 3, "admitted": 3, "sim_stay_seeds": 3, "sim_leave_seeds": 0, "implied_on_dev": "H-ws-stay"}} {"one_way_pairs": 24, "sim_below_090": 7, "sim_at_least_090": 17}
