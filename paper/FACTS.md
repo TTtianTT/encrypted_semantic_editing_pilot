@@ -1012,13 +1012,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 380
-   - `\CLthirtyeightDecided` = 164
-   - `\CLthirtyeightAsExpected` = 79
-   - `\CLthirtyeightAgainst` = 19
-   - `\CLthirtyeightNone` = 66
-   - `\CLthirtyeightConfirmed` = 119
-   - `\CLthirtyeightWritten` = 128 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightTotal` = 387
+   - `\CLthirtyeightDecided` = 168
+   - `\CLthirtyeightAsExpected` = 80
+   - `\CLthirtyeightAgainst` = 20
+   - `\CLthirtyeightNone` = 68
+   - `\CLthirtyeightConfirmed` = 120
+   - `\CLthirtyeightWritten` = 132 — entries whose plan named a hypothesis (any outcome)
    - `\CLthirtyeightStrict` = 100
    - `\CLthirtyeightRatePublished` = 0.74 — (confirmed + decided) / all
    - `\CLthirtyeightRateExpected` = 0.52 — (confirmed + decided as expected) / all
@@ -1037,6 +1037,11 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyeightThirteenAsExpected` = 4
    - `\CLthirtyeightThirteenAgainst` = 5
    - `\CLthirtyeightThirteenNone` = 1
+   - `\CLthirtyeightFourteenTests` = 6 — v14: locked tests (gate aside), analyze14 classes
+   - `\CLthirtyeightFourteenAsExpected` = 1
+   - `\CLthirtyeightFourteenAgainst` = 3
+   - `\CLthirtyeightFourteenNone` = 2
+   - `\CLthirtyeightFourteenMixed` = 2
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
    - Notes: Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.
@@ -1476,6 +1481,157 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL57
+
+1. **Statement.** Trained on chains as long as the test (2N on BART-base hour, N on T5Gemma month), alternating ones included, state-target editors still do not compose on alternating chains, on their training worlds as well, and some seeds fail on the minus path too.
+2. **Status.** decided (fourteenth round, AU); H-au-noalt on BART-base hour (against the authors' expectation H-au-alt) and on T5Gemma month (no expectation); AU-train and the v13 reference editors are descriptive
+   - Supporting predictions: v14/AU/bart/hour (decided, H-au-noalt); v14/AU/t5/month (decided, H-au-noalt)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftysevenAltLo` = 0.04
+   - `\CLfiftysevenAltHi` = 0.12
+   - `\CLfiftysevenAltBartLo` = 0.037
+   - `\CLfiftysevenAltBartHi` = 0.094
+   - `\CLfiftysevenAltTfiveLo` = 0.075
+   - `\CLfiftysevenAltTfiveHi` = 0.119
+   - `\CLfiftysevenRefBartLo` = 0.19 — v13 C3-U4 (S <= 4), BART-base hour, alternating R_2N on confirm5
+   - `\CLfiftysevenRefBartHi` = 0.21
+   - `\CLfiftysevenRefTfiveLo` = 0.02
+   - `\CLfiftysevenRefTfiveHi` = 0.13
+   - `\CLfiftysevenSeeds` = 6 — admitted AU seeds, both cells
+   - `\CLfiftysevenMinusFail` = 3 — seeds with minus R_2N below 0.90
+   - `\CLfiftysevenPlusFail` = 0
+   - `\CLfiftysevenTrainAltLo` = 0.04 — AU-train: AU editors, alternating R_2N on training worlds
+   - `\CLfiftysevenTrainAltHi` = 0.12
+   - `\CLfiftysevenTrainRefBartLo` = 0.26 — AU-train: v13 C3-U4 reference editors on BART-base hour
+   - `\CLfiftysevenTrainRefBartHi` = 0.46
+   - `\CLfiftysevenTrainWorlds` = 80 — distinct training worlds among the 160 (world, start) pairs (DEVIATIONS 7)
+   - `\CLfiftysevenTrainChains` = 160
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL58
+
+1. **Statement.** With the state target alone (L2, no cross-entropy), editors started from the base operator keep both one-way chains but not every alternating one; from the identity the same objective nearly composes on alternating chains on BART-base but not on T5Gemma.
+2. **Status.** partial (fourteenth round, WL2); WL2-ws mixed on both backbones (against the authors' expectation H-ws-stay); WL2-id descriptive
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftyeightOneWayMin` = 1.00 — plus and minus R_2N, every admitted WL2 editor
+   - `\CLfiftyeightWsAltLo` = 0.62
+   - `\CLfiftyeightWsAltHi` = 1.00
+   - `\CLfiftyeightWsAltBartHi` = 0.825
+   - `\CLfiftyeightWsStayTfive` = 1 — T5Gemma seeds with all three paths >= 0.90
+   - `\CLfiftyeightIdAltBartLo` = 0.89
+   - `\CLfiftyeightIdAltBartHi` = 0.98
+   - `\CLfiftyeightIdAltTfiveLo` = 0.29
+   - `\CLfiftyeightIdAltTfiveHi` = 0.46
+   - `\CLfiftyeightStartAltBart` = 1.00 — the base operator (RRR-16, month) the warm starts begin from
+   - `\CLfiftyeightStartAltTfive` = 0.92
+   - `\CLfiftyeightAllTests` = 20 — locked warm-start verdicts of v12-v14
+   - `\CLfiftyeightAllAgainst` = 10
+   - `\CLfiftyeightAllMixed` = 8
+5. **Counter-predictions and failed predictions.** v14/WL2-ws/bart/month (mixed, mixed); v14/WL2-ws/t5/month (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL59
+
+1. **Statement.** Of the units that compose on alternating chains over 2N steps, about a third still hold at 4N - seven of the eight slot-only operators, three of the eight base operators and 19 of 63 state-supervised units.
+2. **Status.** decided (fourteenth round, LC2 a); H-alt4N-fails (no expectation); steps 1 to 2N checked world by world against the stored records; the latent reading of the base operator is descriptive
+   - Supporting predictions: v14/LC2a (decided, H-alt4N-fails)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftynineUnits` = 79
+   - `\CLfiftynineHold` = 29
+   - `\CLfiftynineSSN` = 63
+   - `\CLfiftynineSSHold` = 19
+   - `\CLfiftynineBaseN` = 8
+   - `\CLfiftynineBaseHold` = 3
+   - `\CLfiftynineSRRRN` = 8
+   - `\CLfiftynineSRRRHold` = 7
+   - `\CLfiftynineSRRRMin` = 0.89
+   - `\CLfiftynineMismatch` = 0
+   - `\CLfiftynineBaseLatent` = 0.93 — latent R_4N of the base operator, BART-base month and hour
+   - `\CLfiftynineBaseMonthDec` = 0.00
+   - `\CLfiftynineBaseHourDec` = 0.17
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL60
+
+1. **Statement.** On one-way chains the slot-only operator at rank N-1 holds over ten cycles in all 16 units, whereas by 10N the base operator fails in four of eight combinations and every C3-U4 unit of Table 1.
+2. **Status.** decided (fourteenth round, LC2 b, S-RRR); H-exact-holds (as the authors expected); the base operator, the Table-1 C3-U4 units and the drift curves (LC2 c) are descriptive
+   - Supporting predictions: v14/LC2b/S-RRR (decided, H-exact-holds)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtySRRRN` = 16
+   - `\CLsixtySRRRMin` = 1.00
+   - `\CLsixtySRRRDistMax` = 0.18 — median slot distance to the gold encoding at 10N, in chords
+   - `\CLsixtyBaseCombos` = 8
+   - `\CLsixtyBaseFail` = 4 — a combination fails if either one-way path has R_10N below 0.90
+   - `\CLsixtyCThreeN` = 10
+   - `\CLsixtyCThreeFail` = 10
+   - `\CLsixtyCThreeMax` = 0.88
+   - `\CLsixtyFirstFailDistLo` = 0.38 — median slot distance (chords) at the first failing step, failing units
+   - `\CLsixtyFirstFailDistHi` = 0.69
+   - `\CLsixtyGateRsixteenPlus` = 0.59 — G14-0 as written: RRR-16 refit on T5Gemma hour, one-way plus R_2N (DEVIATIONS 8)
+   - `\CLsixtyGateRsixteenMinus` = 0.29
+   - `\CLsixtyGateRetestMin` = 1.00 — G14-0 retest with the base operator RRR-32 (DEVIATIONS 9)
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL61
+
+1. **Statement.** On the warm-started editors, which all pass D, the readout-free D_re flags most failing one-way units and few composing ones, but none of TFinv's.
+2. **Status.** descriptive (fourteenth round, DRE; v12 and v13 warm starts, both one-way paths, confirm5)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtyoneUnits` = 120
+   - `\CLsixtyoneDMax` = 0.00
+   - `\CLsixtyoneFail` = 85
+   - `\CLsixtyoneCaught` = 65 — failing units with D_re >= 0.5
+   - `\CLsixtyoneComposing` = 35
+   - `\CLsixtyoneFalse` = 2 — composing units with D_re >= 0.5
+   - `\CLsixtyoneFalseMax` = 0.74
+   - `\CLsixtyoneTFinvFail` = 12
+   - `\CLsixtyoneTFinvMissed` = 12
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL62
+
+1. **Statement.** Started from a state write, C1 on T5Gemma weekday writes nearly all of its update into the context and its slot drifts less than on BART-base, while the readout stays gold on both.
+2. **Status.** descriptive (fourteenth round, SM; v13 WS-C1 weekday seeds 59-61, plus path, 2N steps, confirm5)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtytwoCtxTfiveLo` = 0.98
+   - `\CLsixtytwoCtxTfiveHi` = 0.99
+   - `\CLsixtytwoCtxBartLo` = 0.62
+   - `\CLsixtytwoCtxBartHi` = 0.92
+   - `\CLsixtytwoDistTfive` = 1.26 — median slot distance to the gold encoding at 2N, chords
+   - `\CLsixtytwoDistBart` = 3.12
+   - `\CLsixtytwoGoldMin` = 1.00
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL63
+
+1. **Statement.** Latent simulation and decoding agree on the AU editors' alternating chains; where they disagree, on WL2's alternating chains, the simulation is the optimistic one.
+2. **Status.** descriptive (fourteenth round, SIM-vs-DEC; AU and WL2 editors on confirm5)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtythreeAuAltAgree` = 0.94
+   - `\CLsixtythreeWlAltAgree` = 0.64
+   - `\CLsixtythreeSimOkMax` = 64 — largest count of worlds simulated to succeed but decoded to fail, any editor and path
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
@@ -1514,12 +1670,13 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVseven` = 4.2
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
-   - `\CLmetaGpuTotal` = 131.3
-   - `\CLmetaRounds` = 13 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaGpuTotal` = 137.2
+   - `\CLmetaRounds` = 14 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
    - `\CLmetaGpuVthirteen` = 6.0 — v13: every c13 job in sacct (round 13 B45)
+   - `\CLmetaGpuVfourteen` = 5.9 — v14: every c14 job in sacct, cancelled ones included (round 18 B54)
    - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
    - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
    - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)

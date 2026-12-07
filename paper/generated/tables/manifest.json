@@ -4,7 +4,7 @@
   "inputs": {
    "experiments/composability_mechanisms_v9/results/st.json": "5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5",
    "paper/generated/c3u4_minus_v5.json": "0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396",
-   "paper/claims.yaml": "1766f2a2bae8a6e769ef39943a66c988515f3321027299232a1c87eb59cec075"
+   "paper/claims.yaml": "e556675770f79ce1bda501cf665ee5f42be187a028c6f6e1e8df616be4a48f9d"
   }
  },
  "scale": {
@@ -47,13 +47,14 @@
    "experiments/composability_mechanisms_v9/protocol.json": "e250f59336a5cfa508f0f371b82eb7f578ad0a4699720f7916d8faf8c6829123",
    "experiments/composability_mechanisms_v10/protocol.json": "47e193dfb02bb198d3aea47b1cbac70b886bbd4cdb7a6ee77aafe917cd3f260d",
    "experiments/composability_mechanisms_v11/protocol.json": "958f9d952b880b8db3166c1697dff850ca4ee8899f87b65c4f574ca39c8d82b2",
-   "experiments/composability_mechanisms_v12/protocol.json": "612cd165b486fcbccec86123d2ea522423de929deff9dbc3824285ac408d1837"
+   "experiments/composability_mechanisms_v12/protocol.json": "612cd165b486fcbccec86123d2ea522423de929deff9dbc3824285ac408d1837",
+   "experiments/composability_mechanisms_v13/protocol.json": "f16d36924ffcb75a0a90a53ecf12fa06e7ae5fe34a20fe1deb8f14ee72c84aa3"
   }
  },
  "claim_table": {
   "script": "paper/scripts/claim_table.py",
   "inputs": {
-   "paper/claim_map.yaml": "b7258397576f18feb45d1aeb510d327b4472afccb3eebb77e1d452a3c10e1045"
+   "paper/claim_map.yaml": "658202142d18a9f53bf487ee834e3ecf700af5d12da0b497b8b180860790885e"
   }
  },
  "v11_tables": {
@@ -151,13 +152,44 @@
    "experiments/composability_mechanisms_v12/results/ws13_train/t5_WS-C3U4_weekday_s61.json": "2628fa600f45a6a7e7b132e61559edca7a57d5bacd205d8c607e39f9ada4cb26",
    "experiments/composability_mechanisms_v12/results/ws13_train/t5_WS-PCU4_month_s59.json": "3e762efd288f5797459ffde03762a1a21a1a94008cdbf3bb630a8b5f6cccd8ca",
    "experiments/composability_mechanisms_v12/results/ws13_train/t5_WS-PCU4_month_s60.json": "924366e3dc3a12f2edfc185a16b279c588ea065cc1bbf89b2e4bdf4535ed83cf",
-   "experiments/composability_mechanisms_v12/results/ws13_train/t5_WS-PCU4_month_s61.json": "5a602637a7f663245709a0ce80589e35cc818876e94c135a7590255adc219c19"
+   "experiments/composability_mechanisms_v12/results/ws13_train/t5_WS-PCU4_month_s61.json": "5a602637a7f663245709a0ce80589e35cc818876e94c135a7590255adc219c19",
+   "experiments/composability_mechanisms_v13/results/wl2_bart.json": "68e5863dc28919b65f46f7ba03c248181985dfdf629ab40b290013271b4edffe",
+   "experiments/composability_mechanisms_v13/results/wl2_t5.json": "81bf41ca7baca09bc71b02576a395fbd591ac418f4b406739de96cede8142411",
+   "experiments/composability_mechanisms_v13/results/prelock14_summary.json": "2b9a55f462a9fb9c0b9728a3742144cef5d9069c2ec56500167600fdd4f962cf"
   }
  },
  "plane_angles": {
   "script": "paper/scripts/plane_angles.py",
   "inputs": {
    "experiments/composability_mechanisms_v4/lib5.py": "22a8c4e2a5c54814fc79247fe908af302aa522dad86a0b0c3e79d0a5d5ef8a0e"
+  }
+ },
+ "v14": {
+  "script": "paper/scripts/v14_tables.py",
+  "inputs": {
+   "experiments/composability_mechanisms_v13/results/predictions.json": "8af7170fee72b691dee0e7212aa608f8f3e9fe5a9faa3475418ecd18d1e033f0",
+   "experiments/composability_mechanisms_v13/results/au_bart.json": "2810808f33c279fc6bbfd71748655903de98fd7b0989597eae87252f2f03c32f",
+   "experiments/composability_mechanisms_v13/results/aut_bart.json": "f8c920a56edc5f723d417de6fd00e98ec14adc052f39d877677c2813ae7c6c32",
+   "experiments/composability_mechanisms_v13/results/au_t5.json": "da796a6f7d580464f9f6a3efa5bd502a345994070f6968b9449756afb073d064",
+   "experiments/composability_mechanisms_v13/results/aut_t5.json": "87744f39dded22d73a2ebec7f8a5be7ed5be168e8b472906a823656ac24defb8",
+   "experiments/composability_mechanisms_v13/results/wl2_bart.json": "68e5863dc28919b65f46f7ba03c248181985dfdf629ab40b290013271b4edffe",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-ws_bart_month_s62.json": "fdd7d04b1adda3cd6e54a20ac0743a72c35a59054c3a72359fcc6e6dcb52f49c",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-ws_bart_month_s63.json": "e5b64b62e1a97a58bb71a56be764536b93f53d16a6700c6ba666c2ea1614e8ef",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-ws_bart_month_s64.json": "e7da2cce4d958135dd012b841ff4b66aea26ae511346783fc0ef0ff5d59f5eb4",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-id_bart_month_s62.json": "011a0756469626d6ca31523782c2be12362b91588b2151322f56a75b2892fcb2",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-id_bart_month_s63.json": "d1d91ff569aa428e402778230f1ba5324e8e6c81c3e5a93a57332564e8d234f5",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-id_bart_month_s64.json": "24370cc791db46a3191ba766a677610f2d49f8f2a2d6f22410138f7fba7e8a51",
+   "experiments/composability_mechanisms_v13/results/wl2_t5.json": "81bf41ca7baca09bc71b02576a395fbd591ac418f4b406739de96cede8142411",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-ws_t5_month_s62.json": "5c9b032b20232acecbd1bccf74d329237e4509d8f5b3b47f90570d1d803db740",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-ws_t5_month_s63.json": "4f9c0e7e3d33ce0a17cc0c9ee94aa6d94a95d5eb192db0a00f284a77d04ff18a",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-ws_t5_month_s64.json": "b8377eaaf3f46809d4efb1e51eed38c9690a4abd37538e545e47aadd0bb72f8c",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-id_t5_month_s62.json": "9b15d144bfee9f1b0fcbfb3a8d738c881a1f1b1e61969c2957da775932cc9f3a",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-id_t5_month_s63.json": "34f0c330e827ce2c1e9eb84fda8846b006e7a4b81c074020191b7bfb7dc5a054",
+   "experiments/composability_mechanisms_v13/results/train14/WL2-id_t5_month_s64.json": "14e0736286966132c716286efdfeb387d9e0716a4e86a2f7fa84b03123c5a97b",
+   "experiments/composability_mechanisms_v13/results/lc2a_bart.json": "199cd1f655d19f38e0d6634fd5f6db5826cf2a9dff02ff8e3a6522fc0cf3fdec",
+   "experiments/composability_mechanisms_v13/results/lc2b_bart.json": "032822c193b3b75553324f3d725813053e53d69e6f3269a3fef40ec305d25b83",
+   "experiments/composability_mechanisms_v13/results/lc2a_t5.json": "96e087037497bf46d61f0a3f46eb63262d6af8b936a4793bbbe38d2c489f4f7b",
+   "experiments/composability_mechanisms_v13/results/lc2b_t5.json": "7d7c6ea6b0fae6eba44b67e203824c5ef22c16eaf78adbf5f08a52e50b17526b"
   }
  }
 }

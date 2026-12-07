@@ -12,7 +12,7 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v7', 'composability_mechanisms_v6', 'results/predictions.json'), ('v8', 'composability_mechanisms_v7', 'results/predictions.json'),
           ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json'),
           ('v11', 'composability_mechanisms_v10', 'results/predictions.json'), ('v12', 'composability_mechanisms_v11', 'results/predictions.json'),
-          ('v13', 'composability_mechanisms_v12', 'results/predictions.json')]
+          ('v13', 'composability_mechanisms_v12', 'results/predictions.json'), ('v14', 'composability_mechanisms_v13', 'results/predictions.json')]
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
 # LEAD_ROUND12 B44: the third round's gate is a node of its predictions file whose verdict key is 'pass' (not 'pass_'), so walk() does not
 # pick it up; it is read here and entered as v3/G3_0 in the same form as the other gates.
@@ -56,7 +56,7 @@ NONE_EXACT = {}
 EXPECT[('v11', 'PC/unit')] = ('can', 'v11 plan l. 104-112: implied by the PC-U4 expectation')
 EXCLUDED = {'v11': ('DR/',)}
 EXCLUDED_OUTCOME = 'exploratory (operational choices written after the lock)'
-ORD = {f'v{i}': w for i, w in enumerate(('', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth')) if i}
+ORD = {f'v{i}': w for i, w in enumerate(('', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth')) if i}
 
 
 def render_source(r, pid, s):
@@ -271,6 +271,24 @@ def v13_rows(d):
     return out
 
 
+# Round 19 (B54): the fourteenth round; expectation lines of paper/PLAN_v14.md (ledger14.py writes them into predictions.json)
+V14_SOURCE = {'AU/bart/hour': 'v14 plan l. 80-81', 'AU/t5/month': 'v14 plan l. 80, 82', 'WL2-ws/bart/month': 'v14 plan l. 92', 'WL2-ws/t5/month': 'v14 plan l. 92',
+              'LC2a': 'v14 plan l. 106', 'LC2b/S-RRR': 'v14 plan l. 117'}
+
+
+def v14_rows(d):
+    """v14 (round 19 B54): G14_0, then one entry per test of ledger14's predictions.json (id = the tests key, cited as v14/<key>): AU per
+    cell, WL2-ws per backbone, LC2a, LC2b/S-RRR. The gate holds with the retest on T5Gemma hour (base operator RRR-32, DEVIATIONS 9).
+    Expectation and three-way class as recorded (mixed against a written expectation = against expectation); a named hypothesis = decided."""
+    p = read(f"experiments/{d}/results/predictions.json"); out = []
+    g = p['gate']['holds']; out.append(dict(id='G14_0 (post-lock gate; T5Gemma hour retested with the base operator)', verdict=g, outcome='confirmed' if g else 'failed'))
+    for k, t in p['tests'].items():
+        v = t['verdict']; oc = 'mixed' if v == 'mixed' else 'not evaluable' if str(v).startswith('not evaluable') else 'decided'
+        src = V14_SOURCE[k]
+        out.append(dict(id=k, verdict=v, outcome=oc, v12_expected=(t['expected'], src) if t['expected'] not in (None, 'none') else ('none', src), v12_cls=t['cls']))
+    return out
+
+
 def walk(node, path, out):
     if isinstance(node, dict):
         if path and (any(k in node for k in ("verdict", "pass_", "holds")) or isinstance(node.get("frozen"), bool) or "winner" in node): out.append((path, node))
@@ -291,8 +309,8 @@ def main():
         if not p.exists(): continue
         lock = __import__('subprocess').run(['git', '-C', str(REPO), 'show', '-s', '--format=%cs', read(f"experiments/{d}/protocol_lock.json")["lock_commit"]],
                                             capture_output=True, text=True, check=True).stdout.strip()          # B2: the lock date, not the hash
-        if r in ("v7", "v8", "v9", "v10", "v11", "v12", "v13"):                     # one entry per locked prediction, with its kind
-            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows, "v12": v12_rows, "v13": v13_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
+        if r in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14"):              # one entry per locked prediction, with its kind
+            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows, "v12": v12_rows, "v13": v13_rows, "v14": v14_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
             continue
         found = []; walk(read(p), "", found)
         for path, node in found:
