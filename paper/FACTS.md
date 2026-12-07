@@ -473,8 +473,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventeenNaiveTfive` = 0.616
    - `\CLseventeenMajBart` = 0.916
    - `\CLseventeenMajTfive` = 0.934
-   - `\CLseventeenSRRRBartVal` = 1.00 (n: `\CLseventeenSRRRBartN` = 240; 95% CI [`\CLseventeenSRRRBartLo` = 0.99, `\CLseventeenSRRRBartHi` = 1.00]) — ST: v8 N1 month-nat
-   - `\CLseventeenSRRRTfiveVal` = 1.00 (n: `\CLseventeenSRRRTfiveN` = 240; 95% CI [`\CLseventeenSRRRTfiveLo` = 0.99, `\CLseventeenSRRRTfiveHi` = 1.00]) — ST: v8 N1 month-nat
+   - `\CLseventeenSRRRBartVal` = 0.996 (n: `\CLseventeenSRRRBartN` = 240; 95% CI [`\CLseventeenSRRRBartLo` = 0.99, `\CLseventeenSRRRBartHi` = 1.00]) — ST: v8 N1 month-nat; round 16 (B51): 239/240, three decimals as in table1_more
+   - `\CLseventeenSRRRTfiveVal` = 0.996 (n: `\CLseventeenSRRRTfiveN` = 240; 95% CI [`\CLseventeenSRRRTfiveLo` = 0.99, `\CLseventeenSRRRTfiveHi` = 1.00]) — ST: v8 N1 month-nat; round 16 (B51): 239/240, three decimals as in table1_more
    - `\CLseventeenCOneRoneBartVal` = 0.96 (n: `\CLseventeenCOneRoneBartN` = 720; 95% CI [`\CLseventeenCOneRoneBartLo` = 0.93, `\CLseventeenCOneRoneBartHi` = 0.97])
    - `\CLseventeenCOneRoneTfiveVal` = 1.00 (n: `\CLseventeenCOneRoneTfiveN` = 720; 95% CI [`\CLseventeenCOneRoneTfiveLo` = 1.00, `\CLseventeenCOneRoneTfiveHi` = 1.00])
    - `\CLseventeenCOneRtwoBartVal` = 0.00 (n: `\CLseventeenCOneRtwoBartN` = 720; 95% CI [`\CLseventeenCOneRtwoBartLo` = 0.00, `\CLseventeenCOneRtwoBartHi` = 0.02])

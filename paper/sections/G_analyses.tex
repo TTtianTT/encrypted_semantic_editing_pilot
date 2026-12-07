@@ -10,7 +10,6 @@ This appendix collects analyses that the main text summarises. Round numbers ref
 unseen templates, natural text, decoding and re-encoding after every step (a reference that needs decoding), and binding.}
 \label{tab:table1-more}\end{table}
 
-\IfFileExists{generated/tables/instr_full.tex}{%
 \begin{table}[H]\centering\scriptsize
 \input{generated/tables/instr_full.tex}
 \caption{Decoder-trained editors in full: the five of Table~\ref{tab:instr} (weekday and month; month only for C1 on T5Gemma) and
@@ -18,12 +17,7 @@ further editors, pooled over worlds, seeds, cells and both one-way paths, with i
 ranges over (seed, cell, path) units in parentheses. CV: a constant vector trained with C1's setting, two variants per domain;
 CV-best: its learning rate chosen on dev. Target-free rows and TFcycU: admitted seeds only. ORD-C1 chains have six steps ($R_6$ in
 the $\Rk{2N}$ column).}\label{tab:instr-more}
-\end{table}}{%
-\begin{table}[H]\centering\scriptsize
-\input{generated/tables/instr_more.tex}
-\caption{Further decoder-trained editors in the format of Table~\ref{tab:instr}. CV: a constant vector trained with C1's setting, two
-variants per domain. TFcycU: admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr-more}
-\end{table}}
+\end{table}
 
 \paragraph{Constant vectors.}\claim{CL20}\claim{CL29}
 The difference of one pair of states, used as a steering vector, works only from that pair's source. With C1's own training setting
@@ -202,7 +196,7 @@ S-RRR's weekday in \CLfiftyReadSRRRTfiveLo--\CLfiftyReadSRRRTfiveHi{} of the wor
 
 \input{generated/tables/v13.tex}
 
-\IfFileExists{generated/tables/ws_all.tex}{\input{generated/tables/ws_all.tex}}{}
+\input{generated/tables/ws_all.tex}
 
 \paragraph{Warm starts: the positive control and two more objectives.}\claim{CL51}
 C3-U4, PC-U4 and C1 were trained from the same factored RRR-16 operators as in the twelfth round (month; for C1 and C3-U4 also
@@ -222,11 +216,11 @@ slot's planes, so the slot is read correctly while the chain fails; the two miss
 
 \paragraph{Chains of four cycles.}\claim{CL53}
 The \CLfiftythreeUnits{} units are every one-way path that composed over $2N$ steps among the state-supervised seed-cells of the
-minus-path inventory (BART-base and T5Gemma), and the closed-form RRR-16 and the slot-only operator at rank $N-1$ on weekday, month,
-hour and compass8. Re-decoding the first $2N$ steps reproduced every stored world (\CLfiftythreeCompared{} comparisons,
+minus-path inventory (BART-base and T5Gemma), and the closed-form base operator (RRR-16; rank 32 on T5Gemma hour) and the slot-only
+operator at rank $N-1$ on weekday, month, hour and compass8. Re-decoding the first $2N$ steps reproduced every stored world (\CLfiftythreeCompared{} comparisons,
 \CLfiftythreeMismatch{} mismatches). Of the trained editors, \CLfiftythreeUnrolledFail{} of the \CLfiftythreeUnrolledN{} units
 trained along unrolled chains and \CLfiftythreeOneStepFail{} of the \CLfiftythreeOneStepN{} trained on single steps fail by $4N$; the
-closed-form RRR-16 fails in \CLfiftythreeRRRFail{} of its \CLfiftythreeRRRN{} units, all on hour.
+base operator fails in \CLfiftythreeRRRFail{} of its \CLfiftythreeRRRN{} units, all on hour.
 
 \paragraph{Alternating chains of the state-supervised editors.}\claim{CL54}
 The inventory covers the \CLfiftyfourN{} state-supervised seed-cells of the minus-path inventory on BART-base and T5Gemma; it reuses
@@ -258,14 +252,13 @@ twelfth and \CLfiftyfiveFailThirteen{} of \CLfiftyfiveAcceptedThirteen{} in the 
 trained through the decoder from the identity and every admitted target-free editor of the tenth round; the constant-vector and
 label-target units it accepts all fail to compose, and so do most of the warm-started ones.
 
-\IfFileExists{generated/tables/d_accept.tex}{%
 \begin{table}[H]\centering\small
 \input{generated/tables/d_accept.tex}
 \caption{The step-1 check $D\le\Dlo$ used as an acceptance rule, by round and editor group. Units: a cell, or one seed's cell where a
 round reports seeds separately, on one one-way path; accepted units and, of these, units that do not compose (one-way $\Rk{2N}$ below
 90\%; $\Rk{6}$ on the six-step chain of number words). On the plus path the fifth round's cells give the \CLthirtysixFalseAccept{} of \CLthirtysixFalseAcceptN{} of
 Section~\ref{sec:prediction}; the tenth round's rank grid did not record $D$.}\label{tab:d-accept}
-\end{table}}{}
+\end{table}
 
 \paragraph{An equal-weight readout (exploratory).}\claim{CL8b}
 Replacing the fitted plane weights by equal weights barely changes the agreement (\CLeightbEqualBart{} and \CLeightbEqualTfive{}), so the
@@ -366,13 +359,12 @@ decoder does with an exact in-plane rotation, not a held-out evaluation. As ever
 combinations the largest cosine of a principal angle between two planes is \CLfiftysixCosMaxBart{} on BART-base and
 \CLfiftysixCosMaxTfive{} on T5Gemma (Table~\ref{tab:plane-angles}; descriptive).\claim{CL56}
 
-\IfFileExists{generated/tables/plane_angles.tex}{%
 \begin{table}[H]\centering\small
 \input{generated/tables/plane_angles.tex}
 \caption{Harmonic planes before orthonormalization: for each backbone and domain, the largest cosine of the principal angles between
 two different planes of the train slot code and the pair of planes where it occurs (descriptive). After orthonormalization every such
 cosine is zero to numerical precision.}\label{tab:plane-angles}
-\end{table}}{}
+\end{table}
 
 \paragraph{Binding in detail.}\claim{CL13}
 Binding domains, where the slot must point to the next of three listed participants, were the hardest case in earlier rounds: the best
