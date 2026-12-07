@@ -71,7 +71,7 @@
   - 未定义引用（tab:ws-all 由 B48 生成）。
 
 **B48 全部热启动一张表（tab:ws-all）**
-- 生成 `generated/tables/ws_all.tex`，标签为 `\label{tab:ws-all}`，在附录 G 的第十三轮一节中 \input。
+- 生成 `generated/tables/ws_all.tex`，标签为 `\label{tab:ws-all}`。附录 G 的第十三轮一节已用 `\IfFileExists` 引入这个文件，不需要改正文。
 - 收录 v12 与 v13 的全部热启动编辑器（含 v12 的 α = 0.5），每行一个编辑器。列为：
   - 目标、骨干、领域、seed；
   - 两条单向路径离起点的距离；
