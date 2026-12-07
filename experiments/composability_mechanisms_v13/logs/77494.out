@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v13/run14.py", line 318, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v13/run14.py", line 309, in main
+    if '--resolve' in sys.argv: return resolve_check()
+                                       ^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v13/run14.py", line 296, in resolve_check
+    W = worlds5(d, 'train'); idx = sorted(random.Random(AUT_SEED).sample(range(len(W)), AUT_N))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/random.py", line 430, in sample
+    raise ValueError("Sample larger than population or is negative")
+ValueError: Sample larger than population or is negative
+srun: error: Jupyter: task 0: Exited with exit code 1

@@ -21,3 +21,13 @@
 5. **AU 的参照与预检。**
    - 预检对 BART hour 只模拟 2400 次的编辑器（锁定对象）。
    - 原 C3-U4 参照：BART hour 用第五轮 C3U4n s42–44，T5Gemma month 用 s42–43（与 ALT 的记录同一批；ALT 中 BART hour 只有 s42、s44 的交替记录）。
+6. **运行代码（锁定前写定，锁定文件记哈希）。**
+   - `run14.py` 实现 G14-0、WL2、AU、AU-train、LC2(a)(b)(c)。v13 的 `ws13_chains.py` 与 `lc.py` 原样复制到本目录，作为库导入。
+   - DRE、SM 用锁定前已冒烟测试过的 `dre14.py --run`、`sm14.py --run`。
+   - SIM-vs-DEC 的潜空间模拟不另跑一遍：解码链每一步都记录链上潜变量的锁定投票读出（argmax_full），与 `lib11.simulate_chain` 的动力学和读出相同，从这些记录算模拟的 R_2N 与逐 world 一致率。
+   - 锁定前只跑了 `run14.py --resolve`（CPU，不前向、不解码）：解析 LC2 各单元的算子、缓存、槽位与已存逐 world 记录，以及 AU-train 的训练集缓存。
+   - 66 个状态监督编辑器在 CPU 作业中因需要 CUDA 未能载入；这些编辑器都在 v13 ALT / LC 中载入并运行过。
+7. **AU-train：训练集只有 96 个 world。**
+   - PLAN 第 5 节第 4 条写"160 个训练 world"，但 hour 与 month 的训练集都只有 96 个 world。
+   - 改为从训练池（96 个 world × N 个起点状态，与 `train_unrolled` 抽起点的池相同）中不放回抽 160 个（world, 起点）对，种子 3141，写进锁定文件。
+   - 每条链从所抽的起点出发，交替 2N 步；同一 world 可出现不止一次，报告中注明不同 world 的个数。
