@@ -18,6 +18,7 @@ rounds:
   v11: {dir: experiments/composability_mechanisms_v10, predictions: results/predictions.json}
   v12: {dir: experiments/composability_mechanisms_v11, predictions: results/predictions.json}
   v13: {dir: experiments/composability_mechanisms_v12, predictions: results/predictions.json}
+  v14: {dir: experiments/composability_mechanisms_v13, predictions: results/predictions.json}
 
 claims:
   - id: CL1
@@ -463,6 +464,7 @@ claims:
       - {macro: CLmetaGpuVeleven, file: experiments/composability_mechanisms_v10/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
       - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
       - {macro: CLmetaGpuVthirteen, file: experiments/composability_mechanisms_v12/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v13: every c13 job in sacct (round 13 B45)'}
+      - {macro: CLmetaGpuVfourteen, file: experiments/composability_mechanisms_v13/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v14: every c14 job in sacct, cancelled ones included (round 18 B54)'}
       - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
       - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
       - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
@@ -1181,6 +1183,11 @@ claims:
       - {macro: CLthirtyeightThirteenAsExpected, derived: v13_as_expected, fmt: '{:d}'}
       - {macro: CLthirtyeightThirteenAgainst, derived: v13_against, fmt: '{:d}'}
       - {macro: CLthirtyeightThirteenNone, derived: v13_none, fmt: '{:d}'}
+      - {macro: CLthirtyeightFourteenTests, derived: v14_tests, fmt: '{:d}', note: 'v14: locked tests (gate aside), analyze14 classes'}
+      - {macro: CLthirtyeightFourteenAsExpected, derived: v14_as_expected, fmt: '{:d}'}
+      - {macro: CLthirtyeightFourteenAgainst, derived: v14_against, fmt: '{:d}'}
+      - {macro: CLthirtyeightFourteenNone, derived: v14_none, fmt: '{:d}'}
+      - {macro: CLthirtyeightFourteenMixed, derived: v14_mixed, fmt: '{:d}'}
   - id: CL39
     zh: 只给状态标签（冻结探针）的目标不产生可组合的编辑器（v11 PC）
     en: A state target given only as a label, through a frozen probe on the slot, does not yield composing editors; unrolled ones compose only within their training horizon.
@@ -1562,6 +1569,140 @@ claims:
       - {macro: CLfiftysixCosMaxBart, file: paper/generated/plane_angles.json, path: raw_max_by_backbone/bart, fmt: '{:.2f}'}
       - {macro: CLfiftysixCosMaxTfive, file: paper/generated/plane_angles.json, path: raw_max_by_backbone/t5, fmt: '{:.2f}'}
       - {macro: CLfiftysixCells, file: paper/generated/plane_angles.json, path: cells, fmt: '{:d}', note: 'backbone-domain combinations'}
+  - id: CL57
+    zh: 更长的展开（v14 AU）：在与测试一样长的链上训练（BART hour 到 2N，T5Gemma month 到 N，含交替路径），状态目标编辑器在交替链上仍不组合，在训练过的 world 上也一样；部分 seed 的 minus 路径也失败
+    en: Trained on chains as long as the test (2N on BART-base hour, N on T5Gemma month), alternating ones included, state-target editors still do not compose on alternating chains, on their training worlds as well, and some seeds fail on the minus path too.
+    nature: decided (fourteenth round, AU); H-au-noalt on BART-base hour (against the authors' expectation H-au-alt) and on T5Gemma month (no expectation); AU-train and the v13 reference editors are descriptive
+    predictions: [v14/AU/bart/hour, v14/AU/t5/month]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLfiftysevenAltLo, derived: v14_au_alt_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenAltHi, derived: v14_au_alt_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenAltBartLo, derived: v14_au_alt_bart_lo, fmt: '{:.3f}'}
+      - {macro: CLfiftysevenAltBartHi, derived: v14_au_alt_bart_hi, fmt: '{:.3f}'}
+      - {macro: CLfiftysevenAltTfiveLo, derived: v14_au_alt_t5_lo, fmt: '{:.3f}'}
+      - {macro: CLfiftysevenAltTfiveHi, derived: v14_au_alt_t5_hi, fmt: '{:.3f}'}
+      - {macro: CLfiftysevenRefBartLo, derived: v14_au_ref_bart_lo, fmt: '{:.2f}', note: 'v13 C3-U4 (S <= 4), BART-base hour, alternating R_2N on confirm5'}
+      - {macro: CLfiftysevenRefBartHi, derived: v14_au_ref_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenRefTfiveLo, derived: v14_au_ref_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenRefTfiveHi, derived: v14_au_ref_t5_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenSeeds, derived: v14_au_seeds, fmt: '{:d}', note: 'admitted AU seeds, both cells'}
+      - {macro: CLfiftysevenMinusFail, derived: v14_au_minus_fail, fmt: '{:d}', note: 'seeds with minus R_2N below 0.90'}
+      - {macro: CLfiftysevenPlusFail, derived: v14_au_plus_fail, fmt: '{:d}'}
+      - {macro: CLfiftysevenTrainAltLo, derived: v14_aut_alt_lo, fmt: '{:.2f}', note: 'AU-train: AU editors, alternating R_2N on training worlds'}
+      - {macro: CLfiftysevenTrainAltHi, derived: v14_aut_alt_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenTrainRefBartLo, derived: v14_aut_ref_bart_lo, fmt: '{:.2f}', note: 'AU-train: v13 C3-U4 reference editors on BART-base hour'}
+      - {macro: CLfiftysevenTrainRefBartHi, derived: v14_aut_ref_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenTrainWorlds, derived: v14_aut_worlds, fmt: '{:d}', note: 'distinct training worlds among the 160 (world, start) pairs (DEVIATIONS 7)'}
+      - {macro: CLfiftysevenTrainChains, derived: v14_aut_chains, fmt: '{:d}'}
+  - id: CL58
+    zh: 只用状态目标（v14 WL2，L2，不含 CE）：从基算子出发的编辑器保住两条单向链，但不是每条交替链都保住（两个骨干都是 mixed）；从恒等映射出发，BART 上交替链接近组合，T5Gemma 上不组合
+    en: With the state target alone (L2, no cross-entropy), editors started from the base operator keep both one-way chains but not every alternating one; from the identity the same objective nearly composes on alternating chains on BART-base but not on T5Gemma.
+    nature: partial (fourteenth round, WL2); WL2-ws mixed on both backbones (against the authors' expectation H-ws-stay); WL2-id descriptive
+    predictions: []
+    counter_predictions: [v14/WL2-ws/bart/month, v14/WL2-ws/t5/month]
+    figures: []
+    numbers:
+      - {macro: CLfiftyeightOneWayMin, derived: v14_wl2_oneway_min, fmt: '{:.2f}', note: 'plus and minus R_2N, every admitted WL2 editor'}
+      - {macro: CLfiftyeightWsAltLo, derived: v14_wl2_ws_alt_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyeightWsAltHi, derived: v14_wl2_ws_alt_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyeightWsAltBartHi, derived: v14_wl2_ws_alt_bart_hi, fmt: '{:.3f}'}
+      - {macro: CLfiftyeightWsStayTfive, derived: v14_wl2_ws_stay_t5, fmt: '{:d}', note: 'T5Gemma seeds with all three paths >= 0.90'}
+      - {macro: CLfiftyeightIdAltBartLo, derived: v14_wl2_id_alt_bart_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyeightIdAltBartHi, derived: v14_wl2_id_alt_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyeightIdAltTfiveLo, derived: v14_wl2_id_alt_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyeightIdAltTfiveHi, derived: v14_wl2_id_alt_t5_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyeightStartAltBart, derived: v14_wl2_start_alt_bart, fmt: '{:.2f}', note: 'the base operator (RRR-16, month) the warm starts begin from'}
+      - {macro: CLfiftyeightStartAltTfive, derived: v14_wl2_start_alt_t5, fmt: '{:.2f}'}
+      - {macro: CLfiftyeightAllTests, derived: v14_ws_all_tests, fmt: '{:d}', note: 'locked warm-start verdicts of v12-v14'}
+      - {macro: CLfiftyeightAllAgainst, derived: v14_ws_all_against, fmt: '{:d}'}
+      - {macro: CLfiftyeightAllMixed, derived: v14_ws_all_mixed, fmt: '{:d}'}
+  - id: CL59
+    zh: 交替链到 4N（v14 LC2(a)）：2N 时在交替链上组合的 79 个单元中，4N 时只有 29 个保持；槽位上的 N−1 闭式算子 8 个中 7 个，基算子 8 个中 3 个，状态监督 63 个中 19 个（都在 BART 上）
+    en: Of the units that compose on alternating chains over 2N steps, about a third still hold at 4N - seven of the eight slot-only operators, three of the eight base operators and 19 of 63 state-supervised units.
+    nature: decided (fourteenth round, LC2 a); H-alt4N-fails (no expectation); steps 1 to 2N checked world by world against the stored records; the latent reading of the base operator is descriptive
+    predictions: [v14/LC2a]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLfiftynineUnits, derived: v14_lc2a_units, fmt: '{:d}'}
+      - {macro: CLfiftynineHold, derived: v14_lc2a_hold, fmt: '{:d}'}
+      - {macro: CLfiftynineSSN, derived: v14_lc2a_ss_n, fmt: '{:d}'}
+      - {macro: CLfiftynineSSHold, derived: v14_lc2a_ss_hold, fmt: '{:d}'}
+      - {macro: CLfiftynineBaseN, derived: v14_lc2a_base_n, fmt: '{:d}'}
+      - {macro: CLfiftynineBaseHold, derived: v14_lc2a_base_hold, fmt: '{:d}'}
+      - {macro: CLfiftynineSRRRN, derived: v14_lc2a_srrr_n, fmt: '{:d}'}
+      - {macro: CLfiftynineSRRRHold, derived: v14_lc2a_srrr_hold, fmt: '{:d}'}
+      - {macro: CLfiftynineSRRRMin, derived: v14_lc2a_srrr_min, fmt: '{:.2f}'}
+      - {macro: CLfiftynineMismatch, derived: v14_lc2a_mismatch, fmt: '{:d}'}
+      - {macro: CLfiftynineBaseLatent, derived: v14_lc2a_base_bart_latent_min, fmt: '{:.2f}', note: 'latent R_4N of the base operator, BART-base month and hour'}
+      - {macro: CLfiftynineBaseMonthDec, derived: v14_lc2a_base_bart_month_dec, fmt: '{:.2f}'}
+      - {macro: CLfiftynineBaseHourDec, derived: v14_lc2a_base_bart_hour_dec, fmt: '{:.2f}'}
+  - id: CL60
+    zh: 单向链到 10N（v14 LC2(b)(c)）：槽位上的 N−1 闭式算子 16 个单元全部保持（锁定，符合预期）；基算子在 8 个组合中的 4 个、表 1 的 C3-U4 全部 10 个单元在 10N 内失败（描述性）
+    en: On one-way chains the slot-only operator at rank N-1 holds over ten cycles in all 16 units, whereas by 10N the base operator fails in four of eight combinations and every C3-U4 unit of Table 1.
+    nature: decided (fourteenth round, LC2 b, S-RRR); H-exact-holds (as the authors expected); the base operator, the Table-1 C3-U4 units and the drift curves (LC2 c) are descriptive
+    predictions: [v14/LC2b/S-RRR]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtySRRRN, derived: v14_lc2b_srrr_n, fmt: '{:d}'}
+      - {macro: CLsixtySRRRMin, derived: v14_lc2b_srrr_min, fmt: '{:.2f}'}
+      - {macro: CLsixtySRRRDistMax, derived: v14_lc2b_srrr_dist_max, fmt: '{:.2f}', note: 'median slot distance to the gold encoding at 10N, in chords'}
+      - {macro: CLsixtyBaseCombos, derived: v14_lc2b_base_combos, fmt: '{:d}'}
+      - {macro: CLsixtyBaseFail, derived: v14_lc2b_base_combos_fail, fmt: '{:d}', note: 'a combination fails if either one-way path has R_10N below 0.90'}
+      - {macro: CLsixtyCThreeN, derived: v14_lc2b_c3_n, fmt: '{:d}'}
+      - {macro: CLsixtyCThreeFail, derived: v14_lc2b_c3_fail, fmt: '{:d}'}
+      - {macro: CLsixtyCThreeMax, derived: v14_lc2b_c3_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyFirstFailDistLo, derived: v14_lc2b_ff_dist_lo, fmt: '{:.2f}', note: 'median slot distance (chords) at the first failing step, failing units'}
+      - {macro: CLsixtyFirstFailDistHi, derived: v14_lc2b_ff_dist_hi, fmt: '{:.2f}'}
+      - {macro: CLsixtyGateRsixteenPlus, derived: v14_gate_r16_plus, fmt: '{:.2f}', note: 'G14-0 as written: RRR-16 refit on T5Gemma hour, one-way plus R_2N (DEVIATIONS 8)'}
+      - {macro: CLsixtyGateRsixteenMinus, derived: v14_gate_r16_minus, fmt: '{:.2f}'}
+      - {macro: CLsixtyGateRetestMin, derived: v14_gate_retest_min, fmt: '{:.2f}', note: 'G14-0 retest with the base operator RRR-32 (DEVIATIONS 9)'}
+  - id: CL61
+    zh: 不用读出的检查（v14 DRE）：热启动编辑器的 D 全为 0；D_re ≥ 0.5 标出 85 个失败单向单元中的 65 个，35 个组合单元中只误标 2 个；TFinv 一个也没标出（描述性）
+    en: On the warm-started editors, which all pass D, the readout-free D_re flags most failing one-way units and few composing ones, but none of TFinv's.
+    nature: descriptive (fourteenth round, DRE; v12 and v13 warm starts, both one-way paths, confirm5)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtyoneUnits, derived: v14_dre_units, fmt: '{:d}'}
+      - {macro: CLsixtyoneDMax, derived: v14_dre_d_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyoneFail, derived: v14_dre_fail, fmt: '{:d}'}
+      - {macro: CLsixtyoneCaught, derived: v14_dre_caught, fmt: '{:d}', note: 'failing units with D_re >= 0.5'}
+      - {macro: CLsixtyoneComposing, derived: v14_dre_composing, fmt: '{:d}'}
+      - {macro: CLsixtyoneFalse, derived: v14_dre_false, fmt: '{:d}', note: 'composing units with D_re >= 0.5'}
+      - {macro: CLsixtyoneFalseMax, derived: v14_dre_false_max, fmt: '{:.2f}'}
+      - {macro: CLsixtyoneTFinvFail, derived: v14_dre_tfinv_fail, fmt: '{:d}'}
+      - {macro: CLsixtyoneTFinvMissed, derived: v14_dre_tfinv_missed, fmt: '{:d}'}
+  - id: CL62
+    zh: C1 从状态写入出发时写到哪里（v14 SM）：T5Gemma 上约 98% 的更新落在上下文位置，槽位离金标准编码比 BART 上近；两个骨干上读出全程都是金标准（描述性）
+    en: Started from a state write, C1 on T5Gemma weekday writes nearly all of its update into the context and its slot drifts less than on BART-base, while the readout stays gold on both.
+    nature: descriptive (fourteenth round, SM; v13 WS-C1 weekday seeds 59-61, plus path, 2N steps, confirm5)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtytwoCtxTfiveLo, derived: v14_sm_ctx_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtytwoCtxTfiveHi, derived: v14_sm_ctx_t5_hi, fmt: '{:.2f}'}
+      - {macro: CLsixtytwoCtxBartLo, derived: v14_sm_ctx_bart_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtytwoCtxBartHi, derived: v14_sm_ctx_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLsixtytwoDistTfive, derived: v14_sm_dist_end_t5, fmt: '{:.2f}', note: 'median slot distance to the gold encoding at 2N, chords'}
+      - {macro: CLsixtytwoDistBart, derived: v14_sm_dist_end_bart, fmt: '{:.2f}'}
+      - {macro: CLsixtytwoGoldMin, derived: v14_sm_gold_min, fmt: '{:.2f}'}
+  - id: CL63
+    zh: 模拟与解码并列（v14 SIM-vs-DEC）：AU 交替链上一致率至少 0.94；不一致集中在 WL2 的交替链，几乎都是模拟成功而解码失败（描述性）
+    en: Latent simulation and decoding agree on the AU editors' alternating chains; where they disagree, on WL2's alternating chains, the simulation is the optimistic one.
+    nature: descriptive (fourteenth round, SIM-vs-DEC; AU and WL2 editors on confirm5)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtythreeAuAltAgree, derived: v14_svd_au_alt_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtythreeWlAltAgree, derived: v14_svd_wl2_alt_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtythreeSimOkMax, derived: v14_svd_simok_decfail_max, fmt: '{:d}', note: 'largest count of worlds simulated to succeed but decoded to fail, any editor and path'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

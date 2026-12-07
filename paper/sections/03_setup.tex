@@ -43,7 +43,7 @@ paths and lengths (C3, C3-U4), and exact steps on the slot (S-RRR at rank $N-1$)
 \paragraph{Protocol.}
 The work ran in \CLmetaRounds{} rounds, each planned after the previous round's report. In each, predictions, thresholds and decision
 rules were committed before the round decoded any confirmation chain; confirmation worlds were freshly generated (from the third round
-on, deduplicated against all earlier renders; the rank, fit-versus-apply, warm-start and long-chain tests of the last four rounds reused
+on, deduplicated against all earlier renders; the rank, fit-versus-apply, warm-start, unrolling and long-chain tests of the last five rounds reused
 earlier rounds' worlds),
 and sanity gates had to pass first. In the eleventh round the dev chains of the label-target and target-free editors were decoded before
 the lock and every confirmation verdict equals its dev verdict, so those units replicate dev results; its optional re-encoding unit was

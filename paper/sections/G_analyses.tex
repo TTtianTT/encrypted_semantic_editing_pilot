@@ -233,6 +233,73 @@ The reader of Section~\ref{sec:instructions} reads all 84 state pairs of the two
 encodings (\CLfiftyRCCleanMin), and the decoded sentences, re-encoded, at least as well as they decode (largest shortfall
 \CLfiftyRCReencGap); reading the edited states directly is what falls.
 
+\subsection{The fourteenth round in full}\label{app:v14}
+
+The fourteenth round asked why learned state writes compose only in part (AU, WL2), how long the exact slot step and the other
+composing units hold (LC2), and how two checks behave on the warm-started editors (DRE, SM, SIM-vs-DEC). Its gate stopped the round
+once on T5Gemma hour because the plan named the wrong operator for it (Appendix~\ref{app:deviations}); retested with the base operator
+it passed on every combination. Its \CLthirtyeightFourteenTests{} locked verdicts split into \CLthirtyeightFourteenAsExpected{} as
+expected, \CLthirtyeightFourteenAgainst{} against (\CLthirtyeightFourteenMixed{} of them mixed) and \CLthirtyeightFourteenNone{} without
+an expectation.
+
+\IfFileExists{generated/tables/v14.tex}{\input{generated/tables/v14.tex}}{}
+
+\paragraph{Longer unrolls (AU).}\claim{CL57}
+C3-U4 was retrained with chains of up to $2N$ steps on BART-base hour and up to $N$ on T5Gemma month, plus, minus and alternating paths
+sampled as before, on seeds 62--64 (Table~\ref{tab:impl}; the BART-base editors needed twice the updates to pass admission, and on
+T5Gemma the $L_2$ term was still falling slowly when training stopped). Every seed keeps the plus path, \CLfiftysevenMinusFail{} of the
+\CLfiftysevenSeeds{} fail on the minus path, and none composes on alternating chains: $\Rk{2N}$ is
+\CLfiftysevenAltBartLo--\CLfiftysevenAltBartHi{} on BART-base hour, against \CLfiftysevenRefBartLo--\CLfiftysevenRefBartHi{} for the
+editors trained with $S\le4$, and \CLfiftysevenAltTfiveLo--\CLfiftysevenAltTfiveHi{} on T5Gemma month, against
+\CLfiftysevenRefTfiveLo--\CLfiftysevenRefTfiveHi. On \CLfiftysevenTrainChains{} (world, start) pairs of their own training worlds
+(\CLfiftysevenTrainWorlds{} distinct worlds) the alternating $\Rk{2N}$ is \CLfiftysevenTrainAltLo--\CLfiftysevenTrainAltHi, below the
+\CLfiftysevenTrainRefBartLo--\CLfiftysevenTrainRefBartHi{} of the $S\le4$ editors on BART-base hour (descriptive): the failure is not one
+of generalization to new worlds, and covering the test's length and paths in training made it worse there.
+
+\paragraph{The state target alone (WL2).}\claim{CL58}
+The $L_2$ term of C3-U4 alone (no cross-entropy; $S\le4$, three path types) was trained from the factored RRR-16 of month (WL2-ws,
+locked) and from the identity (WL2-id, descriptive), seeds 62--64. Every editor keeps both one-way chains (\CLfiftyeightOneWayMin). From
+the operator, alternating $\Rk{2N}$ falls from \CLfiftyeightStartAltBart{} to at most \CLfiftyeightWsAltBartHi{} on BART-base, and from
+\CLfiftyeightStartAltTfive{} to \CLfiftyeightWsAltLo--\CLfiftyeightWsAltHi{} on T5Gemma, where \CLfiftyeightWsStayTfive{} seed keeps all
+three paths; both verdicts are mixed. From the identity the same objective reaches
+\CLfiftyeightIdAltBartLo--\CLfiftyeightIdAltBartHi{} on BART-base and \CLfiftyeightIdAltTfiveLo--\CLfiftyeightIdAltTfiveHi{} on T5Gemma,
+the order of the warm-started C3-U4 against C3-U4 from the identity in the thirteenth round. Distances from the start and write
+locations are in Table~\ref{tab:ws-all}.
+
+\paragraph{Long chains (LC2).}\claim{CL59}\claim{CL60}
+(a) The \CLfiftynineUnits{} units that compose on alternating chains of $2N$ steps, among those of the thirteenth round's inventories,
+were decoded to $4N$ on their original confirmation worlds; the first $2N$ steps matched the stored records in every world
+(\CLfiftynineMismatch{} mismatches). \CLfiftynineHold{} hold: \CLfiftynineSRRRHold{} of the \CLfiftynineSRRRN{} slot-only operators
+(the eighth, T5Gemma compass8, at \CLfiftynineSRRRMin), \CLfiftynineBaseHold{} of the \CLfiftynineBaseN{} base operators (BART-base
+weekday, T5Gemma weekday and compass8) and \CLfiftynineSSHold{} of the \CLfiftynineSSN{} state-supervised units, all on BART-base.
+On BART-base month and hour the latent screen still read \CLfiftynineBaseLatent{} for the base operator, whose decoded chains reached
+\CLfiftynineBaseMonthDec{} and \CLfiftynineBaseHourDec{}, so its failure escapes the slot's readout. (b) On one-way chains of $10N$ steps every
+slot-only unit holds (\CLsixtySRRRN{} at \CLsixtySRRRMin), its slot's median distance to the gold state's clean encoding staying within
+\CLsixtySRRRDistMax{} chords (one chord is the world's mean distance between neighbouring states' clean encodings); the base operator fails in \CLsixtyBaseFail{} of the
+\CLsixtyBaseCombos{} combinations (BART-base hour; T5Gemma month, hour and compass8), and every one of the \CLsixtyCThreeN{} C3-U4
+units of Table~\ref{tab:table1} fails, the best at \CLsixtyCThreeMax{} (descriptive). (c) Where a chain fails, the slot's median
+distance to the gold encoding at the first failing step is \CLsixtyFirstFailDistLo--\CLsixtyFirstFailDistHi{} chords, and it grows
+with every step before (descriptive).
+
+\paragraph{The readout-free check on warm starts (DRE).}\claim{CL61}
+All \CLsixtyoneUnits{} one-way units of the warm-started editors of the twelfth and thirteenth rounds have $D=\CLsixtyoneDMax$.
+$D_{\mathrm{re}}\ge\Dhi$ flags \CLsixtyoneCaught{} of the \CLsixtyoneFail{} that fail and \CLsixtyoneFalse{} of the
+\CLsixtyoneComposing{} that compose (C1 on T5Gemma weekday, plus path, at \CLsixtyoneFalseMax); it misses all
+\CLsixtyoneTFinvFail{} failing TFinv units.
+
+\paragraph{Where C1 started from a state write moves (SM).}\claim{CL62}
+On the plus path of weekday, C1 started from RRR-16 puts \CLsixtytwoCtxTfiveLo--\CLsixtytwoCtxTfiveHi{} of each step's update into
+context positions on T5Gemma and \CLsixtytwoCtxBartLo--\CLsixtytwoCtxBartHi{} on BART-base; after $2N$ steps its slot lies at a median
+\CLsixtytwoDistTfive{} chords from the gold encoding on T5Gemma and \CLsixtytwoDistBart{} on BART-base, and the readout returns the
+gold state at every step on both, although every plus chain fails on BART-base while on T5Gemma two of the three seeds compose
+(descriptive).
+
+\paragraph{Simulation against decoding.}\claim{CL63}
+For the AU and WL2 editors, latent simulation and decoding agree on the alternating chains of AU in at least
+\CLsixtythreeAuAltAgree{} of worlds; on WL2's alternating chains agreement falls to \CLsixtythreeWlAltAgree, and nearly all
+disagreements are worlds simulated to succeed that decode to a failure (at most \CLsixtythreeSimOkMax{} worlds in one chain;
+descriptive).
+
 \subsection{Further analyses}
 
 \paragraph{The readout model.}\claim{CL6}

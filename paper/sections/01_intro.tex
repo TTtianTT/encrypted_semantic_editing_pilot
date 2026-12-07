@@ -26,15 +26,15 @@ fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited slot sti
 constraint, which is satisfied by cycling an instruction, nor the target state's label read by a frozen probe changes this. Editors trained with the state target compose on one-way chains over two cycles,
 but not on every path or for longer: \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells that compose on the plus path do not compose
 on the minus path, and \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{} trained over unrolled chains not on alternating ones,
-although their training included such paths (both descriptive); \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} one-way chains of
-such editors that compose over two cycles fail within four (locked). Started from a closed-form state write, the objectives without a
-state target keep at most some of its paths, whereas the state target keeps the one-way chains on BART-base (locked). With a month and a weekday editor
-applied in turn, closed-form state writes still decode correctly after 24 steps per attribute.
+although their training included such paths (both descriptive), also when it included them at the test's length (locked); \CLfiftythreeSSFail{} of
+the \CLfiftythreeSSN{} one-way chains of such editors that compose over two cycles fail within four (locked). Started from a closed-form state write, the objectives without a
+state target keep at most some of its paths, whereas the state target keeps the one-way chains on BART-base (locked).
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
 The slot's states lie on harmonic planes, and the slowest, the fundamental, changes least from one state to the next
 (Section~\ref{sec:fourier}). Fitted on the slot alone, closed-form operators compose at rank $N-1$, the bound for an exact step on an
-ideal code, and fail one rank below in all eight backbone--domain combinations tested (descriptive). Fitted on all tokens they often
+ideal code, and fail one rank below in all eight backbone--domain combinations tested (descriptive); at rank $N-1$ they held on every
+one-way chain over ten cycles (locked). Fitted on all tokens they often
 need more rank, because the fit spends directions on the context (locked, four of five combinations), and the plane they then retain
 least is the fundamental, as preregistered (five of five). Freezing the
 fundamental breaks one-way chains at large displacements while alternating chains survive, in the main cells of the locked tests
@@ -42,12 +42,11 @@ fundamental breaks one-way chains at large displacements while alternating chain
 
 \paragraph{One decoded step flags instruction writes, not all failures.}\claim{CL9}\claim{CL36}\claim{CL34}
 Comparing a readout of the edited slot with the decoded output after one step flags every editor trained from the identity with the
-decoder objective alone that takes the decoded step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells in one round) and none of the
-\CLthirtysixFalseAlarmN{} closed-form, state-supervised and frozen-plane cells, but it cannot certify composition: \CLthirtysixFalseAccept{} of the
+decoder objective alone that takes the decoded step and none of the closed-form, state-supervised and frozen-plane cells, but it
+cannot certify composition: \CLthirtysixFalseAccept{} of the
 \CLthirtysixFalseAcceptN{} cells it accepts in that round do not compose, and most editors trained against a probe of the slot, and every editor
 started from a state write, pass it whether or not they compose (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
-the level of whole cells: it caught \CLfortyeightCaught{} of the \CLfortyeightFail{} non-composing minus paths above but only
-\CLfiftytwoCaught{} of \CLfiftytwoFail{} failing chains of new warm-started editors, whose damage lies partly outside the slot (both locked).
+the level of whole cells, and misses damage outside the slot (locked).
 
 \paragraph{Protocol and scope.}\claim{CL37}
 All confirmatory tests were preregistered in \CLmetaRounds{} rounds, each planned after the previous round's results. We report every

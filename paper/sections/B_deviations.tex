@@ -131,3 +131,14 @@ budget); while checking whether the warm-start reference could reuse stored chai
 were read; the two descriptive units were added as described in Appendix~\ref{app:protocol}. After the lock: one long-chain job
 stopped because a template file of the fifth round was missing from the round's directory; the identical file (same hash) was copied
 in and the job resumed without rerunning finished units. Two jobs ran in parallel on the two GPUs, in the planned order of priority.
+
+\paragraph{v14.} Before the lock: the AU editors on BART-base hour failed admission at the planned number of updates and were
+retrained once with twice as many, as the plan allowed; the training sets of hour and month hold 96 worlds, not the 160 the plan
+assumed, so the training-world chains of AU use 160 (world, start) pairs drawn without replacement from them. After the lock: the
+gate as written in the plan tested RRR-16 on every combination, but the base operator of T5Gemma hour is RRR-32 (Appendix~\ref{app:implementation});
+RRR-16 failed there (one-way $\Rk{2N}$ \CLsixtyGateRsixteenPlus{} and \CLsixtyGateRsixteenMinus) and stopped the round before any unit ran.
+The authors retested that combination with its base operator, which passed (\CLsixtyGateRetestMin), and resumed the round. Six
+descriptive long-chain units of the Table~\ref{tab:table1} editors on BART-base were first run on the wrong confirmation worlds, one of
+them with the wrong operator, which the world-by-world check against the fifth round's records exposed; they were rerun, and the first
+results are kept beside the new ones. An analysis script failed once on a duplicated argument and was rerun after the fix, with no
+effect on any value.

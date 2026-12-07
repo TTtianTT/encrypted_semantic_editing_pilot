@@ -90,7 +90,9 @@ compose on the minus path, \CLfortyeightFailMonthHour{} on month or hour, among 
 \CLfourCThreeMinusBartSeeds{} seeds of Table~\ref{tab:table1} on BART-base; \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{}
 trained over unrolled chains do not compose on alternating chains of $2N$ steps, all \CLfiftyfourTfiveMonthN{} on T5Gemma month at or below
 \CLfiftyfourTfiveMonthMax, against \CLfiftyfourOneStepFail{} of the \CLfiftyfourOneStepN{} trained on single steps (descriptive;
-Appendix~\ref{app:v13}); and over four cycles both kinds fail more often (Section~\ref{sec:prediction}). On number words, which have no cycle, C1 again writes an instruction
+Appendix~\ref{app:v13}). Trained on chains of up to $2N$ steps ($N$ on T5Gemma month), they still fail on alternating chains
+($\Rk{2N}\le\CLfiftysevenAltHi$; locked, against our expectation on BART-base hour, where editors with $S\le4$ reach
+\CLfiftysevenRefBartLo--\CLfiftysevenRefBartHi), also on their training worlds (Appendix~\ref{app:v14}).\claim{CL57} On number words, which have no cycle, C1 again writes an instruction
 ($\Rk{2}=\CLthirtythreeCOneRTwo$, $D=\CLthirtythreeCOneD$ on both backbones) and C3-U4 composes (seed median $R_6$
 \CLthirtythreeCThreeMed), while the full-sequence RRR-16 fails on T5Gemma ($R_6=\CLthirtythreeRRRTfive$, against its locked prediction)
 and the slot-only fit composes there (descriptive; Appendix~\ref{app:analyses}). The state target is not always sufficient: one-step C3 needs
@@ -113,12 +115,13 @@ keeps the one-way chains on BART-base and T5Gemma weekday (\CLfiftyoneCThreeBart
 chains hold on BART-base weekday only and are worse than those of C3-U4 trained from the identity on BART-base month
 (\CLfiftyoneCThreeAltBartMonthLo--\CLfiftyoneCThreeAltBartMonthHi{} against \CLfiftyoneRefAltBartLo--\CLfiftyoneRefAltBartHi) but better on
 T5Gemma month (\CLfiftyoneCThreeAltTfiveMonthLo--\CLfiftyoneCThreeAltTfiveMonthHi{} against \CLfiftyoneRefAltTfiveLo--\CLfiftyoneRefAltTfiveHi;
-descriptive). \CLfiftyoneAllAgainst{} of the \CLfiftyoneAllTests{} locked verdicts went against our expectation, \CLfiftyoneAllMixed{} of
-them mixed (Appendix~\ref{app:v13}). Every objective moves its editors comparably far from the start (relative distance
-\CLfiftyoneDistAllLo--\CLfiftyoneDistAllHi; C3-U4 \CLfiftyoneDistCThreeLo--\CLfiftyoneDistCThreeHi), and where the write lands does not
-decide the outcome: its share in the slot's planes is \CLfiftyoneInplaneLo--\CLfiftyoneInplaneHi{} for C3-U4 but also
+descriptive). With the state target alone ($L_2$, month), editors keep both one-way chains but not every alternating one
+(\CLfiftyeightWsAltLo--\CLfiftyeightWsAltHi; locked, mixed on both backbones).\claim{CL58} \CLfiftyeightAllAgainst{} of the \CLfiftyeightAllTests{} locked verdicts on warm starts went against
+our expectation, \CLfiftyeightAllMixed{} of them mixed (Appendices~\ref{app:v13} and~\ref{app:v14}). Every objective moves its editors
+comparably far from the start (Table~\ref{tab:ws-all}), and where the write lands does not decide the outcome: its share in the slot's
+planes is \CLfiftyoneInplaneLo--\CLfiftyoneInplaneHi{} for C3-U4 but also
 \CLfiftyoneTFinvInplane{} for TFinv on BART-base, which keeps no one-way chain, and \CLfiftyoneCOneTfiveInplane{} for C1 on T5Gemma weekday,
-which keeps the plus path (descriptive). The state target thus keeps both one-way chains on BART-base and T5Gemma weekday, which the decoder objective
+which keeps the plus path writing nearly all of it into the context (descriptive).\claim{CL62} The state target thus keeps both one-way chains on BART-base and T5Gemma weekday, which the decoder objective
 alone does not, and C1,
 whose cross-entropy falls by at least \CLfortysevenCEOrders{} orders of magnitude as it moves, does not fail from the identity only
 because of the path (descriptive).
