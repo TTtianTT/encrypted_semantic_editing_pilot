@@ -14,7 +14,7 @@ C1 is trained so that the decoder outputs the target sentence after one edit, an
 \CLoneCOneRoneBartVal{} on BART-base and \CLoneCOneRoneTfiveVal{} on T5Gemma ($n=\CLoneCOneRoneBartN$ each; Table~\ref{tab:table1}).
 Applied a second time it fails in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ and \CLoneCOneRtwoTfiveVal,
 $n=\CLoneCOneRtwoBartN$ and \CLoneCOneRtwoTfiveN). RRR-16, of the same form but
-fitted on clean encodings, composes for $2N$ steps (\CLoneRRRRtwoNBartVal{} and \CLoneRRRRtwoNTfiveVal), as does the base operator in each of
+fitted on clean encodings, composes for $2N$ steps (\CLoneRRRRtwoNBartVal{} and \CLoneRRRRtwoNTfiveVal), as does the base operator (Appendix~\ref{app:implementation}) in each of
 the ten single-template backbone--domain combinations tested (one-way $\Rk{2N}=\CLoneVfiveBaseMin$). The C1 result holds on five further seeds in each
 of \CLtwentyfourCells{} combinations ($\Rk{2}=\CLtwentyfourSCOneRtwoMax$ in every cell). Nothing in C1's objective asks for more than
 one step, so its failure is permitted; the point is that the usual one-step check cannot tell it apart from an operator that composes.
@@ -27,19 +27,12 @@ unrelated to the change between the clean encodings of source and target (median
 the decoder outputs the target. The editor writes an \emph{instruction} that the decoder carries out, not the next state; a second
 application adds the instruction to a latent that is no longer a clean encoding, and the chain breaks.
 
-\IfFileExists{generated/tables/instr_compact.tex}{%
 \begin{table}[t]\centering\small
 \input{generated/tables/instr_compact.tex}
 \caption{Decoder-trained editors, BART-base / T5Gemma, pooled over worlds, seeds, cells and both one-way paths; one-way $\Rk{2N}=0$
 in every row. $D$: step-1 disagreement. Target-free rows: admitted seeds only. Intervals, ranges and counts, and further editors:
 Table~\ref{tab:instr-more}.}\label{tab:instr}
-\end{table}}{%
-\begin{table*}[t]\centering\scriptsize
-\input{generated/tables/instr.tex}
-\caption{Decoder-trained editors, pooled over worlds, seeds, cells and both one-way paths (two cells: weekday and month; one: month); intervals as in
-Table~\ref{tab:table1}, ranges over (seed, cell, path) units in parentheses. $D$: step-1 disagreement. Target-free rows: admitted
-seeds only. Further editors: Table~\ref{tab:instr-more}.}\label{tab:instr}
-\end{table*}}
+\end{table}
 
 \paragraph{The editor's form does not change what the one-step objective writes.}\claim{CL21}\claim{CL20}\claim{CL29}
 Trained with C1's objective, a LoReFT intervention, a full-rank linear map and an MLP all write instructions (Tables~\ref{tab:instr}

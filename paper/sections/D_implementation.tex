@@ -26,7 +26,8 @@ of the fitted updates; $\lambda$ is chosen per rank on an inner split of the tra
 Proposition~2 (for $\lambda\to0$), not a truncation of the singular values of $\hat B$. FF-$r$ (fundamental-first) differs in one respect: its output subspace is
 forced to contain the slot plane of the fundamental, $Q = \mathrm{orth}([Q_1, V_\perp])$, where $V_\perp$ are the top $r-2$ singular
 vectors of the fitted update with plane~1 removed. The slot-centred variants of v6 (S-RRR-$r$, $E_{\mathrm{all}}$) apply the same fits to
-the slot position only.
+the slot position only. The \emph{base operator} of a backbone--domain combination is RRR-16, except on T5Gemma hour, where the fourth
+round's gate chose rank~32; the gates and the long chains of Section~\ref{sec:prediction} use it.
 
 \paragraph{Harmonic planes, vote model and frozen-plane surgery.}
 The canonical slot encodings are averaged over training worlds after removing each world's mean; their discrete Fourier components,
