@@ -1,0 +1,78 @@
+{
+  "name": "WL2-id/t5/month",
+  "unit": "WL2-id",
+  "backbone": "t5",
+  "domain": "month",
+  "init": "identity",
+  "objective": "L2",
+  "Sset": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed": 63,
+  "updates": 1200,
+  "dev_step1": {
+    "plus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    },
+    "minus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    }
+  },
+  "admitted": true,
+  "dist_from_init": {
+    "plus": {
+      "delta_fro": 7.106852372191711,
+      "bias": 0.07703390524468233
+    },
+    "minus": {
+      "delta_fro": 6.877027491820744,
+      "bias": 0.10141057311365126
+    }
+  },
+  "train_terms": {
+    "ce": {
+      "first": 1.2483791708946228,
+      "first_k": 1.2350854650139809,
+      "last_k": 0.7828856135408083,
+      "k": 50,
+      "logged_first": 2,
+      "logged_last": 2
+    },
+    "l2": {
+      "first": 1.243375837802887,
+      "first_k": 1.0117103055119514,
+      "last_k": 0.3531997536867857,
+      "k": 50,
+      "logged_first": 50,
+      "logged_last": 50
+    },
+    "loss": {
+      "first": 1.243375837802887,
+      "first_k": 1.0117103055119514,
+      "last_k": 0.3531997536867857,
+      "k": 50,
+      "logged_first": 50,
+      "logged_last": 50
+    }
+  },
+  "S_drawn_mean": 2.5091666666666668,
+  "train_seconds": 21.85493302345276,
+  "seconds": 33.53923296928406,
+  "job": "77469",
+  "path": "local/WL2-id_t5_month_s63_u1200.pt"
+}

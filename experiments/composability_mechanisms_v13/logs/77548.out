@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v13/analyze14.py", line 115, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v13/analyze14.py", line 61, in main
+    w = read(f); v = w['verdict_ws']['verdict']; out['verdicts'][f'WL2-ws/{bb}/month'] = dict(verdict=v, expected=E[f'WL2-ws/{bb}/month'], judged=judge(v, E[f'WL2-ws/{bb}/month']), **w['verdict_ws'])
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'verdict'
+srun: error: Jupyter: task 0: Exited with exit code 1

@@ -1,0 +1,20 @@
+=== dre14.py --backbone t5 --smoke
+Loading weights:   0%|          | 0/732 [00:00<?, ?it/s]Loading weights: 100%|██████████| 732/732 [00:00<00:00, 8221.61it/s]
+dre t5 WS-C1_s56 {"plus": {"worlds": 8, "excluded": 0.0, "evaluable": true, "D_re": 0.75, "ratio_median": 0.6321586072444916, "ratio_q90": 0.8844889760017394, "split": "dev", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 8, "excluded": 0.0, "evaluable": true, "D_re": 0.875, "ratio_median": 0.6693958044052124, "ratio_q90": 1.0268138885498046, "split": "dev", "D_path": 0.0, "R2N_path": 0.0}}
+=== sm14.py --backbone t5 --smoke
+Loading weights:   0%|          | 0/732 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 581/732 [00:00<00:00, 5783.67it/s]Loading weights: 100%|██████████| 732/732 [00:00<00:00, 5933.71it/s]
+sm t5 59 [[1, 0.628, 1.0, 0.007], [2, 0.652, 1.0, 0.013], [3, 0.769, 1.0, 0.014], [4, 0.831, 1.0, 0.014], [5, 0.787, 1.0, 0.017], [6, 0.679, 1.0, 0.016], [7, 0.733, 1.0, 0.016], [8, 0.952, 1.0, 0.011], [9, 1.086, 1.0, 0.013], [10, 1.144, 1.0, 0.012], [11, 1.102, 1.0, 0.011], [12, 1.072, 1.0, 0.013], [13, 1.157, 1.0, 0.012], [14, 1.317, 1.0, 0.014]]
+=== precheck14.py --backbone t5
+Loading weights:   0%|          | 0/732 [00:00<?, ?it/s]Loading weights: 100%|██████████| 732/732 [00:00<00:00, 7314.76it/s]
+ref t5 n_t5_C3U4n_month_s42_u1200 {'plus': 1.0, 'minus': 1.0, 'alt': 0.062}
+ref t5 n_t5_C3U4n_month_s43_u1200 {'plus': 1.0, 'minus': 1.0, 'alt': 0.219}
+precheck14 t5 AU/t5/month 62 {'plus': 1.0, 'minus': 0.969, 'alt': 0.156}
+precheck14 t5 AU/t5/month 63 {'plus': 1.0, 'minus': 0.125, 'alt': 0.031}
+precheck14 t5 AU/t5/month 64 {'plus': 1.0, 'minus': 0.844, 'alt': 0.062}
+precheck14 t5 WL2-ws/t5/month 62 {'plus': 1.0, 'minus': 1.0, 'alt': 0.844}
+precheck14 t5 WL2-ws/t5/month 63 {'plus': 1.0, 'minus': 1.0, 'alt': 0.688}
+precheck14 t5 WL2-ws/t5/month 64 {'plus': 1.0, 'minus': 1.0, 'alt': 0.938}
+precheck14 t5 WL2-id/t5/month 62 {'plus': 1.0, 'minus': 1.0, 'alt': 0.562}
+precheck14 t5 WL2-id/t5/month 63 {'plus': 1.0, 'minus': 1.0, 'alt': 0.438}
+precheck14 t5 WL2-id/t5/month 64 {'plus': 1.0, 'minus': 1.0, 'alt': 0.75}
+precheck14 summary t5 {"AU/t5/month": {"seeds": 3, "admitted": 3, "implied_on_dev": "H-au-noalt", "alt_R2N_sim": [0.1562, 0.0312, 0.0625], "plus_R2N_sim": [1.0, 1.0, 1.0]}, "WL2-ws/t5/month": {"seeds": 3, "admitted": 3, "implied_on_dev": "mixed", "alt_R2N_sim": [0.8438, 0.6875, 0.9375], "plus_R2N_sim": [1.0, 1.0, 1.0]}, "WL2-id/t5/month": {"seeds": 3, "admitted": 3, "implied_on_dev": "descriptive", "alt_R2N_sim": [0.5625, 0.4375, 0.75], "plus_R2N_sim": [1.0, 1.0, 1.0]}}

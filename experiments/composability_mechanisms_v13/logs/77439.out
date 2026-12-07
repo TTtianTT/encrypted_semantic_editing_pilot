@@ -1,0 +1,92 @@
+{
+ "cost": {
+  "bart": {
+   "seconds": 724.7936668395996,
+   "world_steps": 1008640,
+   "s_per_world_step": 0.0007185850916477629
+  },
+  "t5": {
+   "seconds": 1270.3298244476318,
+   "world_steps": 214400,
+   "s_per_world_step": 0.005925045822983357
+  }
+ },
+ "a": {
+  "candidates": 105,
+  "units": 79,
+  "by_family": {
+   "closed-form RRR-16": 8,
+   "closed-form S-RRR (N-1)": 8,
+   "state-supervised": 63
+  },
+  "by_family_domain_backbone": {
+   "closed-form RRR-16 | compass8 | bart": 1,
+   "closed-form RRR-16 | compass8 | t5": 1,
+   "closed-form RRR-16 | hour | bart": 1,
+   "closed-form RRR-16 | hour | t5": 1,
+   "closed-form RRR-16 | month | bart": 1,
+   "closed-form RRR-16 | month | t5": 1,
+   "closed-form RRR-16 | weekday | bart": 1,
+   "closed-form RRR-16 | weekday | t5": 1,
+   "closed-form S-RRR (N-1) | compass8 | bart": 1,
+   "closed-form S-RRR (N-1) | compass8 | t5": 1,
+   "closed-form S-RRR (N-1) | hour | bart": 1,
+   "closed-form S-RRR (N-1) | hour | t5": 1,
+   "closed-form S-RRR (N-1) | month | bart": 1,
+   "closed-form S-RRR (N-1) | month | t5": 1,
+   "closed-form S-RRR (N-1) | weekday | bart": 1,
+   "closed-form S-RRR (N-1) | weekday | t5": 1,
+   "state-supervised | compass | bart": 3,
+   "state-supervised | egoside | bart": 3,
+   "state-supervised | month | bart": 25,
+   "state-supervised | weekday | bart": 29,
+   "state-supervised | weekday-mt | bart": 3
+  },
+  "by_backbone": {
+   "bart": 71,
+   "t5": 8
+  },
+  "stored_margin": {
+   "= 1": 62,
+   "[0.90, 0.95)": 6,
+   "[0.95, 1)": 11
+  },
+  "need_for_holds": 72,
+  "fewer_than_for_fails": 56,
+  "gpu_hours_est": {
+   "bart": 0.07997053642159993,
+   "t5": 0.0821606354120359
+  }
+ },
+ "a_excluded": 26,
+ "b": {
+  "units": 42,
+  "by_family": {
+   "Table-1 C3-U4": 10,
+   "closed-form RRR-16": 16,
+   "closed-form S-RRR (N-1)": 16
+  },
+  "by_family_backbone_path": {
+   "Table-1 C3-U4 | bart | minus": 3,
+   "Table-1 C3-U4 | bart | plus": 3,
+   "Table-1 C3-U4 | t5 | minus": 2,
+   "Table-1 C3-U4 | t5 | plus": 2,
+   "closed-form RRR-16 | bart | minus": 4,
+   "closed-form RRR-16 | bart | plus": 4,
+   "closed-form RRR-16 | t5 | minus": 4,
+   "closed-form RRR-16 | t5 | plus": 4,
+   "closed-form S-RRR (N-1) | bart | minus": 4,
+   "closed-form S-RRR (N-1) | bart | plus": 4,
+   "closed-form S-RRR (N-1) | t5 | minus": 4,
+   "closed-form S-RRR (N-1) | t5 | plus": 4
+  },
+  "gpu_hours_est": {
+   "bart": 0.07281662262030665,
+   "t5": 0.5372041546171576
+  },
+  "gpu_hours_est_beyond_4N_only": {
+   "bart": 0.04368997357218399,
+   "t5": 0.3223224927702946
+  }
+ }
+}

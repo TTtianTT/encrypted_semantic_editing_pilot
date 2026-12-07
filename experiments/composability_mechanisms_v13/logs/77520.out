@@ -1,0 +1,165 @@
+=== run14.py --backbone bart --part wl2
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5153.05it/s]
+wl2 bart WL2-ws_bart_month_s62 {'plus': 1.0, 'minus': 1.0, 'alt': 0.825} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 0.806}
+wl2 bart WL2-ws_bart_month_s63 {'plus': 1.0, 'minus': 1.0, 'alt': 0.65} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 0.656}
+wl2 bart WL2-ws_bart_month_s64 {'plus': 1.0, 'minus': 1.0, 'alt': 0.8} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 0.988}
+wl2 bart WL2-id_bart_month_s62 {'plus': 1.0, 'minus': 1.0, 'alt': 0.981} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 0.919}
+wl2 bart WL2-id_bart_month_s63 {'plus': 1.0, 'minus': 1.0, 'alt': 0.956} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 1.0}
+wl2 bart WL2-id_bart_month_s64 {'plus': 1.0, 'minus': 1.0, 'alt': 0.894} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 0.931}
+wl2 verdict bart {'verdict': 'mixed', 'admitted': 3, 'stay_seeds': 0, 'leave_seeds': 0}
+done wl2 bart 126
+=== run14.py --backbone bart --part au
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5478.66it/s]
+au bart AU_bart_hour_s62 {'plus': (1.0, 0.931), 'minus': (0.0, 0.0), 'alt': (0.094, 0.0)} D 0.0 sim {'plus': 1.0, 'minus': 0.388, 'alt': 0.037}
+au bart AU_bart_hour_s63 {'plus': (1.0, 0.344), 'minus': (1.0, 0.844), 'alt': (0.037, 0.0)} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 0.044}
+au bart AU_bart_hour_s64 {'plus': (1.0, 0.931), 'minus': (1.0, 1.0), 'alt': (0.05, 0.013)} D 0.0 sim {'plus': 1.0, 'minus': 1.0, 'alt': 0.069}
+au verdict bart {'verdict': 'H-au-noalt', 'admitted': 3, 'alt_ge_090': 0, 'alt_le_050': 3}
+done au bart 112
+=== run14.py --backbone bart --part aut
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 4710.78it/s]
+aut bart AU_bart_hour_s62 0.113 latent 0.081 {24: 7, 11: 31, 8: 12, 9: 18, 7: 16, 13: 16, 10: 14, 12: 9, 14: 9, 15: 7, 22: 1, 17: 2}
+aut bart AU_bart_hour_s63 0.081 latent 0.087 {12: 13, 7: 29, 22: 9, 11: 5, 17: 14, 9: 15, 10: 3, 16: 3, 13: 26, 20: 12, 8: 1, 18: 3, 15: 14}
+aut bart AU_bart_hour_s64 0.075 latent 0.094 {12: 21, 7: 70, 8: 21, 13: 6, 5: 2, 9: 4, 11: 18, 10: 4, 23: 1, 19: 1}
+aut bart ref_C3U4n_s42 0.3 latent 0.469 {12: 13, 20: 5, 18: 15, 24: 7, 10: 3, 8: 7, 16: 15, 23: 4, 22: 7, 7: 13, 17: 7, 19: 2, 13: 7, 15: 2, 11: 1, 14: 3, 5: 1}
+aut bart ref_C3U4n_s43 0.456 latent 0.431 {17: 6, 20: 14, 15: 7, 22: 3, 14: 3, 24: 2, 18: 15, 16: 3, 23: 7, 21: 5, 13: 5, 12: 5, 7: 8, 11: 1, 9: 2, 19: 1}
+aut bart ref_C3U4n_s44 0.263 latent 0.244 {24: 9, 19: 8, 22: 4, 9: 11, 13: 8, 7: 3, 17: 8, 11: 7, 8: 8, 18: 19, 16: 4, 20: 13, 21: 5, 23: 2, 15: 4, 14: 3, 12: 1, 6: 1}
+done aut bart 62
+=== run14.py --backbone bart --part lc2b-srrr
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5417.78it/s]
+lc2b bart bart/weekday/RKslot6/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 15
+lc2b bart bart/weekday/RKslot6/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 13
+lc2b bart bart/month/RKslot11/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 22
+lc2b bart bart/month/RKslot11/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 22
+lc2b bart bart/hour/RKslot11/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 24
+lc2b bart bart/hour/RKslot11/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 23
+lc2b bart bart/compass8/RKslot7/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 15
+lc2b bart bart/compass8/RKslot7/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 15
+done lc2b-srrr bart 171
+=== run14.py --backbone bart --part lc2a
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5420.46it/s]
+lc2a bart bart_compass_e1_C3_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart_compass_e1_C3_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 3
+lc2a bart bart_compass_e1_C3_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 3
+lc2a bart bart_egoside_e1_C3_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 3
+lc2a bart bart_egoside_e1_C3_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 3
+lc2a bart bart_egoside_e1_C3_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 3
+lc2a bart bart_weekday_e1_C3_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.51875} check 0 6
+lc2a bart bart_weekday_e1_C3_s43_alt {"n": 160, "stored_R2N": 0.9875, "R_2N": 0.9875, "R_4N": 0.3625} check 0 5
+lc2a bart bart_weekday_e1_C3_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.2} check 0 5
+lc2a bart bart_month_a_C3_rrrinit_s42_alt {"n": 160, "stored_R2N": 0.99375, "R_2N": 0.99375, "R_4N": 0.0} check 0 18
+lc2a bart bart_month_a_C3_rrrinit_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 18
+lc2a bart bart_month_a_C3_rrrinit_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 15
+lc2a bart bart_month_u_C3U4_s43_alt {"n": 160, "stored_R2N": 0.94375, "R_2N": 0.94375, "R_4N": 0.125} check 0 11
+lc2a bart bart_month_u_C3U4_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.18125} check 0 10
+lc2a bart bart_month_p2_a_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 12
+lc2a bart bart_month_p2_a_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 13
+lc2a bart bart_month_p2_a_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 18
+lc2a bart bart_month_C3n1200_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.775} check 0 9
+lc2a bart bart_month_C3n1200_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.16875} check 0 12
+lc2a bart bart_month_C3n1200_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 16
+lc2a bart bart_month_C3n2400_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.86875} check 0 9
+lc2a bart bart_month_C3n2400_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.8375} check 0 9
+lc2a bart bart_month_C3n2400_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.9375} check 0 9
+lc2a bart bart_month_p2_c_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 17
+lc2a bart bart_month_p2_c_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 16
+lc2a bart bart_month_p2_c_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 20
+lc2a bart bart_weekday_C3n1200_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart_weekday_C3n1200_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart_weekday_C3n1200_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart_weekday_C3n2400_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.99375} check 0 5
+lc2a bart bart_weekday_C3n2400_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.51875} check 0 6
+lc2a bart bart_weekday_C3n2400_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.5125} check 0 6
+lc2a bart bart_weekday_C3n900_s42_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.96875} check 0 5
+lc2a bart bart_weekday_C3n900_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart_weekday_C3n900_s44_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart_weekday-mt_SC3U4_s42_alt {"n": 160, "stored_R2N": 0.95625, "R_2N": 0.95625, "R_4N": 0.69375} check 0 4
+lc2a bart bart_weekday-mt_SC3U4_s43_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.86875} check 0 4
+lc2a bart bart_weekday-mt_SC3U4_s44_alt {"n": 160, "stored_R2N": 0.96875, "R_2N": 0.96875, "R_4N": 0.3375} check 0 4
+lc2a bart bart_weekday_C3n600s7_s45_alt {"n": 160, "stored_R2N": 0.9625, "R_2N": 0.9625, "R_4N": 0.66875} check 0 5
+lc2a bart bart_weekday_C3n900s7_s45_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.99375} check 0 5
+lc2a bart bart_weekday_C3n1200s7_s45_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart_weekday_C3n600s7_s46_alt {"n": 160, "stored_R2N": 0.93125, "R_2N": 0.93125, "R_4N": 0.38125} check 0 5
+lc2a bart bart_weekday_C3n900s7_s46_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.95} check 0 5
+lc2a bart bart_weekday_C3n1200s7_s46_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.90625} check 0 5
+lc2a bart bart_weekday_C3n600s7_s47_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.40625} check 0 5
+lc2a bart bart_weekday_C3n900s7_s47_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.80625} check 0 5
+lc2a bart bart_weekday_C3n1200s7_s47_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.8625} check 0 5
+lc2a bart bart_month_C3n1200s7_s45_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.3625} check 0 9
+lc2a bart bart_month_C3n1200s7_s46_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.4125} check 0 9
+lc2a bart bart_month_C3n900s7_s47_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.36875} check 0 9
+lc2a bart bart_month_C3n1200s7_s47_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.8} check 0 9
+lc2a bart bart_weekday_LoReFTC3U4_s46_alt {"n": 160, "stored_R2N": 0.975, "R_2N": 0.975, "R_4N": 0.3} check 0 6
+lc2a bart bart_weekday_LoReFTC3U4_s47_alt {"n": 160, "stored_R2N": 0.9125, "R_2N": 0.9125, "R_4N": 0.40625} check 0 5
+lc2a bart bart_weekday_n9_C3U4_s46_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.7125} check 0 5
+lc2a bart bart_weekday_n9_C3U4_s47_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.8625} check 0 5
+lc2a bart bart_weekday_n9_C3U4_s48_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.8375} check 0 5
+lc2a bart bart_weekday_n9_C3U4_s49_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.78125} check 0 5
+lc2a bart bart_month_n9_C3U4_s45_alt {"n": 160, "stored_R2N": 0.9625, "R_2N": 0.9625, "R_4N": 0.2} check 0 9
+lc2a bart bart_month_n9_C3U4_s46_alt {"n": 160, "stored_R2N": 0.9625, "R_2N": 0.9625, "R_4N": 0.1375} check 0 9
+lc2a bart bart_month_n9_C3U4_s48_alt {"n": 160, "stored_R2N": 0.94375, "R_2N": 0.94375, "R_4N": 0.2375} check 0 9
+lc2a bart bart_month_n9_C3U4_s49_alt {"n": 160, "stored_R2N": 0.925, "R_2N": 0.925, "R_4N": 0.1625} check 0 9
+lc2a bart bart_weekday_LoReFTC3U4_s45_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.30625} check 0 5
+lc2a bart bart_weekday_n9_C3U4_s45_alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart/weekday/RRR16/alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart/weekday/RKslot6/alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 5
+lc2a bart bart/month/RRR16/alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.0} check 0 16
+lc2a bart bart/month/RKslot11/alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 1.0} check 0 9
+lc2a bart bart/hour/RRR16/alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.175} check 0 12
+lc2a bart bart/hour/RKslot11/alt {"n": 160, "stored_R2N": 0.98125, "R_2N": 0.98125, "R_4N": 0.9} check 0 9
+lc2a bart bart/compass8/RRR16/alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.8} check 0 6
+lc2a bart bart/compass8/RKslot7/alt {"n": 160, "stored_R2N": 1.0, "R_2N": 1.0, "R_4N": 0.975} check 0 6
+done lc2a bart 581
+=== dre14.py --backbone bart --run
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5843.35it/s]
+dre bart WS-C1_s56 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.54375, "ratio_median": 0.5164304971694946, "ratio_q90": 0.5963881552219391, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.9875, "ratio_median": 0.6707034409046173, "ratio_q90": 0.7650255799293518, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_s57 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.69375, "ratio_median": 0.5508421361446381, "ratio_q90": 0.6235225915908813, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.95, "ratio_median": 0.6798166930675507, "ratio_q90": 0.7630933880805969, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_s58 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.7125, "ratio_median": 0.540759265422821, "ratio_q90": 0.6120813369750976, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.9125, "ratio_median": 0.6071546673774719, "ratio_q90": 0.691751903295517, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1U4_s56 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.825, "ratio_median": 0.53029665350914, "ratio_q90": 0.5735811531543732, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.3200729489326477, "ratio_q90": 0.3855681002140045, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1U4_s57 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.3868551701307297, "ratio_q90": 0.47374717593193055, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.01875, "ratio_median": 0.4040469825267792, "ratio_q90": 0.4347237378358841, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1U4_s58 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.70625, "ratio_median": 0.5536188185214996, "ratio_q90": 0.7120948612689972, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.5829389989376068, "ratio_q90": 0.6486772000789642, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-TFcyc_s56 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.16357102990150452, "ratio_q90": 0.1925862804055214, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.15420815348625183, "ratio_q90": 0.1745382860302925, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-TFcyc_s57 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.15113798528909683, "ratio_q90": 0.1883012130856514, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.1648246869444847, "ratio_q90": 0.1797015994787216, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-TFcyc_s58 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.14825115352869034, "ratio_q90": 0.17280788570642472, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.14248698204755783, "ratio_q90": 0.16144035160541534, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-TFinv_s56 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.23363633453845978, "ratio_q90": 0.2598278820514679, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.2273504063487053, "ratio_q90": 0.245146507024765, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-TFinv_s57 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.2098514288663864, "ratio_q90": 0.24272451251745222, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.20713013410568237, "ratio_q90": 0.23567748367786406, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-TFinv_s58 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.21455619484186172, "ratio_q90": 0.23921328634023667, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.20581118762493134, "ratio_q90": 0.23415690064430236, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-PC1_s56 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.7001661956310272, "ratio_q90": 0.775705772638321, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.7590515315532684, "ratio_q90": 0.824062830209732, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-PC1_s57 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.686431497335434, "ratio_q90": 0.7202463448047638, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.6413264572620392, "ratio_q90": 0.6666683077812194, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-PC1_s58 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.6518097221851349, "ratio_q90": 0.6911698400974273, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.6815005540847778, "ratio_q90": 0.7409664332866669, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_s56_a0.5 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.7769444584846497, "ratio_q90": 0.8576872825622559, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.5, "ratio_median": 0.49959053099155426, "ratio_q90": 0.5430386304855347, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_s57_a0.5 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.8415079116821289, "ratio_q90": 0.9452937722206116, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.40625, "ratio_median": 0.4944257289171219, "ratio_q90": 0.5291614592075348, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_s58_a0.5 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.9341995418071747, "ratio_q90": 0.9731254875659943, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.95625, "ratio_median": 0.5348586142063141, "ratio_q90": 0.6154249966144562, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C3U4_month_s59 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.082215566188097, "ratio_q90": 0.10489062964916228, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08240325003862381, "ratio_q90": 0.09987593814730644, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-C3U4_month_s60 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08508014306426048, "ratio_q90": 0.11036786735057831, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08495648950338364, "ratio_q90": 0.10921953618526459, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-C3U4_month_s61 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.0835939459502697, "ratio_q90": 0.11022555753588677, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08410463109612465, "ratio_q90": 0.10173504948616027, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-PCU4_month_s59 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.7017433345317841, "ratio_q90": 0.7373550951480865, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.99375, "ratio_median": 0.5578023195266724, "ratio_q90": 0.6386281967163085, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-PCU4_month_s60 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.6119998693466187, "ratio_q90": 0.7234229147434235, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.658513605594635, "ratio_q90": 0.7232694149017334, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-PCU4_month_s61 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.91875, "ratio_median": 0.6254479587078094, "ratio_q90": 0.6933027982711792, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.9875, "ratio_median": 0.5942164957523346, "ratio_q90": 0.6326223194599152, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_weekday_s59 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.98125, "ratio_median": 0.6738877296447754, "ratio_q90": 0.734926724433899, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.704252153635025, "ratio_q90": 0.7839078783988953, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_weekday_s60 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.8375, "ratio_median": 0.5966118276119232, "ratio_q90": 0.6519666373729706, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.6597239077091217, "ratio_q90": 0.7203592002391815, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C1_weekday_s61 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.9875, "ratio_median": 0.670486181974411, "ratio_q90": 0.7224638521671295, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 1.0, "ratio_median": 0.7126621901988983, "ratio_q90": 0.7593405365943908, "split": "confirm5", "D_path": 0.0, "R2N_path": 0.0}}
+dre bart WS-C3U4_weekday_s59 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.0811627209186554, "ratio_q90": 0.10724144726991654, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08533288910984993, "ratio_q90": 0.10832216888666153, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-C3U4_weekday_s60 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08711016178131104, "ratio_q90": 0.11321612745523452, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08417632430791855, "ratio_q90": 0.11009028404951096, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+dre bart WS-C3U4_weekday_s61 {"plus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.0854710154235363, "ratio_q90": 0.10828329548239708, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}, "minus": {"worlds": 160, "excluded": 0.0, "evaluable": true, "D_re": 0.0, "ratio_median": 0.08736467733979225, "ratio_q90": 0.11411715596914292, "split": "confirm5", "D_path": 0.0, "R2N_path": 1.0}}
+=== sm14.py --backbone bart --run
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5655.20it/s]
+sm bart 59 [[1, 0.669, 1.0, 0.056], [2, 0.865, 1.0, 0.087], [3, 1.081, 1.0, 0.128], [4, 1.259, 1.0, 0.181], [5, 1.221, 1.0, 0.179], [6, 1.45, 1.0, 0.178], [7, 1.683, 1.0, 0.19], [8, 1.927, 1.0, 0.272], [9, 2.153, 1.0, 0.275], [10, 2.454, 1.0, 0.302], [11, 2.669, 1.0, 0.306], [12, 2.681, 1.0, 0.278], [13, 2.874, 1.0, 0.267], [14, 3.123, 1.0, 0.245]]
+sm bart 60 [[1, 0.59, 1.0, 0.069], [2, 0.784, 1.0, 0.111], [3, 0.987, 1.0, 0.152], [4, 1.131, 1.0, 0.226], [5, 1.055, 1.0, 0.241], [6, 1.261, 1.0, 0.224], [7, 1.481, 1.0, 0.23], [8, 1.67, 1.0, 0.315], [9, 1.897, 1.0, 0.305], [10, 2.169, 1.0, 0.33], [11, 2.359, 1.0, 0.342], [12, 2.306, 1.0, 0.309], [13, 2.498, 1.0, 0.292], [14, 2.729, 1.0, 0.269]]
+sm bart 61 [[1, 0.663, 1.0, 0.053], [2, 0.855, 1.0, 0.085], [3, 1.072, 1.0, 0.121], [4, 1.252, 1.0, 0.171], [5, 1.22, 1.0, 0.17], [6, 1.458, 1.0, 0.162], [7, 1.717, 1.0, 0.166], [8, 1.973, 1.0, 0.247], [9, 2.221, 1.0, 0.248], [10, 2.518, 1.0, 0.284], [11, 2.74, 1.0, 0.284], [12, 2.762, 1.0, 0.266], [13, 2.962, 1.0, 0.249], [14, 3.233, 1.0, 0.22]]
+=== run14.py --backbone bart --part lc2b-rest
+Loading weights:   0%|          | 0/259 [00:00<?, ?it/s]Loading weights: 100%|██████████| 259/259 [00:00<00:00, 5997.29it/s]
+lc2b bart bart/weekday/RRR16/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 14
+lc2b bart bart/weekday/RRR16/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 13
+lc2b bart bart/month/RRR16/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 22
+lc2b bart bart/month/RRR16/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 22
+lc2b bart bart/hour/RRR16/plus {"n": 160, "R_2N": 1.0, "R_4N": 0.325, "R_10N": 0.0, "v13_R4N": 0.325} check 0 23
+lc2b bart bart/hour/RRR16/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 0.0, "v13_R4N": 1.0} check 0 23
+lc2b bart bart/compass8/RRR16/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 15
+lc2b bart bart/compass8/RRR16/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": 1.0} check 0 15
+lc2b bart bart/month/C3U4v4_s42/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 0.0, "v13_R4N": null} check 0 22
+lc2b bart bart/month/C3U4v4_s42/minus {"n": 160, "R_2N": 1.0, "R_4N": 0.60625, "R_10N": 0.0, "v13_R4N": null} check 0 22
+lc2b bart bart/month/C3U4v4_s43/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 0.0, "v13_R4N": null} check 0 22
+lc2b bart bart/month/C3U4v4_s43/minus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 1.0, "v13_R4N": null} check 290 22
+lc2b bart bart/month/C3U4v4_s44/plus {"n": 160, "R_2N": 1.0, "R_4N": 1.0, "R_10N": 0.0, "v13_R4N": null} check 0 22
+lc2b bart bart/month/C3U4v4_s44/minus {"n": 160, "R_2N": 0.9, "R_4N": 0.0, "R_10N": 0.0, "v13_R4N": null} check 0 25
+done lc2b-rest bart 297
