@@ -1012,12 +1012,12 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 368
+   - `\CLthirtyeightTotal` = 369
    - `\CLthirtyeightDecided` = 160
    - `\CLthirtyeightAsExpected` = 75
    - `\CLthirtyeightAgainst` = 19
    - `\CLthirtyeightNone` = 66
-   - `\CLthirtyeightConfirmed` = 117
+   - `\CLthirtyeightConfirmed` = 118
    - `\CLthirtyeightWritten` = 119 — entries whose plan named a hypothesis (any outcome)
    - `\CLthirtyeightStrict` = 91
    - `\CLthirtyeightRatePublished` = 0.75 — (confirmed + decided) / all

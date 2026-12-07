@@ -13,6 +13,9 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json'),
           ('v11', 'composability_mechanisms_v10', 'results/predictions.json'), ('v12', 'composability_mechanisms_v11', 'results/predictions.json')]
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
+# LEAD_ROUND12 B44: the third round's gate is a node of its predictions file whose verdict key is 'pass' (not 'pass_'), so walk() does not
+# pick it up; it is read here and entered as v3/G3_0 in the same form as the other gates.
+INLINE_GATES = {'v3': [('G3_0', 'G3_0', 'pass')]}
 NOTES = {('v6', 'K/K2'): '(superseded: not replicated in v7 (K5/K7))', ('v6', 'K/Q17prime'): '(K2 not replicated in v7)'}   # B28
 CONTROL = {('v2', 'B1'), ('v3', 'B/B1p'), ('v4', 'X/X1'), ('v5', 'B/B1'), ('v6', 'K/K4'), ('v7', 'K9 (secondary)')}   # name3 / bind3fix: no routing (a(i))
 # LEAD_ROUND7 B5 (M4): the expectation written in each round's plan at its lock commit (git show <lock>:experiments/<dir>/PLAN.md, line
@@ -274,6 +277,8 @@ def main():
         found = []; walk(read(p), "", found)
         for path, node in found:
             cls, v = outcome(node); rows_.append(dict(round=r, experiment=d, id=path, verdict=v, outcome=cls, lock=lock))
+        for gi, key, vk in INLINE_GATES.get(r, ()):           # sanity gates inside the predictions file under a key walk() does not read
+            v = read(p)[key][vk] is True; rows_.append(dict(round=r, experiment=d, id=gi, verdict=v, outcome="confirmed" if v else "failed", lock=lock))
         for gi, gname in GATES.get(r, ()):                     # sanity gates kept in separate result files
             gs = [read(f"experiments/{d}/results/{gname}_{bb}.json") for bb in ("bart", "t5") if (REPO / f"experiments/{d}/results/{gname}_{bb}.json").exists()]
             v = all(g.get("pass") for g in gs); rows_.append(dict(round=r, experiment=d, id=gi, verdict=v, outcome="confirmed" if v else "failed", lock=lock))
