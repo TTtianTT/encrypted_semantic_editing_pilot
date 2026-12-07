@@ -1012,17 +1012,17 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 369
-   - `\CLthirtyeightDecided` = 160
-   - `\CLthirtyeightAsExpected` = 75
+   - `\CLthirtyeightTotal` = 380
+   - `\CLthirtyeightDecided` = 164
+   - `\CLthirtyeightAsExpected` = 79
    - `\CLthirtyeightAgainst` = 19
    - `\CLthirtyeightNone` = 66
-   - `\CLthirtyeightConfirmed` = 118
-   - `\CLthirtyeightWritten` = 119 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 91
-   - `\CLthirtyeightRatePublished` = 0.75 — (confirmed + decided) / all
+   - `\CLthirtyeightConfirmed` = 119
+   - `\CLthirtyeightWritten` = 128 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 100
+   - `\CLthirtyeightRatePublished` = 0.74 — (confirmed + decided) / all
    - `\CLthirtyeightRateExpected` = 0.52 — (confirmed + decided as expected) / all
-   - `\CLthirtyeightRateExpectedExcl` = 0.64 — as above, without the decided entries that had no expectation
+   - `\CLthirtyeightRateExpectedExcl` = 0.63 — as above, without the decided entries that had no expectation
    - `\CLthirtyeightElevenTests` = 43 — v11: locked tests classified under its rule 8 (analyze11 class_counts)
    - `\CLthirtyeightElevenAsExpected` = 24
    - `\CLthirtyeightElevenAgainst` = 8
@@ -1033,6 +1033,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyeightTwelveAsExpected` = 32
    - `\CLthirtyeightTwelveAgainst` = 11
    - `\CLthirtyeightTwelveNone` = 19
+   - `\CLthirtyeightThirteenTests` = 10 — v13: locked tests (gate aside), analyze13 classes
+   - `\CLthirtyeightThirteenAsExpected` = 4
+   - `\CLthirtyeightThirteenAgainst` = 5
+   - `\CLthirtyeightThirteenNone` = 1
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
    - Notes: Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.
@@ -1284,7 +1288,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL50
 
 1. **Statement.** Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday except for RRR-16 on T5Gemma.
-2. **Status.** decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation, that of S-RRR on T5Gemma as expected
+2. **Status.** decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation, that of S-RRR on T5Gemma as expected; the reader controls of the thirteenth round (RC, on clean encodings and re-encoded decoded sentences) are descriptive
    - Supporting predictions: v12/CONS2/bart/C1/pp/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/pp/read (decided, H-read-drift); v12/CONS2/bart/C1/mm/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/mm/read (decided, H-read-drift); v12/CONS2/bart/C1/pm/decode (decided, H-cons2-fail); v12/CONS2/bart/C1/pm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/pp/decode (decided, H-cons2-state); v12/CONS2/bart/C3U4/pp/read (decided, H-read-drift); v12/CONS2/bart/C3U4/mm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/pm/decode (decided, H-cons2-state); v12/CONS2/bart/C3U4/pm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pp/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/pp/read (decided, H-read-drift); v12/CONS2/bart/RRR16/mm/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/mm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pm/decode (decided, H-cons2-state); v12/CONS2/bart/RRR16/pm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pp/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/pp/read (decided, H-read-drift); v12/CONS2/bart/SRRR/mm/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/mm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pm/decode (decided, H-cons2-state); v12/CONS2/bart/SRRR/pm/read (decided, H-read-drift); v12/CONS2/t5/C1/pp/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/pp/read (decided, H-read-drift); v12/CONS2/t5/C1/mm/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/mm/read (decided, H-read-drift); v12/CONS2/t5/C1/pm/decode (decided, H-cons2-fail); v12/CONS2/t5/C1/pm/read (decided, H-read-drift); v12/CONS2/t5/C3U4/pp/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/pp/read (decided, H-read-drift); v12/CONS2/t5/C3U4/mm/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/mm/read (decided, H-read-drift); v12/CONS2/t5/C3U4/pm/decode (decided, H-cons2-state); v12/CONS2/t5/C3U4/pm/read (decided, H-read-drift); v12/CONS2/t5/RRR16/pp/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/pp/read (decided, H-read-ok); v12/CONS2/t5/RRR16/mm/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/mm/read (decided, H-read-ok); v12/CONS2/t5/RRR16/pm/decode (decided, H-cons2-state); v12/CONS2/t5/RRR16/pm/read (decided, H-read-ok); v12/CONS2/t5/SRRR/pp/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/pp/read (decided, H-read-drift); v12/CONS2/t5/SRRR/mm/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/mm/read (decided, H-read-drift); v12/CONS2/t5/SRRR/pm/decode (decided, H-cons2-state); v12/CONS2/t5/SRRR/pm/read (decided, H-read-drift)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1304,7 +1308,117 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiftyAgainst` = 6
    - `\CLfiftyReadRRRBartStepOne` = 1.00 — reader, weekday, after the first step, RRR-16 BART, min over direction pairs (control)
    - `\CLfiftyReadCThreeWdMin` = 0.16 — reader, weekday, step 48, C3-U4, min over backbones, seeds and direction pairs
+   - `\CLfiftyRCCleanMin` = 1.00 — v13 RC (descriptive): reader on clean encodings of all 84 state pairs of confirm11, min over heads and backbones
+   - `\CLfiftyRCReencMin` = 0.975 — v13 RC: reader on re-encoded decoded sentences at steps 1, 24, 48, min
+   - `\CLfiftyRCReencGap` = 0.00 — v13 RC: largest shortfall of the re-encoded reading below the decoding accuracy (0 = never below)
 5. **Counter-predictions and failed predictions.** v12/CONS2/bart/RRR16/pp/read (decided, H-read-drift); v12/CONS2/bart/RRR16/mm/read (decided, H-read-drift); v12/CONS2/bart/RRR16/pm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pp/read (decided, H-read-drift); v12/CONS2/bart/SRRR/mm/read (decided, H-read-drift); v12/CONS2/bart/SRRR/pm/read (decided, H-read-drift); v12/CONS2/bart/C3U4/mm/decode (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL51
+
+1. **Statement.** Started from RRR-16, C3-U4 with the state target keeps its write in the slot's planes and its one-way chains on BART-base, while PC-U4 and C1 on weekday without a state target do not keep them (C1 on T5Gemma weekday keeps the plus path); C3-U4 mostly does not keep the alternating chains, which C3-U4 trained from the identity does not always compose either.
+2. **Status.** decided (thirteenth round, WS13); WSP leave on both backbones and WSD as expected on BART-base (as expected); WSC mixed on both backbones and WSD C1 and C3-U4 mixed on T5Gemma (against the authors' expectation); write location, distance from the start and WSC-ref are descriptive
+   - Supporting predictions: v13/WS/WSP/WS-PCU4/month/bart (decided, H-ws-leave); v13/WS/WSP/WS-PCU4/month/t5 (decided, H-ws-leave); v13/WS/WSD/WS-C1/weekday/bart (decided, H-ws-leave); v13/WS/WSD/WS-C3U4/weekday/bart (decided, H-ws-stay)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftyoneTests` = 8
+   - `\CLfiftyoneMixed` = 4
+   - `\CLfiftyoneAllTests` = 18 — locked warm-start tests of the twelfth and thirteenth rounds
+   - `\CLfiftyoneAllMixed` = 6
+   - `\CLfiftyoneSeeds` = 3 — admitted seeds per (objective, domain, backbone), min
+   - `\CLfiftyoneDMax` = 0.00
+   - `\CLfiftyoneROneMin` = 1.00
+   - `\CLfiftyoneWSPMax` = 0.00 — WS-PCU4 month, R_2N on every path, max
+   - `\CLfiftyoneCOneBartMax` = 0.00
+   - `\CLfiftyoneCOneTfivePlusLo` = 0.83
+   - `\CLfiftyoneCOneTfivePlusHi` = 1.00
+   - `\CLfiftyoneCOneTfiveOtherMax` = 0.66 — WS-C1 T5Gemma weekday, minus and alternating, max
+   - `\CLfiftyoneCThreeBartOneWayMin` = 1.00 — WS-C3U4 BART-base month and weekday, one-way R_2N, min
+   - `\CLfiftyoneCThreeTfiveWeekdayOneWayMin` = 1.00
+   - `\CLfiftyoneCThreeTfiveMonthBoth` = 1 — T5Gemma month seeds with both one-way R_2N >= 0.90
+   - `\CLfiftyoneCThreeTfiveMonthOneWayMin` = 0.49
+   - `\CLfiftyoneCThreeAltBartWeekdayMin` = 1.00
+   - `\CLfiftyoneCThreeAltOtherLo` = 0.16 — WS-C3U4 alternating R_2N outside BART-base weekday, min
+   - `\CLfiftyoneCThreeAltOtherHi` = 1.00
+   - `\CLfiftyoneInplaneLo` = 0.77 — WS-C3U4 share of the step-1 write in the slot planes (descriptive)
+   - `\CLfiftyoneInplaneHi` = 0.93
+   - `\CLfiftyoneDistLo` = 0.18 — WS-C3U4 relative distance from the start, plus editor (descriptive)
+   - `\CLfiftyoneDistHi` = 0.40
+   - `\CLfiftyoneNoStateRMax` = 0.00 — C1, C1-U4, PC1 (v12), PC-U4 and BART-base C1 weekday (v13): R_2N on every path, max
+   - `\CLfiftyoneNoStateInplaneMax` = 0.41 — C1, C1-U4, PC1 (v12) and PC-U4, C1 weekday (v13): in-plane share, max
+   - `\CLfiftyoneNoStateDistLo` = 0.17
+   - `\CLfiftyoneNoStateDistHi` = 0.73
+   - `\CLfiftyoneRefInplaneLo` = 0.82 — untrained RRR-16 starts, month and weekday, both backbones
+   - `\CLfiftyoneRefInplaneHi` = 0.93
+   - `\CLfiftyoneRefTfiveMonthAlt` = 0.92 — untrained RRR-16, T5Gemma month, alternating R_2N on confirm5
+   - `\CLfiftyoneRefAltBartLo` = 0.84 — WSC-ref (descriptive): C3-U4 trained from the identity, alternating R_2N on confirm5 month
+   - `\CLfiftyoneRefAltBartHi` = 1.00
+   - `\CLfiftyoneRefAltTfiveLo` = 0.02
+   - `\CLfiftyoneRefAltTfiveHi` = 0.13
+5. **Counter-predictions and failed predictions.** v13/WS/WSC/WS-C3U4/month/bart (mixed, mixed); v13/WS/WSC/WS-C3U4/month/t5 (mixed, mixed); v13/WS/WSD/WS-C1/weekday/t5 (mixed, mixed); v13/WS/WSD/WS-C3U4/weekday/t5 (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL52
+
+1. **Statement.** In a locked test on new warm-started editors, the latent readout catches about half of the failing one-way chains, almost none of C1's, whose write lies mostly outside the slot, and predicts every composing chain.
+2. **Status.** partial (thirteenth round, WSS); mixed, no expectation
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftytwoFail` = 25
+   - `\CLfiftytwoCaught` = 13
+   - `\CLfiftytwoMissed` = 12
+   - `\CLfiftytwoCOneFail` = 10
+   - `\CLfiftytwoCOneCaught` = 1
+   - `\CLfiftytwoComposing` = 23
+   - `\CLfiftytwoComposingOk` = 23
+5. **Counter-predictions and failed predictions.** v13/WSS (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL53
+
+1. **Statement.** Two cycles do not certify composition - of the one-way units that compose at 2N steps, about a fifth fail by 4N, among them state-supervised editors and the full-sequence RRR-16 on hour, while the slot-only operator at rank N-1 holds in every unit.
+2. **Status.** partial (thirteenth round, LC); mixed, against the authors' expectation (H-2N-holds); steps 1 to 2N re-decoded and checked world by world against the stored records
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftythreeUnits` = 199
+   - `\CLfiftythreeHold` = 163
+   - `\CLfiftythreeFail` = 36
+   - `\CLfiftythreeSSN` = 167
+   - `\CLfiftythreeSSFail` = 33
+   - `\CLfiftythreeUnrolledN` = 73
+   - `\CLfiftythreeUnrolledFail` = 19
+   - `\CLfiftythreeOneStepN` = 94
+   - `\CLfiftythreeOneStepFail` = 14
+   - `\CLfiftythreeSRRRN` = 16
+   - `\CLfiftythreeSRRRHold` = 16
+   - `\CLfiftythreeRRRN` = 16
+   - `\CLfiftythreeRRRFail` = 3 — all on hour
+   - `\CLfiftythreeFirstFailLo` = 2.4 — median first-failure step over N, failing units, min
+   - `\CLfiftythreeFirstFailHi` = 3.9
+   - `\CLfiftythreeMismatch` = 0
+   - `\CLfiftythreeCompared` = 32,320
+5. **Counter-predictions and failed predictions.** v13/LC (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL54
+
+1. **Statement.** On alternating chains, state-supervised editors trained along unrolled one-way chains often do not compose, while those trained on single steps almost always do.
+2. **Status.** descriptive (thirteenth round, ALT; not a locked test); stored decoded records reused where they exist on the same worlds, the rest decoded after the lock
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLfiftyfourN` = 89
+   - `\CLfiftyfourFail` = 26
+   - `\CLfiftyfourUnrolledN` = 42
+   - `\CLfiftyfourUnrolledFail` = 25
+   - `\CLfiftyfourOneStepN` = 47
+   - `\CLfiftyfourOneStepFail` = 1
+   - `\CLfiftyfourTfiveMonthN` = 7
+   - `\CLfiftyfourTfiveMonthMax` = 0.34
+5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
@@ -1346,11 +1460,12 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVseven` = 4.2
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
-   - `\CLmetaGpuTotal` = 125.4
-   - `\CLmetaRounds` = 12 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaGpuTotal` = 131.3
+   - `\CLmetaRounds` = 13 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
+   - `\CLmetaGpuVthirteen` = 6.0 — v13: every c13 job in sacct (round 13 B45)
    - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
    - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
    - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)

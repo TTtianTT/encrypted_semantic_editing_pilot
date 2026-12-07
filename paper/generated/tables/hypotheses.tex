@@ -43,6 +43,7 @@ H-dxp-miss & v12 & (rival of H-dxp-flag) The readout misses them: $D_x \geq 0.5$
 H-read-drift & v12 & (rival of H-read-ok) The reader falls below 0.90 on at least one attribute at step 48. \\
 H-read-ok & v12 & A frozen downstream reader still reads both attributes of the edited state at step 48 (accuracy $\geq 0.90$ for each). \\
 H-screen-catch & v12 & The latent readout, simulated along the minus path, flags the state-supervised seed-cells whose decoded minus chain fails: at least 80\% of them predicted below 0.90 and at least 80\% of the composing ones predicted at or above 0.90. \\
-H-ws-leave & v12 & (rival of H-ws-stay) Editors trained from a closed-form state write leave it: at least 2 seeds with one-way plus $\Rk{2N} \leq 0.20$. \\
+H-ws-leave & v12, v13 & (rival of H-ws-stay) Editors trained from a closed-form state write leave it: at least 2 seeds with one-way plus $\Rk{2N} \leq 0.20$. \\
+H-ws-stay & v13 & Editors trained from a closed-form state write (RRR-16) keep composing: at least 2 seeds with one-way plus, one-way minus and alternating $\Rk{2N} \geq 0.90$. \\
 \bottomrule
 \end{longtable}

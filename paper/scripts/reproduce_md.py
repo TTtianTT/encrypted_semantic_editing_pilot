@@ -21,7 +21,7 @@ def main():
           'All computation runs through Slurm (`sbatch` + `srun`); the login node only runs git and file edits. Every script below is CPU-only',
           'and reads locked experiment results; none writes into `experiments/`. Run from the repository root of branch `paper/composability`.', '',
           '## Order', '', '```bash']
-    for s in ('scripts/predictions_table.py', 'scripts/c3u4_minus_v5.py', 'scripts/build_claims.py', 'scripts/table1.py', 'scripts/timeline_table.py', 'scripts/appendix_tables.py', 'scripts/v10_tables.py', 'scripts/v11_tables.py', 'scripts/v12_tables.py', 'scripts/claim_table.py',
+    for s in ('scripts/predictions_table.py', 'scripts/c3u4_minus_v5.py', 'scripts/build_claims.py', 'scripts/table1.py', 'scripts/timeline_table.py', 'scripts/appendix_tables.py', 'scripts/v10_tables.py', 'scripts/v11_tables.py', 'scripts/v12_tables.py', 'scripts/v13_tables.py', 'scripts/claim_table.py',
               *[f'figs/make_{k}.py' for k in sorted(figs)], 'scripts/facts.py', 'scripts/reproduce_md.py', 'check.py'):
         L.append(SB.format(s=s))
     L += ['```', '', 'Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic 0.17.0 from conda-forge, installed with micromamba under /dataset1/zailong/envs/tectonic; it runs bibtex itself).', '', '## Lock commits of the experiment rounds', '',

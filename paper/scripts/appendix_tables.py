@@ -10,7 +10,8 @@ from locked_en import LOCKED_EN
 
 ROUNDS = [('v1', 'symmetry_composability_v1'), ('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
           ('v5', 'composability_mechanisms_v4'), ('v6', 'composability_mechanisms_v5'), ('v7', 'composability_mechanisms_v6'), ('v8', 'composability_mechanisms_v7'),
-          ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'), ('v11', 'composability_mechanisms_v10'), ('v12', 'composability_mechanisms_v11')]
+          ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'), ('v11', 'composability_mechanisms_v10'), ('v12', 'composability_mechanisms_v11'),
+          ('v13', 'composability_mechanisms_v12')]
 UNITS = {  # one line per round: the units of the plan (from each round's protocol predictions and plan)
     'v1': 'rank threshold, symmetry, write geometry (P1--P8)', 'v2': 'gate, scrambled cycles (A), binding (B), write geometry (M), rank (R), questions Q1--Q4',
     'v3': 'gate, harmonic freezes (H), binding (B), native operations (N), token writes (T)', 'v4': 'gate, spectrum and multi-scale readout (V), allocation (R), unrolled CE (U), attention editors (X), long chains (S)',
@@ -19,7 +20,8 @@ UNITS = {  # one line per round: the units of the plan (from each round's protoc
     'v8': 'natural text (N), 9B-9B (G); exploratory: size ladder, decoder-only Gemma (D), E1, E2', 'v9': 'baselines (B1--B6), seeds (S), decoder-only (DO), gate',
     'v10': 'gate, constant vectors (CV, CV-best), target-free constraints (TF), rank split (RK, RK\\_fund), ordinal attribute (ORD); descriptive: HP, PB, DA, DR, ST',
     'v11': 'gate (G11-0), label-only state targets (PC), target-free weight $\\beta$ (TF$\\beta$), fit and apply (FA), two attributes in alternation (CONS), decoding strategy (DS), readouts of $D$ (DX); descriptive: write location (WL); optional: decoded and re-encoded targets (DR)',
-    'v12': 'gate (G12-0), editors trained from a closed-form state write (WS), inventory of the minus path and latent screen (MP), other readouts on the label-target cells (DXP), two attributes over 48 alternating steps (CONS2); descriptive: WS write location and distance from the start, the full minus-path inventory'}
+    'v12': 'gate (G12-0), editors trained from a closed-form state write (WS), inventory of the minus path and latent screen (MP), other readouts on the label-target cells (DXP), two attributes over 48 alternating steps (CONS2); descriptive: WS write location and distance from the start, the full minus-path inventory',
+    'v13': 'gate (G13-0), warm starts with a state target, a label-target objective and on weekday (WSC, WSP, WSD), latent screen of the warm-started editors (WSS), chains to four cycles (LC); descriptive: reader controls (RC), C3-U4 from the identity on the same worlds (WSC-ref), alternating chains of the state-supervised seed-cells (ALT)'}
 MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-slot': 'v2: is symmetry necessary? On a single-token slot every cyclic permutation is implemented and composed by a linear edit. v4: no long-range symmetry effect at a composable rank. v6: a context term does not repair the readout.',
     'H-bind': 'Failures come from binding: the target token depends on other positions, which a per-token shared linear map cannot read.',
@@ -107,6 +109,8 @@ def hypotheses():
 
 
 V12_RULES = ('G12_0', 'WS_admission', 'WS', 'MP', 'DXP', 'CONS2')   # v12 protocol.json: the locked rules (budget and interval rules are general)
+V13_RULES = ('G13_0', 'WS_admission', 'WS', 'WSS', 'LC')   # round 14 B45: v13 protocol.json, the locked tests (RC is descriptive; budget, run order, intervals general)
+RULES = {'v12': V12_RULES, 'v13': V13_RULES}
 
 
 def thresholds():
@@ -116,7 +120,7 @@ def thresholds():
     n = 0
     for r, d in ROUNDS:
         pr = read(f'experiments/{d}/protocol.json')
-        items = pr['predictions'].items() if 'predictions' in pr else ((k, v) for k, v in pr['thresholds'].items() if k in V12_RULES)   # v12: thresholds summary
+        items = pr['predictions'].items() if 'predictions' in pr else ((k, v) for k, v in pr['thresholds'].items() if k in RULES[r])   # v12, v13: thresholds summary
         for k, v in items:
             assert (r, k) in LOCKED_EN, f'no English rendering of the locked rule {r}/{k} (locked_en.py)'
             txt = LOCKED_EN[r, k]
