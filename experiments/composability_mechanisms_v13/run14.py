@@ -196,10 +196,12 @@ def b_unit(x):
         hit = [u for u in v13_units() if u['family'] == x['family'] and u['backbone'] == x['backbone'] and u['domain'] == x['domain'] and u['path'] == x['path']]
         assert len(hit) == 1, x['key']; return hit[0]
     e, s = x['key'].split('/')[2].split('_s'); s = int(s); rd, ed = ('v4', 'C3U4') if e == 'C3U4v4' else ('v5', 'C3U4n')
-    hit = [u for u in v13_units() if (u['round'], u['editor'], u['seed'], u['backbone'], u['domain'], u['path']) == (rd, ed, s, x['backbone'], x['domain'], x['path'])]
+    # DEVIATIONS 10: a v13 LC unit is reused only on the population's split; otherwise the unit is built as a state-supervised seed-cell (so that
+    # LC.unit_ops resolves the editor itself; before this fix the family 'Table-1 C3-U4' fell through to the S-RRR branch of LC.unit_ops)
+    hit = [u for u in v13_units() if (u['round'], u['editor'], u['seed'], u['backbone'], u['domain'], u['path'], u['split']) == (rd, ed, s, x['backbone'], x['domain'], x['path'], x['split'])]
     if hit: return hit[0]
-    return dict(family='Table-1 C3-U4', round=rd, editor=ed, editor_id=f"{x['backbone']}/{x['domain']}/{'u_C3U4' if rd == 'v4' else 'C3U4n'}/s{s}", backbone=x['backbone'],
-                domain=x['domain'], seed=s, path=x['path'], N=x['N'], split=x['split'], stored_R2N=None)
+    return dict(family='state-supervised', constructed=True, round=rd, editor=ed, editor_id=f"{x['backbone']}/{x['domain']}/{'u_C3U4' if rd == 'v4' else 'C3U4n'}/s{s}",
+                backbone=x['backbone'], domain=x['domain'], seed=s, path=x['path'], N=x['N'], split=x['split'], stored_R2N=None)
 
 
 def part_lc2b(eng, bb, which):
@@ -213,7 +215,7 @@ def part_lc2b(eng, bb, which):
         nm = LC.unit_name(u)
         with gzip.open(sh / f'{nm}.jsonl.gz', 'wt') as g: g.write('\n'.join(json.dumps(r) for r in recs) + '\n')
         by, cv = curves(recs); v13f = V13DIR / f'results/shards/lc/{nm}.jsonl.gz'
-        if v13f.exists(): chk = dict(source=str(v13f.relative_to(EXP)), **compare(by, gz_records(v13f, 4 * N), 4 * N))
+        if v13f.exists() and not u.get('constructed'): chk = dict(source=str(v13f.relative_to(EXP)), **compare(by, gz_records(v13f, 4 * N), 4 * N))
         else:
             if x['family'] == 'Table-1 C3-U4':   # the fifth round's chains of the Table-1 editors (as v13 WSC-ref): method C3U4v4_s<s> / C3U4n_s<s>
                 pat = f"chain_{bb}_{u['domain']}_natural_{x['key'].split('/')[2]}_{u['path']}_from_start_*.jsonl"; st = defaultdict(dict)

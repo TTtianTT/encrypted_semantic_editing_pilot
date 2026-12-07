@@ -1,0 +1,535 @@
+{
+  "split": "confirm5",
+  "editors": {
+    "AU_t5_month_s62": {
+      "unit": "AU",
+      "domain": "month",
+      "seed": 62,
+      "updates": 1200,
+      "admitted": true,
+      "chains": {
+        "plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "worlds": 160,
+          "D": 0.0,
+          "step1_parsable": 160,
+          "first_fail": {},
+          "R4N": 1.0
+        },
+        "minus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.9125,
+          "worlds": 160,
+          "D": 0.01875,
+          "step1_parsable": 160,
+          "first_fail": {
+            "13": 4,
+            "23": 10,
+            "25": 41,
+            "31": 7,
+            "32": 14,
+            "33": 8,
+            "34": 10,
+            "35": 21,
+            "37": 18,
+            "38": 1,
+            "40": 12,
+            "42": 4,
+            "43": 1,
+            "44": 2,
+            "45": 7
+          },
+          "R4N": 0.0
+        },
+        "alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.0875,
+          "worlds": 160,
+          "D": 0.0,
+          "step1_parsable": 160,
+          "first_fail": {
+            "3": 9,
+            "9": 42,
+            "10": 4,
+            "11": 23,
+            "12": 30,
+            "13": 3,
+            "15": 26,
+            "17": 5,
+            "19": 1,
+            "21": 3,
+            "34": 3,
+            "36": 3,
+            "38": 1
+          },
+          "R4N": 0.04375
+        },
+        "D": 0.009375
+      },
+      "train_terms": {
+        "ce": {
+          "first": 1.0939354300498962,
+          "first_k": 0.38120476722717284,
+          "last_k": 0.00464850176445907,
+          "k": 50
+        },
+        "l2": {
+          "first": 0.6601124256849289,
+          "first_k": 1.4704122072458268,
+          "last_k": 0.5077605844289065,
+          "k": 50
+        },
+        "loss": {
+          "first": 1.754047840833664,
+          "first_k": 1.8516169744729996,
+          "last_k": 0.512409085854888,
+          "k": 50
+        }
+      },
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 0.9973958333333334
+      },
+      "sim_vs_dec": {
+        "plus": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 1.0,
+          "R_sim": 1.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "minus": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 0.9125,
+          "R_sim": 0.8875,
+          "agree": 0.975,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 4
+        },
+        "alt": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 0.0875,
+          "R_sim": 0.0875,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "plus_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 1.0,
+          "R_sim": 1.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "minus_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.0,
+          "R_sim": 0.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "alt_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.04375,
+          "R_sim": 0.00625,
+          "agree": 0.9625,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 6
+        }
+      },
+      "seconds": 153.4415078163147
+    },
+    "AU_t5_month_s63": {
+      "unit": "AU",
+      "domain": "month",
+      "seed": 63,
+      "updates": 1200,
+      "admitted": true,
+      "chains": {
+        "plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "worlds": 160,
+          "D": 0.0,
+          "step1_parsable": 160,
+          "first_fail": {
+            "37": 20,
+            "42": 2,
+            "44": 7,
+            "46": 4,
+            "47": 12
+          },
+          "R4N": 0.71875
+        },
+        "minus": {
+          "R1": 0.98125,
+          "R2": 0.98125,
+          "R2N": 0.05,
+          "worlds": 160,
+          "D": 0.09375,
+          "step1_parsable": 160,
+          "first_fail": {
+            "1": 3,
+            "11": 1,
+            "13": 24,
+            "14": 5,
+            "16": 1,
+            "17": 14,
+            "18": 39,
+            "19": 13,
+            "20": 1,
+            "21": 16,
+            "22": 23,
+            "23": 12,
+            "25": 6,
+            "26": 2
+          },
+          "R4N": 0.0
+        },
+        "alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.075,
+          "worlds": 160,
+          "D": 0.0,
+          "step1_parsable": 160,
+          "first_fail": {
+            "6": 8,
+            "7": 19,
+            "8": 3,
+            "9": 30,
+            "10": 21,
+            "11": 6,
+            "12": 1,
+            "13": 10,
+            "14": 10,
+            "15": 2,
+            "16": 12,
+            "18": 3,
+            "20": 13,
+            "24": 10,
+            "26": 11,
+            "28": 1
+          },
+          "R4N": 0.0
+        },
+        "D": 0.046875
+      },
+      "train_terms": {
+        "ce": {
+          "first": 1.273971289396286,
+          "first_k": 0.39488229259848595,
+          "last_k": 0.0026205041207140313,
+          "k": 50
+        },
+        "l2": {
+          "first": 1.3706995248794556,
+          "first_k": 1.354863990843296,
+          "last_k": 0.5154074916243553,
+          "k": 50
+        },
+        "loss": {
+          "first": 2.644670784473419,
+          "first_k": 1.7497462865710258,
+          "last_k": 0.5180279965698719,
+          "k": 50
+        }
+      },
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 0.9921875
+      },
+      "sim_vs_dec": {
+        "plus": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 1.0,
+          "R_sim": 1.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "minus": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 0.05,
+          "R_sim": 0.10625,
+          "agree": 0.85625,
+          "sim_ok_dec_fail": 16,
+          "sim_fail_dec_ok": 7
+        },
+        "alt": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 0.075,
+          "R_sim": 0.08125,
+          "agree": 0.95625,
+          "sim_ok_dec_fail": 4,
+          "sim_fail_dec_ok": 3
+        },
+        "plus_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.71875,
+          "R_sim": 1.0,
+          "agree": 0.71875,
+          "sim_ok_dec_fail": 45,
+          "sim_fail_dec_ok": 0
+        },
+        "minus_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.0,
+          "R_sim": 0.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "alt_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.0,
+          "R_sim": 0.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        }
+      },
+      "seconds": 168.27783250808716
+    },
+    "AU_t5_month_s64": {
+      "unit": "AU",
+      "domain": "month",
+      "seed": 64,
+      "updates": 1200,
+      "admitted": true,
+      "chains": {
+        "plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "worlds": 160,
+          "D": 0.0,
+          "step1_parsable": 160,
+          "first_fail": {
+            "25": 3,
+            "27": 22,
+            "32": 1,
+            "34": 16,
+            "35": 25,
+            "37": 26,
+            "38": 1,
+            "39": 18,
+            "41": 15,
+            "42": 9,
+            "43": 7,
+            "44": 11,
+            "45": 2,
+            "48": 1
+          },
+          "R4N": 0.01875
+        },
+        "minus": {
+          "R1": 0.91875,
+          "R2": 0.91875,
+          "R2N": 0.74375,
+          "worlds": 160,
+          "D": 0.04375,
+          "step1_parsable": 160,
+          "first_fail": {
+            "1": 13,
+            "11": 16,
+            "13": 1,
+            "16": 2,
+            "17": 2,
+            "18": 1,
+            "19": 1,
+            "20": 1,
+            "23": 4,
+            "25": 32,
+            "26": 2,
+            "27": 13,
+            "28": 2,
+            "29": 18,
+            "30": 6,
+            "31": 1,
+            "32": 1,
+            "33": 16,
+            "34": 1,
+            "35": 7,
+            "37": 3,
+            "38": 9,
+            "43": 4,
+            "44": 1,
+            "45": 3
+          },
+          "R4N": 0.0
+        },
+        "alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.11875,
+          "worlds": 160,
+          "D": 0.0,
+          "step1_parsable": 160,
+          "first_fail": {
+            "7": 10,
+            "8": 12,
+            "9": 22,
+            "10": 10,
+            "11": 46,
+            "12": 2,
+            "13": 15,
+            "14": 7,
+            "15": 14,
+            "16": 2,
+            "24": 1,
+            "25": 3,
+            "26": 4,
+            "27": 2,
+            "31": 1,
+            "33": 3,
+            "35": 3,
+            "37": 2
+          },
+          "R4N": 0.00625
+        },
+        "D": 0.021875
+      },
+      "train_terms": {
+        "ce": {
+          "first": 1.2054583430290222,
+          "first_k": 0.4060091065242887,
+          "last_k": 0.003876254731148947,
+          "k": 50,
+          "logged_first": 50,
+          "logged_last": 50
+        },
+        "l2": {
+          "first": 1.139015257358551,
+          "first_k": 1.3092053923010827,
+          "last_k": 0.5469430945813656,
+          "k": 50,
+          "logged_first": 50,
+          "logged_last": 50
+        },
+        "loss": {
+          "first": 2.3444736003875732,
+          "first_k": 1.7152145010232926,
+          "last_k": 0.5508193497359752,
+          "k": 50,
+          "logged_first": 50,
+          "logged_last": 50
+        }
+      },
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 0.9114583333333334
+      },
+      "sim_vs_dec": {
+        "plus": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 1.0,
+          "R_sim": 1.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "minus": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 0.74375,
+          "R_sim": 0.71875,
+          "agree": 0.7625,
+          "sim_ok_dec_fail": 17,
+          "sim_fail_dec_ok": 21
+        },
+        "alt": {
+          "t": 24,
+          "worlds": 160,
+          "R_dec": 0.11875,
+          "R_sim": 0.0625,
+          "agree": 0.94375,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 9
+        },
+        "plus_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.01875,
+          "R_sim": 0.0,
+          "agree": 0.98125,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 3
+        },
+        "minus_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.0,
+          "R_sim": 0.0,
+          "agree": 1.0,
+          "sim_ok_dec_fail": 0,
+          "sim_fail_dec_ok": 0
+        },
+        "alt_4N": {
+          "t": 48,
+          "worlds": 160,
+          "R_dec": 0.00625,
+          "R_sim": 0.0625,
+          "agree": 0.94375,
+          "sim_ok_dec_fail": 9,
+          "sim_fail_dec_ok": 0
+        }
+      },
+      "seconds": 175.06103658676147
+    }
+  },
+  "verdict": {
+    "verdict": "H-au-noalt",
+    "admitted": 3,
+    "alt_ge_090": 0,
+    "alt_le_050": 3
+  },
+  "expectation": "none",
+  "reference_alt_v13": {
+    "t5_month_C3U4n_s42_alt": {
+      "R2N_alt": 0.01875,
+      "n": 160,
+      "source": "reused"
+    },
+    "t5_month_C3U4n_s43_alt": {
+      "R2N_alt": 0.13125,
+      "n": 160,
+      "source": "reused"
+    }
+  },
+  "resources": {
+    "model": "t5gemma",
+    "dimension": 2304,
+    "backbone_parameters": 5596853760,
+    "parameters_per_operator": 76032,
+    "total_editor_parameters": 152064,
+    "gpu": "NVIDIA B300 SXM6 AC",
+    "visible_devices": "0",
+    "allocated_gpu_count": 1,
+    "peak_allocated_bytes": 15244617728,
+    "wall_seconds": 502.76361110200014,
+    "job_id": "77521",
+    "step_id": "1"
+  }
+}

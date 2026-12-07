@@ -49,3 +49,11 @@
    - 秩 16 的原结果（plus 0.5875，minus 0.29375）保留在 `results/g14_0_t5.json`，作描述。
    - 锁定后的代码改动只有一处：`run14.gate_ok()` 在 T5Gemma hour 上改读重测结果，其余格子照锁定的写法。`run14.py` 的哈希因此与锁定文件不同。
    - 名称：LC2 与 v14 的报告和表中，闭式 "RRR-16" 族称作 base operator（T5Gemma hour 上为 RRR-32），单元不变（第 6 节第 3 条）。
+10. **LC2(b) 中 BART 的 6 个表 1 C3-U4 单元重跑（描述性单元，不涉及锁定判定）。**
+    - 问题一（分割）：`run14.b_unit` 先找 v13 LC 中同一编辑器、同一路径的单元并直接复用。BART 的 v13 LC 单元在 confirm4 上，而锁定的总体（`results/lc2_population.json` 的 b.units_list）与 `run14.py` 的说明都写的是 confirm5。因此 s42 plus/minus、s43 plus、s44 plus/minus 这 5 个单元跑在了 confirm4 上（与 v13 LC 已存记录逐 world 核对，0 处不符）。
+    - 问题二（算子）：s43 minus 在 v13 LC 中没有（v13 总体里 include=false），`b_unit` 自建单元时把族写成 "Table-1 C3-U4"，`LC.unit_ops` 对不认识的族落到 S-RRR（N−1）分支，于是这个单元实际跑的是 S-RRR 算子：R_10N = 1.0，与第五轮 confirm5 记录逐 world 核对有 290 处不符，槽位距离曲线与 S-RRR month 相同。
+    - 修正（锁定后的代码改动）：`b_unit` 只在分割与总体相同时才复用 v13 LC 单元，否则按状态监督的 seed-格子自建（由 `LC.resolve` 载入编辑器本身），核对改用第五轮 confirm5 记录（1..2N 步）。T5Gemma 的 4 个单元本来就在 confirm5 上、复用的是 v13 LC 单元，不受影响，不重跑。
+    - 原来 6 个单元的结果移到 `results/lc2b_bart_superseded_dev10.json`，分片改名为 `*.superseded_dev10.jsonl.gz`，不删除；报告只用重跑的结果（作业见 REPORT）。
+11. **`analyze14.py` 的一处错误。**
+    - 判定字典已有 `verdict` 键，又以关键字参数传入 `verdict`，第一次运行（作业 77548）报 TypeError，没有写出结果。改为合并字典后重跑。只改了这一处，不影响任何数值。
+    - 计数规则：判定与负责人的预期相同记 as expected；有预期而判定不同（包括 mixed）记 against；没有预期记 none。

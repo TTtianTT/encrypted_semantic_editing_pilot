@@ -58,7 +58,7 @@ def main():
     for bb in BB:
         f = ROOT / f'results/wl2_{bb}.json'
         if f.exists():
-            w = read(f); v = w['verdict_ws']['verdict']; out['verdicts'][f'WL2-ws/{bb}/month'] = dict(verdict=v, expected=E[f'WL2-ws/{bb}/month'], judged=judge(v, E[f'WL2-ws/{bb}/month']), **w['verdict_ws'])
+            w = read(f); v = w['verdict_ws']['verdict']; out['verdicts'][f'WL2-ws/{bb}/month'] = {**w['verdict_ws'], 'expected': E[f'WL2-ws/{bb}/month'], 'judged': judge(v, E[f'WL2-ws/{bb}/month'])}
             for k, c in w['editors'].items():
                 out['intervals'][f'wl2/{bb}/{k}'] = {p: interval(per_world(bb, 'month', k, p, 160, 24)) for p in ('plus', 'minus', 'alt')}
                 out['sim_vs_dec'][f'{bb}/{k}'] = c['sim_vs_dec']
@@ -66,7 +66,7 @@ def main():
         f = ROOT / f'results/au_{bb}.json'
         if f.exists():
             a = read(f); cell = 'AU/bart/hour' if bb == 'bart' else 'AU/t5/month'; v = a['verdict']['verdict']
-            out['verdicts'][cell] = dict(verdict=v, expected=E[cell], judged=judge(v, E[cell]), **a['verdict'])
+            out['verdicts'][cell] = {**a['verdict'], 'expected': E[cell], 'judged': judge(v, E[cell])}
             for k, c in a['editors'].items():
                 d = c['domain']; N = len(S.states(d))
                 out['intervals'][f'au/{bb}/{k}'] = {f'{p}_{t}': interval(per_world(bb, d, k, p, 160, T)) for p in ('plus', 'minus', 'alt') for t, T in (('2N', 2 * N), ('4N', 4 * N))}
