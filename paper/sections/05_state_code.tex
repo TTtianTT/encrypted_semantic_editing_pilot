@@ -4,7 +4,8 @@
 Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projecting them on the
 discrete Fourier modes of the cycle yields \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which state $x$ sits at angle
 $2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}; they are orthogonal for an
-ideal (circulant) code but not in general, and we orthonormalize the measured ones in order of $k$ (Appendix~\ref{app:implementation}). The
+ideal (circulant) code but not in general (measured, cosines up to \CLfiftysixCosMax), so we orthonormalize them in order of $k$
+(Appendix~\ref{app:implementation}).\claim{CL56} The
 \emph{fundamental} ($k=1$) fixes the position on the whole cycle; higher harmonics separate neighbouring states. The one-step change of
 plane $k$ is $s_k\propto a_k\sin(\pi k/N)$, with $a_k$ the plane's amplitude, so $s_1$ is the smallest only if no other plane has a much
 smaller amplitude (Proposition~2(c)). Measured, $s_1$ is the smallest in \CLsevenSoneSmallestAll{} of \CLsevenCellsAll{}
