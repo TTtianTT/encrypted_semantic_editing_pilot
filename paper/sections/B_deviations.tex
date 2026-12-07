@@ -125,3 +125,9 @@ original recipe; the readout comparison pools the two one-way paths as the eleve
 described in Appendix~\ref{app:protocol}. While compiling the inventory one stored latent prediction (a 9B--9B seed-cell) was printed;
 that seed-cell was excluded from the locked screen. After the lock: one descriptive script failed on its first run without writing
 any result and was fixed and rerun.
+
+\paragraph{v13.} Before the lock: the training of the unrolled T5Gemma editors took longer than planned (the round stayed within its
+budget); while checking whether the warm-start reference could reuse stored chains, the stored alternating values of the fifth round
+were read; the two descriptive units were added as described in Appendix~\ref{app:protocol}. After the lock: one long-chain job
+stopped because a template file of the fifth round was missing from the round's directory; the identical file (same hash) was copied
+in and the job resumed without rerunning finished units. Two jobs ran in parallel on the two GPUs, in the planned order of priority.

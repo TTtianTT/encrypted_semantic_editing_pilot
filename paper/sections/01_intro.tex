@@ -21,14 +21,14 @@ that a frozen encoder--decoder model reconstructs, edited in the encoder states 
 An editor trained so that the decoder outputs the target sentence after one step does so in every world, yet fails at the second step in
 every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwoBartN$ each), while a closed-form operator of the same form,
 fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited slot still reads as the source state: the editor writes an
-\emph{instruction} that the decoder carries out, not the next state (Section~\ref{sec:instructions}). The editor's form does not change
-this: low-rank, full-rank, MLP and LoReFT editors, and a single constant vector optimised through the decoder, all write instructions.
-Training along longer chains yields a step counter, a closure constraint without a target encoding is satisfied by cycling an
-instruction, and the target state's label, read from the slot by a frozen probe, does not help either. With a month and a weekday
-editor applied in turn, closed-form state writes still decode correctly after 24 steps per attribute and trained ones mostly do,
-though a learned reader of the edited states can misread them. Editors trained with the state target can compose, though \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells
-that compose on the plus path do not compose on the minus path, mostly on month and hour. Started from a closed-form state write, the objectives
-without a state target do not keep it (locked).
+\emph{instruction} that the decoder carries out, not the next state (Section~\ref{sec:instructions}). Neither the editor's form
+(low-rank, full-rank, MLP, LoReFT, a single optimised vector) nor longer training chains, which yield a step counter, nor a closure
+constraint, which is satisfied by cycling an instruction, nor the target state's label read by a frozen probe changes this. Editors trained with the state target compose mainly along the chains they were
+trained on: \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells that compose on the plus path do not compose on the minus path, most
+trained along unrolled chains fail on alternating ones, and \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} one-way chains of such
+editors that compose over two cycles fail within four (locked). Started from a closed-form state write, the objectives without a state
+target do not keep it, whereas the state target keeps the one-way chains on BART-base (locked). With a month and a weekday editor
+applied in turn, closed-form state writes still decode correctly after 24 steps per attribute.
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
 The slot's states lie on harmonic planes, and the slowest, the fundamental, changes least from one state to the next
@@ -45,8 +45,8 @@ decoder objective alone that takes the decoded step (\CLthirtysixDetect{} of \CL
 \CLthirtysixFalseAlarmN{} closed-form, state-supervised and frozen-plane cells, but it cannot certify composition: \CLthirtysixFalseAccept{} of the
 \CLthirtysixFalseAcceptN{} cells it accepts in that round do not compose, and most editors trained against a probe of the slot, and all started from
 a state write, pass it without composing (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
-the level of whole cells: it caught \CLfortyeightCaught{} of the \CLfortyeightFail{} non-composing minus paths above (locked), but predicted
-that \CLfortysevenScreenPredOk{} of the \CLfortysevenScreenFail{} failing chains of warm-started editors would compose (post hoc).
+the level of whole cells: it caught \CLfortyeightCaught{} of the \CLfortyeightFail{} non-composing minus paths above but only
+\CLfiftytwoCaught{} of \CLfiftytwoFail{} failing chains of new warm-started editors, whose damage lies partly outside the slot (both locked).
 
 \paragraph{Protocol and scope.}\claim{CL37}
 All confirmatory tests were preregistered in \CLmetaRounds{} rounds, each planned after the previous round's results. We report every

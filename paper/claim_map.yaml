@@ -17,6 +17,7 @@ rounds:
   v10: {dir: experiments/composability_mechanisms_v9, predictions: results/predictions.json}
   v11: {dir: experiments/composability_mechanisms_v10, predictions: results/predictions.json}
   v12: {dir: experiments/composability_mechanisms_v11, predictions: results/predictions.json}
+  v13: {dir: experiments/composability_mechanisms_v12, predictions: results/predictions.json}
 
 claims:
   - id: CL1
@@ -461,6 +462,7 @@ claims:
       - {macro: CLmetaGpuVten, file: experiments/composability_mechanisms_v9/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
       - {macro: CLmetaGpuVeleven, file: experiments/composability_mechanisms_v10/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
       - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
+      - {macro: CLmetaGpuVthirteen, file: experiments/composability_mechanisms_v12/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v13: every c13 job in sacct (round 13 B45)'}
       - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
       - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
       - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
@@ -1142,6 +1144,10 @@ claims:
       - {macro: CLthirtyeightTwelveAsExpected, derived: v12_as_expected, fmt: '{:d}'}
       - {macro: CLthirtyeightTwelveAgainst, derived: v12_against, fmt: '{:d}'}
       - {macro: CLthirtyeightTwelveNone, derived: v12_none, fmt: '{:d}'}
+      - {macro: CLthirtyeightThirteenTests, derived: v13_tests, fmt: '{:d}', note: 'v13: locked tests (gate aside), analyze13 classes'}
+      - {macro: CLthirtyeightThirteenAsExpected, derived: v13_as_expected, fmt: '{:d}'}
+      - {macro: CLthirtyeightThirteenAgainst, derived: v13_against, fmt: '{:d}'}
+      - {macro: CLthirtyeightThirteenNone, derived: v13_none, fmt: '{:d}'}
   - id: CL39
     zh: 只给状态标签（冻结探针）的目标不产生可组合的编辑器（v11 PC）
     en: A state target given only as a label, through a frozen probe on the slot, does not yield composing editors; unrolled ones compose only within their training horizon.
@@ -1351,7 +1357,7 @@ claims:
   - id: CL50
     zh: 两个属性各走 2N 步、含 minus 与混合方向：状态写入解码全对，冻结读取器在 BART 上读 weekday 逐步漂移（v12 CONS2）
     en: Over 24 steps per attribute in either direction, state writes of two attributes still decode correctly, while a frozen reader of the edited states misreads the weekday except for RRR-16 on T5Gemma.
-    nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation, that of S-RRR on T5Gemma as expected
+    nature: decided (twelfth round, CONS2); decoding as expected except BART-base C3-U4 with both attributes moved down (mixed, no expectation); the reader drift of RRR-16 and S-RRR on BART-base is against the authors' expectation, that of S-RRR on T5Gemma as expected; the reader controls of the thirteenth round (RC, on clean encodings and re-encoded decoded sentences) are descriptive
     predictions: [v12/CONS2/bart/C1/pp/decode, v12/CONS2/bart/C1/pp/read, v12/CONS2/bart/C1/mm/decode, v12/CONS2/bart/C1/mm/read, v12/CONS2/bart/C1/pm/decode, v12/CONS2/bart/C1/pm/read, v12/CONS2/bart/C3U4/pp/decode, v12/CONS2/bart/C3U4/pp/read, v12/CONS2/bart/C3U4/mm/read, v12/CONS2/bart/C3U4/pm/decode, v12/CONS2/bart/C3U4/pm/read, v12/CONS2/bart/RRR16/pp/decode, v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/decode, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/decode, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/decode, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/decode, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/decode, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/t5/C1/pp/decode, v12/CONS2/t5/C1/pp/read, v12/CONS2/t5/C1/mm/decode, v12/CONS2/t5/C1/mm/read, v12/CONS2/t5/C1/pm/decode, v12/CONS2/t5/C1/pm/read, v12/CONS2/t5/C3U4/pp/decode, v12/CONS2/t5/C3U4/pp/read, v12/CONS2/t5/C3U4/mm/decode, v12/CONS2/t5/C3U4/mm/read, v12/CONS2/t5/C3U4/pm/decode, v12/CONS2/t5/C3U4/pm/read, v12/CONS2/t5/RRR16/pp/decode, v12/CONS2/t5/RRR16/pp/read, v12/CONS2/t5/RRR16/mm/decode, v12/CONS2/t5/RRR16/mm/read, v12/CONS2/t5/RRR16/pm/decode, v12/CONS2/t5/RRR16/pm/read, v12/CONS2/t5/SRRR/pp/decode, v12/CONS2/t5/SRRR/pp/read, v12/CONS2/t5/SRRR/mm/decode, v12/CONS2/t5/SRRR/mm/read, v12/CONS2/t5/SRRR/pm/decode, v12/CONS2/t5/SRRR/pm/read]
     counter_predictions: [v12/CONS2/bart/RRR16/pp/read, v12/CONS2/bart/RRR16/mm/read, v12/CONS2/bart/RRR16/pm/read, v12/CONS2/bart/SRRR/pp/read, v12/CONS2/bart/SRRR/mm/read, v12/CONS2/bart/SRRR/pm/read, v12/CONS2/bart/C3U4/mm/decode]
     figures: []
@@ -1372,6 +1378,107 @@ claims:
       - {macro: CLfiftyAgainst, derived: v12_c2_against, fmt: '{:d}'}
       - {macro: CLfiftyReadRRRBartStepOne, derived: v12_c2_read_rrr_bart_step1, fmt: '{:.2f}', note: 'reader, weekday, after the first step, RRR-16 BART, min over direction pairs (control)'}
       - {macro: CLfiftyReadCThreeWdMin, derived: v12_c2_read_c3_wd_min, fmt: '{:.2f}', note: 'reader, weekday, step 48, C3-U4, min over backbones, seeds and direction pairs'}
+      - {macro: CLfiftyRCCleanMin, derived: v13_rc_clean_min, fmt: '{:.2f}', note: 'v13 RC (descriptive): reader on clean encodings of all 84 state pairs of confirm11, min over heads and backbones'}
+      - {macro: CLfiftyRCReencMin, derived: v13_rc_reenc_min, fmt: '{:.3f}', note: 'v13 RC: reader on re-encoded decoded sentences at steps 1, 24, 48, min'}
+      - {macro: CLfiftyRCReencGap, derived: v13_rc_reenc_gap_max, fmt: '{:.2f}', note: 'v13 RC: largest shortfall of the re-encoded reading below the decoding accuracy (0 = never below)'}
+  - id: CL51
+    zh: 热启动的正控制与范围（v13 WS13）：同样从 RRR-16 出发，含状态目标的 C3-U4 把写入留在槽位平面内，并在 BART 上保住单向链；不含状态目标的 PC-U4 与 weekday 上的 C1 离开（T5Gemma weekday 的 C1 保住 plus）；交替链 C3-U4 多数保不住，与从恒等映射训练的 C3-U4 一样（WSC-ref，描述性）
+    en: Started from RRR-16, C3-U4 with the state target keeps its write in the slot's planes and its one-way chains on BART-base, while PC-U4 and C1 on weekday without a state target do not keep them (C1 on T5Gemma weekday keeps the plus path); C3-U4 mostly does not keep the alternating chains, which C3-U4 trained from the identity does not always compose either.
+    nature: decided (thirteenth round, WS13); WSP leave on both backbones and WSD as expected on BART-base (as expected); WSC mixed on both backbones and WSD C1 and C3-U4 mixed on T5Gemma (against the authors' expectation); write location, distance from the start and WSC-ref are descriptive
+    predictions: [v13/WS/WSP/WS-PCU4/month/bart, v13/WS/WSP/WS-PCU4/month/t5, v13/WS/WSD/WS-C1/weekday/bart, v13/WS/WSD/WS-C3U4/weekday/bart]
+    counter_predictions: [v13/WS/WSC/WS-C3U4/month/bart, v13/WS/WSC/WS-C3U4/month/t5, v13/WS/WSD/WS-C1/weekday/t5, v13/WS/WSD/WS-C3U4/weekday/t5]
+    figures: []
+    numbers:
+      - {macro: CLfiftyoneTests, derived: v13_ws_tests, fmt: '{:d}'}
+      - {macro: CLfiftyoneMixed, derived: v13_ws_mixed, fmt: '{:d}'}
+      - {macro: CLfiftyoneAllTests, derived: v13_ws_all_tests, fmt: '{:d}', note: 'locked warm-start tests of the twelfth and thirteenth rounds'}
+      - {macro: CLfiftyoneAllMixed, derived: v13_ws_all_mixed, fmt: '{:d}'}
+      - {macro: CLfiftyoneSeeds, derived: v13_ws_seeds, fmt: '{:d}', note: 'admitted seeds per (objective, domain, backbone), min'}
+      - {macro: CLfiftyoneDMax, derived: v13_ws_d_max, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneROneMin, derived: v13_ws_r1_min, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneWSPMax, derived: v13_wsp_max, fmt: '{:.2f}', note: 'WS-PCU4 month, R_2N on every path, max'}
+      - {macro: CLfiftyoneCOneBartMax, derived: v13_wsd_c1_bart_max, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCOneTfivePlusLo, derived: v13_wsd_c1_t5_plus_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCOneTfivePlusHi, derived: v13_wsd_c1_t5_plus_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCOneTfiveOtherMax, derived: v13_wsd_c1_t5_other_max, fmt: '{:.2f}', note: 'WS-C1 T5Gemma weekday, minus and alternating, max'}
+      - {macro: CLfiftyoneCThreeBartOneWayMin, derived: v13_wsc_bart_oneway_min, fmt: '{:.2f}', note: 'WS-C3U4 BART-base month and weekday, one-way R_2N, min'}
+      - {macro: CLfiftyoneCThreeTfiveWeekdayOneWayMin, derived: v13_wsc_t5_weekday_oneway_min, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCThreeTfiveMonthBoth, derived: v13_wsc_t5_month_both_oneway, fmt: '{:d}', note: 'T5Gemma month seeds with both one-way R_2N >= 0.90'}
+      - {macro: CLfiftyoneCThreeTfiveMonthOneWayMin, derived: v13_wsc_t5_month_oneway_min, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCThreeAltBartWeekdayMin, derived: v13_wsc_bart_weekday_alt_min, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCThreeAltOtherLo, derived: v13_wsc_alt_other_lo, fmt: '{:.2f}', note: 'WS-C3U4 alternating R_2N outside BART-base weekday, min'}
+      - {macro: CLfiftyoneCThreeAltOtherHi, derived: v13_wsc_alt_other_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneInplaneLo, derived: v13_wsc_inplane_lo, fmt: '{:.2f}', note: 'WS-C3U4 share of the step-1 write in the slot planes (descriptive)'}
+      - {macro: CLfiftyoneInplaneHi, derived: v13_wsc_inplane_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneDistLo, derived: v13_wsc_dist_lo, fmt: '{:.2f}', note: 'WS-C3U4 relative distance from the start, plus editor (descriptive)'}
+      - {macro: CLfiftyoneDistHi, derived: v13_wsc_dist_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneNoStateRMax, derived: v13_nostate_r2n_max, fmt: '{:.2f}', note: 'C1, C1-U4, PC1 (v12), PC-U4 and BART-base C1 weekday (v13): R_2N on every path, max'}
+      - {macro: CLfiftyoneNoStateInplaneMax, derived: v13_nostate_inplane_max, fmt: '{:.2f}', note: 'C1, C1-U4, PC1 (v12) and PC-U4, C1 weekday (v13): in-plane share, max'}
+      - {macro: CLfiftyoneNoStateDistLo, derived: v13_nostate_dist_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneNoStateDistHi, derived: v13_nostate_dist_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneRefInplaneLo, derived: v13_ref_inplane_lo, fmt: '{:.2f}', note: 'untrained RRR-16 starts, month and weekday, both backbones'}
+      - {macro: CLfiftyoneRefInplaneHi, derived: v13_ref_inplane_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneRefTfiveMonthAlt, derived: v13_ref_t5_month_alt, fmt: '{:.2f}', note: 'untrained RRR-16, T5Gemma month, alternating R_2N on confirm5'}
+      - {macro: CLfiftyoneRefAltBartLo, derived: v13_wscref_alt_bart_lo, fmt: '{:.2f}', note: 'WSC-ref (descriptive): C3-U4 trained from the identity, alternating R_2N on confirm5 month'}
+      - {macro: CLfiftyoneRefAltBartHi, derived: v13_wscref_alt_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneRefAltTfiveLo, derived: v13_wscref_alt_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneRefAltTfiveHi, derived: v13_wscref_alt_t5_hi, fmt: '{:.2f}'}
+  - id: CL52
+    zh: 锁定的热启动筛查（v13 WSS）：潜空间读出抓到 25 个失败单向链中的 13 个，C1 的 10 个只抓到 1 个；组合的 23 个全部预测正确
+    en: In a locked test on new warm-started editors, the latent readout catches about half of the failing one-way chains, almost none of C1's, whose write lies mostly outside the slot, and predicts every composing chain.
+    nature: partial (thirteenth round, WSS); mixed, no expectation
+    predictions: []
+    counter_predictions: [v13/WSS]
+    figures: []
+    numbers:
+      - {macro: CLfiftytwoFail, derived: v13_wss_fail, fmt: '{:d}'}
+      - {macro: CLfiftytwoCaught, derived: v13_wss_caught, fmt: '{:d}'}
+      - {macro: CLfiftytwoMissed, derived: v13_wss_missed, fmt: '{:d}'}
+      - {macro: CLfiftytwoCOneFail, derived: v13_wss_c1_fail, fmt: '{:d}'}
+      - {macro: CLfiftytwoCOneCaught, derived: v13_wss_c1_caught, fmt: '{:d}'}
+      - {macro: CLfiftytwoComposing, derived: v13_wss_composing, fmt: '{:d}'}
+      - {macro: CLfiftytwoComposingOk, derived: v13_wss_composing_ok, fmt: '{:d}'}
+  - id: CL53
+    zh: 两个周期不够（v13 LC）：2N 组合的 199 个单向单元中 36 个在 4N 前失败（状态监督 167 个中 33 个，RRR-16 在 hour 上 3 个）；槽位上的 N−1 闭式算子 16 个全部保持
+    en: Two cycles do not certify composition - of the one-way units that compose at 2N steps, about a fifth fail by 4N, among them state-supervised editors and the full-sequence RRR-16 on hour, while the slot-only operator at rank N-1 holds in every unit.
+    nature: partial (thirteenth round, LC); mixed, against the authors' expectation (H-2N-holds); steps 1 to 2N re-decoded and checked world by world against the stored records
+    predictions: []
+    counter_predictions: [v13/LC]
+    figures: []
+    numbers:
+      - {macro: CLfiftythreeUnits, derived: v13_lc_units, fmt: '{:d}'}
+      - {macro: CLfiftythreeHold, derived: v13_lc_hold, fmt: '{:d}'}
+      - {macro: CLfiftythreeFail, derived: v13_lc_fail, fmt: '{:d}'}
+      - {macro: CLfiftythreeSSN, derived: v13_lc_ss_n, fmt: '{:d}'}
+      - {macro: CLfiftythreeSSFail, derived: v13_lc_ss_fail, fmt: '{:d}'}
+      - {macro: CLfiftythreeUnrolledN, derived: v13_lc_ss_unrolled_n, fmt: '{:d}'}
+      - {macro: CLfiftythreeUnrolledFail, derived: v13_lc_ss_unrolled_fail, fmt: '{:d}'}
+      - {macro: CLfiftythreeOneStepN, derived: v13_lc_ss_onestep_n, fmt: '{:d}'}
+      - {macro: CLfiftythreeOneStepFail, derived: v13_lc_ss_onestep_fail, fmt: '{:d}'}
+      - {macro: CLfiftythreeSRRRN, derived: v13_lc_srrr_n, fmt: '{:d}'}
+      - {macro: CLfiftythreeSRRRHold, derived: v13_lc_srrr_hold, fmt: '{:d}'}
+      - {macro: CLfiftythreeRRRN, derived: v13_lc_rrr_n, fmt: '{:d}'}
+      - {macro: CLfiftythreeRRRFail, derived: v13_lc_rrr_fail, fmt: '{:d}', note: 'all on hour'}
+      - {macro: CLfiftythreeFirstFailLo, derived: v13_lc_firstfail_lo, fmt: '{:.1f}', note: 'median first-failure step over N, failing units, min'}
+      - {macro: CLfiftythreeFirstFailHi, derived: v13_lc_firstfail_hi, fmt: '{:.1f}'}
+      - {macro: CLfiftythreeMismatch, derived: v13_lc_mismatch, fmt: '{:d}'}
+      - {macro: CLfiftythreeCompared, derived: v13_lc_compared, fmt: '{:,d}'}
+  - id: CL54
+    zh: 交替链（v13 ALT，描述性）：状态监督的 89 个 seed-格子中 26 个不组合；展开训练的 42 个中 25 个，单步的 47 个中 1 个；T5Gemma month 7 个全部 ≤ 0.34
+    en: On alternating chains, state-supervised editors trained along unrolled one-way chains often do not compose, while those trained on single steps almost always do.
+    nature: descriptive (thirteenth round, ALT; not a locked test); stored decoded records reused where they exist on the same worlds, the rest decoded after the lock
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLfiftyfourN, derived: v13_alt_n, fmt: '{:d}'}
+      - {macro: CLfiftyfourFail, derived: v13_alt_fail, fmt: '{:d}'}
+      - {macro: CLfiftyfourUnrolledN, derived: v13_alt_unrolled_n, fmt: '{:d}'}
+      - {macro: CLfiftyfourUnrolledFail, derived: v13_alt_unrolled_fail, fmt: '{:d}'}
+      - {macro: CLfiftyfourOneStepN, derived: v13_alt_onestep_n, fmt: '{:d}'}
+      - {macro: CLfiftyfourOneStepFail, derived: v13_alt_onestep_fail, fmt: '{:d}'}
+      - {macro: CLfiftyfourTfiveMonthN, derived: v13_alt_t5_month_n, fmt: '{:d}'}
+      - {macro: CLfiftyfourTfiveMonthMax, derived: v13_alt_t5_month_max, fmt: '{:.2f}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

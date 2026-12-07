@@ -1,7 +1,7 @@
 \section{Preregistered protocol and all predictions}\label{app:protocol}
 % protocol summary (all claims); design flaws of earlier plans (PLAN A6)
 \paragraph{Rounds.}
-The work consists of \CLmetaRounds{} preregistered rounds, labelled v1--v12 in the tables; Table~\ref{tab:rounds} lists the lock and the units of each round.
+The work consists of \CLmetaRounds{} preregistered rounds, labelled v1--v13 in the tables; Table~\ref{tab:rounds} lists the lock and the units of each round.
 Each round started from a written plan, committed verbatim before any data of the round existed. The plan states the questions, the
 competing hypotheses, every prediction with its threshold and decision rule, the gates, the statistics and the stop rules.
 
@@ -27,7 +27,7 @@ correction of a statement in a report); locked verdicts are never re-decided (Ap
 \end{table}
 
 \paragraph{Gates and statistics.}
-Every round opens its post-lock runs with a sanity gate on the confirmation worlds (gates G2-0 to G12-0, one per round: the closed-form base operator must compose
+Every round opens its post-lock runs with a sanity gate on the confirmation worlds (gates G2-0 to G13-0, one per round: the closed-form base operator must compose
 there); a failed gate stops the round. Confidence intervals are world-cluster bootstraps: worlds are resampled with all their records
 (all steps, paths and seeds), 2000 resamples with a fixed seed. Rates are reported with the number of worlds.
 
@@ -78,12 +78,19 @@ the fourth step would have removed exactly the editors that leave the state writ
 narrowed before the lock, and so before any of its predictions was computed, to seed-cells that compose on the plus path, and one 9B--9B seed-cell was
 excluded because its stored prediction had been printed while the inventory was compiled. Its two re-analyses, the minus-path screen and the readout comparison, ran on chains whose decoded
 outcomes were already known, except three minus chains of Gemma~2~2B decoded after the lock; only their predictions were new.
+\item v13: before the lock we decoded no confirmation chain of the new warm-started editors, and no dev chain past its first step;
+a latent simulation on 32 dev worlds of every new editor served as the discriminability check, and the screen's confirmation
+predictions were computed only after the lock. The long-chain test re-decoded the first $2N$ steps of chains decoded in earlier rounds
+(identical, world by world, to the stored records) and decoded the steps beyond them for the first time. Its two descriptive units
+(the warm-start reference and the alternating inventory) were added before the lock, after the lead had seen the discriminability
+check and found earlier alternating results of C3-U4; their expectations were not changed.
 \item Counting a mixed verdict against expectation where the plan named one and as without an expectation otherwise, as the
 round analyses did, the eleventh round's
 \CLthirtyeightElevenTests{} locked tests split into \CLthirtyeightElevenAsExpected{} as expected, \CLthirtyeightElevenAgainst{} against
 (\CLthirtyeightElevenAgainstMixed{} of them mixed) and \CLthirtyeightElevenNone{} without an expectation, and the twelfth round's
 \CLthirtyeightTwelveTests{} (its gate aside) into \CLthirtyeightTwelveAsExpected{}, \CLthirtyeightTwelveAgainst{} and
-\CLthirtyeightTwelveNone; Table~\ref{tab:table2} lists mixed verdicts separately.
+\CLthirtyeightTwelveNone, and the thirteenth round's \CLthirtyeightThirteenTests{} into \CLthirtyeightThirteenAsExpected{},
+\CLthirtyeightThirteenAgainst{} and \CLthirtyeightThirteenNone; Table~\ref{tab:table2} lists mixed verdicts separately.
 
 \end{itemize}
 

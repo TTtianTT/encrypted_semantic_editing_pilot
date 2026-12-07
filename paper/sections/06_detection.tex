@@ -16,15 +16,11 @@ with a plane frozen by construction, but the gap is not confined to them: all \C
 state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{} of them do not compose. An editor trained against a probe of the slot passes
 the check without writing the state: $D\ge\Dhi$ flags only \CLthirtynineFlagged{} of the \CLthirtynineCells{} label-target cells of
 Section~\ref{sec:instructions} ($D\le\CLthirtynineDTenMax$ at $\beta=10$), and none of them composes. Editors started from a state
-write pass as well ($D\le\CLfortysevenDMax$). $D$ tells whether the first step moved the slot's readout, not whether the chain will hold.
-
-\paragraph{Other readouts.}\claim{CL44}
-On the same grid (locked), a linear probe or equal plane weights in place of the vote model flag all \CLfortyfourCE{} decoder-trained
-cells and \CLfortyfourProbeOther{} and \CLfortyfourEqualOther{} of the \CLfortyfourOther{} others; without a readout ($D_{\mathrm{re}}$: the
-distance from the edited slot to the re-encoded decoded sentence over the chord, flagged above one half), \CLfortyfourReOther{} of the others,
-so, against our expectation, the result depends on the readout (AUROC \CLfortyfourProbeAuroc{} with the probe, \CLfortyfourReAuroc{} without a readout). Of the
-\CLfortynineN{} label-target cells the vote model flags \CLthirtynineFlagged, the probe \CLfortynineProbe, equal weights \CLfortynineEqual{}
-and $D_{\mathrm{re}}$ all \CLfortynineRe{} (locked).\claim{CL49}
+write pass as well ($D\le\CLfortysevenDMax$). The readout matters (locked, against our expectation): with a linear probe or equal plane
+weights in place of the vote model, $D$ flags \CLfortyfourProbeOther{} and \CLfortyfourEqualOther{} of the \CLfortyfourOther{} other
+cells, and without a readout ($D_{\mathrm{re}}$, the distance from the edited slot to the re-encoded decoded sentence)
+\CLfortyfourReOther{} of them, but also all \CLfortynineRe{} label-target cells (locked; Appendix~\ref{app:v12}).\claim{CL44}\claim{CL49} $D$ tells
+whether the first step moved the slot's readout, not whether the chain will hold.
 
 \paragraph{Chains can be screened without decoding them, mostly at the level of cells.}\claim{CL8}\claim{CL34}\claim{CL15}
 Running a chain on encoder states only and reading the slot after every step predicts its decoded outcome: a world is predicted to
@@ -42,13 +38,14 @@ mostly over-estimates (post hoc; Appendix~\ref{app:analyses}). The readout also 
 clean encodings of every candidate state of the same world, which a developer testing an editor can compute and a deployed pipeline does
 not have.
 
-\paragraph{Using the two checks.}
-$D$ needs one decoded step and tells whether an editor's first step leaves the slot at the source, as an instruction write does; such an editor should not be chained. An editor that passes it
-can still fail later, so whether it composes has to be checked by decoding chains of at least two cycles ($2N$ steps), on both one-way
-paths and alternating, and longer than any horizon the editor was trained on; failures after a full cycle occur
-(Section~\ref{sec:instructions}), and we have not tested whether two cycles suffice. The latent readout can screen editors before that: on the minus path of the editors that
-compose on the plus path it predicted \CLfortyeightCaught{} of the \CLfortyeightFail{} that do not compose and all \CLfortyeightComposingOk{} that do
-(locked, against our expectation); of the two it missed, one decodes at \CLfortyeightMissedMaxDec{} and one at \CLfortyeightMissedMinDec{}
-while the readout stays correct. For
-the warm-started editors it predicted that \CLfortysevenScreenPredOk{} of their \CLfortysevenScreenFail{} failing one-way chains compose
-(post hoc).
+\paragraph{Using the two checks.}\claim{CL52}\claim{CL53}
+$D$ needs one decoded step and tells whether an editor's first step leaves the slot at the source, as an instruction write does; such
+an editor should not be chained. An editor that passes it can still fail later, and no fixed length of decoded chains certifies
+composition: of the \CLfiftythreeUnits{} one-way units, closed-form or state-supervised, that compose over $2N$ steps,
+\CLfiftythreeFail{} fail by $4N$ (locked; mixed, against our expectation), first between $\CLfiftythreeFirstFailLo N$ and
+$\CLfiftythreeFirstFailHi N$ steps, among them \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} state-supervised ones and RRR-16 on
+hour, whereas the slot-only operator at rank $N-1$ holds in all \CLfiftythreeSRRRN{} of its units. Chains should be decoded on both
+one-way paths and alternating, for as many steps as the edit will be applied. The latent readout can screen editors before that, but only for errors that show in the slot: on the minus path of the
+editors that compose on the plus path it predicted \CLfortyeightCaught{} of the \CLfortyeightFail{} that do not compose and all
+\CLfortyeightComposingOk{} that do (locked, against our expectation); for new warm-started editors it predicted all \CLfiftytwoComposingOk{} composing one-way chains but caught
+only \CLfiftytwoCaught{} of the \CLfiftytwoFail{} failing ones, \CLfiftytwoCOneCaught{} of C1's \CLfiftytwoCOneFail{} (locked; mixed).

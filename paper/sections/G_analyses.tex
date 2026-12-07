@@ -177,8 +177,45 @@ tenth round's grid at the same threshold (descriptive).
 \paragraph{Two attributes over two cycles.}\claim{CL50}
 The chains alternate the two attributes for 48 steps, 24 each, with both moved up, both down, or the month up and the weekday down, on
 the eleventh round's two-attribute worlds and editors. On BART-base the reader's weekday accuracy for RRR-16 falls gradually over the
-chain, while its month accuracy stays at least \CLfiftyReadMonthStateMin{} and every chain decodes correctly; on T5Gemma it reads
-RRR-16's states perfectly (\CLfiftyReadRRRTfiveMin). C1 fails in every direction (\CLfiftyCOneMax).
+chain, while its month accuracy stays at least \CLfiftyReadMonthStateMin{} and every chain decodes correctly; after the first step it reads
+RRR-16's states correctly (\CLfiftyReadRRRBartStepOne). On T5Gemma it reads RRR-16's states perfectly (\CLfiftyReadRRRTfiveMin) and
+S-RRR's weekday in \CLfiftyReadSRRRTfiveLo--\CLfiftyReadSRRRTfiveHi{} of the worlds, as we had expected. C1 fails in every direction (\CLfiftyCOneMax).
+
+\subsection{The thirteenth round in full}\label{app:v13}
+
+\input{generated/tables/v13.tex}
+
+\paragraph{Warm starts: the positive control and two more objectives.}\claim{CL51}
+C3-U4, PC-U4 and C1 were trained from the same factored RRR-16 operators as in the twelfth round (month; for C1 and C3-U4 also
+weekday, refitted with the fifth round's recipe, identical to the stored fit), with their original recipes (PC-U4 with $\beta=1$ and
+the eleventh round's probe), and tested on the fifth round's confirmation worlds; all \CLfiftyoneTests{} cells admitted every seed.
+The untrained RRR-16 composes on every path there except the alternating month chain on T5Gemma (\CLfiftyoneRefTfiveMonthAlt). The
+reference for C3-U4 uses the stored chains of the editors of Table~\ref{tab:table1} on the same worlds; the fifth round has no weekday
+C3-U4 of that recipe. Per-seed values, write locations and distances from the start are in Table~\ref{tab:v13-all}.
+
+\paragraph{The locked screen of the warm starts.}\claim{CL52}
+The screen ran the locked vote readout along the latent chains of every new warm-started editor and predicted $\Rk{2N}$ for both
+one-way paths. Of the \CLfiftytwoMissed{} failing pairs it missed, most belong to C1, whose write lies almost entirely outside the
+slot's planes, so the slot is read correctly while the chain fails; the two misses of C3-U4 decode just below the threshold.
+
+\paragraph{Chains of four cycles.}\claim{CL53}
+The \CLfiftythreeUnits{} units are every one-way path that composed over $2N$ steps among the state-supervised seed-cells of the
+minus-path inventory (BART-base and T5Gemma), and the closed-form RRR-16 and the slot-only operator at rank $N-1$ on weekday, month,
+hour and compass8. Re-decoding the first $2N$ steps reproduced every stored world (\CLfiftythreeCompared{} comparisons,
+\CLfiftythreeMismatch{} mismatches). Of the trained editors, \CLfiftythreeUnrolledFail{} of the \CLfiftythreeUnrolledN{} units
+trained along unrolled chains and \CLfiftythreeOneStepFail{} of the \CLfiftythreeOneStepN{} trained on single steps fail by $4N$; the
+closed-form RRR-16 fails in \CLfiftythreeRRRFail{} of its \CLfiftythreeRRRN{} units, all on hour.
+
+\paragraph{Alternating chains of the state-supervised editors.}\claim{CL54}
+The inventory covers the \CLfiftyfourN{} state-supervised seed-cells of the minus-path inventory on BART-base and T5Gemma; it reuses
+the stored alternating chains where they exist on the same worlds and decodes the rest. \CLfiftyfourFail{} do not compose. One reading
+of the difference, which we did not test: editors trained on single steps map clean encodings to clean encodings, so each accepts the
+other's output, while editors trained along unrolled one-way chains learn to read their own outputs.
+
+\paragraph{Reader controls.}\claim{CL50}
+The reader of Section~\ref{sec:instructions} reads all 84 state pairs of the two-attribute confirmation worlds from their clean
+encodings (\CLfiftyRCCleanMin), and the decoded sentences, re-encoded, at least as well as they decode (largest shortfall
+\CLfiftyRCReencGap); reading the edited states directly is what falls.
 
 \subsection{Further analyses}
 
