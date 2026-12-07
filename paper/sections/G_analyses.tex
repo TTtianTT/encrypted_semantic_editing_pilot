@@ -33,7 +33,11 @@ TFinv makes the write-then-undo pattern work on alternating chains (\CLthirtyInv
 \CLthirtyInvAltBartLo--\CLthirtyInvAltBartHi{} on BART-base) without making one-way chains compose. TFcycU learns a counter again on
 T5Gemma ($\Rk{2}=\CLthirtyCycUTfiveRTwo$ inside the horizon; one admitted seed on month) and does not learn its objective on BART-base
 (\CLthirtyCycUBartAdmitted{} of \CLthirtyCycUBartTried{} seeds admitted). The closure editors' slot matches the gold code only when the
-gold state returns to the source, at multiples of $N$ (Figure~\ref{fig:figHP}).
+gold state returns to the source, at multiples of $N$ (Figure~\ref{fig:figHP}).\claim{CL42} Over
+$\beta\in\{10^{-1},\dots,10^{3}\}$ on month (locked, both objectives and backbones), every admitted editor takes the decoded step and
+fails at the second ($R_1\ge\CLfortytwoROneMin$, $\Rk{2}=\CLfortytwoRtwoMax$, $D\ge\CLfortytwoDMin$), the others do not learn the step
+($R_1\le\CLfortytwoUnadmittedROneMax$), and for the admitted editors the constraint holds in latent space (cell-median residuals
+\CLfortytwoResidLo--\CLfortytwoResidHi).
 
 \paragraph{One-step C3 and the training length.}\claim{CL4}\claim{CL1}
 One-step C3 composes only once trained long enough (on weekday, seed-median one-way $\Rk{2N}$ \CLfourWeekSixHundred{} after 600 updates
@@ -125,6 +129,10 @@ Under sampling at temperature $7/10$ (exploratory), RRR-16 on T5Gemma month reac
 \CLfortythreeCleanSample{} of the cases, and independent errors at that rate would leave \CLfortythreeCleanChain{} of 24-step chains
 intact (post hoc), so the drop is what sampling costs on clean encodings.
 
+\paragraph{Instruction writers added after the fifth round.}\claim{CL36}
+The optimised vector, the admitted target-free editors and C1 on number words have $D\ge\CLthirtysixInstrDMin$ on all
+\CLthirtysixInstrPaths{} of their (cell, path) pairs.
+
 \paragraph{The readout-free check.}\claim{CL44}
 $D_{\mathrm{re}}$ flags all \CLfortyfourCE{} decoder-trained cells of the tenth round's grid and \CLfortyfourReOther{} of the
 \CLfortyfourOther{} others at the locked threshold of one half, which was carried over from $D$ without calibration
@@ -189,14 +197,17 @@ S-RRR's weekday in \CLfiftyReadSRRRTfiveLo--\CLfiftyReadSRRRTfiveHi{} of the wor
 C3-U4, PC-U4 and C1 were trained from the same factored RRR-16 operators as in the twelfth round (month; for C1 and C3-U4 also
 weekday, refitted with the fifth round's recipe, identical to the stored fit), with their original recipes (PC-U4 with $\beta=1$ and
 the eleventh round's probe), and tested on the fifth round's confirmation worlds; all \CLfiftyoneTests{} cells admitted every seed.
-The untrained RRR-16 composes on every path there except the alternating month chain on T5Gemma (\CLfiftyoneRefTfiveMonthAlt). The
+The untrained RRR-16 composes on every path there, its alternating month chain on T5Gemma at \CLfiftyoneRefTfiveMonthAlt. The
 reference for C3-U4 uses the stored chains of the editors of Table~\ref{tab:table1} on the same worlds; the fifth round has no weekday
-C3-U4 of that recipe. Per-seed values, write locations and distances from the start are in Table~\ref{tab:v13-all}.
+C3-U4 of that recipe. Per-seed values, write locations and distances from the start are in Table~\ref{tab:v13-all}; Table~\ref{tab:ws-all} lists every
+warm start of both rounds with the distances of both editors, the write location, the outcome on each path and the training losses at
+start and end.
 
 \paragraph{The locked screen of the warm starts.}\claim{CL52}
 The screen ran the locked vote readout along the latent chains of every new warm-started editor and predicted $\Rk{2N}$ for both
 one-way paths. Of the \CLfiftytwoMissed{} failing pairs it missed, most belong to C1, whose write lies almost entirely outside the
-slot's planes, so the slot is read correctly while the chain fails; the two misses of C3-U4 decode just below the threshold.
+slot's planes, so the slot is read correctly while the chain fails; the two misses of C3-U4 decode just below the threshold, and the one of PC-U4
+(a BART-base minus chain) decodes at \CLfiftytwoPCUfourDec{} against a prediction of \CLfiftytwoPCUfourPred.
 
 \paragraph{Chains of four cycles.}\claim{CL53}
 The \CLfiftythreeUnits{} units are every one-way path that composed over $2N$ steps among the state-supervised seed-cells of the
@@ -208,9 +219,9 @@ closed-form RRR-16 fails in \CLfiftythreeRRRFail{} of its \CLfiftythreeRRRN{} un
 
 \paragraph{Alternating chains of the state-supervised editors.}\claim{CL54}
 The inventory covers the \CLfiftyfourN{} state-supervised seed-cells of the minus-path inventory on BART-base and T5Gemma; it reuses
-the stored alternating chains where they exist on the same worlds and decodes the rest. \CLfiftyfourFail{} do not compose. One reading
-of the difference, which we did not test: editors trained on single steps map clean encodings to clean encodings, so each accepts the
-other's output, while editors trained along unrolled one-way chains learn to read their own outputs.
+the stored alternating chains where they exist on the same worlds and decodes the rest. \CLfiftyfourFail{} do not compose. Both kinds
+were trained on plus and minus steps, the unrolled ones also on alternating paths of up to four steps (Appendix~\ref{app:implementation}),
+so the path types seen in training do not explain the difference; nearly all first failures come after the fourth step.
 
 \paragraph{Reader controls.}\claim{CL50}
 The reader of Section~\ref{sec:instructions} reads all 84 state pairs of the two-attribute confirmation worlds from their clean
@@ -241,6 +252,14 @@ domains on T5Gemma) the instruction is relative, and otherwise (scrambled maps, 
 In a transplant analysis (fourth round) the write of a BART C1 editor, moved to another source state, still produced the relative
 target in \CLtwobRelWeekday{} (weekday) and \CLtwobRelMonth{} (month) of the cases, but at most \CLtwobRelOtherMax{} on compass,
 egoside and days-ago; on T5Gemma \CLtwobRelTfiveMin{} on every domain.
+
+\paragraph{The freeze test in full.}\claim{CL5}\claim{CL17}\claim{CL18}
+The frozen-fundamental half held in all \CLfiveVoneN{} locked cells (the domains with $N\ge7$ on both backbones), on natural text with
+BART-base and on weekday at 9B--9B. It failed in three places: on T5Gemma natural text and 9B--9B month, whose one-way conditions had
+been removed before the lock (observed \CLfiveDroppedNat{} and \CLfiveDroppedNineB), and on unseen templates, where alternating chains
+missed their threshold on weekday (\CLfourteenFoneAltWeekday). With equal plane weights and amplitudes the signature never appears for
+$N\ge9$ (Appendix~\ref{app:theory}). The mirror half held in \CLtwelveMirrorHeld{} of the \CLtwelveMirrorN{} locked cells and fell
+short on hour on both backbones.
 
 \paragraph{Idealized predictions.}\claim{CL12}
 Predictions from idealized slot codes fail where chains drift. Decoupling the frozen plane from the dynamics by an oracle raises

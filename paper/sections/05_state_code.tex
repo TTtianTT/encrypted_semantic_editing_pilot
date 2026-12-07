@@ -2,8 +2,8 @@
 
 \paragraph{Harmonic planes.}\claim{CL7}
 Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projecting them on the
-discrete Fourier modes of the cycle yields orthogonal \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which state $x$ sits
-at angle $2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}. The
+discrete Fourier modes of the cycle yields \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which state $x$ sits at angle
+$2\pi kx/N$ and which are orthogonal only for an ideal (circulant) code, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}. The
 \emph{fundamental} ($k=1$) fixes the position on the whole cycle; higher harmonics separate neighbouring states. The one-step change of
 plane $k$ is $s_k\propto a_k\sin(\pi k/N)$, with $a_k$ the plane's amplitude, so $s_1$ is the smallest only if no other plane has a much
 smaller amplitude (Proposition~2(c)). Measured, $s_1$ is the smallest in \CLsevenSoneSmallestAll{} of \CLsevenCellsAll{}
@@ -24,8 +24,8 @@ reaches \CLthirtyoneTfiveMonthFull). The extra rank is spent on fitting the cont
 $\Rk{2N}\le\CLfortyoneAsMax$), while the same fit with the slot weighted as much as the context composes in all \CLfortyoneCombos{}
 ($\Rk{2N}=\CLfortyoneWMin$; descriptive); on T5Gemma month, mixed again, the fit applied to the slot reaches
 \CLfortyoneTfiveMonthPlus{} and \CLfortyoneTfiveMonthMinus. When rank
-is short, a least-squares fit keeps directions in order of their one-step energy and so retains the fundamental least
-(Proposition~2). We preregistered this for the full-sequence fits at rank $N-1$, and it held in all \CLthirtytwoCells{} combinations: the
+is short, a least-squares fit of an ideal slot code keeps directions in order of their one-step energy and so retains the
+fundamental least (Proposition~2). This motivated a locked test on the full-sequence fits at rank $N-1$, and it held in all \CLthirtytwoCells{} combinations: the
 fit retains \CLthirtytwoRhoOneLo--\CLthirtytwoRhoOneHi{} of the fundamental's one-step change, in each combination less than of
 any other plane (at least \CLthirtytwoRhoOtherMin). Reserving rank for the fundamental helped only in cells chosen after an exploratory
 run (Appendix~\ref{app:analyses}).
@@ -36,18 +36,13 @@ the same worlds; dash-dotted: $N-1$; FF-$r$ (earlier fits) where evaluated on th
 \label{fig:fig4}\end{figure*}
 
 \paragraph{Freezing the fundamental.}\claim{CL5}\claim{CL12}\claim{CL14}\claim{CL17}\claim{CL18}
-If the fundamental carries the position on the cycle, an operator that leaves it unchanged should fail in a specific way. We keep the
-slot's coordinates in plane $j$ at those of the start state while the operator moves the others. With the fundamental frozen, one-way
-chains should fail as the displacement grows, alternating chains survive, and one-way chains recover at $t=N$; freezing every other
-plane should give the mirror image (Figure~\ref{fig:fig2full}b). Proposition~3 gives the conditions: a chain fails where the frozen plane
-carries enough of the readout's weighted distance, and succeeds where the other planes separate the states well, so the signature depends
-on the readout weights; with equal weights and amplitudes it never appears for $N\ge9$ (Appendix~\ref{app:theory}). We locked both halves before the confirmation
-runs. The frozen-fundamental half held in all \CLfiveVoneN{} locked cells (the domains with $N\ge7$ on both backbones; on month, one-way
-$\Rk{2N}$ \CLfiveFonePlusBartVal{} and \CLfiveFonePlusTfiveVal, alternating \CLfiveFoneAltBartVal{} and \CLfiveFoneAltTfiveVal), on
-natural text with BART-base and on weekday at 9B--9B. It failed in three places: on T5Gemma natural text and 9B--9B month, whose one-way
-conditions had been removed before the lock (observed \CLfiveDroppedNat{} and \CLfiveDroppedNineB), and on unseen templates, where
-alternating chains missed their threshold on weekday (\CLfourteenFoneAltWeekday; Section~\ref{sec:scope}). The mirror half was mixed: it
-held in \CLtwelveMirrorHeld{} of the \CLtwelveMirrorN{} locked cells and fell short on hour on both backbones.
+If the fundamental carries the position on the cycle, an operator that keeps the slot's coordinates in that plane at the start state
+while moving the others should break one-way chains as the displacement grows, keep alternating chains and recover at $t=N$; freezing
+every other plane should give the mirror image (Figure~\ref{fig:fig2full}b). Proposition~3 gives the conditions, which depend on the
+readout weights (Appendix~\ref{app:theory}). Locked before the confirmation runs, the frozen-fundamental half held in all \CLfiveVoneN{}
+locked cells (on month, one-way $\Rk{2N}$ \CLfiveFonePlusBartVal{} and \CLfiveFonePlusTfiveVal, alternating \CLfiveFoneAltBartVal{} and
+\CLfiveFoneAltTfiveVal) and failed only where conditions had been removed before the lock and on unseen templates; the mirror half was
+mixed (Appendix~\ref{app:analyses}).
 
 \paragraph{What the account claims.}\claim{CL11}\claim{CL35}
 Any $N$ centred points decompose into harmonic planes; the content of the account is which planes carry the state and how edits treat

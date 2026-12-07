@@ -23,11 +23,12 @@ every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwo
 fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited slot still reads as the source state: the editor writes an
 \emph{instruction} that the decoder carries out, not the next state (Section~\ref{sec:instructions}). Neither the editor's form
 (low-rank, full-rank, MLP, LoReFT, a single optimised vector) nor longer training chains, which yield a step counter, nor a closure
-constraint, which is satisfied by cycling an instruction, nor the target state's label read by a frozen probe changes this. Editors trained with the state target compose mainly along the chains they were
-trained on: \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells that compose on the plus path do not compose on the minus path, most
-trained along unrolled chains fail on alternating ones, and \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} one-way chains of such
-editors that compose over two cycles fail within four (locked). Started from a closed-form state write, the objectives without a state
-target do not keep it, whereas the state target keeps the one-way chains on BART-base (locked). With a month and a weekday editor
+constraint, which is satisfied by cycling an instruction, nor the target state's label read by a frozen probe changes this. Editors trained with the state target compose on one-way chains over two cycles,
+but not on every path or for longer: \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells that compose on the plus path do not compose
+on the minus path, and \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{} trained over unrolled chains not on alternating ones,
+although their training included such paths (both descriptive); \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} one-way chains of
+such editors that compose over two cycles fail within four (locked). Started from a closed-form state write, the objectives without a
+state target keep at most some of its paths, whereas the state target keeps the one-way chains on BART-base (locked). With a month and a weekday editor
 applied in turn, closed-form state writes still decode correctly after 24 steps per attribute.
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
@@ -43,8 +44,8 @@ fundamental breaks one-way chains at large displacements while alternating chain
 Comparing a readout of the edited slot with the decoded output after one step flags every editor trained from the identity with the
 decoder objective alone that takes the decoded step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells in one round) and none of the
 \CLthirtysixFalseAlarmN{} closed-form, state-supervised and frozen-plane cells, but it cannot certify composition: \CLthirtysixFalseAccept{} of the
-\CLthirtysixFalseAcceptN{} cells it accepts in that round do not compose, and most editors trained against a probe of the slot, and all started from
-a state write, pass it without composing (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
+\CLthirtysixFalseAcceptN{} cells it accepts in that round do not compose, and most editors trained against a probe of the slot, and every editor
+started from a state write, pass it whether or not they compose (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
 the level of whole cells: it caught \CLfortyeightCaught{} of the \CLfortyeightFail{} non-composing minus paths above but only
 \CLfiftytwoCaught{} of \CLfiftytwoFail{} failing chains of new warm-started editors, whose damage lies partly outside the slot (both locked).
 

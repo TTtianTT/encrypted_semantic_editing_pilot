@@ -19,8 +19,11 @@ for C3-U4); gradients flow through the whole chain and both editors are updated 
 (checked to $10^{-6}$ in the self-test).
 
 \paragraph{Closed-form operators.}
-RRR-$r$ fits an ordinary least-squares map $\hat B$ from source to target encodings over all tokens of the training pairs, then projects
-it on the top $r$ right singular vectors of the fitted update. FF-$r$ (fundamental-first) differs in one respect: its output subspace is
+RRR-$r$ is penalized reduced-rank regression of the update $E(x\pm1)-E(x)$ on $E(x)$ over all tokens of the training pairs: with
+centred source and update matrices $X$ and $Y$, $C=X^\top X/n+\lambda I$ and the ridge solution $\hat B=C^{-1}X^\top Y/n$, it keeps
+$\hat B_r=\hat BV_rV_r^\top$, where $V_r$ holds the top $r$ right singular vectors of $C^{1/2}\hat B$, the principal output directions
+of the fitted updates; $\lambda$ is chosen per rank on an inner split of the training worlds. This is the reduced-rank regression of
+Proposition~2 (for $\lambda\to0$), not a truncation of the singular values of $\hat B$. FF-$r$ (fundamental-first) differs in one respect: its output subspace is
 forced to contain the slot plane of the fundamental, $Q = \mathrm{orth}([Q_1, V_\perp])$, where $V_\perp$ are the top $r-2$ singular
 vectors of the fitted update with plane~1 removed. The slot-centred variants of v6 (S-RRR-$r$, $E_{\mathrm{all}}$) apply the same fits to
 the slot position only.
@@ -195,6 +198,8 @@ LoReFT-C1, -C3U4 & both & all tokens & 16 & as C1, as C3-U4 & \CLmetaUpdatesOneS
 full-rank linear & both & all tokens & $d$ & one-step CE & \CLmetaUpdatesOneStep{} & 45--47 \\
 MLP & both & all tokens & hidden $d$ & one-step CE & \CLmetaUpdatesOneStep{} & 45--47 \\
 CV, CV-best & both & all tokens or slot & bias & one-step CE & \CLmetaUpdatesOneStep{} (CV-best: chosen on dev) & 50--52 \\
+WS: C1, C1-U4, PC1, TFcyc, TFinv & both & all tokens & 16 & as named, started from the factored RRR-16 & as the objective & 56--58 \\
+WS: C3-U4, PC-U4, C1 (weekday) & both & all tokens & 16 & as named, started from the factored RRR-16 & as the objective & 59--61 \\
 TFcyc, TFinv, TFcycU & both & all tokens & 16 & CE $+\ \beta\,$closure or inverse & \CLmetaUpdatesOneStep{} (TFcycU \CLmetaUpdatesUnrolled{}) & 50--52; 53--55 \\
 ORD C1, C3-U4 & both & all tokens & 16 & as C1, as C3-U4 & \CLmetaUpdatesOneStep{}, \CLmetaUpdatesUnrolled{} & 50--52 \\
 PC1, PC-U4, PC-only-U4 & both & all tokens & 16 & CE $+\ \beta\,$probe CE; probe CE only & \CLmetaUpdatesOneStep{}, \CLmetaUpdatesUnrolled{} & 53--55 \\

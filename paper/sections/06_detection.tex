@@ -6,9 +6,8 @@ readout and the decoded state exposes it. In the locked tests of the fifth round
 and every state-supervised cell had $D\le\Dlo$ (Figure~\ref{fig:fig5full}b): the smallest cell $D$ over the \CLnineCEDCells{} decoder-trained
 cells is \CLnineCEDMin{} [\CLnineCEDLo, \CLnineCEDHi], the largest over the \CLnineStateDCells{} state-supervised cells
 \CLnineStateDMax{} [\CLnineStateDLo, \CLnineStateDHi] (exact intervals over the cell's worlds), and the separation held in all
-\CLeighteenDsepCells{} editor cells at 9B--9B. The instruction writers
-added later (the optimised vector, the admitted target-free editors and C1 on number words) have $D\ge\CLthirtysixInstrDMin$ on all
-\CLthirtysixInstrPaths{} of their (cell, path) pairs. Used as a rule on the full grid of one round (descriptive), $D\ge\Dhi$ flags
+\CLeighteenDsepCells{} editor cells at 9B--9B. So do the instruction writers added later
+(Appendix~\ref{app:analyses}). Used as a rule on the full grid of one round (descriptive), $D\ge\Dhi$ flags
 \CLthirtysixDetect{} of the \CLthirtysixDetectN{} decoder-trained cells and none of the \CLthirtysixFalseAlarmN{} closed-form,
 state-supervised and frozen-plane cells. $D$ is not a certificate of composition: \CLthirtysixFalseAccept{} of the
 \CLthirtysixFalseAcceptN{} cells of that grid with $D\le\Dlo$ do not compose. Most of these are closed-form operators below their rank threshold or
@@ -16,7 +15,7 @@ with a plane frozen by construction, but the gap is not confined to them: all \C
 state target have $D\le\Dlo$, and \CLthirtysixTrainedFail{} of them do not compose. An editor trained against a probe of the slot passes
 the check without writing the state: $D\ge\Dhi$ flags only \CLthirtynineFlagged{} of the \CLthirtynineCells{} label-target cells of
 Section~\ref{sec:instructions} ($D\le\CLthirtynineDTenMax$ at $\beta=10$), and none of them composes. Editors started from a state
-write pass as well ($D\le\CLfortysevenDMax$). The readout matters (locked, against our expectation): with a linear probe or equal plane
+write all pass it ($D=\CLfortysevenDMax$), whether or not they compose. The readout matters (locked, against our expectation): with a linear probe or equal plane
 weights in place of the vote model, $D$ flags \CLfortyfourProbeOther{} and \CLfortyfourEqualOther{} of the \CLfortyfourOther{} other
 cells, and without a readout ($D_{\mathrm{re}}$, the distance from the edited slot to the re-encoded decoded sentence)
 \CLfortyfourReOther{} of them, but also all \CLfortynineRe{} label-target cells (locked; Appendix~\ref{app:v12}).\claim{CL44}\claim{CL49} $D$ tells
@@ -40,12 +39,13 @@ not have.
 
 \paragraph{Using the two checks.}\claim{CL52}\claim{CL53}
 $D$ needs one decoded step and tells whether an editor's first step leaves the slot at the source, as an instruction write does; such
-an editor should not be chained. An editor that passes it can still fail later, and no fixed length of decoded chains certifies
+an editor should not be chained. An editor that passes it can still fail later, and two cycles of decoded chains do not certify
 composition: of the \CLfiftythreeUnits{} one-way units, closed-form or state-supervised, that compose over $2N$ steps,
 \CLfiftythreeFail{} fail by $4N$ (locked; mixed, against our expectation), first between $\CLfiftythreeFirstFailLo N$ and
 $\CLfiftythreeFirstFailHi N$ steps, among them \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} state-supervised ones and RRR-16 on
-hour, whereas the slot-only operator at rank $N-1$ holds in all \CLfiftythreeSRRRN{} of its units. Chains should be decoded on both
-one-way paths and alternating, for as many steps as the edit will be applied. The latent readout can screen editors before that, but only for errors that show in the slot: on the minus path of the
+hour, whereas the slot-only operator at rank $N-1$ holds in all \CLfiftythreeSRRRN{} of its units; we ran alternating chains only to $2N$
+and no chain beyond $4N$. Chains should be decoded on both one-way paths and alternating, for at least as many steps as the edit will
+be applied. The latent readout can screen editors before that, but only for errors that show in the slot: on the minus path of the
 editors that compose on the plus path it predicted \CLfortyeightCaught{} of the \CLfortyeightFail{} that do not compose and all
 \CLfortyeightComposingOk{} that do (locked, against our expectation); for new warm-started editors it predicted all \CLfiftytwoComposingOk{} composing one-way chains but caught
 only \CLfiftytwoCaught{} of the \CLfiftytwoFail{} failing ones, \CLfiftytwoCOneCaught{} of C1's \CLfiftytwoCOneFail{} (locked; mixed).

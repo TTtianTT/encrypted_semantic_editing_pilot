@@ -18,7 +18,7 @@
 
 \begin{document}
 \twocolumn[
-  \icmltitle{Decodable Is Not Composable: Decoder-Trained Edits of Encoder Representations Write Instructions, Not States}
+  \icmltitle{Decodable Is Not Composable: Which Edits of Encoder Representations Can Be Applied Again?}
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Authors}{anon}
   \end{icmlauthorlist}
@@ -35,16 +35,17 @@ that pass representations on without decoding them need edits that compose, movi
 Studying single-token attributes (weekdays, months, number words) of sentences that frozen encoder--decoder models reconstruct from their
 encoder states (BART-base; T5Gemma up to 9B--9B), we find that editors trained from the identity with the decoder objective alone pass
 the one-step test yet write an instruction that the decoder carries out rather than the next state, so their chains break. This holds
-for every editor form we tried and with closure or inverse constraints; a probe's label of the target state does not help, and
-started from a state-writing editor these objectives do not keep the state write. Composable edits move the slot along its state code,
-harmonic for the cyclic attributes. Editors trained with the next state's encoding as the target compose mainly along the chains they
-were trained on: most trained along unrolled one-way chains fail on alternating ones, and a fifth of their one-way chains that compose
-over two cycles fail within four, whereas the exact closed-form step on the slot, which needed rank $N-1$ wherever we fitted it, held
-over four cycles in every case we ran; fitted on all tokens, operators spend rank on the context and retain the fundamental least, as preregistered. Comparing a
-latent readout of the slot with the decoded output after one step flags every editor trained from the identity with the decoder
-objective alone that takes the step, but most editors trained against a probe and all started from a state write pass it without
-composing, so the check is a screen, not a certificate. All confirmatory tests were preregistered in \CLmetaRounds{} sequential rounds;
-we report every locked prediction, the conditions removed before locking and the expectations that failed.
+for every editor form we tried and with closure or inverse constraints, and a probe's label of the target state does not help; started
+from a state-writing editor, these objectives keep at most some of its paths. Composable edits move the slot along its state code,
+harmonic for the cyclic attributes, but learned ones compose only in part: editors trained with the next state's encoding as the target
+compose on one-way chains over two cycles, yet a fifth of these chains fail within four and most editors trained over unrolled chains
+fail on alternating ones, whereas the exact closed-form step on the slot, which needed rank $N-1$ wherever we fitted it, held over four
+cycles in every case we ran; fitted on all tokens, operators spend rank on the context and retain the fundamental least, as
+preregistered. Comparing a latent readout of the slot with the decoded output after one step flags every editor trained from the
+identity with the decoder objective alone that takes the step, but most editors trained against a probe, and every editor started from a
+state write, pass it whether or not they compose, so the check is a screen, not a certificate. All confirmatory tests were preregistered
+in \CLmetaRounds{} sequential rounds; we report every locked prediction, the conditions removed before locking and the expectations
+that failed.
 \end{abstract}
 
 \input{sections/01_intro}

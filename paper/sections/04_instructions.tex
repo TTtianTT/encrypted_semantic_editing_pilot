@@ -29,7 +29,7 @@ application adds the instruction to a latent that is no longer a clean encoding,
 
 \begin{table*}[t]\centering\scriptsize
 \input{generated/tables/instr.tex}
-\caption{Decoder-trained editors, pooled over worlds, seeds and cells (two cells: weekday and month; one: month); intervals as in
+\caption{Decoder-trained editors, pooled over worlds, seeds, cells and both one-way paths (two cells: weekday and month; one: month); intervals as in
 Table~\ref{tab:table1}, ranges over (seed, cell, path) units in parentheses. $D$: step-1 disagreement. Target-free rows: admitted
 seeds only. Further editors: Table~\ref{tab:instr-more}.}\label{tab:instr}
 \end{table*}
@@ -48,15 +48,13 @@ $\Rk{2N}=\CLtwentyBonecMin$ in all four combinations).
 Training along chains of four steps with the decoder objective alone yields editors that are exact inside the horizon and fail within a
 few steps past it (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal, $n=\CLthreeCOneUfourBartN$ and
 \CLthreeCOneUfourTfiveN), a step counter; longer horizons
-do not help where editors learn the step (Appendix~\ref{app:analyses}). A one-step instruction also violates simple algebra, so we added constraints that use no target encoding:
+did not help on BART weekday, the one combination where editors learned the step (Appendix~\ref{app:analyses}). A one-step instruction also violates simple algebra, so we added constraints that use no target encoding:
 closure, $\|T^N(h)-h\|$ (TFcyc, and TFcycU along four-step chains), or inversion, $\|T_-(T_+(h))-h\|$ for a jointly trained pair
 (TFinv). At the weight chosen on dev, the relative residuals fall to at most \CLthirtyResidMax, yet in none of the \CLthirtyCells{}
 (objective, backbone, domain) cells with an admitted editor do the chains compose (one-way $\Rk{2N}=\CLthirtyRtwoNMax$); TFcyc and TFinv fail at the second step
 ($D\ge\CLthirtyDMin$). The closure editors satisfy closure by cycling an instruction: the slot stays at the source code (median distance
 \CLthirtyfiveSrcCyc{} against a chord of \CLthirtyfiveChordRef; descriptive). No weight of the constraint in our grid
-($\beta\in\{10^{-1},\dots,10^{3}\}$, month; locked) changes this: admitted editors fail at the second step ($\Rk{2}=\CLfortytwoRtwoMax$,
-$D\ge\CLfortytwoDMin$) and the others do not learn the first ($R_1\le\CLfortytwoUnadmittedROneMax$). For the admitted editors the
-constraint holds in latent space (cell-median residuals \CLfortytwoResidLo--\CLfortytwoResidHi), but at most \CLfortyfiveTFMax{} of the
+($\beta$ from $10^{-1}$ to $10^{3}$, month; locked) changes this (Appendix~\ref{app:analyses}), and at most \CLfortyfiveTFMax{} of the
 write's energy lies in the slot's planes, against \CLfortyfiveStateLo--\CLfortyfiveStateHi{} for RRR-16 and C3-U4 (descriptive).
 
 \paragraph{A label-only state target.}\claim{CL39}
@@ -73,10 +71,11 @@ and fail within three more ($R_7=\CLthirtynineUfourRsevenMax$; descriptive), alt
 \paragraph{Two editors in alternation.}\claim{CL40}\claim{CL50}
 On a template with two attributes (``\{name\} met us on \{weekday\} in \{month\}.''), a month editor and a weekday editor, each fitted
 or trained alone, are applied in turn ($n=\CLfortyWorlds$ worlds). C1 fails by the time an attribute is edited again
-($\Rk{3}=\CLfortyCOneThreeMax$), whereas over 24 steps per attribute in either direction RRR-16 and S-RRR still decode correctly
+($\Rk{3}=\CLfortyCOneThreeMax$), whereas over 24 steps per attribute, with both attributes moved up, both down, or in opposite
+directions, RRR-16 and S-RRR still decode correctly
 (\CLfiftyStateMin) and C3-U4 mostly does (at least \CLfiftyCThreeOtherMin), except with both attributes moved down on BART-base
 (\CLfiftyCThreeMMBartLo--\CLfiftyCThreeMMBartHi, a mixed verdict; locked). A frozen reader trained on clean encodings, which reads them
-and re-encoded decoded sentences correctly, misreads the edited states: after 24 steps per attribute it reads the weekday in
+and re-encoded decoded sentences correctly (descriptive), misreads the edited states: after 24 steps per attribute it reads the weekday in
 \CLfiftyReadRRRBartLo--\CLfiftyReadRRRBartHi{} of the worlds for RRR-16 and \CLfiftyReadSRRRBartLo--\CLfiftyReadSRRRBartHi{} for S-RRR on
 BART-base (against our expectation) and in as few as \CLfiftyReadCThreeWdMin{} for C3-U4 (chance: $1/7$), so the states drift off the
 clean encodings while still decoding correctly (Appendix~\ref{app:v12}).
@@ -84,11 +83,12 @@ clean encodings while still decoding correctly (Appendix~\ref{app:v12}).
 \paragraph{What composes.}\claim{CL4}\claim{CL21}\claim{CL33}\claim{CL43}\claim{CL54}
 Given the state target, unrolled editors compose on the plus path of the main combinations: C3-U4 reaches one-way $\Rk{2N}$ of \CLfourCThreeUfourBartVal{} and
 \CLfourCThreeUfourTfiveVal{} ($n=\CLfourCThreeUfourBartN$ and \CLfourCThreeUfourTfiveN), at least \CLtwentyfourCThreeMin{} per seed on
-five further seeds, and \CLeighteenNineBCThreeMin{} at 9B--9B. On chains they were not trained along they compose less:
+five further seeds, and \CLeighteenNineBCThreeMin{} at 9B--9B. On other paths and over more steps they compose less, although their
+training sampled plus, minus and alternating paths of up to four steps (Appendix~\ref{app:implementation}):
 \CLfortyeightFail{} of the \CLfortyeightPop{} state-supervised seed-cells that compose on the plus path in domains with a readout do not
 compose on the minus path, \CLfortyeightFailMonthHour{} on month or hour, among them \CLfourCThreeMinusBartBelow{} of the
 \CLfourCThreeMinusBartSeeds{} seeds of Table~\ref{tab:table1} on BART-base; \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{}
-trained along unrolled chains do not compose on alternating chains, all \CLfiftyfourTfiveMonthN{} on T5Gemma month at or below
+trained over unrolled chains do not compose on alternating chains of $2N$ steps, all \CLfiftyfourTfiveMonthN{} on T5Gemma month at or below
 \CLfiftyfourTfiveMonthMax, against \CLfiftyfourOneStepFail{} of the \CLfiftyfourOneStepN{} trained on single steps (descriptive;
 Appendix~\ref{app:v13}); and over four cycles both kinds fail more often (Section~\ref{sec:prediction}). On number words, which have no cycle, C1 again writes an instruction
 ($\Rk{2}=\CLthirtythreeCOneRTwo$, $D=\CLthirtythreeCOneD$ on both backbones) and C3-U4 composes (seed median $R_6$
@@ -104,18 +104,21 @@ on the plus path on T5Gemma (exploratory, Appendix~\ref{app:v11}).
 
 \paragraph{Started from a state write.}\claim{CL47}\claim{CL51}
 Trained from RRR-16 instead of the identity (locked; BART-base and T5Gemma, month and, for C1 and C3-U4, weekday; \CLfiftyoneSeeds{}
-seeds each), every editor still takes the first step as a state write ($D\le\CLfiftyoneDMax$). Without a state target the objectives do
-not keep it: C1, C1-U4, PC1 and PC-U4 fail on every path ($\Rk{2N}\le\CLfiftyoneNoStateRMax$), except C1 on T5Gemma weekday on the plus
-path (\CLfiftyoneCOneTfivePlusLo--\CLfiftyoneCOneTfivePlusHi); TFcyc keeps only the one-way chains (\CLfortysevenTFcycOneWayMin) and
-TFinv only the alternating ones on T5Gemma (\CLfortysevenTFinvAltTfiveLo--\CLfortysevenTFinvAltTfiveHi). With the state target, the
-positive control, C3-U4 moves comparably far from its start (relative distance \CLfiftyoneDistLo--\CLfiftyoneDistHi, against
-\CLfiftyoneNoStateDistLo--\CLfiftyoneNoStateDistHi{} without it) but keeps \CLfiftyoneInplaneLo--\CLfiftyoneInplaneHi{} of its write's energy in the
-slot's planes (RRR-16: \CLfiftyoneRefInplaneLo--\CLfiftyoneRefInplaneHi; without it at most \CLfiftyoneNoStateInplaneMax), and its
-one-way chains on BART-base and T5Gemma weekday (\CLfiftyoneCThreeBartOneWayMin) and on T5Gemma month in \CLfiftyoneCThreeTfiveMonthBoth{}
-of \CLfiftyoneSeeds{} seeds (the others down to \CLfiftyoneCThreeTfiveMonthOneWayMin); its alternating chains hold only on BART-base weekday
-(elsewhere \CLfiftyoneCThreeAltOtherLo--\CLfiftyoneCThreeAltOtherHi), as for C3-U4 trained from the identity
-(\CLfiftyoneRefAltBartLo--\CLfiftyoneRefAltBartHi{} on BART-base, \CLfiftyoneRefAltTfiveLo--\CLfiftyoneRefAltTfiveHi{} on T5Gemma month;
-descriptive). We had expected both constraints and C3-U4 to keep every path; \CLfiftyoneAllMixed{} of the \CLfiftyoneAllTests{} locked
-verdicts are mixed (Appendix~\ref{app:v13}). Each objective keeps at most the chains its target constrains, and C1, whose
-cross-entropy falls by at least \CLfortysevenCEOrders{} orders of magnitude as it leaves the slot's planes, does not fail from the
-identity only because of the path (descriptive).
+seeds each), every editor still takes a readout-consistent first step ($D=\CLfiftyoneDMax$). Without a state target the objectives keep
+at most some paths: C1, C1-U4, PC1 and PC-U4 fail on every path ($\Rk{2N}\le\CLfiftyoneNoStateRMax$), except C1 on T5Gemma weekday on the
+plus path (\CLfiftyoneCOneTfivePlusLo--\CLfiftyoneCOneTfivePlusHi); TFcyc keeps only the one-way chains (\CLfortysevenTFcycOneWayMin) and
+TFinv only the alternating ones on T5Gemma (\CLfortysevenTFinvAltTfiveLo--\CLfortysevenTFinvAltTfiveHi). With the state target, C3-U4
+keeps the one-way chains on BART-base and T5Gemma weekday (\CLfiftyoneCThreeBartOneWayMin) and on T5Gemma month in
+\CLfiftyoneCThreeTfiveMonthBoth{} of \CLfiftyoneSeeds{} seeds (the others down to \CLfiftyoneCThreeTfiveMonthOneWayMin); its alternating
+chains hold on BART-base weekday only and are worse than those of C3-U4 trained from the identity on BART-base month
+(\CLfiftyoneCThreeAltBartMonthLo--\CLfiftyoneCThreeAltBartMonthHi{} against \CLfiftyoneRefAltBartLo--\CLfiftyoneRefAltBartHi) but better on
+T5Gemma month (\CLfiftyoneCThreeAltTfiveMonthLo--\CLfiftyoneCThreeAltTfiveMonthHi{} against \CLfiftyoneRefAltTfiveLo--\CLfiftyoneRefAltTfiveHi;
+descriptive). \CLfiftyoneAllAgainst{} of the \CLfiftyoneAllTests{} locked verdicts went against our expectation, \CLfiftyoneAllMixed{} of
+them mixed (Appendix~\ref{app:v13}). Every objective moves its editors comparably far from the start (relative distance
+\CLfiftyoneDistAllLo--\CLfiftyoneDistAllHi; C3-U4 \CLfiftyoneDistCThreeLo--\CLfiftyoneDistCThreeHi), and where the write lands does not
+decide the outcome: its share in the slot's planes is \CLfiftyoneInplaneLo--\CLfiftyoneInplaneHi{} for C3-U4 but also
+\CLfiftyoneTFinvInplane{} for TFinv on BART-base, which keeps no one-way chain, and \CLfiftyoneCOneTfiveInplane{} for C1 on T5Gemma weekday,
+which keeps the plus path (descriptive). The state target thus keeps both one-way chains on BART-base and T5Gemma weekday, which the decoder objective
+alone does not, and C1,
+whose cross-entropy falls by at least \CLfortysevenCEOrders{} orders of magnitude as it moves, does not fail from the identity only
+because of the path (descriptive).

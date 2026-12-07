@@ -189,6 +189,23 @@ def _ws_all(which):
     return len(tests) if which == 'n' else sum(1 for t in tests if t['verdict'] == 'mixed')
 
 
+def _ws_all_cls(cls):
+    tests = [t for k, t in read(P12)['tests'].items() if k.startswith('WS/')] + list(_tests('WS/').values())
+    return sum(1 for t in tests if t['cls'] == cls)
+
+
+def _dists(objs=None, rounds=('v12', 'v13')):
+    """Relative distance from the start over both one-way editors (plus and minus), alpha-1 warm starts of both rounds."""
+    vals = []
+    if 'v12' in rounds:
+        for bb, e in _ed12(objs or ('WS-C1', 'WS-C1U4', 'WS-PC1', 'WS-TFcyc', 'WS-TFinv')):
+            vals += [e['dist_from_init'][p]['delta'] for p in ('plus', 'minus') if p in e['dist_from_init']]
+    if 'v13' in rounds:
+        for bb, e in _ed13(objs):
+            vals += [e['dist_from_init'][p]['delta'] for p in ('plus', 'minus')]
+    return vals
+
+
 WSF = list(WS13.values())
 DERIVED_V13 = {
     # locked test counts (gate aside), mixed verdicts counted against an expectation where the plan named one
@@ -200,6 +217,19 @@ DERIVED_V13 = {
     'v13_ws_mixed': (lambda: sum(1 for t in _tests('WS/').values() if t['verdict'] == 'mixed'), [P13]),
     'v13_ws_all_tests': (lambda: _ws_all('n'), [P12, P13]),
     'v13_ws_all_mixed': (lambda: _ws_all('mixed'), [P12, P13]),
+    'v13_ws_all_against': (lambda: _ws_all_cls('against expectation'), [P12, P13]),
+    'v13_ws_dist_all_lo': (lambda: min(_dists()), WSF + list(WS12.values())),
+    'v13_ws_dist_all_hi': (lambda: max(_dists()), WSF + list(WS12.values())),
+    'v13_wsc_dist_both_lo': (lambda: min(_dists(('WS-C3U4',), ('v13',))), WSF),
+    'v13_wsc_dist_both_hi': (lambda: max(_dists(('WS-C3U4',), ('v13',))), WSF),
+    'v12_ws_tfinv_inplane_bart_min': (lambda: min(_inplane(e) for bb, e in _ed12(('WS-TFinv',), ('bart',))), [WS12['bart']]),
+    'v12_ws_tfcyc_inplane_bart_lo': (lambda: min(_inplane(e) for bb, e in _ed12(('WS-TFcyc',), ('bart',))), [WS12['bart']]),
+    'v12_ws_tfcyc_inplane_bart_hi': (lambda: max(_inplane(e) for bb, e in _ed12(('WS-TFcyc',), ('bart',))), [WS12['bart']]),
+    'v13_wsd_c1_t5_inplane_max': (lambda: max(_inplane(e) for bb, e in _ed13(('WS-C1',), ('weekday',), ('t5',))), [WS13['t5']]),
+    'v13_wsc_bart_month_alt_lo': (lambda: _r(('WS-C3U4',), ('month',), ('alt',), min, ('bart',)), [WS13['bart']]),
+    'v13_wsc_bart_month_alt_hi': (lambda: _r(('WS-C3U4',), ('month',), ('alt',), max, ('bart',)), [WS13['bart']]),
+    'v13_wsc_t5_month_alt_lo': (lambda: _r(('WS-C3U4',), ('month',), ('alt',), min, ('t5',)), [WS13['t5']]),
+    'v13_wsc_t5_month_alt_hi': (lambda: _r(('WS-C3U4',), ('month',), ('alt',), max, ('t5',)), [WS13['t5']]),
     # WS13: every warm-started editor takes the first step as a state write
     'v13_ws_d_max': (lambda: max(e['chains']['D'] for bb, e in _ed13()), WSF),
     'v13_ws_r1_min': (lambda: min(e['chains'][p]['R1'] for bb, e in _ed13() for p in ('plus', 'minus', 'alt')), WSF),
@@ -248,6 +278,8 @@ DERIVED_V13 = {
     'v13_wss_c1_caught': (lambda: _wss('WS-C1', 'caught'), [WSS13]),
     'v13_wss_composing': (lambda: _wss(None, 'composing'), [WSS13]),
     'v13_wss_composing_ok': (lambda: _wss(None, 'composing_ok'), [WSS13]),
+    'v13_wss_pcu4_miss_dec': (lambda: [d for o, d, q in _wss_pairs() if o == 'WS-PCU4' and d < 0.90 and q >= 0.90][0], [WSS13]),
+    'v13_wss_pcu4_miss_pred': (lambda: [q for o, d, q in _wss_pairs() if o == 'WS-PCU4' and d < 0.90 and q >= 0.90][0], [WSS13]),
     # LC: one-way chains to 4N of units composing at 2N
     'v13_lc_units': (lambda: _lc(which='n'), list(LC13.values())),
     'v13_lc_hold': (lambda: _lc(which='hold'), list(LC13.values())),

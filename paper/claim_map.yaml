@@ -1393,6 +1393,19 @@ claims:
       - {macro: CLfiftyoneMixed, derived: v13_ws_mixed, fmt: '{:d}'}
       - {macro: CLfiftyoneAllTests, derived: v13_ws_all_tests, fmt: '{:d}', note: 'locked warm-start tests of the twelfth and thirteenth rounds'}
       - {macro: CLfiftyoneAllMixed, derived: v13_ws_all_mixed, fmt: '{:d}'}
+      - {macro: CLfiftyoneAllAgainst, derived: v13_ws_all_against, fmt: '{:d}', note: 'warm-start tests of both rounds against the authors expectation (mixed included)'}
+      - {macro: CLfiftyoneDistAllLo, derived: v13_ws_dist_all_lo, fmt: '{:.2f}', note: 'relative distance from the start, plus and minus editors, every alpha-1 warm start of both rounds (descriptive)'}
+      - {macro: CLfiftyoneDistAllHi, derived: v13_ws_dist_all_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneDistCThreeLo, derived: v13_wsc_dist_both_lo, fmt: '{:.2f}', note: 'WS-C3U4, both editors'}
+      - {macro: CLfiftyoneDistCThreeHi, derived: v13_wsc_dist_both_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneTFinvInplane, derived: v12_ws_tfinv_inplane_bart_min, fmt: '{:.2f}', note: 'v12 WS-TFinv BART-base in-plane share, min'}
+      - {macro: CLfiftyoneTFcycInplaneLo, derived: v12_ws_tfcyc_inplane_bart_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneTFcycInplaneHi, derived: v12_ws_tfcyc_inplane_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCOneTfiveInplane, derived: v13_wsd_c1_t5_inplane_max, fmt: '{:.2f}', note: 'WS-C1 T5Gemma weekday in-plane share, max'}
+      - {macro: CLfiftyoneCThreeAltBartMonthLo, derived: v13_wsc_bart_month_alt_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCThreeAltBartMonthHi, derived: v13_wsc_bart_month_alt_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCThreeAltTfiveMonthLo, derived: v13_wsc_t5_month_alt_lo, fmt: '{:.2f}'}
+      - {macro: CLfiftyoneCThreeAltTfiveMonthHi, derived: v13_wsc_t5_month_alt_hi, fmt: '{:.2f}'}
       - {macro: CLfiftyoneSeeds, derived: v13_ws_seeds, fmt: '{:d}', note: 'admitted seeds per (objective, domain, backbone), min'}
       - {macro: CLfiftyoneDMax, derived: v13_ws_d_max, fmt: '{:.2f}'}
       - {macro: CLfiftyoneROneMin, derived: v13_ws_r1_min, fmt: '{:.2f}'}
@@ -1438,6 +1451,8 @@ claims:
       - {macro: CLfiftytwoCOneCaught, derived: v13_wss_c1_caught, fmt: '{:d}'}
       - {macro: CLfiftytwoComposing, derived: v13_wss_composing, fmt: '{:d}'}
       - {macro: CLfiftytwoComposingOk, derived: v13_wss_composing_ok, fmt: '{:d}'}
+      - {macro: CLfiftytwoPCUfourDec, derived: v13_wss_pcu4_miss_dec, fmt: '{:.2f}', note: 'the one PC-U4 pair the screen missed: decoded R_2N'}
+      - {macro: CLfiftytwoPCUfourPred, derived: v13_wss_pcu4_miss_pred, fmt: '{:.2f}'}
   - id: CL53
     zh: 两个周期不够（v13 LC）：2N 组合的 199 个单向单元中 36 个在 4N 前失败（状态监督 167 个中 33 个，RRR-16 在 hour 上 3 个）；槽位上的 N−1 闭式算子 16 个全部保持
     en: Two cycles do not certify composition - of the one-way units that compose at 2N steps, about a fifth fail by 4N, among them state-supervised editors and the full-sequence RRR-16 on hour, while the slot-only operator at rank N-1 holds in every unit.
@@ -1464,8 +1479,8 @@ claims:
       - {macro: CLfiftythreeMismatch, derived: v13_lc_mismatch, fmt: '{:d}'}
       - {macro: CLfiftythreeCompared, derived: v13_lc_compared, fmt: '{:,d}'}
   - id: CL54
-    zh: 交替链（v13 ALT，描述性）：状态监督的 89 个 seed-格子中 26 个不组合；展开训练的 42 个中 25 个，单步的 47 个中 1 个；T5Gemma month 7 个全部 ≤ 0.34
-    en: On alternating chains, state-supervised editors trained along unrolled one-way chains often do not compose, while those trained on single steps almost always do.
+    zh: 交替链（v13 ALT，描述性）：状态监督的 89 个 seed-格子中 26 个不组合；展开训练（训练路径含 plus、minus 与交替，长 1–4）的 42 个中 25 个，单步的 47 个中 1 个；T5Gemma month 7 个全部 ≤ 0.34
+    en: On alternating chains over two cycles, state-supervised editors trained over unrolled chains of up to four steps (plus, minus and alternating paths) often do not compose, while those trained on single steps almost always do; the difference is not explained by the path types seen in training.
     nature: descriptive (thirteenth round, ALT; not a locked test); stored decoded records reused where they exist on the same worlds, the rest decoded after the lock
     predictions: []
     counter_predictions: []
