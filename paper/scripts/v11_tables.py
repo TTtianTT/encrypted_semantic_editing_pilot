@@ -23,7 +23,10 @@ FAM = dict(RRR16='RRR-16', SRRR='S-RRR', C1='C1', C3U4='C3-U4')
 def rng(v, f='{:.2f}'):
     v = [x for x in v if x is not None]
     if not v: return '--'
-    lo, hi = f.format(min(v)), f.format(max(v)); return lo if lo == hi else f'{lo}--{hi}'
+    # round 15 B47 (LEAD_ROUND15 D1): no 0.00 / 1.00 for a value that is not 0 / 1; both ends of a range get the same decimals
+    if f == '{:.2f}': k = max(pdec(min(v)), pdec(max(v))); fm = lambda x: f'{x:.{k}f}'
+    else: fm = f.format
+    lo, hi = fm(min(v)), fm(max(v)); return lo if lo == hi else f'{lo}--{hi}'
 
 
 def cp(k, n):
@@ -260,7 +263,7 @@ def boot():
         elif u == 'DS': grp, cell = f'DS, {BBN[parts[1]]} {parts[2]}', f"{ds_name(parts[3])}, {dict(greedy='greedy', beam4='beam 4', sample07='sampling$^*$')[parts[4]]}, {'+' if parts[5] == 'plus' else '$-$'}"
         elif u == 'DR': grp, cell = f'DR, {BBN[parts[1]]} month', 'seeds 53--55'
         for m, x in ms.items():
-            if 'ci95' in x: items.append((grp, row([cell, MN[m], f"{x['records']:,}", f"{x['value']:.3f}", fmt_ci(x['ci95'][0], x['ci95'][1], x['value'], nd=3), '', '', '', '', ''])))
+            if 'ci95' in x: items.append((grp, row([cell, MN[m], f"{x['records']:,}", pnum(x['value'], 3), fmt_ci(x['ci95'][0], x['ci95'][1], x['value'], nd=pdec(x['value'], 3)), '', '', '', '', ''])))
     return compact(L + grouped(items, nc) + end(), nc)
 
 

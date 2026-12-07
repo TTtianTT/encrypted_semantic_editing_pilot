@@ -27,12 +27,19 @@ unrelated to the change between the clean encodings of source and target (median
 the decoder outputs the target. The editor writes an \emph{instruction} that the decoder carries out, not the next state; a second
 application adds the instruction to a latent that is no longer a clean encoding, and the chain breaks.
 
+\IfFileExists{generated/tables/instr_compact.tex}{%
+\begin{table}[t]\centering\small
+\input{generated/tables/instr_compact.tex}
+\caption{Decoder-trained editors, BART-base / T5Gemma, pooled over worlds, seeds, cells and both one-way paths; one-way $\Rk{2N}=0$
+in every row. $D$: step-1 disagreement. Target-free rows: admitted seeds only. Intervals, ranges and counts, and further editors:
+Table~\ref{tab:instr-more}.}\label{tab:instr}
+\end{table}}{%
 \begin{table*}[t]\centering\scriptsize
 \input{generated/tables/instr.tex}
 \caption{Decoder-trained editors, pooled over worlds, seeds, cells and both one-way paths (two cells: weekday and month; one: month); intervals as in
 Table~\ref{tab:table1}, ranges over (seed, cell, path) units in parentheses. $D$: step-1 disagreement. Target-free rows: admitted
 seeds only. Further editors: Table~\ref{tab:instr-more}.}\label{tab:instr}
-\end{table*}
+\end{table*}}
 
 \paragraph{The editor's form does not change what the one-step objective writes.}\claim{CL21}\claim{CL20}\claim{CL29}
 Trained with C1's objective, a LoReFT intervention, a full-rank linear map and an MLP all write instructions (Tables~\ref{tab:instr}
@@ -105,7 +112,7 @@ on the plus path on T5Gemma (exploratory, Appendix~\ref{app:v11}).
 \paragraph{Started from a state write.}\claim{CL47}\claim{CL51}
 Trained from RRR-16 instead of the identity (locked; BART-base and T5Gemma, month and, for C1 and C3-U4, weekday; \CLfiftyoneSeeds{}
 seeds each), every editor still takes a readout-consistent first step ($D=\CLfiftyoneDMax$). Without a state target the objectives keep
-at most some paths: C1, C1-U4, PC1 and PC-U4 fail on every path ($\Rk{2N}\le\CLfiftyoneNoStateRMax$), except C1 on T5Gemma weekday on the
+at most some paths: C1, C1-U4, PC1 and PC-U4 fail on every path ($\Rk{2N}=\CLfiftyoneNoStateRMax$), except C1 on T5Gemma weekday on the
 plus path (\CLfiftyoneCOneTfivePlusLo--\CLfiftyoneCOneTfivePlusHi); TFcyc keeps only the one-way chains (\CLfortysevenTFcycOneWayMin) and
 TFinv only the alternating ones on T5Gemma (\CLfortysevenTFinvAltTfiveLo--\CLfortysevenTFinvAltTfiveHi). With the state target, C3-U4
 keeps the one-way chains on BART-base and T5Gemma weekday (\CLfiftyoneCThreeBartOneWayMin) and on T5Gemma month in

@@ -368,6 +368,40 @@ DERIVED.update({
 })
 
 
+
+# Round 15 B47: the v1-v9 count and its two confirmation rates from the predictions table (generated/predictions_all.json, written by
+# predictions_table.py before this script), so that the v3 gate G3_0 (added in round 13 B44) is counted. k without = confirmed + decided;
+# k with = that plus the demoted rows that meet their original threshold (dr.json counts/meets, the removed-conditions table).
+PALL = 'paper/generated/predictions_all.json'
+V1_9 = tuple(f'v{i}' for i in range(1, 10))
+
+
+def _v19(which):
+    rows = [x for x in read(PALL) if x['round'] in V1_9 and not x.get('excluded')]
+    k = sum(1 for x in rows if x['outcome'] in ('confirmed', 'decided'))
+    if which == 'n': return len(rows)
+    if which == 'without': return k / len(rows)
+    if which == 'with': return (k + read(DR10F)['counts']['meets']) / len(rows)
+    raise ValueError(which)
+
+
+DERIVED.update({'v19_predictions': (lambda: _v19('n'), [PALL]), 'v19_rate_without': (lambda: _v19('without'), [PALL]),
+                'v19_rate_with': (lambda: _v19('with'), [PALL, DR10F])})
+
+
+def _seed_derived():
+    """Round 15 B49 (LEAD_ROUND15 D4): per-seed ranges of the Table 1 rows (paper/scripts/seed_ranges.py), derived 'seed_<macro>'."""
+    import seed_ranges as SR
+    out = {}
+    for key in SR.TAB1_KEYS:
+        for bb in SR.BB:
+            for end, i in (('Lo', 0), ('Hi', 1)):
+                out[f'seed_{SR.macro(1, key, bb, end)}'] = ((lambda key=key, bb=bb, i=i: SR.seed_range(SR.tab1_seeds(bb, key))[i]), [SR.ST, SR.C3M])
+    return out
+
+
+DERIVED.update(_seed_derived())
+
 def cp_worlds(f, path, v):
     """Rule 11 (LEAD_ROUND9 B27): an interval end (path .../ci95/0 or /1) of a proportion that is exactly 0 or 1 is the exact
     Clopper-Pearson bound over the distinct worlds of that record (its 'worlds' field, else its n), not the stored bootstrap / Wilson end."""

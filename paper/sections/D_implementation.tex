@@ -29,8 +29,11 @@ vectors of the fitted update with plane~1 removed. The slot-centred variants of 
 the slot position only.
 
 \paragraph{Harmonic planes, vote model and frozen-plane surgery.}
-The canonical slot encodings are averaged over training worlds after removing each world's mean; their discrete Fourier components give
-the planes $B_k$. The vote model reads a state from a slot vector $h_s$ as
+The canonical slot encodings are averaged over training worlds after removing each world's mean; their discrete Fourier components,
+orthonormalized in order of increasing $k$ (Gram--Schmidt, so that a direction two planes share counts toward the lower harmonic), give
+the planes $B_k$ of the readout, the plane amplitudes and the frozen-plane surgery. Before this step the planes are not orthogonal
+(Table~\ref{tab:plane-angles}); in-plane shares of a write (WL, below) use the span of each world's centred clean codes and do not
+depend on the orthonormalization. The vote model reads a state from a slot vector $h_s$ as
 $P(y\mid h) \propto \exp(-\sum_k \lambda_k \lVert B_k^\top(h_s - c_w(y))\rVert^2)$ with $\lambda_k \ge 0$ fitted by maximum likelihood on
 decodable dev probes; the equal-weight and fundamental-only models are its controls. Frozen-plane surgery $F_S$ applies the base
 operator and then restores the planes in $S$ to their values at the start of the chain.
@@ -225,4 +228,4 @@ the ones of record.
 \paragraph{Compute.}
 All jobs ran on single NVIDIA B300 GPUs through Slurm, at most two at a time. GPU hours per round (run ledgers): \CLmetaGpuVone{},
 \CLmetaGpuVtwo{}, \CLmetaGpuVthree{}, \CLmetaGpuVfour{}, \CLmetaGpuVfive{}, \CLmetaGpuVsix{}, \CLmetaGpuVseven{}, \CLmetaGpuVeight{}, \CLmetaGpuVnine{}, \CLmetaGpuVten{}, \CLmetaGpuVeleven{}, \CLmetaGpuVtwelve{} and \CLmetaGpuVthirteen{} for the first to the thirteenth round, \CLmetaGpuTotal{} in
-total.
+total (each value rounded separately).

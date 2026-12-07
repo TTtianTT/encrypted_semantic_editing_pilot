@@ -2,19 +2,19 @@
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lllll}
 \toprule & BART-base & T5Gemma & status & hypothesis \\
-& value [95\% CI] ($n$) & value [95\% CI] ($n$) & & \\ \midrule
+& value [95\% CI] ($n$; seed range) & value [95\% CI] ($n$; seed range) & & \\ \midrule
 Closed-form RRR-16, one-step $R_1$ & 1.00 [0.977, 1]$^\dagger$ (160) & 1.00 [0.977, 1]$^\dagger$ (160) & gate & -- \\
 Closed-form RRR-16, one-way plus $\Rk{2N}$ & 1.00 [0.977, 1]$^\dagger$ (160) & 1.00 [0.977, 1]$^\dagger$ (160) & gate & -- \\
 CE editor C1, one-step $R_1$ & 1.00 [0.977, 1]$^\dagger$ (480) & 1.00 [0.977, 1]$^\dagger$ (480) & decided & H-instr \\
 CE editor C1, one-way plus $\Rk{2N}$ & 0.00 [0, 0.023]$^\dagger$ (480) & 0.00 [0, 0.023]$^\dagger$ (480) & decided & H-instr \\
 Unrolled CE C1-U4, one-way plus $\Rk{2N}$ & 0.00 [0, 0.023]$^\dagger$ (480) & 0.00 [0, 0.023]$^\dagger$ (320) & decided & H-shortcut \\
 Unrolled CE + $L_2$ C3-U4, one-way plus $\Rk{2N}$ & 1.00 [0.977, 1]$^\dagger$ (480) & 1.00 [0.977, 1]$^\dagger$ (320) & confirmed & -- \\
-Unrolled CE + $L_2$ C3-U4, one-way minus $\Rk{2N}$ & 0.80 [0.77, 0.83] (480) & 1.00 [0.977, 1]$^\dagger$ (320) & descriptive & -- \\
+Unrolled CE + $L_2$ C3-U4, one-way minus $\Rk{2N}$ & 0.80 [0.77, 0.83] (480; 0.48--1.00) & 1.00 [0.977, 1]$^\dagger$ (320) & descriptive & -- \\
 Fundamental frozen $F\{1\}$, one-way plus $\Rk{2N}$ & 0.00 [0, 0.023]$^\dagger$ (160) & 0.00 [0, 0.023]$^\dagger$ (160) & decided & H-ms \\
 Fundamental frozen $F\{1\}$, alternating $\Rk{2N}$ & 1.00 [0.977, 1]$^\dagger$ (160) & 0.91 [0.86, 0.96] (160) & decided & H-ms \\
 Latent prediction, per-(world, cell) agreement & 0.931 [0.928, 0.934] (46,080) & 0.959 [0.956, 0.962] (33,120) & decided & H-latent \\
 Constant steering vector (mean difference), $R_1$ & 0.00 [0, 0.023]$^\dagger$ (160) & 0.00 [0, 0.023]$^\dagger$ (160) & confirmed & H-cancel \\
 Readout-indexed steering, one-way plus $\Rk{2N}$ & 1.00 [0.977, 1]$^\dagger$ (160) & 1.00 [0.977, 1]$^\dagger$ (160) & confirmed & H-state-aware \\
-LoReFT, one-step CE, $\Rk{2}$ & 0.04 [0.03, 0.06] (480) & 0.00 [0, 0.023]$^\dagger$ (480) & confirmed & H-objective \\
+LoReFT, one-step CE, $\Rk{2}$ & 0.04 [0.03, 0.06] (480; 0.00--0.12) & 0.00 [0, 0.023]$^\dagger$ (480) & confirmed & H-objective \\
 \bottomrule
 \end{tabular}}

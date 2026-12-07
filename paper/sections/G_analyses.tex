@@ -10,11 +10,20 @@ This appendix collects analyses that the main text summarises. Round numbers ref
 unseen templates, natural text, decoding and re-encoding after every step (a reference that needs decoding), and binding.}
 \label{tab:table1-more}\end{table}
 
+\IfFileExists{generated/tables/instr_full.tex}{%
+\begin{table}[H]\centering\scriptsize
+\input{generated/tables/instr_full.tex}
+\caption{Decoder-trained editors in full: the five of Table~\ref{tab:instr} (weekday and month; month only for C1 on T5Gemma) and
+further editors, pooled over worlds, seeds, cells and both one-way paths, with intervals as in Table~\ref{tab:table1} and
+ranges over (seed, cell, path) units in parentheses. CV: a constant vector trained with C1's setting, two variants per domain;
+CV-best: its learning rate chosen on dev. Target-free rows and TFcycU: admitted seeds only. ORD-C1 chains have six steps ($R_6$ in
+the $\Rk{2N}$ column).}\label{tab:instr-more}
+\end{table}}{%
 \begin{table}[H]\centering\scriptsize
 \input{generated/tables/instr_more.tex}
 \caption{Further decoder-trained editors in the format of Table~\ref{tab:instr}. CV: a constant vector trained with C1's setting, two
 variants per domain. TFcycU: admitted seeds only. ORD-C1 chains have six steps ($R_6$ in the $\Rk{2N}$ column).}\label{tab:instr-more}
-\end{table}
+\end{table}}
 
 \paragraph{Constant vectors.}\claim{CL20}\claim{CL29}
 The difference of one pair of states, used as a steering vector, works only from that pair's source. With C1's own training setting
@@ -163,7 +172,7 @@ admission at the first step. As C1 moved away from its start, its training cross
 orders of magnitude. The constraint editors keep more of the write in the slot's planes than C1, whose
 share falls to at most \CLfortysevenCOneInplaneMax{} from \CLfortysevenRefInplaneLo--\CLfortysevenRefInplaneHi{} for the operator it starts
 from, but they leave the state write all the same. Started from half of the write, C1 fails on every path as well
-($\Rk{2N}\le\CLfortysevenHalfMax$; descriptive). Per-seed values, distances from the start and write locations are in
+($\Rk{2N}=\CLfortysevenHalfMax$; descriptive). Per-seed values, distances from the start and write locations are in
 Table~\ref{tab:v12-all}.
 
 \paragraph{The minus-path inventory and the screen.}\claim{CL48}
@@ -237,6 +246,26 @@ The decoder reads the state as a nearest neighbour that weighs the planes: a vot
 with the decoded state on \CLsixFullBart{} (BART) and \CLsixFullTfive{} (T5Gemma) of the steps of the fourth round's chains; equal
 plane weights give \CLsixEqualBart{} and \CLsixEqualTfive{}, the fundamental alone only \CLsixFundBart{} and \CLsixFundTfive{}. The
 multi-scale reading of these weights is exploratory.
+
+\paragraph{The step-1 check across rounds.}\claim{CL55}
+Table~\ref{tab:d-accept} applies $D\le\Dlo$ as an acceptance rule to the one-way chains of every round that recorded $D$ (descriptive).
+It accepts \CLfiftyfiveAccepted{} of \CLfiftyfiveUnits{} units, and \CLfiftyfiveFail{} of those it accepts do not compose; without the
+closed-form operators, which fail by construction below their rank threshold or with a plane frozen,
+\CLfiftyfiveTrainedFail{} of \CLfiftyfiveTrainedAccepted{}. Every round contributes such units: \CLfiftyfiveFailFive{} of the
+\CLfiftyfiveAcceptedFive{} accepted in the fifth round, \CLfiftyfiveFailTen{} of \CLfiftyfiveAcceptedTen{} in the tenth,
+\CLfiftyfiveFailEleven{} of \CLfiftyfiveAcceptedEleven{} in the eleventh, \CLfiftyfiveFailTwelve{} of \CLfiftyfiveAcceptedTwelve{} in the
+twelfth and \CLfiftyfiveFailThirteen{} of \CLfiftyfiveAcceptedThirteen{} in the thirteenth. It rejects every fifth-round editor
+trained through the decoder from the identity and every admitted target-free editor of the tenth round; the constant-vector and
+label-target units it accepts all fail to compose, and so do most of the warm-started ones.
+
+\IfFileExists{generated/tables/d_accept.tex}{%
+\begin{table}[H]\centering\small
+\input{generated/tables/d_accept.tex}
+\caption{The step-1 check $D\le\Dlo$ used as an acceptance rule, by round and editor group. Units: a cell, or one seed's cell where a
+round reports seeds separately, on one one-way path; accepted units and, of these, units that do not compose (one-way $\Rk{2N}$ below
+90\%; $\Rk{6}$ on the six-step chain of number words). On the plus path the fifth round's cells give the \CLthirtysixFalseAccept{} of \CLthirtysixFalseAcceptN{} of
+Section~\ref{sec:prediction}; the tenth round's rank grid did not record $D$.}\label{tab:d-accept}
+\end{table}}{}
 
 \paragraph{An equal-weight readout (exploratory).}\claim{CL8b}
 Replacing the fitted plane weights by equal weights barely changes the agreement (\CLeightbEqualBart{} and \CLeightbEqualTfive{}), so the
@@ -332,7 +361,18 @@ plane, after whitening each plane with the world's clean codes, and leaves every
 (\CLtwentythreeRotTzero{} on templates, $n=\CLtwentythreeRotTzeroN$ worlds per cell, and \CLtwentythreeRotNat{} on natural text,
 $n=\CLtwentythreeRotNatN$; descriptive, since the readout is exact by construction;
 the decoder's success is not). It uses the clean codes of the confirmation world it is applied to, so it is an oracle construction that shows what the
-decoder does with an exact in-plane rotation, not a held-out evaluation.
+decoder does with an exact in-plane rotation, not a held-out evaluation. As everywhere, the planes are orthonormalized in order of $k$
+(Appendix~\ref{app:implementation}); before that step they are not orthogonal: over the \CLfiftysixCells{} backbone--domain
+combinations the largest cosine of a principal angle between two planes is \CLfiftysixCosMaxBart{} on BART-base and
+\CLfiftysixCosMaxTfive{} on T5Gemma (Table~\ref{tab:plane-angles}; descriptive).\claim{CL56}
+
+\IfFileExists{generated/tables/plane_angles.tex}{%
+\begin{table}[H]\centering\small
+\input{generated/tables/plane_angles.tex}
+\caption{Harmonic planes before orthonormalization: for each backbone and domain, the largest cosine of the principal angles between
+two different planes of the train slot code and the pair of planes where it occurs (descriptive). After orthonormalization every such
+cosine is zero to numerical precision.}\label{tab:plane-angles}
+\end{table}}{}
 
 \paragraph{Binding in detail.}\claim{CL13}
 Binding domains, where the slot must point to the next of three listed participants, were the hardest case in earlier rounds: the best
