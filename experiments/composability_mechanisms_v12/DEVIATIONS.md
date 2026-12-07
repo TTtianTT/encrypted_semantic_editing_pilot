@@ -43,3 +43,21 @@
       - v1 存的交替链从状态 0 出发（`alternating_from_0`），不是从各 world 的起点出发，不是同一条链，所以不重用。
       - 解码估计约 0.01 GPU 小时。
     - 重用前另核对已存交替链第 1 步是 plus、第 2 步是 minus（记录中有 operation 字段时）。
+
+## 锁定后
+
+11. **运行顺序与两张卡的并行**：
+    - 第 5 节第 8 项规定的顺序，按"预算不够时从后往前删"的优先级执行。
+    - 实际调度用两张卡：
+      - G13-0 两个骨干并行；
+      - WS 链两个骨干并行；
+      - BART 的 WS 链比 T5Gemma 早完成约 25 分钟，这段时间 BART 的卡先开始 LC BART。
+    - WSS 要等两个骨干的 WS 结果，WSC-ref 只读第五轮的记录（defq），两者都在 LC 结束之前完成。
+    - 没有任何单元因此改变定义或数据。
+12. **LC BART 在 -mt 领域中断一次（作业 77364）**：
+    - 原因：sym5_evaluator 的多模板打分读取与它同目录的 data/templates_mt.json，本轮目录没有这个文件。
+      - LC 的 --check 不打分，冒烟测试用的是 month，所以锁定前没有暴露。
+    - 处理：
+      - 把第五轮的 data/templates_mt.json 原样复制到本轮 data/。composability_mechanisms_v4、v5、v6 的三份 sha256 相同，都是 d94524dd…；
+      - 评估代码不改；
+      - 重新提交 LC BART。已完成的 67 个单元的结果已逐单元写入 lc_bart.json，不重跑；中断的单元从头重跑。
