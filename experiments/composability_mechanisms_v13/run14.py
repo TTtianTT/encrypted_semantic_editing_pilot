@@ -41,8 +41,11 @@ V13POP = V13DIR / 'results/lc_population.json'
 
 
 def gate_ok():
-    for b in ('bart', 't5'):
-        f = ROOT / f'results/g14_0_{b}.json'; assert f.exists() and read(f)['holds'], f'G14-0 has not passed on {b} (stop rule)'
+    """DEVIATIONS 9 (PLAN v14 section 6 item 1): on T5Gemma hour the gate is the base operator's retest (gate14b.py, RRR-32); the rank-16
+    refit's hour result is a description. Every other gate cell as locked."""
+    f = ROOT / 'results/g14_0_bart.json'; assert f.exists() and read(f)['holds'], 'G14-0 has not passed on bart (stop rule)'
+    t = read(ROOT / 'results/g14_0_t5.json'); assert all(v >= .95 for k, v in t['R2N'].items() if k.startswith('month/')), 'G14-0 has not passed on t5 month (stop rule)'
+    b = ROOT / 'results/g14_0b_t5.json'; assert b.exists() and read(b)['holds'], 'G14-0 retest (base operator) has not passed on t5 hour (stop rule)'
 
 
 def sim_vs_dec(bb, d, method, path, n, T):

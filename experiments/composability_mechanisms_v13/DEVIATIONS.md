@@ -43,3 +43,9 @@
      - 其他三格（BART month、BART hour、T5Gemma month）表 1 的基算子都是秩 16，就是 G14-0 测的算子。
      - 因此 T5Gemma hour 上 G14-0 测的不是表 1 / LC2 用的算子（LC2 的 RRR-16 单元用 `base_ops`，即秩 32）。这是我实现闸门时的疏漏：v13 的 G13-0 只在 month 与 weekday 上，秩都是 16，锁定前没有对 hour 做 refit_check。
    - 未改动闸门，也没有用秩 32 重跑：是否改闸门的算子、是否继续，由负责人决定。
+9. **G14-0 在 T5Gemma hour 上改用基算子（RRR-32）重测（PLAN v14 第 6 节第 1 条，负责人的决定）。**
+   - 原因是负责人计划的措辞错误：计划第 3 节第 4 条把闸门的算子写成 "RRR-16"，负责人以为各处的基秩都是 16。实际上第四轮的闸门在 T5Gemma hour 上选的是秩 32（`composability_mechanisms_v3/protocol.json`，GB；其余组合都是 16）。我照字面用了秩 16 的重拟合。
+   - 重测：`gate14b.py`，用 `base_ops('t5', 'hour')`（秩 32，与 v13 LC 相同），同样的 160 个 confirm5 world，单向 plus 与 minus，2N = 24 步；门槛不变（两条都 ≥ 0.95）。输出 `results/g14_0b_t5.json`。
+   - 秩 16 的原结果（plus 0.5875，minus 0.29375）保留在 `results/g14_0_t5.json`，作描述。
+   - 锁定后的代码改动只有一处：`run14.gate_ok()` 在 T5Gemma hour 上改读重测结果，其余格子照锁定的写法。`run14.py` 的哈希因此与锁定文件不同。
+   - 名称：LC2 与 v14 的报告和表中，闭式 "RRR-16" 族称作 base operator（T5Gemma hour 上为 RRR-32），单元不变（第 6 节第 3 条）。
