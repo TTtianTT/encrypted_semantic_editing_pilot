@@ -1,7 +1,8 @@
-"""v10 tables (CPU; INTEGRATION_v10 section 4): generated/tables/instr.tex (evidence of instruction writes), rank.tex (RK),
+"""v10 tables (CPU; INTEGRATION_v10 section 4): generated/tables/instr_compact.tex and instr_full.tex (evidence of instruction writes), rank.tex (RK),
 readout.tex (PB) and removed.tex (DR); round 9 (LEAD_ROUND9 B26, B27): Table 2 keeps C1, CV-best, LoReFT-C1, TFcyc, TFinv; the other
 editors go to instr_more.tex; boundary Clopper-Pearson intervals over the distinct worlds; from the merged locked results only. Records the inputs (SHA256) in generated/tables/manifest.json.
-Round 16 (B52): also instr_compact.tex (compact Table 2) and instr_full.tex (appendix: the five, then the others)."""
+Round 16 (B52): instr_compact.tex (compact Table 2) and instr_full.tex (appendix: the five, then the others). Round 17 (B53): instr.tex and
+instr_more.tex are no longer written (the text uses the two files above; the row lists out[True] / out[False] below are the old tables' bodies)."""
 from scipy.stats import beta as _beta
 from common import *
 
@@ -196,9 +197,9 @@ def removed():
 
 def main():
     require_slurm(); out = PAPER / 'generated/tables'; out.mkdir(parents=True, exist_ok=True)
-    a, b, c, f = instr(); tabs = {'instr': a, 'instr_more': b, 'instr_compact': c, 'instr_full': f, 'rank': rank(), 'readout': readout(), 'removed': removed()}
+    _, _, c, f = instr(); tabs = {'instr_compact': c, 'instr_full': f, 'rank': rank(), 'readout': readout(), 'removed': removed()}
     for name, L in tabs.items():
-        if name in ('instr', 'instr_more', 'instr_full', 'rank'): L = [L[0], '\\resizebox{\\linewidth}{!}{%'] + L[1:] + ['}']
+        if name in ('instr_full', 'rank'): L = [L[0], '\\resizebox{\\linewidth}{!}{%'] + L[1:] + ['}']
         (out / f'{name}.tex').write_text('\n'.join(L) + '\n'); print('wrote', name, flush=True)
     m = out / 'manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
     man['v10_tables'] = dict(script='paper/scripts/v10_tables.py', inputs={f: sha(f) for f in (P9, P10, PB10, DR10, ST3)}); m.write_text(json.dumps(man, indent=1))

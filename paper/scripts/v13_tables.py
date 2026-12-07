@@ -25,7 +25,8 @@ INPUTS = [P13, *WS13.values(), *LC13.values(), *ALT13.values(), WSS13, REF13]
 BBN = {'bart': 'BART', 't5': 'T5Gemma'}
 OBJN = {'WS-C3U4': 'C3-U4', 'WS-PCU4': 'PC-U4', 'WS-C1': 'C1'}
 UNITS = (('WSC', 'WS-C3U4', 'month'), ('WSP', 'WS-PCU4', 'month'), ('WSD', 'WS-C1', 'weekday'), ('WSD', 'WS-C3U4', 'weekday'))
-FAMN = {'closed-form RRR-16': 'RRR-16 (closed form)', 'closed-form S-RRR (N-1)': 'S-RRR, rank $N-1$ (closed form)'}
+FAMN = {'closed-form RRR-16': 'base operator (closed form; RRR-32 on T5Gemma hour)',   # round 17 B53 (PLAN v14 section 6 item 3)
+        'closed-form S-RRR (N-1)': 'S-RRR, rank $N-1$ (closed form)'}
 PATHS = ('plus', 'minus', 'alt')
 N_WORLDS = 160
 LABEL = 'tab:v13-all'

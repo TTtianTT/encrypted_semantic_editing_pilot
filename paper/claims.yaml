@@ -8690,12 +8690,12 @@ claims:
     note: null
     pending: false
 - id: CL53
-  zh: 两个周期不够（v13 LC）：2N 组合的 199 个单向单元中 36 个在 4N 前失败（状态监督 167 个中 33 个，RRR-16 在 hour
-    上 3 个）；槽位上的 N−1 闭式算子 16 个全部保持
+  zh: 两个周期不够（v13 LC）：2N 组合的 199 个单向单元中 36 个在 4N 前失败（状态监督 167 个中 33 个，基算子在 hour 上 3
+    个：BART 为 RRR-16，T5Gemma 为 RRR-32）；槽位上的 N−1 闭式算子 16 个全部保持
   en: Two cycles do not certify composition - of the one-way units that compose at
     2N steps, about a fifth fail by 4N, among them state-supervised editors and the
-    full-sequence RRR-16 on hour, while the slot-only operator at rank N-1 holds in
-    every unit.
+    full-sequence base operator on hour (RRR-16; RRR-32 on T5Gemma), while the slot-only
+    operator at rank N-1 holds in every unit.
   nature: partial (thirteenth round, LC); mixed, against the authors' expectation
     (H-2N-holds); steps 1 to 2N re-decoded and checked world by world against the
     stored records

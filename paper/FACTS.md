@@ -1394,7 +1394,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL53
 
-1. **Statement.** Two cycles do not certify composition - of the one-way units that compose at 2N steps, about a fifth fail by 4N, among them state-supervised editors and the full-sequence RRR-16 on hour, while the slot-only operator at rank N-1 holds in every unit.
+1. **Statement.** Two cycles do not certify composition - of the one-way units that compose at 2N steps, about a fifth fail by 4N, among them state-supervised editors and the full-sequence base operator on hour (RRR-16; RRR-32 on T5Gemma), while the slot-only operator at rank N-1 holds in every unit.
 2. **Status.** partial (thirteenth round, LC); mixed, against the authors' expectation (H-2N-holds); steps 1 to 2N re-decoded and checked world by world against the stored records
 3. **Cells and n.** 
 4. **Key numbers.**
