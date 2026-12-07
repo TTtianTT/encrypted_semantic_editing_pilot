@@ -1246,7 +1246,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL48
 
 1. **Statement.** Of the state-supervised seed-cells that compose on the plus path in domains with a vote readout, some fail on the minus path, nearly all on month or hour, and the latent readout predicts most of these failures without decoding.
-2. **Status.** decided (twelfth round, MP); H-screen-catch, against the authors' expectation (H-screen-miss); the locked population was amended before any prediction was computed; the inventory is descriptive
+2. **Status.** decided (twelfth round, MP); H-screen-catch, against the authors' expectation (H-screen-miss); the population was fixed before the lock (PLAN v12 section 5) and so before any prediction was computed; all but three of its minus chains (Gemma weekday, decoded after the lock) were decoded in earlier rounds; the inventory is descriptive
    - Supporting predictions: v12/MP/screen (decided, H-screen-catch)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1350,7 +1350,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaRounds` = 12 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
-   - `\CLmetaGpuVtwelve` = 6.00 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
+   - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
    - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
    - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
    - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)

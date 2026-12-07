@@ -110,13 +110,13 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  | `experiments/composability_mechanisms_v8/protocol.json` | `639a3fd5334e11a9803360e95da042a15401466085582d09f016a2baf43875f6` |
 |  | `experiments/composability_mechanisms_v9/protocol.json` | `e250f59336a5cfa508f0f371b82eb7f578ad0a4699720f7916d8faf8c6829123` |
 |  | `experiments/symmetry_composability_v1/protocol.json` | `34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1` |
-| claim_table | `paper/claim_map.yaml` | `2797efaa56eb693fe978ee68c81e318c43dacc92e12fb2f787ecc15dae65e4b5` |
+| claim_table | `paper/claim_map.yaml` | `5e67d95582839f545810396c836c216ed72f632440908ea705686e0892c6ad48` |
 | scale | `experiments/composability_mechanisms_v7/results/g_prep_t5_9b.json` | `db31c18ea4d8fecd61fb41c9929c063a81e5a685a20367f4b2e1c2eab0e44075` |
 |  | `experiments/composability_mechanisms_v7/results/g_prep_t5_bb.json` | `a3347955a9a208527af7cd5ef61ea90a1b8f60b2e6fd642e2f53671ffea92a44` |
 |  | `experiments/composability_mechanisms_v7/results/g_prep_t5_ll.json` | `e5ef6beb23f770dd6d171d631e4fe92dc10700378c7dbf34e74ea4d1a2af6ceb` |
 |  | `experiments/composability_mechanisms_v7/results/predictions.json` | `f881a005b6b1b81b6e2e896b2cafac6132ba897f528b40c8798d5b50019a96e3` |
 | table1 | `experiments/composability_mechanisms_v9/results/st.json` | `5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5` |
-|  | `paper/claims.yaml` | `89c73d97f60e27f53cd41ce8af0e1c2029a0e870647528fe091aa209fe660b44` |
+|  | `paper/claims.yaml` | `938788be50115085db471a4fda41116d734775b8bb71f165466e893ecde47a19` |
 |  | `paper/generated/c3u4_minus_v5.json` | `0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396` |
 | timeline | `experiments/composability_mechanisms_v8/results/p9e.json` | `fc8892cf1e892e7c70a4f22cbe2292a5b4c06f40fccdadb62a86a7b4cd5d1b40` |
 | v10_tables | `experiments/composability_mechanisms_v8/results/predictions.json` | `526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09` |

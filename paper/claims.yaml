@@ -2634,7 +2634,7 @@ claims:
     pending: false
   - macro: CLmetaGpuVtwelve
     value: 5.9991666666666665
-    text: '6.00'
+    text: '6.0'
     source: experiments/composability_mechanisms_v11/run_ledger.json
     path: total_gpu_hours
     note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'
@@ -7616,8 +7616,10 @@ claims:
     with a vote readout, some fail on the minus path, nearly all on month or hour,
     and the latent readout predicts most of these failures without decoding.
   nature: decided (twelfth round, MP); H-screen-catch, against the authors' expectation
-    (H-screen-miss); the locked population was amended before any prediction was computed;
-    the inventory is descriptive
+    (H-screen-miss); the population was fixed before the lock (PLAN v12 section 5)
+    and so before any prediction was computed; all but three of its minus chains (Gemma
+    weekday, decoded after the lock) were decoded in earlier rounds; the inventory
+    is descriptive
   predictions:
   - v12/MP/screen
   counter_predictions: []
