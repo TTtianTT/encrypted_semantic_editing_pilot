@@ -460,7 +460,7 @@ claims:
       - {macro: CLmetaRounds, derived: rounds_locked, fmt: '{:d}', note: 'preregistered rounds with a lock commit; regenerate after v8'}
       - {macro: CLmetaGpuVten, file: experiments/composability_mechanisms_v9/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
       - {macro: CLmetaGpuVeleven, file: experiments/composability_mechanisms_v10/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}'}
-      - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.2f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
+      - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
       - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
       - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
       - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
@@ -1319,7 +1319,7 @@ claims:
   - id: CL48
     zh: minus 路径：plus 组合的状态监督编辑器中，有一部分在 minus 上不组合（多在 month 与 hour）；潜空间读出事先预测出其中大多数（v12 MP）
     en: Of the state-supervised seed-cells that compose on the plus path in domains with a vote readout, some fail on the minus path, nearly all on month or hour, and the latent readout predicts most of these failures without decoding.
-    nature: decided (twelfth round, MP); H-screen-catch, against the authors' expectation (H-screen-miss); the locked population was amended before any prediction was computed; the inventory is descriptive
+    nature: decided (twelfth round, MP); H-screen-catch, against the authors' expectation (H-screen-miss); the population was fixed before the lock (PLAN v12 section 5) and so before any prediction was computed; all but three of its minus chains (Gemma weekday, decoded after the lock) were decoded in earlier rounds; the inventory is descriptive
     predictions: [v12/MP/screen]
     counter_predictions: []
     figures: []

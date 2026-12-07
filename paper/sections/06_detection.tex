@@ -20,11 +20,11 @@ write pass as well ($D\le\CLfortysevenDMax$). $D$ tells whether the first step m
 
 \paragraph{Other readouts.}\claim{CL44}
 On the same grid (locked), a linear probe or equal plane weights in place of the vote model flag all \CLfortyfourCE{} decoder-trained
-cells and \CLfortyfourProbeOther{} and \CLfortyfourEqualOther{} of the \CLfortyfourOther{} others (AUROC \CLfortyfourProbeAuroc).
-Without any readout ($D_{\mathrm{re}}$: distance from the edited slot to the re-encoded decoded sentence, over the chord, flagged above
-one half), \CLfortyfourReOther{} others are flagged too, so the locked test decided, against our expectation, that this version
-depends on the readout (AUROC \CLfortyfourReAuroc). On the \CLfortynineN{} label-target cells, which the vote model misses, the probe and
-equal weights flag \CLfortynineProbe{} and \CLfortynineEqual{} and $D_{\mathrm{re}}$ all \CLfortynineRe{} (locked).\claim{CL49}
+cells and \CLfortyfourProbeOther{} and \CLfortyfourEqualOther{} of the \CLfortyfourOther{} others; without a readout ($D_{\mathrm{re}}$: the
+distance from the edited slot to the re-encoded decoded sentence over the chord, flagged above one half), \CLfortyfourReOther{} of the others,
+so, against our expectation, the result depends on the readout (AUROC \CLfortyfourProbeAuroc{} with the probe, \CLfortyfourReAuroc{} without a readout). Of the
+\CLfortynineN{} label-target cells the vote model flags \CLthirtynineFlagged, the probe \CLfortynineProbe, equal weights \CLfortynineEqual{}
+and $D_{\mathrm{re}}$ all \CLfortynineRe{} (locked).\claim{CL49}
 
 \paragraph{Chains can be screened without decoding them, mostly at the level of cells.}\claim{CL8}\claim{CL34}\claim{CL15}
 Running a chain on encoder states only and reading the slot after every step predicts its decoded outcome: a world is predicted to
@@ -46,8 +46,9 @@ not have.
 $D$ needs one decoded step and tells whether an editor's first step leaves the slot at the source, as an instruction write does; such an editor should not be chained. An editor that passes it
 can still fail later, so whether it composes has to be checked by decoding chains of at least two cycles ($2N$ steps), on both one-way
 paths and alternating, and longer than any horizon the editor was trained on; failures after a full cycle occur
-(Section~\ref{sec:instructions}), and we have not tested whether two cycles suffice. The latent readout can screen editors before that: on the minus path it predicted
-\CLfortyeightCaught{} of the \CLfortyeightFail{} failures and all \CLfortyeightComposingOk{} successes of the editors that compose on the plus
-path (locked, against our expectation), missing one chain that fails at \CLfortyeightMissedMinDec{} while the readout stays correct. For
+(Section~\ref{sec:instructions}), and we have not tested whether two cycles suffice. The latent readout can screen editors before that: on the minus path of the editors that
+compose on the plus path it predicted \CLfortyeightCaught{} of the \CLfortyeightFail{} that do not compose and all \CLfortyeightComposingOk{} that do
+(locked, against our expectation); of the two it missed, one decodes at \CLfortyeightMissedMaxDec{} and one at \CLfortyeightMissedMinDec{}
+while the readout stays correct. For
 the warm-started editors it predicted that \CLfortysevenScreenPredOk{} of their \CLfortysevenScreenFail{} failing one-way chains compose
 (post hoc).

@@ -8,9 +8,8 @@ latent prediction holds; the freeze test holds on BART-base and fails on T5Gemma
 of six locked tests hold under the original thresholds, five of six after the removal of one condition: instruction writes, the
 spectrum, the latent prediction (\CLeighteenAgree{} against \CLeighteenNaive) and C3-U4 on the plus path; the freeze test fails on month, and operators below the predicted rank do not all
 fail (RRR-9 \CLeighteenRnineMonth). Smaller sizes repeat the weekday picture (exploratory, Table~\ref{tab:scale}). On unseen templates
-the slot-only operator composes and C1 transfers less; the locked verdict is mixed (the latent prediction over-estimates on T5Gemma, and
-the frozen-fundamental test missed its alternating threshold on weekday); alternating chains drift further off the clean manifold than
-one-way chains (confirmed), but the first-order account of Remark~1 failed its locked tests (Appendix~\ref{app:analyses}).
+the slot-only operator composes and C1 transfers less (a mixed locked verdict); alternating chains drift further off the clean manifold
+than one-way chains (confirmed), but the first-order account of Remark~1 failed its locked tests (Appendix~\ref{app:analyses}).
 
 \paragraph{A decoder-only model.}\claim{CL25}
 In the residual stream of Gemma~2~2B~\citep{gemmateam2024gemma2}, asked to repeat the sentence with the slot replaced after one
@@ -32,4 +31,5 @@ search (width 4) C1 still fails at the second step ($\Rk{2}\le\CLfortythreeCOneB
 falls from \CLfortythreeGreedy{} to \CLfortythreeBeam{} (\CLfortythreeWorlds{} of \CLfortythreeN{} worlds), so the locked test records,
 against our expectation, a dependence on the decoding strategy. The main trained-editor results rest on eight seeds in
 \CLtwentyfourCells{} combinations and the binding results on eight; the rest use three, except T5Gemma TFcycU on month (one admitted
-seed) and the slot readouts of Section~\ref{sec:instructions} (one).
+seed) and the slot readouts of Section~\ref{sec:instructions} (one); in three units few or no editors were admitted
+(Appendix~\ref{app:analyses}).

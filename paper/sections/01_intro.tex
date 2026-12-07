@@ -25,9 +25,9 @@ fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited slot sti
 this: low-rank, full-rank, MLP and LoReFT editors, and a single constant vector optimised through the decoder, all write instructions.
 Training along longer chains yields a step counter, a closure constraint without a target encoding is satisfied by cycling an
 instruction, and the target state's label, read from the slot by a frozen probe, does not help either. With a month and a weekday
-editor applied in turn, state writes still decode correctly after 24 steps per attribute, though a learned reader of the edited states
-can misread them. Editors trained with the state target can compose, though \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells
-that compose on the plus path fail on the minus path, mostly on month and hour. Started from a closed-form state write, the objectives
+editor applied in turn, closed-form state writes still decode correctly after 24 steps per attribute and trained ones mostly do,
+though a learned reader of the edited states can misread them. Editors trained with the state target can compose, though \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells
+that compose on the plus path do not compose on the minus path, mostly on month and hour. Started from a closed-form state write, the objectives
 without a state target do not keep it (locked).
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
@@ -36,16 +36,16 @@ The slot's states lie on harmonic planes, and the slowest, the fundamental, chan
 ideal code, and fail one rank below in all eight backbone--domain combinations tested (descriptive). Fitted on all tokens they often
 need more rank, because the fit spends directions on the context (locked, four of five combinations), and the plane they then retain
 least is the fundamental, as preregistered (five of five). Freezing the
-fundamental breaks one-way chains at large displacements while alternating chains survive. We give conditions under which this signature
-appears; the locked tests found it in their main cells, and Section~\ref{sec:fourier} lists the exceptions.
+fundamental breaks one-way chains at large displacements while alternating chains survive, in the main cells of the locked tests
+(Section~\ref{sec:fourier} lists the exceptions, Appendix~\ref{app:theory} the conditions).
 
 \paragraph{One decoded step flags instruction writes, not all failures.}\claim{CL9}\claim{CL36}\claim{CL34}
 Comparing a readout of the edited slot with the decoded output after one step flags every editor trained from the identity with the
 decoder objective alone that takes the decoded step (\CLthirtysixDetect{} of \CLthirtysixDetectN{} cells in one round) and none of the
 \CLthirtysixFalseAlarmN{} closed-form, state-supervised and frozen-plane cells, but it cannot certify composition: \CLthirtysixFalseAccept{} of the
-\CLthirtysixFalseAcceptN{} cells it accepts in that round do not compose, and editors trained against a probe of the slot or started from a state
-write pass it without composing (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
-the level of whole cells: it caught \CLfortyeightCaught{} of the \CLfortyeightFail{} minus-path failures above (locked), but predicted
+\CLthirtysixFalseAcceptN{} cells it accepts in that round do not compose, and most editors trained against a probe of the slot, and all started from
+a state write, pass it without composing (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
+the level of whole cells: it caught \CLfortyeightCaught{} of the \CLfortyeightFail{} non-composing minus paths above (locked), but predicted
 that \CLfortysevenScreenPredOk{} of the \CLfortysevenScreenFail{} failing chains of warm-started editors would compose (post hoc).
 
 \paragraph{Protocol and scope.}\claim{CL37}

@@ -75,9 +75,9 @@ confirmation worlds, and the T5Gemma month test reused the seventh round's; the 
 \item v12: before the lock we decoded no dev chain past its first step. The warm-start test reused the fifth round's month worlds, since
 no fresh month contexts were left; its unrolled objective was admitted at the first step like the others, because an admission at
 the fourth step would have removed exactly the editors that leave the state write early. The population of the minus-path screen was
-narrowed before any of its predictions was computed, to seed-cells that compose on the plus path, and one 9B--9B seed-cell was
+narrowed before the lock, and so before any of its predictions was computed, to seed-cells that compose on the plus path, and one 9B--9B seed-cell was
 excluded because its stored prediction had been printed while the inventory was compiled. Its two re-analyses, the minus-path screen and the readout comparison, ran on chains whose decoded
-outcomes were known from earlier rounds; only their predictions were new.
+outcomes were already known, except three minus chains of Gemma~2~2B decoded after the lock; only their predictions were new.
 \item Counting a mixed verdict against expectation where the plan named one and as without an expectation otherwise, as the
 round analyses did, the eleventh round's
 \CLthirtyeightElevenTests{} locked tests split into \CLthirtyeightElevenAsExpected{} as expected, \CLthirtyeightElevenAgainst{} against

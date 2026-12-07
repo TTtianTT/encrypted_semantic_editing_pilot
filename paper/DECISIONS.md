@@ -258,3 +258,20 @@
 7. **v13 的范围**：WSC（正控制）、WSP（PC-U4）、WSD（weekday）、WSS（锁定的热启动筛查）、LC（4N）、RC（读取器对照，描述性）。GPU 上限 8 小时。
 8. **篇幅**：压缩后本地 xelatex 余 13.4 行，tectonic 估计约 11 行，给 v13 留约 3 行。
 9. **等作者决定**：标题（建议 "Decodable Is Not Composable: Instruction and State Writes in Edits of Encoder Representations"）、AI Disclosure 的措辞、仓库是否设为私有、删除 `.lead8-preview/`。
+
+## 第 12 轮：审计复核与 v13 锁定（2026-12-07 上午）
+
+1. **cc/round12 快进并入 lead/round12**：B40–B42 核对通过。tectonic 下余 11.3 行；表 1 的 C3-U4 minus 已进台账。
+2. **审计复核的九个剩余问题全部改在正文**：
+   - "fail" 统一为 "do not compose"，第 6 节写出两个漏判；
+   - 标签目标编辑器改为 "most … pass it"；
+   - CONS2 写出 mixed；
+   - MP 总体写明在锁定前确定，并写出 3 个锁定后解码的 Gemma 2B minus 链；
+   - 非锁定的结果都已标注；
+   - 概括只针对学会这一步的编辑器；
+   - 写出 T5Gemma 上重编码目标的成功；
+   - 摘要的秩 N−1 加上限定。
+3. **压缩**：xelatex 下余 14.4 行，tectonic 下约 12 行。
+4. **v13 按计划锁定**：LC 全做；预算可越过 6 小时，到 7.5 小时停。
+5. **发现一个遗漏**：从恒等映射训练的 C3-U4 在交替链上并不总是组合（第六轮 BART month 0.825；第十轮 dev 上 T5Gemma month 0.00 与 0.09，BART hour 0.25–0.38），正文从未报告。v13 加上描述性的 WSC-ref 与 ALT，结果写进第 4 节。
+6. **WSC 的锁定预期不改**（H-ws-stay），但记录预判：更可能是 mixed（单向链保持，交替链不保持）。若如此，正控制只在单向链上成立。

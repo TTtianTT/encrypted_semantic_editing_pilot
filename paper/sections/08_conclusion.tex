@@ -1,12 +1,11 @@
 \section{Conclusion}\label{sec:conclusion}
 
 An edit of encoder representations that decodes correctly after one step need not compose. Trained from the identity with the decoder
-objective alone, editors of every form we tested write an instruction that the decoder carries out, over one step or several and with
-closure or inverse constraints, and a probe's label of the target state does not make chains compose; the edited slot does not move
-to the next state's code. Editors that
-compose move the slot along its code, and editors of different attributes that do so compose with each other when decoded: on the slot
-an exact closed-form step needs rank $N-1$, as for an ideal harmonic code, and operators fitted on all tokens mostly spend rank on the
-context and, short of it, retain least the fundamental, the plane that only long chains test.
+objective alone, editors of every form we tested that learn the step write an instruction that the decoder carries out, over one step
+or several and with or without closure or inverse constraints, and a probe's label of the target state does not make chains compose.
+Editors that compose move the slot along its code; those of different attributes compose with each other when decoded, the closed-form
+ones on every path we tried. On the slot a closed-form step needed rank $N-1$, as for an ideal harmonic code, and operators fitted on all
+tokens mostly spend rank on the context and, short of it, retain least the fundamental, the plane that only long chains test.
 
 Four consequences follow for latent edits. First, decoding one step is the wrong acceptance test for an edit that will be applied
 again: compared with a readout of the slot it reveals instruction writes but not every edit that fails, and only chains of at least two
