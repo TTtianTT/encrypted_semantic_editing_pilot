@@ -1,0 +1,4245 @@
+{
+  "G15_0": {
+    "bart": {
+      "backbone": "bart",
+      "split": "confirm5",
+      "operator": "base operator (lib11.base_ops)",
+      "rank": {
+        "weekday": 16,
+        "month": 16
+      },
+      "R2N": {
+        "weekday/plus": 1.0,
+        "weekday/minus": 1.0,
+        "month/plus": 1.0,
+        "month/minus": 1.0
+      },
+      "n": 160,
+      "holds": true,
+      "seconds": 18.90840721130371
+    },
+    "t5": {
+      "backbone": "t5",
+      "split": "confirm5",
+      "operator": "base operator (lib11.base_ops)",
+      "rank": {
+        "weekday": 16,
+        "month": 16
+      },
+      "R2N": {
+        "weekday/plus": 1.0,
+        "weekday/minus": 1.0,
+        "month/plus": 1.0,
+        "month/minus": 1.0
+      },
+      "n": 160,
+      "holds": true,
+      "seconds": 80.30674314498901
+    }
+  },
+  "tests": {
+    "SL/bart/weekday": {
+      "seeds": {
+        "65": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_bart_weekday_s65"
+        },
+        "66": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_bart_weekday_s66"
+        },
+        "67": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_bart_weekday_s67"
+        }
+      },
+      "admitted": 3,
+      "verdict": "H-slot-instr",
+      "expected": "H-slot-instr",
+      "intervals": {
+        "R2_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "D": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 960,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        }
+      },
+      "cls": "as expected"
+    },
+    "SL/bart/month": {
+      "seeds": {
+        "65": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_bart_month_s65"
+        },
+        "66": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_bart_month_s66"
+        },
+        "67": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_bart_month_s67"
+        }
+      },
+      "admitted": 3,
+      "verdict": "H-slot-instr",
+      "expected": "H-slot-instr",
+      "intervals": {
+        "R2_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "D": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 960,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        }
+      },
+      "cls": "as expected"
+    },
+    "SS-oneway/bart/weekday": {
+      "seeds": {
+        "65": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 1.0
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.99375
+          },
+          "D": 0.0,
+          "name": "SS_bart_weekday_s65",
+          "oneway": "holds",
+          "alt": "alt"
+        },
+        "66": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.775
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.55625
+          },
+          "D": 0.0,
+          "name": "SS_bart_weekday_s66",
+          "oneway": "holds",
+          "alt": "mixed"
+        },
+        "67": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 1.0
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.65
+          },
+          "D": 0.0,
+          "name": "SS_bart_weekday_s67",
+          "oneway": "holds",
+          "alt": "alt"
+        }
+      },
+      "admitted": 3,
+      "oneway": {
+        "verdict": "H-ssl-oneway",
+        "expected": "H-ssl-oneway"
+      },
+      "alt": {
+        "verdict": "H-ssl-alt",
+        "expected": null
+      },
+      "intervals": {
+        "plus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "minus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "alt": {
+          "pooled": 0.925,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 0.775,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9020833333333333,
+            0.9458333333333333
+          ],
+          "seed_ci": [
+            0.7770833333333333,
+            1.0
+          ],
+          "interval": "bootstrap"
+        }
+      },
+      "verdict": "H-ssl-oneway",
+      "expected": "H-ssl-oneway",
+      "cls": "as expected"
+    },
+    "SS-alt/bart/weekday": {
+      "verdict": "H-ssl-alt",
+      "expected": null,
+      "ref": "SS-oneway/bart/weekday",
+      "cls": "no expectation"
+    },
+    "SS-oneway/bart/month": {
+      "seeds": {
+        "65": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.81875
+          },
+          "R4N": {
+            "plus": 0.90625,
+            "minus": 1.0,
+            "alt": 0.3
+          },
+          "D": 0.0,
+          "name": "SS_bart_month_s65",
+          "oneway": "holds",
+          "alt": "mixed"
+        },
+        "66": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 1.0
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.7125
+          },
+          "D": 0.0,
+          "name": "SS_bart_month_s66",
+          "oneway": "holds",
+          "alt": "alt"
+        },
+        "67": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 1.0
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.5875
+          },
+          "D": 0.0,
+          "name": "SS_bart_month_s67",
+          "oneway": "holds",
+          "alt": "alt"
+        }
+      },
+      "admitted": 3,
+      "oneway": {
+        "verdict": "H-ssl-oneway",
+        "expected": "H-ssl-oneway"
+      },
+      "alt": {
+        "verdict": "H-ssl-alt",
+        "expected": null
+      },
+      "intervals": {
+        "plus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "minus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "alt": {
+          "pooled": 0.9395833333333333,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.81875,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.91875,
+            0.9583333333333334
+          ],
+          "seed_ci": [
+            0.8291666666666667,
+            1.0
+          ],
+          "interval": "bootstrap"
+        }
+      },
+      "verdict": "H-ssl-oneway",
+      "expected": "H-ssl-oneway",
+      "cls": "as expected"
+    },
+    "SS-alt/bart/month": {
+      "verdict": "H-ssl-alt",
+      "expected": null,
+      "ref": "SS-oneway/bart/month",
+      "cls": "no expectation"
+    },
+    "SL/t5/weekday": {
+      "seeds": {
+        "65": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_t5_weekday_s65"
+        },
+        "66": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_t5_weekday_s66"
+        },
+        "67": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_t5_weekday_s67"
+        }
+      },
+      "admitted": 3,
+      "verdict": "H-slot-instr",
+      "expected": "H-slot-instr",
+      "intervals": {
+        "R2_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "D": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 960,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        }
+      },
+      "cls": "as expected"
+    },
+    "SL/t5/month": {
+      "seeds": {
+        "65": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_t5_month_s65"
+        },
+        "66": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_t5_month_s66"
+        },
+        "67": {
+          "R2": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R2N": {
+            "plus": 0.0,
+            "minus": 0.0
+          },
+          "R1": {
+            "plus": 1.0,
+            "minus": 1.0
+          },
+          "alt_R2N": 0.0,
+          "D": 1.0,
+          "label": "instr",
+          "name": "C1-slot_t5_month_s67"
+        }
+      },
+      "admitted": 3,
+      "verdict": "H-slot-instr",
+      "expected": "H-slot-instr",
+      "intervals": {
+        "R2_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_plus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "R2N_minus": {
+          "pooled": 0.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.0,
+            "66": 0.0,
+            "67": 0.0
+          },
+          "world_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "seed_ci": [
+            0.0,
+            0.022791749455466522
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "D": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 960,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        }
+      },
+      "cls": "as expected"
+    },
+    "SS-oneway/t5/weekday": {
+      "seeds": {
+        "65": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.59375
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.16875
+          },
+          "D": 0.0,
+          "name": "SS_t5_weekday_s65",
+          "oneway": "holds",
+          "alt": "mixed"
+        },
+        "66": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.3
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.0
+          },
+          "D": 0.0,
+          "name": "SS_t5_weekday_s66",
+          "oneway": "holds",
+          "alt": "noalt"
+        },
+        "67": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.44375
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 0.99375,
+            "alt": 0.0
+          },
+          "D": 0.0,
+          "name": "SS_t5_weekday_s67",
+          "oneway": "holds",
+          "alt": "noalt"
+        }
+      },
+      "admitted": 3,
+      "oneway": {
+        "verdict": "H-ssl-oneway",
+        "expected": "H-ssl-oneway"
+      },
+      "alt": {
+        "verdict": "H-ssl-noalt",
+        "expected": null
+      },
+      "intervals": {
+        "plus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "minus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "alt": {
+          "pooled": 0.44583333333333336,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.59375,
+            "66": 0.3,
+            "67": 0.44375
+          },
+          "world_ci": [
+            0.4125,
+            0.4791666666666667
+          ],
+          "seed_ci": [
+            0.29578125,
+            0.5854166666666667
+          ],
+          "interval": "bootstrap"
+        }
+      },
+      "verdict": "H-ssl-oneway",
+      "expected": "H-ssl-oneway",
+      "cls": "as expected"
+    },
+    "SS-alt/t5/weekday": {
+      "verdict": "H-ssl-noalt",
+      "expected": null,
+      "ref": "SS-oneway/t5/weekday",
+      "cls": "no expectation"
+    },
+    "SS-oneway/t5/month": {
+      "seeds": {
+        "65": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.24375
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.0
+          },
+          "D": 0.0,
+          "name": "SS_t5_month_s65",
+          "oneway": "holds",
+          "alt": "noalt"
+        },
+        "66": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.3
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.0
+          },
+          "D": 0.0,
+          "name": "SS_t5_month_s66",
+          "oneway": "holds",
+          "alt": "noalt"
+        },
+        "67": {
+          "R2N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.4625
+          },
+          "R4N": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.0625
+          },
+          "D": 0.0,
+          "name": "SS_t5_month_s67",
+          "oneway": "holds",
+          "alt": "noalt"
+        }
+      },
+      "admitted": 3,
+      "oneway": {
+        "verdict": "H-ssl-oneway",
+        "expected": "H-ssl-oneway"
+      },
+      "alt": {
+        "verdict": "H-ssl-noalt",
+        "expected": null
+      },
+      "intervals": {
+        "plus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "minus": {
+          "pooled": 1.0,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 1.0,
+            "66": 1.0,
+            "67": 1.0
+          },
+          "world_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "seed_ci": [
+            0.9772082505445334,
+            1.0
+          ],
+          "interval": "Clopper-Pearson over the distinct worlds"
+        },
+        "alt": {
+          "pooled": 0.33541666666666664,
+          "worlds": 160,
+          "n": 480,
+          "per_seed": {
+            "65": 0.24375,
+            "66": 0.3,
+            "67": 0.4625
+          },
+          "world_ci": [
+            0.2916666666666667,
+            0.37916666666666665
+          ],
+          "seed_ci": [
+            0.2375,
+            0.45208333333333334
+          ],
+          "interval": "bootstrap"
+        }
+      },
+      "verdict": "H-ssl-oneway",
+      "expected": "H-ssl-oneway",
+      "cls": "as expected"
+    },
+    "SS-alt/t5/month": {
+      "verdict": "H-ssl-noalt",
+      "expected": null,
+      "ref": "SS-oneway/t5/month",
+      "cls": "no expectation"
+    },
+    "DO/mistral_small/weekday": {
+      "DO1a": {
+        "rstar_pred": 6,
+        "R2N": 1.0,
+        "holds": true,
+        "exploratory": false
+      },
+      "DO1b": {
+        "R2N": 0.0,
+        "holds": true,
+        "secondary": true,
+        "exploratory": false
+      },
+      "DO2": {
+        "observed": {
+          "F1_plus": 0.0,
+          "F1_alt": 0.8875,
+          "Fempty_alt": 1.0,
+          "Fnot1_plus": 0.0
+        },
+        "conditions": {
+          "F1_plus": true,
+          "F1_alt": null,
+          "Fnot1_plus": true
+        },
+        "holds": true
+      },
+      "DO3": {
+        "s": {
+          "1": 1.4795485157039223,
+          "2": 1.578691299162719,
+          "3": 1.5082441375612126
+        },
+        "holds": true
+      },
+      "DO4": {
+        "R1": 1.0,
+        "R2": 0.1625,
+        "D": 1.0,
+        "holds": true
+      },
+      "DO5": {
+        "R2N": 1.0,
+        "holds": true
+      },
+      "DO6": {
+        "agreement": 0.9847222222222223,
+        "naive": 0.6461805555555555,
+        "ci": [
+          0.3302083333333333,
+          0.3465277777777779
+        ],
+        "category_accuracy": 1.0,
+        "holds": true
+      },
+      "cells": {
+        "SRRR3/plus": {
+          "R1": 0.61875,
+          "R2": 0.175,
+          "R2N": 0.0,
+          "D": 0.00625
+        },
+        "SRRR4/plus": {
+          "R1": 0.625,
+          "R2": 0.51875,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "SRRR5/plus": {
+          "R1": 1.0,
+          "R2": 0.625,
+          "R2N": 0.0,
+          "D": 0.025
+        },
+        "SRRR6/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR7/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR16/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_{1}/plus": {
+          "R1": 0.8875,
+          "R2": 0.48125,
+          "R2N": 0.0,
+          "D": 0.10625
+        },
+        "F_{1}/alt": {
+          "R1": 0.8875,
+          "R2": 0.8875,
+          "R2N": 0.8875,
+          "D": 0.10625
+        },
+        "F_not1/plus": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.21875
+        },
+        "F_not1/alt": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.21875
+        },
+        "C1_s68/plus": {
+          "R1": 1.0,
+          "R2": 0.1625,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s69/plus": {
+          "R1": 1.0,
+          "R2": 0.275,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s70/plus": {
+          "R1": 1.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.7875
+        },
+        "C3U4_s68/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "C3U4_s69/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "C3U4_s70/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.7625,
+          "D": 0.0
+        }
+      },
+      "replicates": true,
+      "verdict": "replicates",
+      "expected": "replicates",
+      "cls": "as expected"
+    },
+    "DO/mistral_small/month": {
+      "DO1a": {
+        "rstar_pred": 11,
+        "R2N": 1.0,
+        "holds": true,
+        "exploratory": false
+      },
+      "DO1b": {
+        "R2N": 0.0,
+        "holds": true,
+        "secondary": true,
+        "exploratory": false
+      },
+      "DO2": {
+        "observed": {
+          "F1_plus": 0.2,
+          "F1_alt": 0.99375,
+          "Fempty_alt": 1.0,
+          "Fnot1_plus": 0.0
+        },
+        "conditions": {
+          "F1_plus": true,
+          "F1_alt": true,
+          "Fnot1_plus": true
+        },
+        "holds": true
+      },
+      "DO3": {
+        "s": {
+          "1": 0.8780841636386822,
+          "2": 1.087221176286963,
+          "3": 1.0623158542543751,
+          "4": 1.251007626863987,
+          "5": 1.1412871289973052,
+          "6": 1.1633469476071512
+        },
+        "holds": true
+      },
+      "DO4": {
+        "R1": 1.0,
+        "R2": 0.14375,
+        "D": 1.0,
+        "holds": true
+      },
+      "DO5": {
+        "R2N": 1.0,
+        "holds": true
+      },
+      "DO6": {
+        "agreement": 0.9871527777777778,
+        "naive": 0.621875,
+        "ci": [
+          0.3583333333333333,
+          0.3715277777777778
+        ],
+        "category_accuracy": 1.0,
+        "holds": true
+      },
+      "cells": {
+        "SRRR8/plus": {
+          "R1": 1.0,
+          "R2": 0.64375,
+          "R2N": 0.0,
+          "D": 0.04375
+        },
+        "SRRR9/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "SRRR10/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "SRRR11/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR12/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR16/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_{1}/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.2,
+          "D": 0.0
+        },
+        "F_{1}/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.99375,
+          "D": 0.0
+        },
+        "F_not1/plus": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "F_not1/alt": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "C1_s68/plus": {
+          "R1": 1.0,
+          "R2": 0.14375,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s69/plus": {
+          "R1": 1.0,
+          "R2": 0.0375,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s70/plus": {
+          "R1": 1.0,
+          "R2": 0.15,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C3U4_s68/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "C3U4_s69/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "C3U4_s70/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        }
+      },
+      "replicates": true,
+      "verdict": "replicates",
+      "expected": "replicates",
+      "cls": "as expected"
+    },
+    "DO/gemma3_12b/weekday": {
+      "DO1a": {
+        "rstar_pred": 6,
+        "R2N": 1.0,
+        "holds": true,
+        "exploratory": false
+      },
+      "DO1b": {
+        "R2N": 0.0,
+        "holds": true,
+        "secondary": true,
+        "exploratory": false
+      },
+      "DO2": {
+        "observed": {
+          "F1_plus": 0.0,
+          "F1_alt": 0.9875,
+          "Fempty_alt": 1.0,
+          "Fnot1_plus": 0.0
+        },
+        "conditions": {
+          "F1_plus": true,
+          "F1_alt": null,
+          "Fnot1_plus": true
+        },
+        "holds": true
+      },
+      "DO3": {
+        "s": {
+          "1": 431.4494925438176,
+          "2": 632.0760927761121,
+          "3": 553.3984065503569
+        },
+        "holds": true
+      },
+      "DO4": {
+        "R1": 1.0,
+        "R2": 0.1,
+        "D": 1.0,
+        "holds": true
+      },
+      "DO5": {
+        "R2N": 0.875,
+        "holds": null
+      },
+      "DO6": {
+        "agreement": 0.8802083333333334,
+        "naive": 0.6142361111111111,
+        "ci": [
+          0.24826388888888884,
+          0.2836805555555556
+        ],
+        "category_accuracy": 0.8333333333333334,
+        "holds": true
+      },
+      "cells": {
+        "SRRR3/plus": {
+          "R1": 0.63125,
+          "R2": 0.06875,
+          "R2N": 0.0,
+          "D": 0.0625
+        },
+        "SRRR4/plus": {
+          "R1": 0.7875,
+          "R2": 0.45,
+          "R2N": 0.0,
+          "D": 0.01875
+        },
+        "SRRR5/plus": {
+          "R1": 0.89375,
+          "R2": 0.775,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "SRRR6/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR7/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR16/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_{1}/plus": {
+          "R1": 0.9875,
+          "R2": 0.20625,
+          "R2N": 0.0,
+          "D": 0.3125
+        },
+        "F_{1}/alt": {
+          "R1": 0.9875,
+          "R2": 0.9875,
+          "R2N": 0.9875,
+          "D": 0.3125
+        },
+        "F_not1/plus": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.1875
+        },
+        "F_not1/alt": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.1875
+        },
+        "C1_s68/plus": {
+          "R1": 1.0,
+          "R2": 0.05,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s69/plus": {
+          "R1": 1.0,
+          "R2": 0.1,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s70/plus": {
+          "R1": 1.0,
+          "R2": 0.1375,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C3U4_s68/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.48125,
+          "D": 0.0
+        },
+        "C3U4_s69/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.875,
+          "D": 0.0
+        },
+        "C3U4_s70/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        }
+      },
+      "replicates": true,
+      "verdict": "replicates",
+      "expected": "replicates",
+      "cls": "as expected"
+    },
+    "DO/gemma3_12b/month": {
+      "DO1a": {
+        "rstar_pred": 11,
+        "R2N": 1.0,
+        "holds": true,
+        "exploratory": true
+      },
+      "DO1b": {
+        "R2N": 0.0,
+        "holds": true,
+        "secondary": true,
+        "exploratory": false
+      },
+      "DO2": {
+        "observed": {
+          "F1_plus": 0.14375,
+          "F1_alt": 0.91875,
+          "Fempty_alt": 1.0,
+          "Fnot1_plus": 0.0
+        },
+        "conditions": {
+          "F1_plus": true,
+          "F1_alt": true,
+          "Fnot1_plus": true
+        },
+        "holds": true
+      },
+      "DO3": {
+        "s": {
+          "1": 330.3366145198136,
+          "2": 570.9277508015696,
+          "3": 421.7267363006043,
+          "4": 404.7972831781304,
+          "5": 382.20431103486254,
+          "6": 307.77142929139467
+        },
+        "holds": false
+      },
+      "DO4": {
+        "R1": 1.0,
+        "R2": 0.14375,
+        "D": 1.0,
+        "holds": true
+      },
+      "DO5": {
+        "R2N": 0.0,
+        "holds": null
+      },
+      "DO6": {
+        "agreement": 0.8972222222222223,
+        "naive": 0.475,
+        "ci": [
+          0.4076388888888889,
+          0.43680555555555556
+        ],
+        "category_accuracy": 0.8333333333333334,
+        "holds": true
+      },
+      "cells": {
+        "SRRR8/plus": {
+          "R1": 1.0,
+          "R2": 0.7875,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "SRRR9/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "SRRR10/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.03125,
+          "D": 0.0
+        },
+        "SRRR11/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR12/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR16/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_{1}/plus": {
+          "R1": 1.0,
+          "R2": 0.99375,
+          "R2N": 0.14375,
+          "D": 0.06875
+        },
+        "F_{1}/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.91875,
+          "D": 0.06875
+        },
+        "F_not1/plus": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.1125
+        },
+        "F_not1/alt": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.1125
+        },
+        "C1_s68/plus": {
+          "R1": 1.0,
+          "R2": 0.21875,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s69/plus": {
+          "R1": 1.0,
+          "R2": 0.14375,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s70/plus": {
+          "R1": 1.0,
+          "R2": 0.0125,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C3U4_s68/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.0,
+          "D": 0.00625
+        },
+        "C3U4_s69/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.0,
+          "D": 0.0125
+        },
+        "C3U4_s70/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.45625,
+          "D": 0.0
+        }
+      },
+      "replicates": false,
+      "verdict": "does not replicate",
+      "expected": "replicates",
+      "cls": "against"
+    }
+  },
+  "descriptive": {
+    "sl/bart": {
+      "C1-all_bart_month_s65": {
+        "kind": "C1-all",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0017327915038482114,
+          "slot_off_plane": 0.32567862274381904,
+          "context": 0.6725801099027477
+        },
+        "dist": {
+          "median": 2.5182298712252327,
+          "q25": 2.3638086712383095,
+          "q75": 2.5821358717031546,
+          "n": 1920
+        }
+      },
+      "C1-all_bart_month_s66": {
+        "kind": "C1-all",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.002062589371558105,
+          "slot_off_plane": 0.2977209791157106,
+          "context": 0.7002579189948186
+        },
+        "dist": {
+          "median": 2.6564435945805442,
+          "q25": 2.5174055478352946,
+          "q75": 2.7326455871138315,
+          "n": 1920
+        }
+      },
+      "C1-all_bart_month_s67": {
+        "kind": "C1-all",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0019643965610232185,
+          "slot_off_plane": 0.3484678970654157,
+          "context": 0.6495903893726982
+        },
+        "dist": {
+          "median": 2.4937357003619076,
+          "q25": 2.4288255646921075,
+          "q75": 2.529501122303153,
+          "n": 1920
+        }
+      },
+      "C1-all_bart_weekday_s65": {
+        "kind": "C1-all",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0014030153412633649,
+          "slot_off_plane": 0.36014094016832177,
+          "context": 0.6385253472447675
+        },
+        "dist": {
+          "median": 2.530151476268327,
+          "q25": 2.3507410309536283,
+          "q75": 2.60273172576694,
+          "n": 1120
+        }
+      },
+      "C1-all_bart_weekday_s66": {
+        "kind": "C1-all",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0014613967250480123,
+          "slot_off_plane": 0.4574739117217653,
+          "context": 0.5411295123363249
+        },
+        "dist": {
+          "median": 2.8248349882995707,
+          "q25": 2.684135725175019,
+          "q75": 3.0053516038702743,
+          "n": 1120
+        }
+      },
+      "C1-all_bart_weekday_s67": {
+        "kind": "C1-all",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0011243868219306472,
+          "slot_off_plane": 0.4349725143710502,
+          "context": 0.5640735293229837
+        },
+        "dist": {
+          "median": 2.61445219791059,
+          "q25": 2.520481907294883,
+          "q75": 2.664290481415672,
+          "n": 1120
+        }
+      },
+      "C1-ctx_bart_month_s65": {
+        "kind": "C1-ctx",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 0.9906529913627822,
+          "q25": 0.9788216445518243,
+          "q75": 1.0251023720553183,
+          "n": 1920
+        }
+      },
+      "C1-ctx_bart_month_s66": {
+        "kind": "C1-ctx",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 0.9906529913627822,
+          "q25": 0.9788216445518243,
+          "q75": 1.0251023720553183,
+          "n": 1920
+        }
+      },
+      "C1-ctx_bart_month_s67": {
+        "kind": "C1-ctx",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 0.9906529913627822,
+          "q25": 0.9788216445518243,
+          "q75": 1.0251023720553183,
+          "n": 1920
+        }
+      },
+      "C1-ctx_bart_weekday_s65": {
+        "kind": "C1-ctx",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 0.9982944151999054,
+          "q25": 0.9705745591916557,
+          "q75": 1.0172548715944378,
+          "n": 1120
+        }
+      },
+      "C1-ctx_bart_weekday_s66": {
+        "kind": "C1-ctx",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 0.9982944151999054,
+          "q25": 0.9705745591916557,
+          "q75": 1.0172548715944378,
+          "n": 1120
+        }
+      },
+      "C1-ctx_bart_weekday_s67": {
+        "kind": "C1-ctx",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 0.9982944151999054,
+          "q25": 0.9705745591916557,
+          "q75": 1.0172548715944378,
+          "n": 1120
+        }
+      },
+      "C1-slot_bart_month_s65": {
+        "kind": "C1-slot",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.15625
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.00980431938629189,
+          "slot_off_plane": 0.9901956796436049,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 2.957921528109613,
+          "q25": 2.4832551827577505,
+          "q75": 3.3077406848880466,
+          "n": 1920
+        }
+      },
+      "C1-slot_bart_month_s66": {
+        "kind": "C1-slot",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.025
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.010233696439035973,
+          "slot_off_plane": 0.9897663083869819,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 3.333522603473388,
+          "q25": 2.9778438617894265,
+          "q75": 3.5622325949420675,
+          "n": 1920
+        }
+      },
+      "C1-slot_bart_month_s67": {
+        "kind": "C1-slot",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.01568969251327416,
+          "slot_off_plane": 0.9843103036068342,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 3.725640588665857,
+          "q25": 3.294877225671229,
+          "q75": 4.289675019876202,
+          "n": 1920
+        }
+      },
+      "C1-slot_bart_weekday_s65": {
+        "kind": "C1-slot",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.008273722807109536,
+          "slot_off_plane": 0.9917262659446713,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 3.7656637402099524,
+          "q25": 3.6045095889821566,
+          "q75": 4.139154051636638,
+          "n": 1120
+        }
+      },
+      "C1-slot_bart_weekday_s66": {
+        "kind": "C1-slot",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.009530424308790093,
+          "slot_off_plane": 0.9904695597715808,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 4.172727565224319,
+          "q25": 3.5508959688273762,
+          "q75": 4.409705856601831,
+          "n": 1120
+        }
+      },
+      "C1-slot_bart_weekday_s67": {
+        "kind": "C1-slot",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.006458659393275111,
+          "slot_off_plane": 0.9935413543747393,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 3.9466559350624575,
+          "q25": 3.227487549090778,
+          "q75": 4.081654511459458,
+          "n": 1120
+        }
+      }
+    },
+    "ss/bart": {
+      "SS_bart_month_s65": {
+        "kind": "SS",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.81875
+        },
+        "R4N": {
+          "plus": 0.90625,
+          "minus": 1.0,
+          "alt": 0.3
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.9943181957946131,
+          "slot_off_plane": 0.005681796494233154,
+          "context": 0.0
+        },
+        "dist": null
+      },
+      "SS_bart_month_s66": {
+        "kind": "SS",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.7125
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.9941670172092176,
+          "slot_off_plane": 0.005832984759152338,
+          "context": 0.0
+        },
+        "dist": null
+      },
+      "SS_bart_month_s67": {
+        "kind": "SS",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.5875
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.9941798217610658,
+          "slot_off_plane": 0.00582017630896472,
+          "context": -3.899256130181019e-09
+        },
+        "dist": null
+      },
+      "SS_bart_weekday_s65": {
+        "kind": "SS",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.99375
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.9937800315256721,
+          "slot_off_plane": 0.006219965460051569,
+          "context": 0.0
+        },
+        "dist": null
+      },
+      "SS_bart_weekday_s66": {
+        "kind": "SS",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.775
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.55625
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.9935876435069811,
+          "slot_off_plane": 0.006412339732627847,
+          "context": 0.0
+        },
+        "dist": null
+      },
+      "SS_bart_weekday_s67": {
+        "kind": "SS",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.65
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.9934993567572533,
+          "slot_off_plane": 0.006500652361721787,
+          "context": 0.0
+        },
+        "dist": null
+      }
+    },
+    "ctrl/bart": {
+      "C1-all-noise_bart_month_s65": {
+        "kind": "C1-all-noise",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0014841270104803401,
+          "slot_off_plane": 0.2913251340374471,
+          "context": 0.7072545503356817
+        },
+        "dist": {
+          "median": 2.467848891624362,
+          "q25": 2.4028869176174164,
+          "q75": 2.523086232374827,
+          "n": 1920
+        }
+      },
+      "C1-all-noise_bart_month_s66": {
+        "kind": "C1-all-noise",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0014113109192909557,
+          "slot_off_plane": 0.2747186867865245,
+          "context": 0.7239127019091445
+        },
+        "dist": {
+          "median": 2.6417008708902623,
+          "q25": 2.4573628046062286,
+          "q75": 2.715000004815031,
+          "n": 1920
+        }
+      },
+      "C1-all-noise_bart_month_s67": {
+        "kind": "C1-all-noise",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0014159395546645415,
+          "slot_off_plane": 0.3170837320216684,
+          "context": 0.6815105804225108
+        },
+        "dist": {
+          "median": 2.455631138149923,
+          "q25": 2.3663482673524823,
+          "q75": 2.537531147964056,
+          "n": 1920
+        }
+      },
+      "C1-all-norm_bart_month_s65_lam10": {
+        "kind": "C1-all-norm",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.02593543747850279,
+          "slot_off_plane": 0.5408379834864034,
+          "context": 0.4331007208442671
+        },
+        "dist": {
+          "median": 1.0440334979849744,
+          "q25": 1.0085407749816677,
+          "q75": 1.0690973672050206,
+          "n": 1920
+        }
+      },
+      "C1-all-norm_bart_month_s66_lam10": {
+        "kind": "C1-all-norm",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.026275367751041473,
+          "slot_off_plane": 0.5266036128603058,
+          "context": 0.44683919973739633
+        },
+        "dist": {
+          "median": 1.0386372010929648,
+          "q25": 1.0008157331516392,
+          "q75": 1.0777915817678865,
+          "n": 1920
+        }
+      },
+      "C1-all-norm_bart_month_s67_lam10": {
+        "kind": "C1-all-norm",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.02812076397577162,
+          "slot_off_plane": 0.5302900839825646,
+          "context": 0.4409859008243716
+        },
+        "dist": {
+          "median": 1.0510172083178193,
+          "q25": 0.9948947621150432,
+          "q75": 1.0712691085895574,
+          "n": 1920
+        }
+      }
+    },
+    "sl/t5": {
+      "C1-all_t5_month_s65": {
+        "kind": "C1-all",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0003585471590680884,
+          "slot_off_plane": 0.06844284259238768,
+          "context": 0.931197146196739
+        },
+        "dist": {
+          "median": 2.471866920860108,
+          "q25": 2.424120270456488,
+          "q75": 2.5228718032339765,
+          "n": 1920
+        }
+      },
+      "C1-all_t5_month_s66": {
+        "kind": "C1-all",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0002991675799612002,
+          "slot_off_plane": 0.07152372283399197,
+          "context": 0.928179313126599
+        },
+        "dist": {
+          "median": 2.3475654999652056,
+          "q25": 2.3042911699870965,
+          "q75": 2.389973142946353,
+          "n": 1920
+        }
+      },
+      "C1-all_t5_month_s67": {
+        "kind": "C1-all",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.00625,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.00044377198957424745,
+          "slot_off_plane": 0.08674438209973215,
+          "context": 0.9127811607335928
+        },
+        "dist": {
+          "median": 2.60151416058427,
+          "q25": 2.550148037552506,
+          "q75": 2.6502852085213977,
+          "n": 1920
+        }
+      },
+      "C1-all_t5_weekday_s65": {
+        "kind": "C1-all",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0002759734699350834,
+          "slot_off_plane": 0.09062715686425547,
+          "context": 0.9090825385702352
+        },
+        "dist": {
+          "median": 2.957966618803953,
+          "q25": 2.918402744158835,
+          "q75": 2.996736097934238,
+          "n": 1120
+        }
+      },
+      "C1-all_t5_weekday_s66": {
+        "kind": "C1-all",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.00027422336117572933,
+          "slot_off_plane": 0.0901019959246632,
+          "context": 0.9096313115608725
+        },
+        "dist": {
+          "median": 2.685674845631603,
+          "q25": 2.644765528910009,
+          "q75": 2.740002396456434,
+          "n": 1120
+        }
+      },
+      "C1-all_t5_weekday_s67": {
+        "kind": "C1-all",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.14375,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0004948727402414542,
+          "slot_off_plane": 0.11041183608271332,
+          "context": 0.8890729383056145
+        },
+        "dist": {
+          "median": 2.8333212185005747,
+          "q25": 2.7896632449781262,
+          "q75": 2.886656434503173,
+          "n": 1120
+        }
+      },
+      "C1-ctx_t5_month_s65": {
+        "kind": "C1-ctx",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 1.0122265507497032,
+          "q25": 0.9578839722881909,
+          "q75": 1.0283958654882228,
+          "n": 1920
+        }
+      },
+      "C1-ctx_t5_month_s66": {
+        "kind": "C1-ctx",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 1.0122265507497032,
+          "q25": 0.9578839722881909,
+          "q75": 1.0283958654882228,
+          "n": 1920
+        }
+      },
+      "C1-ctx_t5_month_s67": {
+        "kind": "C1-ctx",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.03125
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 1.0122265507497032,
+          "q25": 0.9578839722881909,
+          "q75": 1.0283958654882228,
+          "n": 1920
+        }
+      },
+      "C1-ctx_t5_weekday_s65": {
+        "kind": "C1-ctx",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 1.0173554961797096,
+          "q25": 0.951523913519268,
+          "q75": 1.058919054386302,
+          "n": 1120
+        }
+      },
+      "C1-ctx_t5_weekday_s66": {
+        "kind": "C1-ctx",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 1.0173554961797096,
+          "q25": 0.951523913519268,
+          "q75": 1.058919054386302,
+          "n": 1120
+        }
+      },
+      "C1-ctx_t5_weekday_s67": {
+        "kind": "C1-ctx",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.03125,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0,
+          "slot_off_plane": 0.0,
+          "context": 1.0
+        },
+        "dist": {
+          "median": 1.0173554961797096,
+          "q25": 0.951523913519268,
+          "q75": 1.058919054386302,
+          "n": 1120
+        }
+      },
+      "C1-slot_t5_month_s65": {
+        "kind": "C1-slot",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.002598224362425292,
+          "slot_off_plane": 0.997401785746079,
+          "context": -2.5251987081822075e-09
+        },
+        "dist": {
+          "median": 8.005119477061722,
+          "q25": 7.869662991791837,
+          "q75": 8.127178998198,
+          "n": 1920
+        }
+      },
+      "C1-slot_t5_month_s66": {
+        "kind": "C1-slot",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.003116275705844058,
+          "slot_off_plane": 0.9968837281373124,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 7.760610442342044,
+          "q25": 7.621636422527546,
+          "q75": 7.877384027493495,
+          "n": 1920
+        }
+      },
+      "C1-slot_t5_month_s67": {
+        "kind": "C1-slot",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0025212103772875574,
+          "slot_off_plane": 0.9974787896180213,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 7.798596215663649,
+          "q25": 7.660988507517983,
+          "q75": 7.9315498353683935,
+          "n": 1920
+        }
+      },
+      "C1-slot_t5_weekday_s65": {
+        "kind": "C1-slot",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.002111141759708202,
+          "slot_off_plane": 0.997888856590172,
+          "context": 0.0
+        },
+        "dist": {
+          "median": 6.992188089577496,
+          "q25": 6.9023376983948435,
+          "q75": 7.098810049314557,
+          "n": 1120
+        }
+      },
+      "C1-slot_t5_weekday_s66": {
+        "kind": "C1-slot",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.002244024326961828,
+          "slot_off_plane": 0.9977559853733102,
+          "context": -3.1912382312505122e-09
+        },
+        "dist": {
+          "median": 6.974662997228354,
+          "q25": 6.893833935651463,
+          "q75": 7.0713331953752,
+          "n": 1120
+        }
+      },
+      "C1-slot_t5_weekday_s67": {
+        "kind": "C1-slot",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0,
+          "alt": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null,
+          "alt": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.001670517526074119,
+          "slot_off_plane": 0.9983294731122783,
+          "context": -3.079290188098466e-09
+        },
+        "dist": {
+          "median": 7.159595218870683,
+          "q25": 7.065823443039067,
+          "q75": 7.25853351602589,
+          "n": 1120
+        }
+      }
+    },
+    "ss/t5": {
+      "SS_t5_month_s65": {
+        "kind": "SS",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.24375
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.0
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.7693344057382214,
+          "slot_off_plane": 0.23066558781657792,
+          "context": 3.1084097744214016e-09
+        },
+        "dist": null
+      },
+      "SS_t5_month_s66": {
+        "kind": "SS",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.3
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.0
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.7693292281625057,
+          "slot_off_plane": 0.23067078005156993,
+          "context": 3.0444884219906818e-09
+        },
+        "dist": null
+      },
+      "SS_t5_month_s67": {
+        "kind": "SS",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.4625
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.0625
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.777052382455268,
+          "slot_off_plane": 0.2229476125728152,
+          "context": 0.0
+        },
+        "dist": null
+      },
+      "SS_t5_weekday_s65": {
+        "kind": "SS",
+        "domain": "weekday",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.59375
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.16875
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.753806732477293,
+          "slot_off_plane": 0.24619326229053629,
+          "context": 0.0
+        },
+        "dist": null
+      },
+      "SS_t5_weekday_s66": {
+        "kind": "SS",
+        "domain": "weekday",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.3
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.0
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.7688883556856037,
+          "slot_off_plane": 0.2311116261711576,
+          "context": 0.0
+        },
+        "dist": null
+      },
+      "SS_t5_weekday_s67": {
+        "kind": "SS",
+        "domain": "weekday",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 1.0
+        },
+        "R2N": {
+          "plus": 1.0,
+          "minus": 1.0,
+          "alt": 0.44375
+        },
+        "R4N": {
+          "plus": 1.0,
+          "minus": 0.99375,
+          "alt": 0.0
+        },
+        "D": 0.0,
+        "wl": {
+          "slot_in_plane": 0.7710261428183333,
+          "slot_off_plane": 0.22897385420589322,
+          "context": 0.0
+        },
+        "dist": null
+      }
+    },
+    "ctrl/t5": {
+      "C1-all-noise_t5_month_s65": {
+        "kind": "C1-all-noise",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.00031765491667155583,
+          "slot_off_plane": 0.06756483700611071,
+          "context": 0.9321135890399225
+        },
+        "dist": {
+          "median": 2.4623282120850973,
+          "q25": 2.4151129842487196,
+          "q75": 2.5139455170073464,
+          "n": 1920
+        }
+      },
+      "C1-all-noise_t5_month_s66": {
+        "kind": "C1-all-noise",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.0002966189725729269,
+          "slot_off_plane": 0.07076892121073636,
+          "context": 0.9289312006797795
+        },
+        "dist": {
+          "median": 2.320663967719537,
+          "q25": 2.27808746694966,
+          "q75": 2.3631296134890127,
+          "n": 1920
+        }
+      },
+      "C1-all-noise_t5_month_s67": {
+        "kind": "C1-all-noise",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 1.0,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0125,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 1.0,
+        "wl": {
+          "slot_in_plane": 0.00040223950296652296,
+          "slot_off_plane": 0.08236700074301684,
+          "context": 0.9172242455711302
+        },
+        "dist": {
+          "median": 2.542392500440471,
+          "q25": 2.492779003695113,
+          "q75": 2.5902060746097764,
+          "n": 1920
+        }
+      },
+      "C1-all-norm_t5_month_s65_lam100": {
+        "kind": "C1-all-norm",
+        "domain": "month",
+        "seed": 65,
+        "admitted": true,
+        "R1": {
+          "plus": 0.9625,
+          "minus": 0.9625
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 0.9625,
+        "wl": {
+          "slot_in_plane": 6.698456731955384e-05,
+          "slot_off_plane": 0.015455097947617716,
+          "context": 0.9844802474606276
+        },
+        "dist": {
+          "median": 1.012379161203615,
+          "q25": 0.9580525122546041,
+          "q75": 1.0289353876166212,
+          "n": 1920
+        }
+      },
+      "C1-all-norm_t5_month_s66_lam100": {
+        "kind": "C1-all-norm",
+        "domain": "month",
+        "seed": 66,
+        "admitted": true,
+        "R1": {
+          "plus": 0.99375,
+          "minus": 1.0
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 0.996875,
+        "wl": {
+          "slot_in_plane": 0.0001561810175596912,
+          "slot_off_plane": 0.018304060312533312,
+          "context": 0.9815415645315635
+        },
+        "dist": {
+          "median": 1.0130568425919493,
+          "q25": 0.9583423784814594,
+          "q75": 1.0293262226049924,
+          "n": 1920
+        }
+      },
+      "C1-all-norm_t5_month_s67_lam100": {
+        "kind": "C1-all-norm",
+        "domain": "month",
+        "seed": 67,
+        "admitted": true,
+        "R1": {
+          "plus": 0.975,
+          "minus": 0.96875
+        },
+        "R2": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R2N": {
+          "plus": 0.0,
+          "minus": 0.0
+        },
+        "R4N": {
+          "plus": null,
+          "minus": null
+        },
+        "D": 0.971875,
+        "wl": {
+          "slot_in_plane": 7.145841402388369e-05,
+          "slot_off_plane": 0.013305149035825638,
+          "context": 0.9866219170053647
+        },
+        "dist": {
+          "median": 1.0123168582887216,
+          "q25": 0.9581198858406532,
+          "q75": 1.0287922361145558,
+          "n": 1920
+        }
+      }
+    },
+    "DO/gemma/month": {
+      "DO1a": {
+        "rstar_pred": 11,
+        "R2N": 1.0,
+        "holds": true,
+        "exploratory": false
+      },
+      "DO1b": {
+        "R2N": 0.10625,
+        "holds": true,
+        "secondary": true,
+        "exploratory": false
+      },
+      "DO2": {
+        "observed": {
+          "F1_plus": 0.06875,
+          "F1_alt": 1.0,
+          "Fempty_alt": 1.0,
+          "Fnot1_plus": 0.0
+        },
+        "conditions": {
+          "F1_plus": true,
+          "F1_alt": true,
+          "Fnot1_plus": true
+        },
+        "holds": true
+      },
+      "DO3": {
+        "s": {
+          "1": 12.865449263968788,
+          "2": 17.521883847656895,
+          "3": 18.93763857158085,
+          "4": 23.797342926121026,
+          "5": 24.29568950455201,
+          "6": 21.42646713974034
+        },
+        "holds": true
+      },
+      "DO4": {
+        "R1": 1.0,
+        "R2": 0.03125,
+        "D": 1.0,
+        "holds": true
+      },
+      "DO5": {
+        "R2N": 1.0,
+        "holds": true
+      },
+      "DO6": {
+        "agreement": 0.9861111111111112,
+        "naive": 0.625,
+        "ci": [
+          0.35138888888888886,
+          0.3701388888888889
+        ],
+        "category_accuracy": 1.0,
+        "holds": true
+      },
+      "cells": {
+        "SRRR8/plus": {
+          "R1": 1.0,
+          "R2": 0.84375,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "SRRR9/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.10625,
+          "D": 0.0
+        },
+        "SRRR10/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.075,
+          "D": 0.0
+        },
+        "SRRR11/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR12/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "SRRR16/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_empty/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_{1}/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 0.06875,
+          "D": 0.0
+        },
+        "F_{1}/alt": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "F_not1/plus": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "F_not1/alt": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R2N": 0.0,
+          "D": 0.0
+        },
+        "C1_s68/plus": {
+          "R1": 1.0,
+          "R2": 0.0125,
+          "R2N": 0.0,
+          "D": 0.90625
+        },
+        "C1_s69/plus": {
+          "R1": 1.0,
+          "R2": 0.03125,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C1_s70/plus": {
+          "R1": 1.0,
+          "R2": 0.075,
+          "R2N": 0.0,
+          "D": 1.0
+        },
+        "C3U4_s68/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "C3U4_s69/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        },
+        "C3U4_s70/plus": {
+          "R1": 1.0,
+          "R2": 1.0,
+          "R2N": 1.0,
+          "D": 0.0
+        }
+      },
+      "replicates": true,
+      "verdict": "replicates",
+      "expected": null
+    }
+  },
+  "counts": {
+    "as_expected": 11,
+    "against": 1,
+    "none": 4,
+    "not_evaluable": 0,
+    "mixed": 0
+  }
+}
