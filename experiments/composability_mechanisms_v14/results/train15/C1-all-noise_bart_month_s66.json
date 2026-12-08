@@ -1,0 +1,53 @@
+{
+  "name": "C1-all-noise_bart_month_s66",
+  "kind": "C1-all-noise",
+  "backbone": "bart",
+  "domain": "month",
+  "seed": 66,
+  "lam": null,
+  "sigma": 0.02187810428336673,
+  "updates": 600,
+  "path": "local/C1-all-noise_bart_month_s66_u600.pt",
+  "sha256": "c6df9730b27e42cacb635d0693b51c84f1dac1792e6e666fceb9f04aa9895dc9",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    },
+    "minus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    }
+  },
+  "train_seconds": 45.92601299285889,
+  "decode_seconds": 2.8967459201812744,
+  "train_terms": {
+    "ce": {
+      "first_k": 0.16512484177481382,
+      "last_k": 0.0005569976992410375,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.0,
+      "last_k": 0.0,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.16512484177481382,
+      "last_k": 0.0005569976992410375,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}

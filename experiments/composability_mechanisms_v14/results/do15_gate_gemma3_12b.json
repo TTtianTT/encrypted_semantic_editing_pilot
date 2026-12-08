@@ -1,0 +1,63 @@
+{
+  "model": "gemma3_12b",
+  "repo": "google/gemma-3-12b-it",
+  "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+  "model_class": "Gemma3ForConditionalGeneration",
+  "layers_module": "model.language_model.layers",
+  "L": 48,
+  "d": 3840,
+  "prompt_example": "<bos><start_of_turn>user\nRepeat this sentence exactly: <sentence><end_of_turn>\n<start_of_turn>model\n",
+  "domains": {
+    "weekday": {
+      "token_check": {
+        "not_single_token": {
+          "train": 0,
+          "dev": 0,
+          "confirm7": 0
+        },
+        "passes": true
+      },
+      "reconstruction": {
+        "n": 224,
+        "k": 224,
+        "rate": 1.0,
+        "ci95": [
+          0.9831397725393022,
+          1.0
+        ]
+      },
+      "dev_worlds": 32,
+      "passes": true,
+      "seconds": 6.814142942428589,
+      "seconds_per_generation": 0.030420282057353427
+    },
+    "month": {
+      "token_check": {
+        "not_single_token": {
+          "train": 0,
+          "dev": 0,
+          "confirm7": 0
+        },
+        "passes": true
+      },
+      "reconstruction": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "dev_worlds": 32,
+      "passes": true,
+      "seconds": 9.411026954650879,
+      "seconds_per_generation": 0.024507883315285046
+    }
+  },
+  "resources": {
+    "max_memory_gb": 25.363209728,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "seconds": 16.669639110565186
+}

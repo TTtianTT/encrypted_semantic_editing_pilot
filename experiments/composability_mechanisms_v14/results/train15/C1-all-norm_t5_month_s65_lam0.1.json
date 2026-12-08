@@ -1,0 +1,53 @@
+{
+  "name": "C1-all-norm_t5_month_s65_lam0.1",
+  "kind": "C1-all-norm",
+  "backbone": "t5",
+  "domain": "month",
+  "seed": 65,
+  "lam": 0.1,
+  "sigma": null,
+  "updates": 600,
+  "path": "local/C1-all-norm_t5_month_s65_lam0.1_u600.pt",
+  "sha256": "0783e96def65d71f83f8591671960ae7cd0953ef403feee386673e1917ef8945",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    },
+    "minus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    }
+  },
+  "train_seconds": 465.21727871894836,
+  "decode_seconds": 19.619821071624756,
+  "train_terms": {
+    "ce": {
+      "first_k": 0.25218744150275596,
+      "last_k": 5.281926365569234e-05,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.009646102833250013,
+      "last_k": 0.000480351211008383,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.26183354428038,
+      "last_k": 0.0005331704756827094,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}

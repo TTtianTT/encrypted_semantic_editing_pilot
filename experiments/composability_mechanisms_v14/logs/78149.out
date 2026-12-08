@@ -1,0 +1,25 @@
+precheck15 SL bart weekday 65 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL bart weekday 66 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL bart weekday 67 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SS bart weekday 65 {"plus": 1.0, "minus": 1.0, "alt": 1.0} ('holds', 'alt')
+precheck15 SS bart weekday 66 {"plus": 1.0, "minus": 1.0, "alt": 0.781} ('holds', 'mixed')
+precheck15 SS bart weekday 67 {"plus": 1.0, "minus": 1.0, "alt": 1.0} ('holds', 'alt')
+precheck15 SL bart month 65 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL bart month 66 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL bart month 67 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SS bart month 65 {"plus": 1.0, "minus": 1.0, "alt": 0.906} ('holds', 'alt')
+precheck15 SS bart month 66 {"plus": 1.0, "minus": 1.0, "alt": 1.0} ('holds', 'alt')
+precheck15 SS bart month 67 {"plus": 1.0, "minus": 1.0, "alt": 0.938} ('holds', 'alt')
+precheck15 SL t5 weekday 65 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL t5 weekday 66 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL t5 weekday 67 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SS t5 weekday 65 {"plus": 1.0, "minus": 1.0, "alt": 0.875} ('holds', 'mixed')
+precheck15 SS t5 weekday 66 {"plus": 1.0, "minus": 1.0, "alt": 0.406} ('holds', 'noalt')
+precheck15 SS t5 weekday 67 {"plus": 1.0, "minus": 1.0, "alt": 0.281} ('holds', 'noalt')
+precheck15 SL t5 month 65 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL t5 month 66 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SL t5 month 67 {"plus": 0.0, "minus": 0.0} instr
+precheck15 SS t5 month 65 {"plus": 1.0, "minus": 1.0, "alt": 0.469} ('holds', 'noalt')
+precheck15 SS t5 month 66 {"plus": 1.0, "minus": 1.0, "alt": 0.531} ('holds', 'mixed')
+precheck15 SS t5 month 67 {"plus": 1.0, "minus": 1.0, "alt": 0.812} ('holds', 'mixed')
+precheck15 {"SL": {"bart/weekday": "H-slot-instr", "bart/month": "H-slot-instr", "t5/weekday": "H-slot-instr", "t5/month": "H-slot-instr"}, "SS": {"bart/weekday": ["H-ssl-oneway", "H-ssl-alt"], "bart/month": ["H-ssl-oneway", "H-ssl-alt"], "t5/weekday": ["H-ssl-oneway", "H-ssl-noalt"], "t5/month": ["H-ssl-oneway", "mixed"]}}
