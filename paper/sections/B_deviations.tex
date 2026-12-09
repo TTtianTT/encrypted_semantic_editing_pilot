@@ -149,4 +149,11 @@ first latent pre-check, which ran after the fix, and the lock records the correc
 reused from the ninth round, renders the chat template to text and then tokenizes it without special tokens. For Gemma~2, Gemma~3 and
 Qwen3 this gives the same tokens as the template applied directly, but Mistral's tokenizer splits its beginning-of-sequence and
 instruction markers into ordinary characters, so Mistral's gate, layer scan, latents and trained editors all used a prompt without the
-model's control tokens. The Mistral units ran as locked; their verdicts hold for that prompt (Section~\ref{sec:scope}).
+model's control tokens. The Mistral units ran as locked; their verdicts hold for that prompt, and the sixteenth round reran them in the model's own format
+(Appendix~\ref{app:v16}).
+
+\paragraph{v16.} Before the lock: the tokenizer check first stopped at a descriptive step that scores the target text, which was then
+encoded with the template's option for continuing a final message; the token-for-token comparison it reports was not changed. The latent
+pre-check ran twice, once before the Qwen3 preparation had finished, to test the code; the two runs gave identical values for every unit
+they share. After the lock: the report script, which is not part of the lock, cut the domain names in one comparison section; it was
+fixed and the report regenerated, with no value changed.

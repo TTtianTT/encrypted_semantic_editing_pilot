@@ -279,7 +279,14 @@ slot-only unit holds (\CLsixtySRRRN{} at \CLsixtySRRRMin), its slot's median dis
 \CLsixtyBaseCombos{} combinations (BART-base hour; T5Gemma month, hour and compass8), and every one of the \CLsixtyCThreeN{} C3-U4
 units of Table~\ref{tab:table1} fails, the best at \CLsixtyCThreeMax{} (descriptive). (c) Where a chain fails, the slot's median
 distance to the gold encoding at the first failing step is \CLsixtyFirstFailDistLo--\CLsixtyFirstFailDistHi{} chords, and it grows
-with every step before (descriptive).
+with every step before (descriptive). Figure~\ref{fig:lc2} shows the survival of every unit along both kinds of chain.
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{generated/figs/lc2_survival.pdf}
+\caption{Long chains, by unit: the share of worlds whose chain is still correct at each step, one-way chains to $10N$ (LC2b; left) and
+alternating chains to $4N$ (LC2a; right). Thin lines are units, thick lines family medians. The slot-only operators of rank $N-1$ stay
+at 1 on both; the state-supervised editors of Table~\ref{tab:table1} and most of the units that composed on alternating chains of $2N$
+steps fail later.}\label{fig:lc2}
+\end{figure}
 
 \paragraph{The readout-free check on warm starts (DRE).}\claim{CL61}
 All \CLsixtyoneUnits{} one-way units of the warm-started editors of the twelfth and thirteenth rounds have $D=\CLsixtyoneDMax$.
@@ -351,6 +358,37 @@ ordered as predicted: the weakest plane was the Nyquist plane ($s_6=\CLsixtyeigh
 \CLsixtyeightMistralCthreeCompose{} of \CLsixtyeightGthreeCthreeN{} (the other at \CLsixtyeightMistralCthreeSeedMin). Gemma~2~2B month, whose chains the eighth round's pilot had decoded, was run descriptively and every
 test held. Mistral's prompts lacked the model's control tokens (Appendix~\ref{app:deviations}).
 
+\subsection{The sixteenth round in full}\label{app:v16}
+
+The sixteenth round reran Mistral-Small~24B in its own chat format (DO-M), added Qwen3~32B with thinking disabled (DO-Q), and tested
+whether projecting the slot-only state editor's update onto the span of the clean codes repairs its alternating chains (SS-P). A
+tokenizer check over every prompt confirmed that the new prompts match each model's chat format token for token and that those of
+Gemma~2 and Gemma~3 are unchanged. Its gate passed, and its \CLthirtyeightSixteenTests{} locked verdicts split into
+\CLthirtyeightSixteenAsExpected{} as expected and \CLthirtyeightSixteenAgainst{} against (\CLthirtyeightSixteenMixed{} of them mixed).
+
+\IfFileExists{generated/tables/v16.tex}{\input{generated/tables/v16.tex}}{}
+
+\paragraph{Projected slot editor (SS-P).}\claim{CL73}
+The subspace is the top $N-1$ principal directions of the world-centred clean slot codes of the training worlds (at least
+\CLseventythreeShareMin{} of their variance); training is that of C3-U4-slot, with the same seeds. The write outside the span falls to at
+most \CLseventythreeOffMax. Every seed keeps both one-way chains ($\Rk{2N}=\CLseventythreeOneWayMin$). Pooled alternating $\Rk{2N}$ is
+\CLseventythreeAltBartLo{} and \CLseventythreeAltBartHi{} on BART-base and \CLseventythreeAltTfiveLo{} and \CLseventythreeAltTfiveHi{} on
+T5Gemma, where all \CLseventythreeTfivePairs{} seed--domain pairs beat their unprojected counterparts of the fifteenth round
+(\CLseventythreeTfiveRaised{} of \CLseventythreeTfivePairs), yet only one seed of T5Gemma weekday clears the locked threshold, a mixed
+verdict. Over $4N$ steps T5Gemma's alternating chains decay again (\CLseventythreeRfourNLo--\CLseventythreeRfourNHi{} by seed): writing
+outside the span explains part of the failure, not all of it.
+
+\paragraph{Decoder-only models in their own formats (DO-M, DO-Q).}\claim{CL74}
+Both models repeated every dev sentence exactly; the layers were 16 (Mistral, as before) and 28 (Qwen3). On Mistral weekday every
+locked test held; on Mistral month the freeze signature failed, \CLseventyfourMistralFonePlus{} of plus chains still composing with plane
+1 frozen (\CLseventyfourMistralFonePlusVfifteen{} in the fifteenth round, without the control tokens). Qwen3 held every locked test on
+both domains. The pre-check removed the alternating half of the freeze test on Mistral weekday and the state-supervised editor's test on
+Mistral month; decoded anyway, the first gave \CLseventyfourMistralFoneAlt, which would have missed its condition by a small margin, as
+it did in the fifteenth round, and the second composed in two seeds of three. Over the four combinations, the slot operator of rank
+$N-1$ composes (\CLseventyfourSRRRMin), that of rank $N-2$ does not ($\le\CLseventyfourSRRRBelowMax$), the decoder-trained slot editor
+never composes ($\Rk{2N}=\CLseventyfourCOneRtwoNMax$, seed-median $D\ge\CLseventyfourCOneDMin$), and the readout agrees with decoding
+(\CLseventyfourAgreeLo--\CLseventyfourAgreeHi{} against \CLseventyfourNaiveLo--\CLseventyfourNaiveHi{} naive).
+
 \subsection{Seed-level intervals}\label{app:seed-ci}
 Table~\ref{tab:seed-ci} gives, for \CLseventytwoRows{} trained-editor results, the world-cluster interval of the main text beside one that
 resamples seeds and then worlds. In the \CLseventytwoNonBoundary{} rows whose seeds are not all at 0 or 1, the second is at least as
@@ -380,8 +418,18 @@ weakest planes, so ranks below $N-1$ compose (Proposition~3(d)); planes that are
 cosine we measured the smallest composing rank is $N-1$. World-varying phases and amplitudes leave the exact map unchanged, offsets
 outside the span and small rotations of the planes or noise barely touch it, whereas offsets inside the span that vary across worlds
 cannot be absorbed by a shared affine map and break one-way chains at every rank, while alternating chains, whose errors cancel, mostly
-survive (\CLseventyoneOffsetAltMin). The last row combines all factors at moderate levels that were not calibrated to the measured
-codes, so it does not predict the real fits.
+survive (\CLseventyoneOffsetAltMin).
+
+Table~\ref{tab:code-stats} measures the same departures on our codes, and the calibrated panel of Table~\ref{tab:theory-sim} sets each
+combination's simulation to them.\claim{CL75} The simulation then reproduces the real smallest composing rank in only
+\CLseventyfiveMatch{} of \CLseventyfiveCells{} combinations: in \CLseventyfiveBelow{} it composes at lower ranks than the real fits, and on
+Gemma~3, whose world-varying offsets inside the span are large (\CLseventyfiveOffsetGthreeLo{} and \CLseventyfiveOffsetGthreeHi{} chords;
+at most \CLseventyfiveOffsetOtherMax{} elsewhere), it fails at rank $N-1$, where the real fits compose. So the departures we model do not
+account for the real threshold; one reading, which we have not tested, is that the decoder needs every plane reproduced where the
+simulation's nearest-state readout tolerates the weakest ones, and that the shared offsets of Gemma~3 are absorbed in ways the model
+ignores.
+
+\input{generated/tables/code_stats.tex}
 
 \input{generated/tables/theory_sim.tex}
 

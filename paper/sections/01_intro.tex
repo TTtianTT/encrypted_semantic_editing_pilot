@@ -30,7 +30,8 @@ on the minus path, and \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{}
 although their training included such paths (both descriptive), also when it included them at the test's length (locked); \CLfiftythreeSSFail{} of
 the \CLfiftythreeSSN{} one-way chains of such editors that compose over two cycles fail within four (locked). Started from a closed-form state write, the objectives without a
 state target keep at most some of its paths, whereas the state target keeps the one-way chains on BART-base (locked). Restricted to
-the slot, the state target keeps every one-way chain in every seed, and the alternating ones on BART-base but not on T5Gemma (locked).
+the slot, the state target keeps every one-way chain in every seed, and the alternating ones on BART-base but not on T5Gemma; projected
+onto the span of the clean codes, it keeps them for $2N$ steps in three of four combinations, but not for $4N$ (locked).
 
 \paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
 The slot's states lie on harmonic planes, and the slowest, the fundamental, changes least from one state to the next
@@ -53,5 +54,5 @@ the level of whole cells, and misses damage outside the slot (locked).
 \paragraph{Protocol and scope.}\claim{CL37}
 All confirmatory tests were preregistered in \CLmetaRounds{} rounds, each planned after the previous round's results. We report every
 locked prediction, including the \CLthirtysevenConditions{} removed or demoted before or at their lock, and how often our own
-expectations failed (Section~\ref{sec:setup}, Appendix~\ref{app:protocol}). The evidence covers single-token attributes, two encoder--decoder families, and three decoder-only models of two
+expectations failed (Section~\ref{sec:setup}, Appendix~\ref{app:protocol}). The evidence covers single-token attributes, two encoder--decoder families, and four decoder-only models of three
 families, where the instruction write and the exact slot step at rank $N-1$ hold in every combination; binding edits, which must look content up elsewhere in the sentence, did not compose (Section~\ref{sec:scope}).

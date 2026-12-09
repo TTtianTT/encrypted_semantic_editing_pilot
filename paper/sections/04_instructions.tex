@@ -88,7 +88,9 @@ Appendix~\ref{app:v13}). Trained on chains of up to $2N$ steps ($N$ on T5Gemma m
 slot, the same objective keeps both one-way chains in every seed ($\Rk{2N}=\CLsixtysevenOneWayMin$; locked, as expected, and so in the
 sixth round) and the alternating ones on BART-base (\CLsixtysevenAltBartLo{} and \CLsixtysevenAltBartHi) but not on T5Gemma
 (\CLsixtysevenAltTfiveLo{} and \CLsixtysevenAltTfiveHi; no expectation), where a quarter of its write leaves the span of the clean codes
-(Appendix~\ref{app:v15}).\claim{CL67}\claim{CL65}
+(Appendix~\ref{app:v15}).\claim{CL67}\claim{CL65} Projected onto that span, it keeps the alternating chains of $2N$ steps in three of the
+four combinations (locked; T5Gemma weekday mixed, against our expectation) and improves every T5Gemma seed (pooled \CLseventythreeAltTfiveLo{}
+and \CLseventythreeAltTfiveHi), but by $4N$ they decay again (\CLseventythreeRfourNLo--\CLseventythreeRfourNHi; Appendix~\ref{app:v16}).\claim{CL73}
 On number words, which have no cycle, C1 again writes an instruction
 ($\Rk{2}=\CLthirtythreeCOneRTwo$, $D=\CLthirtythreeCOneD$ on both backbones) and C3-U4 composes (seed median $R_6$
 \CLthirtythreeCThreeMed), while the full-sequence RRR-16 fails on T5Gemma ($R_6=\CLthirtythreeRRRTfive$, against its locked prediction)

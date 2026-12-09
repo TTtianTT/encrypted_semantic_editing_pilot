@@ -18,8 +18,9 @@ For an ideal code, an affine map that sends every state exactly to the next need
 $N-1$ when all harmonics are present (Proposition~1, Appendix~\ref{app:theory}). Fitted on the slot alone, closed-form operators compose
 at rank $N-1$ and fail one rank below in all \CLthirtyoneSlotCells{} backbone--domain combinations tested (one-way $\Rk{2N}$ at rank $N-2$
 at most \CLthirtyoneSlotNminusTwoMax; Figure~\ref{fig:fig4}; descriptive), and so do those of three decoder-only models (Section~\ref{sec:scope}).
-In simulation, planes that are not orthogonal make rank $N-1$ necessary, while phases, amplitudes and offsets outside the span that vary
-across worlds leave it sufficient (Appendix~\ref{app:theory-sim}).\claim{CL71} Fitted on all tokens, the operators often need more ($r^\star$ up to \CLthirtyoneRstarTfiveHour{} for hour on T5Gemma;
+A simulation of codes with the departures from an ideal code that we measured reproduces this threshold in only \CLseventyfiveMatch{}
+of \CLseventyfiveCells{} combinations and mostly puts it lower (Appendix~\ref{app:theory-sim}), so those departures do not explain
+it.\claim{CL71}\claim{CL75} Fitted on all tokens, the operators often need more ($r^\star$ up to \CLthirtyoneRstarTfiveHour{} for hour on T5Gemma;
 Table~\ref{tab:rank}). In \CLthirtyoneTokens{} of the
 \CLthirtyoneJudged{} combinations where the full-sequence operator needs more than $N-1$, the slot-only operator composes at $N-1$ while
 the full-sequence one does not (one-way $\Rk{2N}\le\CLthirtyoneRuleBound$, the locked rule; decided; mixed on T5Gemma month, where the full-sequence operator

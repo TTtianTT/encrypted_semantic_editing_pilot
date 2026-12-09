@@ -64,7 +64,10 @@ single-step success with S-RRR-16 is maximal on dev (layers 2--18 tie; later lay
 slot editor is trained through the upper layers with teacher-forced generation (600 updates, seeds 50--52). The fifteenth round ran
 Gemma~3~12B (instruction-tuned) and Mistral-Small~24B (Instruct-2501) through the same pipeline at pinned revisions, with the layer
 chosen in the same way among the even layers from 2 to $L-2$ (layer 18 and 16), and Gemma~2~2B month at layer 10; its trained editors
-use seeds 68--70.
+use seeds 68--70. The sixteenth round reran Mistral-Small~24B with prompts encoded in its own chat format (layer 16 again) and added
+Qwen3~32B with thinking disabled in its template (layer 28), with seeds 71--73. Its projected slot editors (SS-P) project their update
+onto the top $N-1$ principal directions of the world-centred clean slot codes of the training worlds, which hold at least
+\CLseventythreeShareMin{} of that variance.
 \paragraph{Ninth round: baselines.}
 All baselines act on the frozen encoder output of BART-base or T5Gemma 2B--2B, template 0, weekday and month (the decode-and-re-encode
 and analytic-rotation diagnostics also on natural text); they are trained on train worlds, admitted on dev worlds and confirmed on the
@@ -215,6 +218,7 @@ WL2-ws, WL2-id & both & all tokens & 16 & unrolled $L_2$ only, $S \le 4$, from t
 C1-slot, C1-ctx, C1-all & both & slot; other tokens; all & 16 & one-step CE & \CLmetaUpdatesOneStep{} & 65--67 \\
 C1-all-norm, C1-all-noise & both & all tokens & 16 & one-step CE $+\ \lambda\,$update size; noise on the encodings & \CLmetaUpdatesOneStep{} & 65--67 \\
 C3-U4-slot & both & slot & 16 & as C3-U4, $L_2$ at the slot & \CLmetaUpdatesUnrolled{} & 65--67 \\
+SS-P & both & slot & 16 & as C3-U4-slot, update projected onto the span of the clean codes & \CLmetaUpdatesUnrolled{} & 65--67 \\
 TFcyc, TFinv, TFcycU & both & all tokens & 16 & CE $+\ \beta\,$closure or inverse & \CLmetaUpdatesOneStep{} (TFcycU \CLmetaUpdatesUnrolled{}) & 50--52; 53--55 \\
 ORD C1, C3-U4 & both & all tokens & 16 & as C1, as C3-U4 & \CLmetaUpdatesOneStep{}, \CLmetaUpdatesUnrolled{} & 50--52 \\
 PC1, PC-U4, PC-only-U4 & both & all tokens & 16 & CE $+\ \beta\,$probe CE; probe CE only & \CLmetaUpdatesOneStep{}, \CLmetaUpdatesUnrolled{} & 53--55 \\
@@ -239,5 +243,5 @@ the ones of record.
 
 \paragraph{Compute.}
 All jobs ran on single NVIDIA B300 GPUs through Slurm, at most two at a time. GPU hours per round (run ledgers): \CLmetaGpuVone{},
-\CLmetaGpuVtwo{}, \CLmetaGpuVthree{}, \CLmetaGpuVfour{}, \CLmetaGpuVfive{}, \CLmetaGpuVsix{}, \CLmetaGpuVseven{}, \CLmetaGpuVeight{}, \CLmetaGpuVnine{}, \CLmetaGpuVten{}, \CLmetaGpuVeleven{}, \CLmetaGpuVtwelve{}, \CLmetaGpuVthirteen{}, \CLmetaGpuVfourteen{} and \CLmetaGpuVfifteen{} for the first to the fifteenth round, \CLmetaGpuTotal{} in
+\CLmetaGpuVtwo{}, \CLmetaGpuVthree{}, \CLmetaGpuVfour{}, \CLmetaGpuVfive{}, \CLmetaGpuVsix{}, \CLmetaGpuVseven{}, \CLmetaGpuVeight{}, \CLmetaGpuVnine{}, \CLmetaGpuVten{}, \CLmetaGpuVeleven{}, \CLmetaGpuVtwelve{}, \CLmetaGpuVthirteen{}, \CLmetaGpuVfourteen{}, \CLmetaGpuVfifteen{} and \CLmetaGpuVsixteen{} for the first to the sixteenth round, \CLmetaGpuTotal{} in
 total (each value rounded separately).
