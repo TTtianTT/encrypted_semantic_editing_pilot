@@ -1,0 +1,31 @@
+{
+  "entered": {
+    "mistral_small": {
+      "unit": "DO-M",
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "role": "test"
+    },
+    "qwen3_32b": {
+      "unit": "DO-Q",
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "role": "test"
+    }
+  },
+  "gates": {
+    "mistral_small": {
+      "weekday": true,
+      "month": true
+    },
+    "qwen3_32b": {
+      "weekday": true,
+      "month": true
+    }
+  },
+  "rule": "DO-M: the domains Mistral-Small 24B passes (self-lock needs both); DO-Q: the domains Qwen3 32B passes; nothing substituted"
+}

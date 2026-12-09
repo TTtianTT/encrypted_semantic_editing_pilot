@@ -1,0 +1,3873 @@
+{
+  "plan": "PLAN_v16.md",
+  "plan_sha256": "b3aeb9341dd170eed4dbb051590dba6cb346015f95e29f708158c32262a05265",
+  "tokcheck": {
+    "passes": true,
+    "models": {
+      "mistral_small": {
+        "tokenizer_class": "MistralCommonBackend",
+        "template_kw": {},
+        "prompts": 5472,
+        "new_equals_direct": 5472,
+        "new_equals_v15": 0,
+        "requirement": "new == direct for every prompt",
+        "passes": true,
+        "batches_equal_v15": null,
+        "batches": null,
+        "example_tokens": [
+          "<s>",
+          "[INST]",
+          "Repeat",
+          " this",
+          " sentence",
+          " exactly",
+          ":",
+          " The",
+          " ticket",
+          " event",
+          " is",
+          " scheduled",
+          " for",
+          " Monday",
+          ".",
+          " Its",
+          " status",
+          " is",
+          " completed",
+          ".",
+          " The",
+          " ticket",
+          " is",
+          " black",
+          ".",
+          " There",
+          " are",
+          " ",
+          "3",
+          " copies",
+          ".",
+          "[/INST]"
+        ],
+        "ce_target_tail_equal": true,
+        "ce_note": "InvalidMessageStructureException; tokenized with continue_final_message=True (no end-of-turn token)"
+      },
+      "qwen3_32b": {
+        "tokenizer_class": "Qwen2Tokenizer",
+        "template_kw": {
+          "enable_thinking": false
+        },
+        "prompts": 5472,
+        "new_equals_direct": 5472,
+        "new_equals_v15": 0,
+        "requirement": "new == direct for every prompt",
+        "passes": true,
+        "batches_equal_v15": null,
+        "batches": null,
+        "example_tokens": [
+          "<|im_start|>",
+          "user",
+          "Ċ",
+          "Repeat",
+          "Ġthis",
+          "Ġsentence",
+          "Ġexactly",
+          ":",
+          "ĠThe",
+          "Ġticket",
+          "Ġevent",
+          "Ġis",
+          "Ġscheduled",
+          "Ġfor",
+          "ĠMonday",
+          ".",
+          "ĠIts",
+          "Ġstatus",
+          "Ġis",
+          "Ġcompleted",
+          ".",
+          "ĠThe",
+          "Ġticket",
+          "Ġis",
+          "Ġblack",
+          ".",
+          "ĠThere",
+          "Ġare",
+          "Ġ",
+          "3",
+          "Ġcopies",
+          ".",
+          "<|im_end|>",
+          "Ċ",
+          "<|im_start|>",
+          "assistant",
+          "Ċ",
+          "<think>",
+          "ĊĊ",
+          "</think>",
+          "ĊĊ"
+        ],
+        "ce_target_tail_equal": false,
+        "ce_note": null
+      },
+      "gemma3_12b": {
+        "tokenizer_class": "GemmaTokenizer",
+        "template_kw": {},
+        "prompts": 5472,
+        "new_equals_direct": 5472,
+        "new_equals_v15": 5472,
+        "requirement": "new == v15 for every prompt and batch",
+        "passes": true,
+        "batches_equal_v15": 87,
+        "batches": 87,
+        "example_tokens": [
+          "<bos>",
+          "<start_of_turn>",
+          "user",
+          "\n",
+          "Repeat",
+          "▁this",
+          "▁sentence",
+          "▁exactly",
+          ":",
+          "▁The",
+          "▁ticket",
+          "▁event",
+          "▁is",
+          "▁scheduled",
+          "▁for",
+          "▁Monday",
+          ".",
+          "▁Its",
+          "▁status",
+          "▁is",
+          "▁completed",
+          ".",
+          "▁The",
+          "▁ticket",
+          "▁is",
+          "▁black",
+          ".",
+          "▁There",
+          "▁are",
+          "▁",
+          "3",
+          "▁copies",
+          ".",
+          "<end_of_turn>",
+          "\n",
+          "<start_of_turn>",
+          "model",
+          "\n"
+        ],
+        "ce_target_tail_equal": false,
+        "ce_note": null
+      },
+      "gemma": {
+        "tokenizer_class": "GemmaTokenizer",
+        "template_kw": {},
+        "prompts": 5472,
+        "new_equals_direct": 5472,
+        "new_equals_v15": 5472,
+        "requirement": "new == v15 for every prompt and batch",
+        "passes": true,
+        "batches_equal_v15": 87,
+        "batches": 87,
+        "example_tokens": [
+          "<bos>",
+          "<start_of_turn>",
+          "user",
+          "\n",
+          "Repeat",
+          "▁this",
+          "▁sentence",
+          "▁exactly",
+          ":",
+          "▁The",
+          "▁ticket",
+          "▁event",
+          "▁is",
+          "▁scheduled",
+          "▁for",
+          "▁Monday",
+          ".",
+          "▁Its",
+          "▁status",
+          "▁is",
+          "▁completed",
+          ".",
+          "▁The",
+          "▁ticket",
+          "▁is",
+          "▁black",
+          ".",
+          "▁There",
+          "▁are",
+          "▁",
+          "3",
+          "▁copies",
+          ".",
+          "<end_of_turn>",
+          "\n",
+          "<start_of_turn>",
+          "model",
+          "\n"
+        ],
+        "ce_target_tail_equal": false,
+        "ce_note": null
+      }
+    },
+    "sha256": "281ce6a7fca35bb2c0ac92a9bc3e6771deebff1617fa8853f8090d3bbca98883"
+  },
+  "ssp": {
+    "S": {
+      "bart": {
+        "backbone": "bart",
+        "rule": "top N-1 principal directions of the world-centred clean slot codes of the training worlds (lib11.slot_matrix train)",
+        "domains": {
+          "weekday": {
+            "worlds": 96,
+            "N": 7,
+            "dim": 768,
+            "k": 6,
+            "share_world_centred": 0.9939574708625386,
+            "share_by_component": [
+              0.31098236349965475,
+              0.25879670824705764,
+              0.13324907221949225,
+              0.11501406487717387,
+              0.09657256035118769,
+              0.0793427016679725,
+              0.0007376931484444303,
+              0.0005216972697868484,
+              0.00044579148498087736
+            ],
+            "share_of_total_variance": 0.9341962236709025,
+            "sha256": "3880ccfed5365255b97a0b2c9d1ca0286e23940e9e7c6dfa1650fb9912ec5289"
+          },
+          "month": {
+            "worlds": 96,
+            "N": 12,
+            "dim": 768,
+            "k": 11,
+            "share_world_centred": 0.9948708911179299,
+            "share_by_component": [
+              0.229788547037451,
+              0.20715929619681886,
+              0.10697145296248298,
+              0.09140494893137668,
+              0.08761226660021726,
+              0.06940542665092467,
+              0.06023028947970128,
+              0.04630332613468984,
+              0.03845876633242271,
+              0.034514910908184565,
+              0.023021659883660072,
+              0.0004284993958625828,
+              0.0003603908577826298,
+              0.0002814034821686926
+            ],
+            "share_of_total_variance": 0.9514374923108836,
+            "sha256": "f579a455f63ddecd1ea28ced66b733181ddb9f6f1e00f80ea740b24b5d50fda0"
+          }
+        }
+      },
+      "t5": {
+        "backbone": "t5",
+        "rule": "top N-1 principal directions of the world-centred clean slot codes of the training worlds (lib11.slot_matrix train)",
+        "domains": {
+          "weekday": {
+            "worlds": 96,
+            "N": 7,
+            "dim": 2304,
+            "k": 6,
+            "share_world_centred": 0.9893014238842909,
+            "share_by_component": [
+              0.2797064022338633,
+              0.22635828479643824,
+              0.15611684598960754,
+              0.13100792690891672,
+              0.10949357128373148,
+              0.08661839267173356,
+              0.0014263534511201538,
+              0.0007329569932828505,
+              0.0005382242708106182
+            ],
+            "share_of_total_variance": 0.9213568948875613,
+            "sha256": "7d9db36a03230d4d65414c4d2d6a799d838972c44da055f15d7ff1ada75a854e"
+          },
+          "month": {
+            "worlds": 96,
+            "N": 12,
+            "dim": 2304,
+            "k": 11,
+            "share_world_centred": 0.9930377888037764,
+            "share_by_component": [
+              0.21293012995852686,
+              0.15894693012985778,
+              0.10434934695375778,
+              0.10068341519971948,
+              0.07596273062623796,
+              0.07015375900972638,
+              0.06517121213565374,
+              0.05681737242311466,
+              0.055902849843574305,
+              0.051047688781931465,
+              0.041072353741675914,
+              0.0004343560060477505,
+              0.0003361917134445287,
+              0.00027765843804803157
+            ],
+            "share_of_total_variance": 0.9428549330280449,
+            "sha256": "161fba698c42c0d5ee2fb3c1c6840a55a8416a805d373b941de6ebf3130498a6"
+          }
+        }
+      }
+    },
+    "admission": {
+      "bart/weekday": {
+        "trained": 3,
+        "admitted": 3,
+        "S": {
+          "worlds": 96,
+          "N": 7,
+          "dim": 768,
+          "k": 6,
+          "share_world_centred": 0.9939574708625386,
+          "share_by_component": [
+            0.31098236349965475,
+            0.25879670824705764,
+            0.13324907221949225,
+            0.11501406487717387,
+            0.09657256035118769,
+            0.0793427016679725,
+            0.0007376931484444303,
+            0.0005216972697868484,
+            0.00044579148498087736
+          ],
+          "share_of_total_variance": 0.9341962236709025,
+          "sha256": "3880ccfed5365255b97a0b2c9d1ca0286e23940e9e7c6dfa1650fb9912ec5289"
+        },
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "6e91ab259816d1bc522b9f0d230096059be355964a2a23e98dd56689ccb481f6",
+            "update_outside_S": {
+              "plus": 4.0474287743563764e-07,
+              "minus": 3.9980105270842614e-07
+            },
+            "first_attempt": null
+          },
+          "66": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "4cbf5813968b98772dc25fd6e124ee7c69296d7d326024893ec5c1734b42426e",
+            "update_outside_S": {
+              "plus": 4.2214421114294964e-07,
+              "minus": 4.0594503047941544e-07
+            },
+            "first_attempt": null
+          },
+          "67": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "0c7a2cbfdfe2640093eb344d7d398bb76661a01258b0d2d592fc1574b9a7a626",
+            "update_outside_S": {
+              "plus": 3.9953380337465205e-07,
+              "minus": 4.0891146113608556e-07
+            },
+            "first_attempt": null
+          }
+        }
+      },
+      "bart/month": {
+        "trained": 3,
+        "admitted": 3,
+        "S": {
+          "worlds": 96,
+          "N": 12,
+          "dim": 768,
+          "k": 11,
+          "share_world_centred": 0.9948708911179299,
+          "share_by_component": [
+            0.229788547037451,
+            0.20715929619681886,
+            0.10697145296248298,
+            0.09140494893137668,
+            0.08761226660021726,
+            0.06940542665092467,
+            0.06023028947970128,
+            0.04630332613468984,
+            0.03845876633242271,
+            0.034514910908184565,
+            0.023021659883660072,
+            0.0004284993958625828,
+            0.0003603908577826298,
+            0.0002814034821686926
+          ],
+          "share_of_total_variance": 0.9514374923108836,
+          "sha256": "f579a455f63ddecd1ea28ced66b733181ddb9f6f1e00f80ea740b24b5d50fda0"
+        },
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "09125eda2f1cad605fb1e8a516534b51e5dd9db7fca5f1f3ed8e29e9dc31db70",
+            "update_outside_S": {
+              "plus": 1.2216970901590685e-07,
+              "minus": 1.1706178071335671e-07
+            },
+            "first_attempt": null
+          },
+          "66": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "06d854da8abff6c1d200a695caf1ec491dcc8819da351f65e3eda246078e2387",
+            "update_outside_S": {
+              "plus": 1.1760127449633728e-07,
+              "minus": 1.1667206223364701e-07
+            },
+            "first_attempt": null
+          },
+          "67": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "f14ac2a833ee896e750cda85def2c039075675b44d0f403d3e49276a1a770366",
+            "update_outside_S": {
+              "plus": 1.1885094153285536e-07,
+              "minus": 1.182938333954553e-07
+            },
+            "first_attempt": null
+          }
+        }
+      },
+      "t5/weekday": {
+        "trained": 3,
+        "admitted": 3,
+        "S": {
+          "worlds": 96,
+          "N": 7,
+          "dim": 2304,
+          "k": 6,
+          "share_world_centred": 0.9893014238842909,
+          "share_by_component": [
+            0.2797064022338633,
+            0.22635828479643824,
+            0.15611684598960754,
+            0.13100792690891672,
+            0.10949357128373148,
+            0.08661839267173356,
+            0.0014263534511201538,
+            0.0007329569932828505,
+            0.0005382242708106182
+          ],
+          "share_of_total_variance": 0.9213568948875613,
+          "sha256": "7d9db36a03230d4d65414c4d2d6a799d838972c44da055f15d7ff1ada75a854e"
+        },
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "52be8bafe116b3c2f4d4474e4380aacbecbf15f4a5eb4e7f7a72629cb2740f72",
+            "update_outside_S": {
+              "plus": 1.8553878078364505e-07,
+              "minus": 1.942547243061199e-07
+            },
+            "first_attempt": null
+          },
+          "66": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "6275139911e9d7f7165d9d76047c545ee894535c46461e96335eeef9539eb7ea",
+            "update_outside_S": {
+              "plus": 1.9145572593970428e-07,
+              "minus": 1.8674140278562845e-07
+            },
+            "first_attempt": null
+          },
+          "67": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "a223a2e966b6f3257bfa8e6678bb2c99138165daf06dffa3dd8dde2c0043f9d5",
+            "update_outside_S": {
+              "plus": 1.8416618274841312e-07,
+              "minus": 1.9215521263049595e-07
+            },
+            "first_attempt": null
+          }
+        }
+      },
+      "t5/month": {
+        "trained": 3,
+        "admitted": 3,
+        "S": {
+          "worlds": 96,
+          "N": 12,
+          "dim": 2304,
+          "k": 11,
+          "share_world_centred": 0.9930377888037764,
+          "share_by_component": [
+            0.21293012995852686,
+            0.15894693012985778,
+            0.10434934695375778,
+            0.10068341519971948,
+            0.07596273062623796,
+            0.07015375900972638,
+            0.06517121213565374,
+            0.05681737242311466,
+            0.055902849843574305,
+            0.051047688781931465,
+            0.041072353741675914,
+            0.0004343560060477505,
+            0.0003361917134445287,
+            0.00027765843804803157
+          ],
+          "share_of_total_variance": 0.9428549330280449,
+          "sha256": "161fba698c42c0d5ee2fb3c1c6840a55a8416a805d373b941de6ebf3130498a6"
+        },
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "bca968c998d369cb79d4ea2b630ada1a76108e3ca78974caad3036233b8cf3f9",
+            "update_outside_S": {
+              "plus": 1.9835910336496454e-07,
+              "minus": 2.0149141732872522e-07
+            },
+            "first_attempt": null
+          },
+          "66": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "f5f0753af23b935d0c033740d51f8b225c0371e1fd1e80b325fd302b320943e4",
+            "update_outside_S": {
+              "plus": 2.0019730584408535e-07,
+              "minus": 2.0289959934416402e-07
+            },
+            "first_attempt": null
+          },
+          "67": {
+            "admitted": true,
+            "updates": 1200,
+            "dev_plus": 1.0,
+            "dev_minus": 1.0,
+            "sha256": "6ff0b0d23cd1814388e9721938fb96a8d601dae34bb8d3b2bcff506df096107f",
+            "update_outside_S": {
+              "plus": 1.9451988464425085e-07,
+              "minus": 1.9390189720525086e-07
+            },
+            "first_attempt": null
+          }
+        }
+      }
+    }
+  },
+  "do_gates": {
+    "mistral_small": {
+      "unit": "DO-M",
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "encoding": "template-ids",
+      "domains": {
+        "weekday": {
+          "passes": true,
+          "reconstruction": 1.0,
+          "token_check": {
+            "not_single_token": {
+              "train": 0,
+              "dev": 0,
+              "confirm7": 0
+            },
+            "passes": true
+          },
+          "failures_example": []
+        },
+        "month": {
+          "passes": true,
+          "reconstruction": 1.0,
+          "token_check": {
+            "not_single_token": {
+              "train": 0,
+              "dev": 0,
+              "confirm7": 0
+            },
+            "passes": true
+          },
+          "failures_example": []
+        }
+      }
+    },
+    "qwen3_32b": {
+      "unit": "DO-Q",
+      "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+      "encoding": "template-ids",
+      "domains": {
+        "weekday": {
+          "passes": true,
+          "reconstruction": 1.0,
+          "token_check": {
+            "not_single_token": {
+              "train": 0,
+              "dev": 0,
+              "confirm7": 0
+            },
+            "passes": true
+          },
+          "failures_example": []
+        },
+        "month": {
+          "passes": true,
+          "reconstruction": 1.0,
+          "token_check": {
+            "not_single_token": {
+              "train": 0,
+              "dev": 0,
+              "confirm7": 0
+            },
+            "passes": true
+          },
+          "failures_example": []
+        }
+      }
+    }
+  },
+  "do_entry": {
+    "mistral_small": {
+      "unit": "DO-M",
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "role": "test"
+    },
+    "qwen3_32b": {
+      "unit": "DO-Q",
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "role": "test"
+    }
+  },
+  "do": {
+    "mistral_small": {
+      "unit": "DO-M",
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "layer": 16,
+      "layer_rule": {
+        "profile": {
+          "2": 1.0,
+          "4": 1.0,
+          "6": 1.0,
+          "8": 1.0,
+          "10": 1.0,
+          "12": 1.0,
+          "14": 1.0,
+          "16": 1.0,
+          "18": 1.0,
+          "20": 1.0,
+          "22": 1.0,
+          "24": 1.0,
+          "26": 1.0,
+          "28": 1.0,
+          "30": 1.0,
+          "32": 1.0,
+          "34": 0.22916666666666666,
+          "36": 0.0,
+          "38": 0.0
+        },
+        "tied": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32
+        ],
+        "domain": "month",
+        "rule": "median of the tied best layers (lower median)",
+        "seconds": 6745.984207391739
+      },
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "model_class": "MistralForCausalLM",
+      "layers_module": "model.layers",
+      "encoding": "template-ids",
+      "template_kw": {},
+      "per_domain": {
+        "weekday": {
+          "rstar_pred": 6,
+          "ranks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            16
+          ],
+          "base_dev_single": 1.0,
+          "editors": {
+            "C1/s71": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "bdd847686bb51dbb51a15442b462ceb1fabd36a2e44a31914788c6ecf8bfaffe",
+              "first": null
+            },
+            "C1/s72": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "5928fdf68c9742295ed420df332c646e824e2ad76236ec216fa276ea4ad9571e",
+              "first": null
+            },
+            "C1/s73": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "cfe9b8f2ac604c143645538f4dcb3fefc30b5ad57dddff9757c022adb5bc31a8",
+              "first": null
+            },
+            "C3U4/s71": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "7bf131b273b9510e4c22b96a65d3ed33fe744cd4af7fd132bc4316e3be0a1be7",
+              "first": null
+            },
+            "C3U4/s72": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "b76e1836dd07e96bb7c461661b8b08c4e4f8c53eb6d28fe3d07d957703fe5067",
+              "first": null
+            },
+            "C3U4/s73": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "4fdcd7b5169a9922b9c31cbdb5ff2cd44b9e23cc59f6ff6cf5ac3a95be7df46d",
+              "first": null
+            }
+          },
+          "latents_sha256": {
+            "train": "6cbf1f8614d2934cbff825d9183bc59b28b5f61f41c91741b331bac7ce65d918",
+            "dev": "697654e7a8f0081a887b0393e6de156aabfca8df816b26a64b483cbb1c6965a4",
+            "confirm7": "7ad0c29c5241757e6492f21a1ee36ec161658f05a4bc43b9fd174fe04f44dc8c"
+          },
+          "precheck": {
+            "DO1a": {
+              "pred": 1.0,
+              "keep": true
+            },
+            "DO1b": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_alt": {
+              "pred": 0.78125,
+              "ref": 1.0,
+              "keep": false
+            },
+            "DO2_Fnot1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO4_R2": {
+              "pred": 0.0,
+              "per_seed": {
+                "s71": 0.0,
+                "s72": 0.0,
+                "s73": 0.0
+              },
+              "keep": true
+            },
+            "DO5": {
+              "pred": 1.0,
+              "per_seed": {
+                "s71": 1.0,
+                "s72": 1.0,
+                "s73": 1.0
+              },
+              "keep": true
+            }
+          }
+        },
+        "month": {
+          "rstar_pred": 11,
+          "ranks": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ],
+          "base_dev_single": 1.0,
+          "editors": {
+            "C1/s71": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "9ca9e89bd8feadf139a9a1ce7cb233dcac021be1c49cf066db1d9e18ffdc94ad",
+              "first": null
+            },
+            "C1/s72": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "ae63de9bf6044bbab40b4fbcaba1f89ba6fb791dcd80b2ffbadea66f1be08d6b",
+              "first": null
+            },
+            "C1/s73": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "fcb304fa7f03b3d52f799faf4b466f346991ee240fffff1bd8645c988000bc2d",
+              "first": null
+            },
+            "C3U4/s71": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "d57887688ebf4a27fdfb4b1ca61dca525bd46f4bc1e7ea07278b4111b32cc984",
+              "first": null
+            },
+            "C3U4/s72": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "281d02498cc8d9a8c5c13574f423bd54ead46efe67d010601b13b519326e9104",
+              "first": null
+            },
+            "C3U4/s73": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "a467b4718b562a21f412337aeef37fa55288c6afec81bbb1f9a2f02707dcc6ab",
+              "first": null
+            }
+          },
+          "latents_sha256": {
+            "train": "98058646277150d8dd98ce558579926d107ec467c789a2b194ac1816a81fe7f2",
+            "dev": "0cc1430a26ddc04511a2089ad916cdbdfc9f1b292f92095b5e9a2bfc02579b75",
+            "confirm7": "91251c153f519ff23c6044207ccc4f1ea3420bc92192a8722c6561c8aabea29f"
+          },
+          "precheck": {
+            "DO1a": {
+              "pred": 1.0,
+              "keep": true
+            },
+            "DO1b": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_alt": {
+              "pred": 0.96875,
+              "ref": 1.0,
+              "keep": true
+            },
+            "DO2_Fnot1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO4_R2": {
+              "pred": 0.0,
+              "per_seed": {
+                "s71": 0.0,
+                "s72": 0.0,
+                "s73": 0.0
+              },
+              "keep": true
+            },
+            "DO5": {
+              "pred": 0.9375,
+              "per_seed": {
+                "s71": 1.0,
+                "s72": 0.9375,
+                "s73": 0.71875
+              },
+              "keep": false
+            }
+          }
+        }
+      }
+    },
+    "qwen3_32b": {
+      "unit": "DO-Q",
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "layer": 28,
+      "layer_rule": {
+        "profile": {
+          "2": 1.0,
+          "4": 1.0,
+          "6": 1.0,
+          "8": 1.0,
+          "10": 1.0,
+          "12": 1.0,
+          "14": 1.0,
+          "16": 1.0,
+          "18": 1.0,
+          "20": 1.0,
+          "22": 1.0,
+          "24": 1.0,
+          "26": 1.0,
+          "28": 1.0,
+          "30": 1.0,
+          "32": 1.0,
+          "34": 1.0,
+          "36": 1.0,
+          "38": 1.0,
+          "40": 1.0,
+          "42": 1.0,
+          "44": 1.0,
+          "46": 1.0,
+          "48": 1.0,
+          "50": 1.0,
+          "52": 1.0,
+          "54": 1.0,
+          "56": 0.5026041666666666,
+          "58": 0.3984375,
+          "60": 0.0,
+          "62": 0.0
+        },
+        "tied": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54
+        ],
+        "domain": "month",
+        "rule": "median of the tied best layers (lower median)",
+        "seconds": 13304.081317663193
+      },
+      "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+      "repo": "Qwen/Qwen3-32B",
+      "model_class": "Qwen3ForCausalLM",
+      "layers_module": "model.layers",
+      "encoding": "template-ids",
+      "template_kw": {
+        "enable_thinking": false
+      },
+      "per_domain": {
+        "weekday": {
+          "rstar_pred": 6,
+          "ranks": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            16
+          ],
+          "base_dev_single": 1.0,
+          "editors": {
+            "C1/s71": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "3643cdf06f29764e95910daa80cb067ba45c25031b5eb6f27476bfa2a820b5c7",
+              "first": null
+            },
+            "C1/s72": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "b1e7cd59fcedbd7bc79c4b87c22de0f2ebab45614f415590210a9b5f112abb8c",
+              "first": null
+            },
+            "C1/s73": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "2201fe89533dd06bce1358a9d8bb71f8d7830760212c3f2f2788853a1dc78ffc",
+              "first": null
+            },
+            "C3U4/s71": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "18b85e409bc2c3318b5aad71c9c554421d83bd820780cb2dfdd0b3c8616134ed",
+              "first": null
+            },
+            "C3U4/s72": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "59e5458c0b2a3c02a365368b7d4d6393a2593a2afe297ba9dbc6a1c1a58954a0",
+              "first": null
+            },
+            "C3U4/s73": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "0fc162035e805fe1058a04600a2ec61467f625665de376b1bf6ed79e85cc6b40",
+              "first": null
+            }
+          },
+          "latents_sha256": {
+            "train": "ca309451c45223a0e1bfa8a359df6eb2e3c378590869ac76274b287e41b34294",
+            "dev": "c1fd89f7a8f2948687d45282f2478fc2059f3a78deef64f197df48430c0b6bfe",
+            "confirm7": "1d06ec8cac413924eb5a3632e40661f3b26ecc863feb5449ec44e055189ffb7a"
+          },
+          "precheck": {
+            "DO1a": {
+              "pred": 1.0,
+              "keep": true
+            },
+            "DO1b": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_alt": {
+              "pred": 0.90625,
+              "ref": 1.0,
+              "keep": true
+            },
+            "DO2_Fnot1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO4_R2": {
+              "pred": 0.0,
+              "per_seed": {
+                "s71": 0.0,
+                "s72": 0.0,
+                "s73": 0.0
+              },
+              "keep": true
+            },
+            "DO5": {
+              "pred": 1.0,
+              "per_seed": {
+                "s71": 1.0,
+                "s72": 0.40625,
+                "s73": 1.0
+              },
+              "keep": true
+            }
+          }
+        },
+        "month": {
+          "rstar_pred": 11,
+          "ranks": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ],
+          "base_dev_single": 1.0,
+          "editors": {
+            "C1/s71": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "2129a2153a28fc8863e02897bf7eb7f0ff63cc78d4619a4a39bf1c444b39202e",
+              "first": null
+            },
+            "C1/s72": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "bbda207283ca76eea1be31cdda3052ab03de4d7c2c46f5d84690f20b37e37458",
+              "first": null
+            },
+            "C1/s73": {
+              "admitted": true,
+              "updates": 600,
+              "dev": 1.0,
+              "sha256": "7cb0f49a5c06112a1f1afa52f7263395fc322e3be79e66041f2a19bdb2fae67b",
+              "first": null
+            },
+            "C3U4/s71": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "0d32cc3a591371062be829903a6a2ccbc5b791ab208e613cc6891d950268b8b3",
+              "first": null
+            },
+            "C3U4/s72": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "855e1a4ec930dfa83260863adc58dbd5ae441afda251f34cd62fa946906758c3",
+              "first": null
+            },
+            "C3U4/s73": {
+              "admitted": true,
+              "updates": 1200,
+              "dev": 1.0,
+              "sha256": "d7a4e7105ec800da7b665e83e1e43ef997815036fb2a1360ce75181550a943cd",
+              "first": null
+            }
+          },
+          "latents_sha256": {
+            "train": "1bc50e24f913ee99b1499db840e9e4eb7ec33eca5986178a862f985f3b488cd4",
+            "dev": "9092fc771e66074e4c9cde44d9344533f7d7d237f8b6daca06bbbb0f452916ae",
+            "confirm7": "d6f048e0b59c199e62af198acefa02cb3f259927aaeee9865348115ceaeedae1"
+          },
+          "precheck": {
+            "DO1a": {
+              "pred": 1.0,
+              "keep": true
+            },
+            "DO1b": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO2_F1_alt": {
+              "pred": 1.0,
+              "ref": 1.0,
+              "keep": true
+            },
+            "DO2_Fnot1_plus": {
+              "pred": 0.0,
+              "keep": true
+            },
+            "DO4_R2": {
+              "pred": 0.0,
+              "per_seed": {
+                "s71": 0.0,
+                "s72": 0.0,
+                "s73": 0.0
+              },
+              "keep": true
+            },
+            "DO5": {
+              "pred": 1.0,
+              "per_seed": {
+                "s71": 1.0,
+                "s72": 1.0,
+                "s73": 0.96875
+              },
+              "keep": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "precheck": {
+    "worlds": 32,
+    "split": "dev",
+    "SSP": {
+      "bart/weekday": {
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "alt",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9941778484760877,
+              "slot_off_plane": 0.005822151523912226,
+              "context": 3.2835284886450953e-09
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9943443218119579,
+                    "iqr": [
+                      0.9846798878530234,
+                      1.0051493843044252
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.003914707961223934,
+                    "iqr": [
+                      -0.007871817891942953,
+                      0.015229798993534433
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9942553670591611,
+                    "iqr": [
+                      0.9784334017279578,
+                      1.0114053779313568
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0038386297186922104,
+                    "iqr": [
+                      -0.019765168727711387,
+                      0.013017928646968694
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.001394340863865,
+                    "iqr": [
+                      0.9852445823024725,
+                      1.0161729066793672
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.00381558992359255,
+                    "iqr": [
+                      -0.013271037220226416,
+                      0.01762852327154726
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0034869888441111,
+                    "iqr": [
+                      0.9851546419382025,
+                      1.0247196663951366
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0008541514083685684,
+                    "iqr": [
+                      -0.018888506719818416,
+                      0.022161708994521453
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.006898564531003,
+                    "iqr": [
+                      0.9867311096799442,
+                      1.0227670226762502
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0037395018044063403,
+                    "iqr": [
+                      -0.022755302675973338,
+                      0.01545691155680283
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9999026359558982,
+                    "iqr": [
+                      0.9742143961004414,
+                      1.0234788935532169
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0016709015012961051,
+                    "iqr": [
+                      -0.017547352268007892,
+                      0.018271415172694955
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "66": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 0.8125,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "mixed",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9941808886394422,
+              "slot_off_plane": 0.005819114660199062,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9998791032107055,
+                    "iqr": [
+                      0.9688881969561682,
+                      1.0166385467413461
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0026830008867057865,
+                    "iqr": [
+                      -0.019385099927178163,
+                      0.01364034458666718
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0278847005562608,
+                    "iqr": [
+                      0.9016012429583815,
+                      1.053089828377205
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.007432222626538809,
+                    "iqr": [
+                      -0.0638284683628079,
+                      0.0360080069586214
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0067857614871332,
+                    "iqr": [
+                      0.7608336123936283,
+                      1.1221787053997845
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.03695964936567378,
+                    "iqr": [
+                      -0.18558516271796865,
+                      0.18262818209115528
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9894919973499241,
+                    "iqr": [
+                      0.9775626776973265,
+                      1.0051454309319938
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0030719882618705776,
+                    "iqr": [
+                      -0.017850394646845305,
+                      0.01787850052623678
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.020773200399292,
+                    "iqr": [
+                      0.9804111587298145,
+                      1.0537781099234018
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.003250616178567905,
+                    "iqr": [
+                      -0.039264009314391064,
+                      0.02760044130989972
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9920334701906407,
+                    "iqr": [
+                      0.9137978666870377,
+                      1.1627697513565298
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.003981486608740347,
+                    "iqr": [
+                      -0.08305532639143916,
+                      0.10000287951549361
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "67": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "alt",
+            "dev_write_shares": {
+              "slot_in_plane": 0.994178955476013,
+              "slot_off_plane": 0.005821029589735771,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9974888300181766,
+                    "iqr": [
+                      0.9867723891365241,
+                      1.0096816329604306
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0009041476218844531,
+                    "iqr": [
+                      -0.014789433699702492,
+                      0.011236735642393351
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9943399973536198,
+                    "iqr": [
+                      0.9806853445570732,
+                      1.0105803143413263
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.006179328848417983,
+                    "iqr": [
+                      -0.0202229550595232,
+                      0.013644740201065958
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0005436495354978,
+                    "iqr": [
+                      0.986107250598933,
+                      1.0221958589316391
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.004717287165359805,
+                    "iqr": [
+                      -0.02915386371268212,
+                      0.02710349877632386
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.00241528880708,
+                    "iqr": [
+                      0.9840645235889238,
+                      1.020663327176087
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.007974198538344992,
+                    "iqr": [
+                      -0.023071427230432318,
+                      0.010458468445615949
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.003171495029532,
+                    "iqr": [
+                      0.9794107402635601,
+                      1.0187542465540214
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0057399393775522615,
+                    "iqr": [
+                      -0.019780112368176474,
+                      0.02957007340414726
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.00063576812691,
+                    "iqr": [
+                      0.9773359219530279,
+                      1.0225861699657837
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.007201679980386438,
+                    "iqr": [
+                      -0.010241821649070407,
+                      0.025024523489952544
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pre_verdict_oneway": "H-ssp-oneway",
+        "pre_verdict_alt": "H-ssp-alt",
+        "expected_oneway": "H-ssp-oneway",
+        "expected_alt": "H-ssp-alt",
+        "v15_SS_latent_R2N": {
+          "65": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 1.0
+          },
+          "66": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.78125
+          },
+          "67": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 1.0
+          }
+        }
+      },
+      "bart/month": {
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 0.875,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "mixed",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9947935780483245,
+              "slot_off_plane": 0.0052064161640956175,
+              "context": -3.838825147833651e-09
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9999438859288533,
+                    "iqr": [
+                      0.9925807653108012,
+                      1.0067034155746126
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0021224025567923733,
+                    "iqr": [
+                      -0.009125059234419922,
+                      0.005604899571476854
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9975304766983878,
+                    "iqr": [
+                      0.9859183533075044,
+                      1.0123281386386238
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0035752846532923254,
+                    "iqr": [
+                      -0.01487259388624108,
+                      0.008251209024436773
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0062174914096746,
+                    "iqr": [
+                      0.9743663991146684,
+                      1.0313132883573934
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.00727830307405393,
+                    "iqr": [
+                      -0.03224372170551531,
+                      0.019663520340655934
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0023574803094484,
+                    "iqr": [
+                      0.9895424537081239,
+                      1.0187199962683424
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0012239384674829078,
+                    "iqr": [
+                      -0.01644073370299237,
+                      0.01799142677855954
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9938839842334477,
+                    "iqr": [
+                      0.9640386544760089,
+                      1.0218248691147473
+                    ]
+                  },
+                  "angle": {
+                    "median": 2.203910189461911e-05,
+                    "iqr": [
+                      -0.025988785382956726,
+                      0.02385758789700391
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 1.010251227337208,
+                    "iqr": [
+                      0.951786629940769,
+                      1.0518177415416528
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0008207544953924,
+                    "iqr": [
+                      0.9882039981308126,
+                      1.0091127007701608
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0014760599592589562,
+                    "iqr": [
+                      -0.010544296714639339,
+                      0.01021824426191308
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.999025394238148,
+                    "iqr": [
+                      0.986992882907231,
+                      1.0163777286608513
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0012742369706679293,
+                    "iqr": [
+                      -0.013439149578508355,
+                      0.011681569199456048
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0077806645097565,
+                    "iqr": [
+                      0.9816234382913483,
+                      1.0316952002009585
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.006905952693506992,
+                    "iqr": [
+                      -0.026060031880360306,
+                      0.015076912797053452
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9986695635750077,
+                    "iqr": [
+                      0.9817326226708066,
+                      1.0171778519790617
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.002774437210674927,
+                    "iqr": [
+                      -0.017576135763281635,
+                      0.024695735661039248
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0090624539602695,
+                    "iqr": [
+                      0.9152731894356089,
+                      1.083404844582198
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.006467734551044196,
+                    "iqr": [
+                      -0.09865089424938361,
+                      0.08184123856513006
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 1.0138855461061584,
+                    "iqr": [
+                      0.8788046062324837,
+                      1.129702573649308
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "66": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "alt",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9948070898324152,
+              "slot_off_plane": 0.005192908212521202,
+              "context": -3.855777165603951e-09
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0008695389400977,
+                    "iqr": [
+                      0.9941421476205416,
+                      1.0087615891311414
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.003444303218126857,
+                    "iqr": [
+                      -0.004013756855974081,
+                      0.01137332205667229
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9988335541694315,
+                    "iqr": [
+                      0.9845141375833014,
+                      1.0135473263250725
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0015237215578347684,
+                    "iqr": [
+                      -0.013345553254368613,
+                      0.010865250038301287
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9973536683523264,
+                    "iqr": [
+                      0.9736969467837152,
+                      1.024804774332025
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0035602150923619035,
+                    "iqr": [
+                      -0.02851809701903369,
+                      0.019950031337013473
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0021887656879866,
+                    "iqr": [
+                      0.9836311674760922,
+                      1.0163603975747963
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.004331223342440248,
+                    "iqr": [
+                      -0.02347364815410502,
+                      0.01221028191282578
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9957672972509455,
+                    "iqr": [
+                      0.9694758268902817,
+                      1.0184689724863047
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0022675990839455653,
+                    "iqr": [
+                      -0.022955185050465402,
+                      0.020312540823767593
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 1.0130480338822996,
+                    "iqr": [
+                      0.9092342896123206,
+                      1.089952783101216
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9991242630925354,
+                    "iqr": [
+                      0.9932717224469543,
+                      1.0077879880373863
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.003583586738455582,
+                    "iqr": [
+                      -0.011519420993928177,
+                      0.004257888381712869
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9952475015579632,
+                    "iqr": [
+                      0.9848728293805329,
+                      1.0074700815861242
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.002853824309812788,
+                    "iqr": [
+                      -0.015360990781986716,
+                      0.009475473155144597
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9955300445822763,
+                    "iqr": [
+                      0.9725268840015132,
+                      1.0276082820696382
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.006457274785174225,
+                    "iqr": [
+                      -0.021163937637719128,
+                      0.03137587726814464
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0015710225619465,
+                    "iqr": [
+                      0.9807444210816902,
+                      1.0253817088656798
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0015345167471379605,
+                    "iqr": [
+                      -0.02934545746908771,
+                      0.022970332654171664
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9975631298476175,
+                    "iqr": [
+                      0.9725003565419387,
+                      1.025073739760429
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.00038775249435311486,
+                    "iqr": [
+                      -0.02347494756397321,
+                      0.02062345369818802
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 0.9863382753739791,
+                    "iqr": [
+                      0.9508653604307921,
+                      1.021753878092227
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "67": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "alt",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9948061022264199,
+              "slot_off_plane": 0.005193894027138624,
+              "context": 1.0425424740196383e-09
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.998983017288395,
+                    "iqr": [
+                      0.992392400289039,
+                      1.0057758963971035
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.00017882040756077175,
+                    "iqr": [
+                      -0.007292143555699558,
+                      0.008327328927955423
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9968761597400251,
+                    "iqr": [
+                      0.9864506142636986,
+                      1.0086315110122883
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.00419467880505535,
+                    "iqr": [
+                      -0.008026563581454201,
+                      0.015126808584265189
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0022707032106517,
+                    "iqr": [
+                      0.9703150012742077,
+                      1.029740032441435
+                    ]
+                  },
+                  "angle": {
+                    "median": 9.493512354301439e-05,
+                    "iqr": [
+                      -0.029001009328431207,
+                      0.029402828196361395
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9977501665390021,
+                    "iqr": [
+                      0.9802344542651051,
+                      1.0132384582858969
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.00547709217567606,
+                    "iqr": [
+                      -0.025637707848455305,
+                      0.020396877268796514
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9969050082910851,
+                    "iqr": [
+                      0.9742635117046192,
+                      1.0248258135427695
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0051439727027200715,
+                    "iqr": [
+                      -0.017445789544004726,
+                      0.02560654690239063
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 0.997789818960098,
+                    "iqr": [
+                      0.9646938230541915,
+                      1.025410325884497
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0026067140100037,
+                    "iqr": [
+                      0.995943002064849,
+                      1.009853260865117
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0020343821597095984,
+                    "iqr": [
+                      -0.0055559134330609335,
+                      0.009916053886200163
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9998411697788596,
+                    "iqr": [
+                      0.9896871915430582,
+                      1.0134789020967334
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.002623580468247626,
+                    "iqr": [
+                      -0.009103417310791565,
+                      0.011816922607375172
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.001985256377965,
+                    "iqr": [
+                      0.9738209123169052,
+                      1.0271250458317007
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0016139998814606869,
+                    "iqr": [
+                      -0.02006406607420088,
+                      0.02382628497809375
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9988074257734203,
+                    "iqr": [
+                      0.9802231209422814,
+                      1.017998328951577
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.005459924840733935,
+                    "iqr": [
+                      -0.02535832797339164,
+                      0.016040292467562653
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0001763480729893,
+                    "iqr": [
+                      0.9696762493527851,
+                      1.028149330267866
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0019814449926649617,
+                    "iqr": [
+                      -0.026960376359394682,
+                      0.026532542242774536
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 1.0049872162285909,
+                    "iqr": [
+                      0.958043290618335,
+                      1.0392673098360639
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pre_verdict_oneway": "H-ssp-oneway",
+        "pre_verdict_alt": "H-ssp-alt",
+        "expected_oneway": "H-ssp-oneway",
+        "expected_alt": "H-ssp-alt",
+        "v15_SS_latent_R2N": {
+          "65": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.90625
+          },
+          "66": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 1.0
+          },
+          "67": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.9375
+          }
+        }
+      },
+      "t5/weekday": {
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "alt",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9891639249039719,
+              "slot_off_plane": 0.010836075096028023,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0051976498516808,
+                    "iqr": [
+                      0.9921607147648488,
+                      1.0164367401998087
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.00415617987147135,
+                    "iqr": [
+                      -0.008670524640782178,
+                      0.016067494251839134
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.990424405796595,
+                    "iqr": [
+                      0.9734437486100029,
+                      1.0055097581774581
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.011903769045084698,
+                    "iqr": [
+                      -0.03539238554333219,
+                      0.010007680822916502
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0179680152633672,
+                    "iqr": [
+                      0.9877772431504533,
+                      1.0619182445134654
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.014782994106905997,
+                    "iqr": [
+                      -0.056916659880275895,
+                      0.05084200419029032
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.001602933021296,
+                    "iqr": [
+                      0.9875670920949443,
+                      1.0166760476224912
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.009274784757858982,
+                    "iqr": [
+                      -0.006268994964126502,
+                      0.022594081254806875
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.011752163624668,
+                    "iqr": [
+                      0.9851063279787919,
+                      1.0312393389904753
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.012077889559379669,
+                    "iqr": [
+                      -0.04270004717557653,
+                      0.04671810205818906
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0031733272020444,
+                    "iqr": [
+                      0.9634367468902343,
+                      1.0393906012959104
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.003844367862311188,
+                    "iqr": [
+                      -0.05325361538321667,
+                      0.09732217660228228
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "66": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 0.4375,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "noalt",
+            "dev_write_shares": {
+              "slot_in_plane": 0.989176372256926,
+              "slot_off_plane": 0.01082362774307406,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9817497505964088,
+                    "iqr": [
+                      0.958952079036145,
+                      1.000944722473736
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0010587560699268598,
+                    "iqr": [
+                      -0.029872588574662705,
+                      0.01657026946906279
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9968772244213322,
+                    "iqr": [
+                      0.9759924584864523,
+                      1.0283348006149418
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.024617603250429103,
+                    "iqr": [
+                      -0.015378316858054093,
+                      0.06379544820057866
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9660179400538582,
+                    "iqr": [
+                      0.8944623885356705,
+                      1.2175734634989472
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.03678871326352744,
+                    "iqr": [
+                      -0.2701248515323945,
+                      0.20142043960482253
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0203270279273011,
+                    "iqr": [
+                      0.9663773846189585,
+                      1.0521240927766158
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.030948184585953553,
+                    "iqr": [
+                      -0.06537715753715154,
+                      0.06772588838578812
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9571690311447587,
+                    "iqr": [
+                      0.9176983216960002,
+                      1.0225756983159846
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.041003299940215475,
+                    "iqr": [
+                      -0.06428555599414697,
+                      0.032668535890214415
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9970267301684921,
+                    "iqr": [
+                      0.8967415345429184,
+                      1.0915053332288178
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.007192975885514241,
+                    "iqr": [
+                      -0.21829025315820869,
+                      0.04191653846794405
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "67": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 0.71875,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "mixed",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9890322922631432,
+              "slot_off_plane": 0.01096770773685677,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9991880374656124,
+                    "iqr": [
+                      0.9690694801961295,
+                      1.028386711003967
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0031268563432220696,
+                    "iqr": [
+                      -0.035729813292694465,
+                      0.014534577000139926
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0015965399445452,
+                    "iqr": [
+                      0.9690461191727398,
+                      1.0341691685177743
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.029135823687988636,
+                    "iqr": [
+                      -0.005796369728539733,
+                      0.07122232298755748
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0523769274644024,
+                    "iqr": [
+                      0.9378337563621784,
+                      1.1242947129242498
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.025725802100628796,
+                    "iqr": [
+                      -0.0409933508388704,
+                      0.0631192786970877
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9859732513793462,
+                    "iqr": [
+                      0.9249520647343421,
+                      1.0658937018031
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.008382172524831172,
+                    "iqr": [
+                      -0.04438504276915506,
+                      0.02469378980292172
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9313509478876103,
+                    "iqr": [
+                      0.8953772697333967,
+                      1.0842688595198056
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0007778815613004267,
+                    "iqr": [
+                      -0.04792031065740631,
+                      0.10446924969058129
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0099338383920466,
+                    "iqr": [
+                      0.9589903940611982,
+                      1.0477581486367267
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.05058773236173117,
+                    "iqr": [
+                      -0.05404412316931284,
+                      0.09048031278800939
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pre_verdict_oneway": "H-ssp-oneway",
+        "pre_verdict_alt": "mixed",
+        "expected_oneway": "H-ssp-oneway",
+        "expected_alt": "H-ssp-alt",
+        "v15_SS_latent_R2N": {
+          "65": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.875
+          },
+          "66": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.40625
+          },
+          "67": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.28125
+          }
+        }
+      },
+      "t5/month": {
+        "seeds": {
+          "65": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 0.65625,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "mixed",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9933716802316308,
+              "slot_off_plane": 0.006628319768369277,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0005495136653906,
+                    "iqr": [
+                      0.9898682782346666,
+                      1.0103312610176929
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.004499901196545083,
+                    "iqr": [
+                      -0.008451452656204252,
+                      0.014044056859042265
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0026610183812301,
+                    "iqr": [
+                      0.9779857698020906,
+                      1.0314679572657652
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0017633462680859235,
+                    "iqr": [
+                      -0.03623972654291159,
+                      0.017530190268765407
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0062565420025944,
+                    "iqr": [
+                      0.9461181459894562,
+                      1.0499793437991514
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.006756031837985274,
+                    "iqr": [
+                      -0.04009233519925167,
+                      0.034856970891660746
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0021644633857218,
+                    "iqr": [
+                      0.9607659387397981,
+                      1.034290631053688
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.015163644220886261,
+                    "iqr": [
+                      -0.03721418030945991,
+                      0.00948664573075059
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0053373519048947,
+                    "iqr": [
+                      0.9265195774688088,
+                      1.0575691298655552
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.003289290133218812,
+                    "iqr": [
+                      -0.04091890040793381,
+                      0.07194585587001584
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 0.9893537425428414,
+                    "iqr": [
+                      0.902254643032668,
+                      1.0276130104363723
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0041047228848414,
+                    "iqr": [
+                      0.982894120051091,
+                      1.0266187148796084
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.002386582638559579,
+                    "iqr": [
+                      -0.02619124665383075,
+                      0.017556182843227124
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0052827577666261,
+                    "iqr": [
+                      0.9810568599063847,
+                      1.0301705897288105
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.008283296292764374,
+                    "iqr": [
+                      -0.004342187244202161,
+                      0.026109602783619262
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.997527377739819,
+                    "iqr": [
+                      0.8951356001623751,
+                      1.0970912937857265
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.003513061122562503,
+                    "iqr": [
+                      -0.08929494168847374,
+                      0.1219310875748088
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9931678825344197,
+                    "iqr": [
+                      0.9069325682556076,
+                      1.0834589620014918
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.038923773114999394,
+                    "iqr": [
+                      -0.06910179276547973,
+                      0.08364360425344945
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.994600884783392,
+                    "iqr": [
+                      0.9251943371074304,
+                      1.0523489374599846
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0050513371713753665,
+                    "iqr": [
+                      -0.0637310142578046,
+                      0.05398387563779499
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 0.9316417687223175,
+                    "iqr": [
+                      0.5835686125400222,
+                      1.2826678670878677
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "66": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 0.84375,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "mixed",
+            "dev_write_shares": {
+              "slot_in_plane": 0.9933740457657163,
+              "slot_off_plane": 0.006625954234283625,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0027025674536287,
+                    "iqr": [
+                      0.9738861577193946,
+                      1.0227151772015295
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.003827119996784193,
+                    "iqr": [
+                      -0.0222454985665757,
+                      0.020009279109039418
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0015213005661723,
+                    "iqr": [
+                      0.9851091308990587,
+                      1.0252351414438212
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0003565943587696029,
+                    "iqr": [
+                      -0.01891444347929733,
+                      0.02237532109647441
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9923257316734062,
+                    "iqr": [
+                      0.9752420622258492,
+                      1.0281578672022347
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.004803849343323752,
+                    "iqr": [
+                      -0.050938146471199375,
+                      0.024852389104346725
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9907039451601612,
+                    "iqr": [
+                      0.957635430370013,
+                      1.0464697423185765
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.017724889097363816,
+                    "iqr": [
+                      -0.053569620332072146,
+                      0.04414837483677789
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.988550187676015,
+                    "iqr": [
+                      0.9217818783421579,
+                      1.0729223592262827
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.003371608617737519,
+                    "iqr": [
+                      -0.10039877288175222,
+                      0.06974539724624637
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 1.027054945506169,
+                    "iqr": [
+                      0.8833885234288295,
+                      1.0970013210947054
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0010200451773659,
+                    "iqr": [
+                      0.9855698702310024,
+                      1.013900738142918
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.00037461203428164694,
+                    "iqr": [
+                      -0.01163275442508372,
+                      0.01931688613634226
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0124281814230787,
+                    "iqr": [
+                      0.9976267265616992,
+                      1.031261220096087
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.003413482170236181,
+                    "iqr": [
+                      -0.03106022638627327,
+                      0.03271727120455689
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9955496921014164,
+                    "iqr": [
+                      0.9748788791123699,
+                      1.0191297197770177
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.012534835913466387,
+                    "iqr": [
+                      -0.03779186670504313,
+                      0.01767081510565617
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9896875349753596,
+                    "iqr": [
+                      0.9626268943505758,
+                      1.0235837018239016
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0001750576061658222,
+                    "iqr": [
+                      -0.035962093800650644,
+                      0.041823180869447946
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9923478553514371,
+                    "iqr": [
+                      0.9561550837009146,
+                      1.0254837304790152
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.01577407075669342,
+                    "iqr": [
+                      -0.004835303781367904,
+                      0.03590589380503997
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 1.0315522946020184,
+                    "iqr": [
+                      0.9614832742949794,
+                      1.0645480624507735
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "67": {
+            "admitted": true,
+            "latent": {
+              "plus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "minus": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 1.0,
+                "worlds": 32
+              },
+              "alt": {
+                "R1": 1.0,
+                "R2": 1.0,
+                "R2N": 0.96875,
+                "worlds": 32
+              }
+            },
+            "pre_oneway": "holds",
+            "pre_alt": "alt",
+            "dev_write_shares": {
+              "slot_in_plane": 0.99336336916809,
+              "slot_off_plane": 0.006636630831910026,
+              "context": 0.0
+            },
+            "dev_planes": {
+              "plus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0003626443031384,
+                    "iqr": [
+                      0.9838272801648429,
+                      1.0146865390153796
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.014596436039677044,
+                    "iqr": [
+                      -0.010277332043329092,
+                      0.030225123039002433
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9847762684555095,
+                    "iqr": [
+                      0.9421837863366247,
+                      1.0395800628889935
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.006710462256126418,
+                    "iqr": [
+                      -0.06468941899818859,
+                      0.04786006820620122
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.0045938448674638,
+                    "iqr": [
+                      0.9485811978696747,
+                      1.0539630070635106
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.00044480682440438526,
+                    "iqr": [
+                      -0.04724153223787011,
+                      0.05297442268431157
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.982049609882915,
+                    "iqr": [
+                      0.9399850853721488,
+                      1.0675939969636343
+                    ]
+                  },
+                  "angle": {
+                    "median": -0.0027182740570512584,
+                    "iqr": [
+                      -0.05350642992252019,
+                      0.047004389204661226
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9995503340848788,
+                    "iqr": [
+                      0.965496355817924,
+                      1.043085424844238
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.009082997138800564,
+                    "iqr": [
+                      -0.03582434985425216,
+                      0.04179750549206935
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 1.010757019301223,
+                    "iqr": [
+                      0.8269687293197346,
+                      1.1369203322153707
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              },
+              "minus": {
+                "1": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.98546307794636,
+                    "iqr": [
+                      0.941127966578775,
+                      1.006756074555563
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.013331157814540615,
+                    "iqr": [
+                      -0.03249165609198693,
+                      0.0330415880911049
+                    ]
+                  }
+                },
+                "2": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9989061893220157,
+                    "iqr": [
+                      0.981624244377443,
+                      1.0250433514334913
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0016925436862677851,
+                    "iqr": [
+                      -0.027260117414970326,
+                      0.035906138245641823
+                    ]
+                  }
+                },
+                "3": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9974404891080886,
+                    "iqr": [
+                      0.9688976125407295,
+                      1.0212645900738715
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0042338864196171545,
+                    "iqr": [
+                      -0.026972383356065128,
+                      0.03309835081216034
+                    ]
+                  }
+                },
+                "4": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 1.012477849784445,
+                    "iqr": [
+                      0.9753229095184035,
+                      1.04673240531816
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.001770374273805424,
+                    "iqr": [
+                      -0.025220616491090305,
+                      0.04690607841602244
+                    ]
+                  }
+                },
+                "5": {
+                  "dim": 2,
+                  "gain": {
+                    "median": 0.9843249285238937,
+                    "iqr": [
+                      0.9323005527115409,
+                      1.0285781613263327
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.011595840822969538,
+                    "iqr": [
+                      -0.02307322319057476,
+                      0.04496935421776204
+                    ]
+                  }
+                },
+                "6": {
+                  "dim": 1,
+                  "gain": {
+                    "median": 0.9415955791726792,
+                    "iqr": [
+                      0.8888998246464634,
+                      0.9845102703925638
+                    ]
+                  },
+                  "angle": {
+                    "median": 0.0,
+                    "iqr": [
+                      0.0,
+                      0.0
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pre_verdict_oneway": "H-ssp-oneway",
+        "pre_verdict_alt": "mixed",
+        "expected_oneway": "H-ssp-oneway",
+        "expected_alt": "H-ssp-alt",
+        "v15_SS_latent_R2N": {
+          "65": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.46875
+          },
+          "66": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.53125
+          },
+          "67": {
+            "plus": 1.0,
+            "minus": 1.0,
+            "alt": 0.8125
+          }
+        }
+      }
+    },
+    "DO": {
+      "mistral_small": {
+        "weekday": {
+          "DO1a": {
+            "pred": 1.0,
+            "keep": true
+          },
+          "DO1b": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_alt": {
+            "pred": 0.78125,
+            "ref": 1.0,
+            "keep": false
+          },
+          "DO2_Fnot1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO4_R2": {
+            "pred": 0.0,
+            "per_seed": {
+              "s71": 0.0,
+              "s72": 0.0,
+              "s73": 0.0
+            },
+            "keep": true
+          },
+          "DO5": {
+            "pred": 1.0,
+            "per_seed": {
+              "s71": 1.0,
+              "s72": 1.0,
+              "s73": 1.0
+            },
+            "keep": true
+          }
+        },
+        "month": {
+          "DO1a": {
+            "pred": 1.0,
+            "keep": true
+          },
+          "DO1b": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_alt": {
+            "pred": 0.96875,
+            "ref": 1.0,
+            "keep": true
+          },
+          "DO2_Fnot1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO4_R2": {
+            "pred": 0.0,
+            "per_seed": {
+              "s71": 0.0,
+              "s72": 0.0,
+              "s73": 0.0
+            },
+            "keep": true
+          },
+          "DO5": {
+            "pred": 0.9375,
+            "per_seed": {
+              "s71": 1.0,
+              "s72": 0.9375,
+              "s73": 0.71875
+            },
+            "keep": false
+          }
+        }
+      },
+      "qwen3_32b": {
+        "weekday": {
+          "DO1a": {
+            "pred": 1.0,
+            "keep": true
+          },
+          "DO1b": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_alt": {
+            "pred": 0.90625,
+            "ref": 1.0,
+            "keep": true
+          },
+          "DO2_Fnot1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO4_R2": {
+            "pred": 0.0,
+            "per_seed": {
+              "s71": 0.0,
+              "s72": 0.0,
+              "s73": 0.0
+            },
+            "keep": true
+          },
+          "DO5": {
+            "pred": 1.0,
+            "per_seed": {
+              "s71": 1.0,
+              "s72": 0.40625,
+              "s73": 1.0
+            },
+            "keep": true
+          }
+        },
+        "month": {
+          "DO1a": {
+            "pred": 1.0,
+            "keep": true
+          },
+          "DO1b": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO2_F1_alt": {
+            "pred": 1.0,
+            "ref": 1.0,
+            "keep": true
+          },
+          "DO2_Fnot1_plus": {
+            "pred": 0.0,
+            "keep": true
+          },
+          "DO4_R2": {
+            "pred": 0.0,
+            "per_seed": {
+              "s71": 0.0,
+              "s72": 0.0,
+              "s73": 0.0
+            },
+            "keep": true
+          },
+          "DO5": {
+            "pred": 1.0,
+            "per_seed": {
+              "s71": 1.0,
+              "s72": 1.0,
+              "s73": 0.96875
+            },
+            "keep": true
+          }
+        }
+      }
+    }
+  },
+  "estimate": {
+    "seconds_per_world_step": {
+      "bart": 0.003931107509526468,
+      "t5": 0.01572602867547955
+    },
+    "items": {
+      "G16-0/bart": 0.09661174092106718,
+      "SS-P/bart": 0.20283900162293797,
+      "G16-0/t5": 0.13645236352606427,
+      "SS-P/t5": 0.5614046050679117,
+      "DO/mistral_small": 0.5460767606421122,
+      "DO/qwen3_32b": 1.3009759236091658
+    },
+    "post_lock": 2.844360395389259,
+    "third_seed_DO_M": 0.060662169068578686,
+    "pre_lock_measured": 10.12111111111111,
+    "pre_lock_jobs": [
+      {
+        "id": "78377",
+        "part": "B300q",
+        "sec": 7390,
+        "state": "COMPLETED"
+      },
+      {
+        "id": "78378",
+        "part": "B300q",
+        "sec": 1268,
+        "state": "COMPLETED"
+      },
+      {
+        "id": "78379",
+        "part": "B300q",
+        "sec": 9658,
+        "state": "COMPLETED"
+      },
+      {
+        "id": "78380",
+        "part": "B300q",
+        "sec": 18120,
+        "state": "COMPLETED"
+      }
+    ],
+    "total": 12.96547150650037,
+    "cuts": [],
+    "after_cuts": 12.96547150650037,
+    "cap": 16.0
+  },
+  "conditions": {
+    "ssp_admission": true,
+    "do_m": true,
+    "budget": true,
+    "tokenizer_check": true,
+    "precheck_done": true,
+    "no_unplanned_choice": true
+  },
+  "unplanned_choices": [],
+  "lockable": true,
+  "checks": {
+    "confirm_decoded": [],
+    "do_seeds_clash": [],
+    "ssp_seeds": [
+      65,
+      66,
+      67
+    ],
+    "ssp_seeds_note": "65-67 reused by design (PLAN v16: paired with v15 SS)"
+  },
+  "sources": {
+    "analyze16.py": "83754c65728eaeaccbc83e7b97f5f160c5d466fbd032e0706195a4929370282b",
+    "dlib.py": "7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277",
+    "do16.py": "0a8ce006413752fb549302d1b9667a719428ec557de2d33c84fb3eed0e20a8a6",
+    "do_prep.py": "cc2efee987508880ee2b0d3ac2307d767e9d918490d2b283056d6bd25fa025ae",
+    "do_run.py": "4208a235df3d8532cae38f3229fce26231989a23a34c3d22b3b7c0fc93c42346",
+    "do_sim.py": "22b134e13d7b7117f2dab4a601e677f6005e9e1f9d2c05bf05c75b1de1a66fbc",
+    "lcore.py": "ac03691c9130d41c526a8fb2379888b14399e3dd6d3093f85d094c2142bbbd2f",
+    "lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "lib13.py": "7d1e56b56a61f416b9946e5f7588cea93ae1aa8017c816836bbef6ebcd356f38",
+    "lib15.py": "e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632",
+    "lib16.py": "7147efd32efe3a75fe52034f7c13e1fba5426117bde77d3eefd64c521633ed33",
+    "lib9.py": "fd012ca0c89159353a5e5bc92b3911c03fe5c33c37aef1d170a6d5eefa8ebf60",
+    "lock16.py": "cff0cd0b0412c677ec2aeb018e4515f381fff65cf8e9627a91cc05fdf14998d0",
+    "precheck16.py": "f6dc3c7ebfb776e08d18408519336151a20c305cbba0519eb5cd542a8abf83bc",
+    "run16.py": "8a57396562a446aacd48903cf51a188e7beece2d9d23c2722e5a881742a43281",
+    "sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "symutil.py": "605cc44a9efd865ff602c8255474d0e82f2eaffe45374f7b24160884c890f3f5",
+    "tokcheck16.py": "4b1a8bc2bd50c8ca152bec8c16315208d53a49561101c4af4f45fcca923662b4",
+    "train16.py": "9ab88f4b6a2b9b36465e5d08ef59a4daec58be76a46eadca9338b221e4918454",
+    "ws13_chains.py": "b7f9c7f343c0eb1fb084ae921dca2ba82dbad4f426e1d6abaf936c9c2ba05f12",
+    "job_cpu.slurm": "10d677be94f34c5de2dc961a4f45d76512e977d5957bf231ea205d60794cdb54",
+    "job_gpu.slurm": "01dd2da5e5d38c9c3e65557a52a2a639820c0470c82de3315c0e817a39552538",
+    "gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "PLAN_v16.md": "b3aeb9341dd170eed4dbb051590dba6cb346015f95e29f708158c32262a05265"
+  },
+  "S_files": {
+    "bart/weekday": "3880ccfed5365255b97a0b2c9d1ca0286e23940e9e7c6dfa1650fb9912ec5289",
+    "bart/month": "f579a455f63ddecd1ea28ced66b733181ddb9f6f1e00f80ea740b24b5d50fda0",
+    "t5/weekday": "7d9db36a03230d4d65414c4d2d6a799d838972c44da055f15d7ff1ada75a854e",
+    "t5/month": "161fba698c42c0d5ee2fb3c1c6840a55a8416a805d373b941de6ebf3130498a6"
+  }
+}

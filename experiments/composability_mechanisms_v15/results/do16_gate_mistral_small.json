@@ -1,0 +1,82 @@
+{
+  "model": "mistral_small",
+  "unit": "DO-M",
+  "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+  "model_class": "MistralForCausalLM",
+  "layers_module": "model.layers",
+  "L": 40,
+  "d": 5120,
+  "encoding": "template-ids",
+  "template_kw": {},
+  "prompt_example": "<s>[INST]Repeat this sentence exactly: <sentence>[/INST]",
+  "ids_example": [
+    1,
+    3,
+    88427,
+    1593,
+    19286,
+    10693,
+    1058,
+    26551,
+    1395,
+    32188,
+    1046,
+    4
+  ],
+  "domains": {
+    "weekday": {
+      "token_check": {
+        "not_single_token": {
+          "train": 0,
+          "dev": 0,
+          "confirm7": 0
+        },
+        "passes": true
+      },
+      "reconstruction": {
+        "n": 224,
+        "k": 224,
+        "rate": 1.0,
+        "ci95": [
+          0.9831397725393022,
+          1.0
+        ]
+      },
+      "dev_worlds": 32,
+      "passes": true,
+      "failures_example": [],
+      "seconds": 4.961084842681885,
+      "seconds_per_generation": 0.022147701254912784
+    },
+    "month": {
+      "token_check": {
+        "not_single_token": {
+          "train": 0,
+          "dev": 0,
+          "confirm7": 0
+        },
+        "passes": true
+      },
+      "reconstruction": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "dev_worlds": 32,
+      "passes": true,
+      "failures_example": [],
+      "seconds": 5.287944078445435,
+      "seconds_per_generation": 0.013770688325166702
+    }
+  },
+  "resources": {
+    "max_memory_gb": 47.564928,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "seconds": 10.67108941078186
+}

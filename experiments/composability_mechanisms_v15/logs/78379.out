@@ -1,0 +1,39 @@
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 46/363 [00:00<00:00, 334.56it/s]Loading weights:  27%|██▋       | 97/363 [00:00<00:00, 390.32it/s]Loading weights:  38%|███▊      | 137/363 [00:00<00:00, 373.44it/s]Loading weights:  48%|████▊     | 175/363 [00:00<00:00, 356.79it/s]Loading weights:  58%|█████▊    | 211/363 [00:00<00:00, 346.09it/s]Loading weights:  68%|██████▊   | 246/363 [00:00<00:00, 341.85it/s]Loading weights:  77%|███████▋  | 281/363 [00:00<00:00, 317.26it/s]Loading weights:  86%|████████▌ | 313/363 [00:00<00:00, 311.87it/s]Loading weights:  97%|█████████▋| 351/363 [00:01<00:00, 324.40it/s]Loading weights: 100%|██████████| 363/363 [00:01<00:00, 342.85it/s]
+[transformers] `MistralCommonBackend.apply_chat_template(..., tokenize=False)` is unsafe and may lead to unexpected behavior. Please consider using `tokenize=True` instead and don't encode the output manually.
+DO16 gate mistral_small weekday {"not_single_token": {"train": 0, "dev": 0, "confirm7": 0}, "passes": true} 1.0 []
+DO16 gate mistral_small month {"not_single_token": {"train": 0, "dev": 0, "confirm7": 0}, "passes": true} 1.0 []
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights: 100%|██████████| 363/363 [00:00<00:00, 6789.41it/s]
+DO16 layer mistral_small 2 1.0
+DO16 layer mistral_small 4 1.0
+DO16 layer mistral_small 6 1.0
+DO16 layer mistral_small 8 1.0
+DO16 layer mistral_small 10 1.0
+DO16 layer mistral_small 12 1.0
+DO16 layer mistral_small 14 1.0
+DO16 layer mistral_small 16 1.0
+DO16 layer mistral_small 18 1.0
+DO16 layer mistral_small 20 1.0
+DO16 layer mistral_small 22 1.0
+DO16 layer mistral_small 24 1.0
+DO16 layer mistral_small 26 1.0
+DO16 layer mistral_small 28 1.0
+DO16 layer mistral_small 30 1.0
+DO16 layer mistral_small 32 1.0
+DO16 layer mistral_small 34 0.22916666666666666
+DO16 layer mistral_small 36 0.0
+DO16 layer mistral_small 38 0.0
+/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v15/do_prep.py:87: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if k % 25 == 0 or k == updates - 1: hist.append(dict(step=k + 1, loss=float(loss), grad=float(gn), S=len(seq)))
+DO16 editor mistral_small weekday C1 71 600 1.0 True 43
+DO16 editor mistral_small weekday C1 72 600 1.0 True 76
+DO16 editor mistral_small weekday C1 73 600 1.0 True 51
+DO16 editor mistral_small weekday C3U4 71 1200 1.0 True 321
+DO16 editor mistral_small weekday C3U4 72 1200 1.0 True 218
+DO16 editor mistral_small weekday C3U4 73 1200 1.0 True 266
+DO16 editor mistral_small month C1 71 600 1.0 True 85
+DO16 editor mistral_small month C1 72 600 1.0 True 41
+DO16 editor mistral_small month C1 73 600 1.0 True 29
+DO16 editor mistral_small month C3U4 71 1200 1.0 True 300
+DO16 editor mistral_small month C3U4 72 1200 1.0 True 232
+DO16 editor mistral_small month C3U4 73 1200 1.0 True 207
