@@ -48,5 +48,9 @@ H-ws-stay & v13 & Editors trained from a closed-form state write (RRR-16) keep c
 H-alt4N-fails & v14 & (rival of H-alt4N-holds) Fewer than 70\% of the units that compose on alternating chains to $2N$ still have $\Rk{4N} \geq 0.90$. \\
 H-au-noalt & v14 & (rival of H-au-alt) Trained on chains as long as the test, C3-U4 still does not compose on alternating chains: at least 2 seeds with alternating $\Rk{2N} \leq 0.50$. \\
 H-exact-holds & v14 & The slot step of rank $N-1$ (S-RRR) is exact: every one-way unit keeps $\Rk{10N} \geq 0.90$. \\
+H-slot-instr & v15 & Restricted to the slot, the decoder objective (C1-slot) still writes an instruction: at least 2 seeds with $\Rk{2} \leq 0.10$ on both one-way paths and $D \geq 0.5$. \\
+H-ssl-alt & v15 & C3-U4-slot also composes on alternating chains: at least 2 seeds with alternating $\Rk{2N} \geq 0.90$. \\
+H-ssl-noalt & v15 & (rival of H-ssl-alt) At least 2 seeds with alternating $\Rk{2N} \leq 0.50$. \\
+H-ssl-oneway & v15 & The state target restricted to the slot (C3-U4-slot) keeps both one-way chains: at least 2 seeds with $\Rk{2N} \geq 0.90$ on plus and on minus. \\
 \bottomrule
 \end{longtable}

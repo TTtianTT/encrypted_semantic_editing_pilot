@@ -1012,17 +1012,17 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 387
-   - `\CLthirtyeightDecided` = 168
-   - `\CLthirtyeightAsExpected` = 80
+   - `\CLthirtyeightTotal` = 433
+   - `\CLthirtyeightDecided` = 183
+   - `\CLthirtyeightAsExpected` = 91
    - `\CLthirtyeightAgainst` = 20
-   - `\CLthirtyeightNone` = 68
-   - `\CLthirtyeightConfirmed` = 120
-   - `\CLthirtyeightWritten` = 132 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 100
-   - `\CLthirtyeightRatePublished` = 0.74 — (confirmed + decided) / all
-   - `\CLthirtyeightRateExpected` = 0.52 — (confirmed + decided as expected) / all
-   - `\CLthirtyeightRateExpectedExcl` = 0.63 — as above, without the decided entries that had no expectation
+   - `\CLthirtyeightNone` = 72
+   - `\CLthirtyeightConfirmed` = 145
+   - `\CLthirtyeightWritten` = 144 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 116
+   - `\CLthirtyeightRatePublished` = 0.76 — (confirmed + decided) / all
+   - `\CLthirtyeightRateExpected` = 0.55 — (confirmed + decided as expected) / all
+   - `\CLthirtyeightRateExpectedExcl` = 0.65 — as above, without the decided entries that had no expectation
    - `\CLthirtyeightElevenTests` = 43 — v11: locked tests classified under its rule 8 (analyze11 class_counts)
    - `\CLthirtyeightElevenAsExpected` = 24
    - `\CLthirtyeightElevenAgainst` = 8
@@ -1042,6 +1042,11 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyeightFourteenAgainst` = 3
    - `\CLthirtyeightFourteenNone` = 2
    - `\CLthirtyeightFourteenMixed` = 2
+   - `\CLthirtyeightFifteenTests` = 16 — v15: locked tests (gate aside), report15 classes
+   - `\CLthirtyeightFifteenAsExpected` = 11
+   - `\CLthirtyeightFifteenAgainst` = 1
+   - `\CLthirtyeightFifteenNone` = 4
+   - `\CLthirtyeightFifteenMixed` = 0
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
    - Notes: Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.
@@ -1667,6 +1672,137 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL66
+
+1. **Statement.** Restricted to the slot, the decoder objective still writes an instruction (R_2 = 0 and D = 1 in every seed of the four combinations), almost entirely outside the span of the clean codes and 3 to 8 chords from c(x+1); restricted to the other tokens it takes the first step through the context alone and fails the second.
+2. **Status.** decided (fifteenth round, SL); H-slot-instr in all four combinations, as expected; C1-ctx and C1-all descriptive
+   - Supporting predictions: v15/SL/bart/weekday (decided, H-slot-instr); v15/SL/bart/month (decided, H-slot-instr); v15/SL/t5/weekday (decided, H-slot-instr); v15/SL/t5/month (decided, H-slot-instr)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtysixSlotRtwoMax` = 0.00 — C1-slot, both one-way paths, every admitted seed (65-67), confirm5, 160 worlds
+   - `\CLsixtysixSlotDMin` = 1.00
+   - `\CLsixtysixSlotOffMin` = 0.98 — share of the step-1 write at the slot outside the span of the clean codes (WL definition)
+   - `\CLsixtysixSlotDistLo` = 3.0 — median distance of the edited slot from c(x+1), in chords, per editor
+   - `\CLsixtysixSlotDistHi` = 8.0
+   - `\CLsixtysixCtxROneMin` = 1.00 — C1-ctx (descriptive)
+   - `\CLsixtysixCtxRtwoMax` = 0.03
+   - `\CLsixtysixRtwoNMax` = 0.00 — every SL editor (slot, context, all tokens), one-way and alternating
+   - `\CLsixtysixAllCtxLo` = 0.54 — C1-all: share of the step-1 write on the other tokens
+   - `\CLsixtysixAllCtxHi` = 0.93
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL67
+
+1. **Statement.** Restricted to the slot, the state target keeps both one-way chains in every seed on both backbones and domains (R_2N = 1, D = 0), and the alternating chains on BART-base but not on T5Gemma, where about a quarter of its write leaves the span of the clean codes.
+2. **Status.** decided (fifteenth round, SS); H-ssl-oneway in all four combinations, as expected; alternating H-ssl-alt on BART-base and H-ssl-noalt on T5Gemma, no expectation
+   - Supporting predictions: v15/SS-oneway/bart/weekday (decided, H-ssl-oneway); v15/SS-oneway/bart/month (decided, H-ssl-oneway); v15/SS-oneway/t5/weekday (decided, H-ssl-oneway); v15/SS-oneway/t5/month (decided, H-ssl-oneway); v15/SS-alt/bart/weekday (decided, H-ssl-alt); v15/SS-alt/bart/month (decided, H-ssl-alt); v15/SS-alt/t5/weekday (decided, H-ssl-noalt); v15/SS-alt/t5/month (decided, H-ssl-noalt)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtysevenOneWayMin` = 1.00 — C3-U4-slot, both one-way paths, every admitted seed (65-67), confirm5
+   - `\CLsixtysevenDMax` = 0.00
+   - `\CLsixtysevenAltBartLo` = 0.93 — alternating R_2N pooled over seeds, per domain
+   - `\CLsixtysevenAltBartHi` = 0.94
+   - `\CLsixtysevenAltTfiveLo` = 0.34
+   - `\CLsixtysevenAltTfiveHi` = 0.45
+   - `\CLsixtysevenOffBartMax` = 0.01 — share of the step-1 write at the slot outside the span of the clean codes
+   - `\CLsixtysevenOffTfiveLo` = 0.22
+   - `\CLsixtysevenOffTfiveHi` = 0.25
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL68
+
+1. **Statement.** Two further decoder-only models repeat the ninth round's picture - the slot operator of rank N-1 composes and the next lower rank does not, a decoder-trained slot editor writes an instruction, the readout agrees with decoding - and the full replication rule holds in three of four locked combinations (Gemma 3 12B month fails the order of the plane spectrum).
+2. **Status.** decided (fifteenth round, DO); replicates on Mistral-Small 24B weekday and month (prompts encoded without the model's control tokens, deviation 4) and Gemma 3 12B weekday, as expected; does not replicate on Gemma 3 12B month (DO3), against the expectation; Gemma 2 2B month descriptive; DO5 removed before the lock on Gemma 3 12B by the latent pre-check
+   - Supporting predictions: v15/DO/mistral_small/weekday (decided, replicates); v15/DO/mistral_small/month (decided, replicates); v15/DO/gemma3_12b/weekday (decided, replicates)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtyeightLocked` = 4 — confirm7; the ninth round rules (DO1a, DO2-DO6)
+   - `\CLsixtyeightReplicates` = 3
+   - `\CLsixtyeightSRRRMin` = 1.00 — S-RRR at rank N-1, plus path, one-way R_2N
+   - `\CLsixtyeightSRRRBelowMax` = 0.03 — S-RRR at rank N-2
+   - `\CLsixtyeightCOneRtwoNMax` = 0.00 — decoder-trained slot editor, seeds 68-70
+   - `\CLsixtyeightCOneDMin` = 1.00 — seed median per combination (DO4)
+   - `\CLsixtyeightAgreeLo` = 0.88 — DO6 latent readout against decoding
+   - `\CLsixtyeightAgreeHi` = 0.99
+   - `\CLsixtyeightNaiveLo` = 0.47
+   - `\CLsixtyeightNaiveHi` = 0.65
+   - `\CLsixtyeightGthreeSone` = 330 — DO3 on Gemma 3 12B month: s_1 is not the smallest
+   - `\CLsixtyeightGthreeSsix` = 308
+   - `\CLsixtyeightGthreeCthreeCompose` = 1 — state-supervised slot editor on Gemma 3 12B, decoded although removed before the lock; seeds composing (one-way R_2N >= 0.95)
+   - `\CLsixtyeightGthreeCthreeN` = 6
+   - `\CLsixtyeightMistralCthreeCompose` = 5 — state-supervised slot editor on Mistral-Small 24B, seeds composing (one-way R_2N >= 0.95), weekday and month
+   - `\CLsixtyeightMistralCthreeSeedMin` = 0.76
+   - `\CLsixtyeightGtwoMonth` = 1 — Gemma 2 2B month, descriptive: 1 if every test held
+5. **Counter-predictions and failed predictions.** v15/DO/gemma3_12b/month (decided, does not replicate)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL69
+
+1. **Statement.** Neither a norm penalty nor input noise during training changes what C1 writes (R_2N = 0, D near 1); the penalty only brings the write within about one chord of c(x+1).
+2. **Status.** descriptive (fifteenth round, C1-all-norm and C1-all-noise, month, seeds 65-67)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLsixtynineRtwoMax` = 0.01
+   - `\CLsixtynineRtwoNMax` = 0.00
+   - `\CLsixtynineDMin` = 0.96
+   - `\CLsixtynineNormDistLo` = 1.0
+   - `\CLsixtynineNormDistHi` = 1.1
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL70
+
+1. **Statement.** Over the C3-U4 class editors, a latent simulation of the minus chain predicts which compose when decoded, and the editors that fail rotate some harmonic plane with the wrong gain or angle.
+2. **Status.** descriptive (round 19 B57; each editor on the split of its decoded minus record)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventyN` = 61
+   - `\CLseventyLatentAUC` = 0.89
+   - `\CLseventyGainRho` = -0.60 — max |log gain| over the planes, Spearman with decoded minus R_2N
+   - `\CLseventyAngleRho` = -0.61 — max |angle error| over the planes
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL71
+
+1. **Statement.** In simulation, non-orthogonal planes raise the smallest sufficient rank to N-1, world-varying phases, amplitudes, off-span offsets, plane rotations and noise leave rank N-1 sufficient, and world-varying offsets inside the state subspace break one-way chains at every rank.
+2. **Status.** simulation (round 19 B58); the combined row is not calibrated to measured codes
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventyoneRstarSeven` = 6 — plane cosine 0.45, N = 7
+   - `\CLseventyoneRstarTwelve` = 11 — plane cosine 0.45, N = 12
+   - `\CLseventyoneOffsetOneWayMax` = 0.00 — offset inside S of 0.3 chords, rank N-1, one-way
+   - `\CLseventyoneOffsetAltMin` = 0.84
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL72
+
+1. **Statement.** Where seeds disagree, two-level intervals that resample seeds are much wider than the world-clustered intervals of the main text.
+2. **Status.** descriptive (round 19 B55)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventytwoRows` = 92
+   - `\CLseventytwoNonBoundary` = 24
+   - `\CLseventytwoWiderTwice` = 16 — rows whose seed-level interval is at least twice as wide as the world-level one
+   - `\CLseventytwoMedianRatio` = 3.8 — median width ratio over those rows
+   - `\CLseventytwoExPooled` = 0.80 — Table 1, C3-U4, BART-base month, minus, R_2N
+   - `\CLseventytwoExWorldLo` = 0.77
+   - `\CLseventytwoExWorldHi` = 0.83
+   - `\CLseventytwoExSeedLo` = 0.49
+   - `\CLseventytwoExSeedHi` = 1.00
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
@@ -1705,13 +1841,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVseven` = 4.2
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
-   - `\CLmetaGpuTotal` = 137.2
-   - `\CLmetaRounds` = 14 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaGpuTotal` = 152.3
+   - `\CLmetaRounds` = 15 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
    - `\CLmetaGpuVthirteen` = 6.0 — v13: every c13 job in sacct (round 13 B45)
    - `\CLmetaGpuVfourteen` = 5.9 — v14: every c14 job in sacct, cancelled ones included (round 18 B54)
+   - `\CLmetaGpuVfifteen` = 15.0 — v15: every compmech15 job in sacct, cancelled ones included (round 20 B60, ledger15.py)
    - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
    - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
    - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)
