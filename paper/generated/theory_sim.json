@@ -1,5 +1,5 @@
 {
- "note": "Round 19 B58 (LEAD_ROUND19 section 2; descriptive, CPU only): does the theory of Section 5 survive non-ideal codes? A simulation.\nIdeal code: c_w(x) = mu + sum_k a_k [cos(2 pi k x / N) u_k + sin(2 pi k x / N) v_k], d = 64, N in {7, 12}, k = 1..floor(N/2) (for even N the\nplane k = N/2 has only its cosine line, so dim S = N - 1), a_k = 1/k, orthonormal u_k, v_k; 96 training and 160 test worlds; 5 simulation\nseeds. Perturbations, one factor at a time (the others ideal), then one combination 'close to measured':\n (a) planes not orthogonal: every pair of basis vectors of different planes has cosine c in {0, 0.2, 0.45} (within a plane they stay orthogonal);\n (b) per-world phases phi_{w,k} ~ N(0, s^2), s in {0, 0.3, 1.0};\n (c) per-world amplitudes a_k (1 + eps_{w,k}), eps ~ N(0, s^2), s in {0, 0.1, 0.3};\n (d) per-world offset mu_w inside S, s in {0, 0.1, 0.3} chords; (e) the same outside S;\n (f) per-world plane orientation: each basis vector turned out of S, towards a random unit direction orthogonal to S, by an angle ~ N(0, s^2),\n     s in {0, 0.1, 0.3};\n (g) encoding noise, s in {0, 0.05, 0.1} chords, drawn once per (world, state) (the world's codes, also those the readout compares with).\n Offsets and noise are isotropic Gaussians scaled so that their expected norm is s chords; a chord is the mean distance between the ideal\n codes of neighbouring states.\n Combination 'close to measured' (chosen here; the plan fixes only the measured largest cosine 0.45): c = 0.45 and the middle level of every\n other factor (phase 0.3, amplitude 0.1, offset in S 0.1, offset outside S 0.1, orientation 0.1, noise 0.05).\nOperator: closed-form affine reduced-rank regression of the update, y = x + U V x + b with rank(UV) = r (the form of lib11's fits): ridge\nregression of Delta = c(x +- 1) - c(x) on the centred c(x) with a relative ridge of 1e-3, projected on the top r directions of the fitted\nvalues; r in {N-3, ..., N+3, 16}; plus and minus fitted separately on the training worlds' pairs and applied to the test worlds.\nChains: 2N steps from a start state drawn uniformly per test world, paths plus, minus and alternating (plus, minus, plus, ...); the readout\nis the nearest of the test world's own N codes; R_2N = share of test worlds read correctly at every step.\nReported per (N, factor, level): R_2N per path and rank (mean over the 5 simulation seeds), r* = the smallest rank whose two one-way R_2N\n(seed means) are both >= 0.90 (None if no rank), and R_2N at r = N - 1. Writes generated/theory_sim.json, generated/tables/theory_sim.tex,\ngenerated/figs/theory_sim.pdf; records the script in generated/tables/manifest.json.",
+ "note": "Round 19 B58 (LEAD_ROUND19 section 2; descriptive, CPU only): does the theory of Section 5 survive non-ideal codes? A simulation.\nIdeal code: c_w(x) = mu + sum_k a_k [cos(2 pi k x / N) u_k + sin(2 pi k x / N) v_k], d = 64, N in {7, 12}, k = 1..floor(N/2) (for even N the\nplane k = N/2 has only its cosine line, so dim S = N - 1), a_k = 1/k, orthonormal u_k, v_k; 96 training and 160 test worlds; 5 simulation\nseeds. Perturbations, one factor at a time (the others ideal), then one combination 'all factors at moderate levels' (round 20 B63: renamed from 'close to measured'):\n (a) planes not orthogonal: every pair of basis vectors of different planes has cosine c in {0, 0.2, 0.45} (within a plane they stay orthogonal);\n (b) per-world phases phi_{w,k} ~ N(0, s^2), s in {0, 0.3, 1.0};\n (c) per-world amplitudes a_k (1 + eps_{w,k}), eps ~ N(0, s^2), s in {0, 0.1, 0.3};\n (d) per-world offset mu_w inside S, s in {0, 0.1, 0.3} chords; (e) the same outside S;\n (f) per-world plane orientation: each basis vector turned out of S, towards a random unit direction orthogonal to S, by an angle ~ N(0, s^2),\n     s in {0, 0.1, 0.3};\n (g) encoding noise, s in {0, 0.05, 0.1} chords, drawn once per (world, state) (the world's codes, also those the readout compares with).\n Offsets and noise are isotropic Gaussians scaled so that their expected norm is s chords; a chord is the mean distance between the ideal\n codes of neighbouring states.\n Combination 'all factors at moderate levels' (not calibrated; chosen in round 19; the plan fixes only the measured largest cosine 0.45): c = 0.45 and the middle level of every\n other factor (phase 0.3, amplitude 0.1, offset in S 0.1, offset outside S 0.1, orientation 0.1, noise 0.05).\nOperator: closed-form affine reduced-rank regression of the update, y = x + U V x + b with rank(UV) = r (the form of lib11's fits): ridge\nregression of Delta = c(x +- 1) - c(x) on the centred c(x) with a relative ridge of 1e-3, projected on the top r directions of the fitted\nvalues; r in {N-3, ..., N+3, 16}; plus and minus fitted separately on the training worlds' pairs and applied to the test worlds.\nChains: 2N steps from a start state drawn uniformly per test world, paths plus, minus and alternating (plus, minus, plus, ...); the readout\nis the nearest of the test world's own N codes; R_2N = share of test worlds read correctly at every step.\nReported per (N, factor, level): R_2N per path and rank (mean over the 5 simulation seeds), r* = the smallest rank whose two one-way R_2N\n(seed means) are both >= 0.90 (None if no rank), and R_2N at r = N - 1. Writes generated/theory_sim.json, generated/tables/theory_sim.tex,\ngenerated/figs/theory_sim.pdf; records the script in generated/tables/manifest.json.",
  "d": 64,
  "train_worlds": 96,
  "test_worlds": 160,
@@ -10474,6 +10474,1267 @@
       "minus": 0.25,
       "alt": 0.9737499999999999
      }
+    }
+   }
+  }
+ },
+ "calibrated": {
+  "bart/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.06394660683343178,
+    "b": 0.005023331764894113,
+    "c": 0.01282926371372974,
+    "d": 0.019524454161282838,
+    "e": 0.19089389141216923,
+    "f": 0.07700814865719986,
+    "g": 0.05532466038703063
+   },
+   "sim": {
+    "r_star": 4,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.9974999999999999,
+     "minus": 0.9087500000000001,
+     "alt": 0.97625
+    },
+    "R2N": {
+     "4": {
+      "plus": 1.0,
+      "minus": 0.97,
+      "alt": 0.6062500000000001
+     },
+     "5": {
+      "plus": 0.9974999999999999,
+      "minus": 0.9087500000000001,
+      "alt": 0.97625
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 0.84375
+    }
+   }
+  },
+  "bart/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.09602836020982788,
+    "b": 0.0026060122366412565,
+    "c": 0.01844432971198008,
+    "d": 0.016710942828491795,
+    "e": 0.17319411586499975,
+    "f": 0.07786483151256088,
+    "g": 0.056081238023127915
+   },
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.8800000000000001
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   }
+  },
+  "bart/hour": {
+   "N": 12,
+   "levels": {
+    "a": 0.12542377963013587,
+    "b": 0.00422693082239934,
+    "c": 0.015328401090927632,
+    "d": 0.02382550386205403,
+    "e": 0.1507753598382756,
+    "f": 0.09240953026459456,
+    "g": 0.06378969238095548
+   },
+   "sim": {
+    "r_star": 10,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.2,
+      "minus": 0.2,
+      "alt": 0.85625
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 0.98125
+    },
+    "at_N_minus_2": {
+     "plus": 0.16875,
+     "alt": 0.98125
+    }
+   }
+  },
+  "bart/compass8": {
+   "N": 8,
+   "levels": {
+    "a": 0.04308688472306828,
+    "b": 0.004287064166383193,
+    "c": 0.02419354720812319,
+    "d": 0.0354683017160297,
+    "e": 0.24936980205993325,
+    "f": 0.11636491856268696,
+    "g": 0.07509054373633932
+   },
+   "sim": {
+    "r_star": 5,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.9887499999999999,
+     "minus": 0.9225,
+     "alt": 0.98375
+    },
+    "R2N": {
+     "5": {
+      "plus": 1.0,
+      "minus": 0.99375,
+      "alt": 0.7237499999999999
+     },
+     "6": {
+      "plus": 0.9887499999999999,
+      "minus": 0.9225,
+      "alt": 0.98375
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     16
+    ],
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   }
+  },
+  "t5/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.09839582920335732,
+    "b": 0.004213983182386837,
+    "c": 0.019369914798688267,
+    "d": 0.017146478643865898,
+    "e": 0.19200650294768282,
+    "f": 0.10437960272449034,
+    "g": 0.07017606316482278
+   },
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.8012499999999999,
+     "minus": 0.8450000000000001,
+     "alt": 0.9125000000000002
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.4774999999999999,
+      "minus": 0.66875,
+      "alt": 0.665
+     },
+     "5": {
+      "plus": 0.8012499999999999,
+      "minus": 0.8450000000000001,
+      "alt": 0.9125000000000002
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.1625,
+     "alt": 0.95
+    }
+   }
+  },
+  "t5/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.06363576176431893,
+    "b": 0.002509847490712481,
+    "c": 0.01829609626938018,
+    "d": 0.015941477381341773,
+    "e": 0.17955087303554784,
+    "f": 0.08271022728591877,
+    "g": 0.06404868208783052
+   },
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.9012499999999999
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.09375,
+     "alt": 1.0
+    }
+   }
+  },
+  "t5/hour": {
+   "N": 12,
+   "levels": {
+    "a": 0.14486573802834266,
+    "b": 0.0031640235443393086,
+    "c": 0.017015255275736964,
+    "d": 0.019335847516629076,
+    "e": 0.1795967900852059,
+    "f": 0.13163153097180547,
+    "g": 0.08410584744516847
+   },
+   "sim": {
+    "r_star": 10,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.9400000000000001
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     32
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.03125,
+     "alt": 1.0
+    }
+   }
+  },
+  "t5/compass8": {
+   "N": 8,
+   "levels": {
+    "a": 0.08078491188860482,
+    "b": 0.0048956903336650264,
+    "c": 0.026440601144440048,
+    "d": 0.01753337686474378,
+    "e": 0.15133564537521085,
+    "f": 0.15664850408642522,
+    "g": 0.09356314293818971
+   },
+   "sim": {
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.7262500000000001,
+     "minus": 0.7350000000000001,
+     "alt": 0.95375
+    },
+    "R2N": {
+     "5": {
+      "plus": 0.7625,
+      "minus": 0.74625,
+      "alt": 0.7375
+     },
+     "6": {
+      "plus": 0.7262500000000001,
+      "minus": 0.7350000000000001,
+      "alt": 0.95375
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     16
+    ],
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 0.99375
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   }
+  },
+  "gemma/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.12571441894084773,
+    "b": 0.0032908336162553843,
+    "c": 0.015153787548531708,
+    "d": 0.02923451251298544,
+    "e": 0.28054670253955083,
+    "f": 0.13489208019933258,
+    "g": 0.09706329485956645
+   },
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.5787500000000001,
+     "minus": 0.72875,
+     "alt": 0.9
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.37375,
+      "minus": 0.33375,
+      "alt": 0.6824999999999999
+     },
+     "5": {
+      "plus": 0.5787500000000001,
+      "minus": 0.72875,
+      "alt": 0.9
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v8/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.1375,
+     "alt": null
+    }
+   }
+  },
+  "gemma/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.05880326309669689,
+    "b": 0.0024236796348174965,
+    "c": 0.007787772288099336,
+    "d": 0.029648502293895797,
+    "e": 0.32843214716118796,
+    "f": 0.12888743100918337,
+    "g": 0.1003604986074339
+   },
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.87375
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.075,
+     "alt": null
+    }
+   }
+  },
+  "gemma3_12b/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.22384495671289806,
+    "b": 0.07741644867408422,
+    "c": 0.08572522763336003,
+    "d": 0.26357014854962146,
+    "e": 0.37024843508660676,
+    "f": 0.2522840384661063,
+    "g": 0.13322800119674735
+   },
+   "sim": {
+    "r_star": null,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 0.08499999999999999,
+     "minus": 0.08,
+     "alt": 0.7725
+    },
+    "at_N_minus_2": {
+     "plus": 0.057499999999999996,
+     "minus": 0.06499999999999999,
+     "alt": 0.375
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.01125,
+      "minus": 0.0025,
+      "alt": 0.28875
+     },
+     "5": {
+      "plus": 0.057499999999999996,
+      "minus": 0.06499999999999999,
+      "alt": 0.375
+     },
+     "6": {
+      "plus": 0.08499999999999999,
+      "minus": 0.08,
+      "alt": 0.7725
+     },
+     "7": {
+      "plus": 0.08375,
+      "minus": 0.08125000000000002,
+      "alt": 0.7675000000000001
+     },
+     "8": {
+      "plus": 0.08499999999999999,
+      "minus": 0.075,
+      "alt": 0.77125
+     },
+     "9": {
+      "plus": 0.08499999999999999,
+      "minus": 0.07875,
+      "alt": 0.775
+     },
+     "10": {
+      "plus": 0.07875000000000001,
+      "minus": 0.075,
+      "alt": 0.775
+     },
+     "16": {
+      "plus": 0.07,
+      "minus": 0.07375000000000001,
+      "alt": 0.78125
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   }
+  },
+  "gemma3_12b/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.19589278615047678,
+    "b": 0.09566129498955667,
+    "c": 0.0629874436717344,
+    "d": 0.4430023660499999,
+    "e": 0.24419841127789096,
+    "f": 0.239449009619974,
+    "g": 0.10892225023348279
+   },
+   "sim": {
+    "r_star": null,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.48
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.19375
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.1375
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.19375
+     },
+     "11": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.48
+     },
+     "12": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.48
+     },
+     "13": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.48624999999999996
+     },
+     "14": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.47625
+     },
+     "15": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.48624999999999996
+     },
+     "16": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.4875
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.03125,
+     "alt": null
+    }
+   }
+  },
+  "mistral_small/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.23890584659226943,
+    "b": 0.012837550538363484,
+    "c": 0.06257886035844938,
+    "d": 0.07054662148340671,
+    "e": 0.5738068349906629,
+    "f": 0.23030914321509566,
+    "g": 0.15422400155323057
+   },
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 0.99875,
+     "minus": 1.0,
+     "alt": 0.99875
+    },
+    "at_N_minus_2": {
+     "plus": 0.31000000000000005,
+     "minus": 0.215,
+     "alt": 0.81375
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.5200000000000001
+     },
+     "5": {
+      "plus": 0.31000000000000005,
+      "minus": 0.215,
+      "alt": 0.81375
+     },
+     "6": {
+      "plus": 0.99875,
+      "minus": 1.0,
+      "alt": 0.99875
+     },
+     "7": {
+      "plus": 0.99875,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 0.99875,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 0.99875,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 0.99875,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   }
+  },
+  "mistral_small/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.11249646368799904,
+    "b": 0.008174347453566513,
+    "c": 0.03906044918694483,
+    "d": 0.062243825528551754,
+    "e": 0.593978722549673,
+    "f": 0.18998048221960592,
+    "g": 0.15695365078414825
+   },
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.9962500000000001,
+     "minus": 0.9925,
+     "alt": 0.93625
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.96,
+      "minus": 0.9637499999999999,
+      "alt": 0.70125
+     },
+     "10": {
+      "plus": 0.9962500000000001,
+      "minus": 0.9925,
+      "alt": 0.93625
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
     }
    }
   }

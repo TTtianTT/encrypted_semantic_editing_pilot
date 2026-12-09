@@ -4,7 +4,7 @@
   "inputs": {
    "experiments/composability_mechanisms_v9/results/st.json": "5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5",
    "paper/generated/c3u4_minus_v5.json": "0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396",
-   "paper/claims.yaml": "334b2ca3f85ab932a2d803f1c819323cca112d45542624d30f004885ef98f960"
+   "paper/claims.yaml": "92d4c34ae073e3906e49300f652070fb71a078fc7cd7b6209476f4c83074ce12"
   }
  },
  "scale": {
@@ -214,7 +214,12 @@
    "paper/generated/figs/theory_sim.pdf",
    "paper/generated/theory_sim.json"
   ],
-  "inputs": {}
+  "inputs": {
+   "paper/generated/code_stats.json": "dc6f7bdb8f42407bb81d57a10fb396038d4fe61fb9e88c3ccc8731c959e1f772",
+   "experiments/composability_mechanisms_v9/results/predictions.json": "63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce",
+   "experiments/composability_mechanisms_v14/results/predictions.json": "fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a",
+   "experiments/composability_mechanisms_v8/results/predictions.json": "526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09"
+  }
  },
  "minus_diag": {
   "script": "paper/scripts/minus_diag.py",
@@ -236,6 +241,24 @@
    "experiments/composability_mechanisms_v14/results/do_sim_mistral_small_summary.json": "fdfdb6a37f61b7b2b2cad1493d49b5088772b87e83ca608ed24b549d7bdc5144",
    "experiments/composability_mechanisms_v14/results/do_sim_gemma3_12b_summary.json": "be13c23381232d89f8967a26494820bd200b143bde459d328c325acc748b5d6c",
    "experiments/composability_mechanisms_v14/results/do_sim_gemma_summary.json": "beb7ace5026b7c17cb76dfdf9dcb7f44d243873eb09aea80cf44dfdd04f99178"
+  }
+ },
+ "code_stats": {
+  "script": "paper/scripts/code_stats.py",
+  "outputs": [
+   "paper/generated/code_stats.json",
+   "paper/generated/tables/code_stats.tex"
+  ],
+  "inputs": {
+   "experiments/composability_mechanisms_v4/lib5.py": "22a8c4e2a5c54814fc79247fe908af302aa522dad86a0b0c3e79d0a5d5ef8a0e"
+  },
+  "caches_main_checkout": {
+   "experiments/composability_mechanisms_v8/local/do_gemma_weekday_train.pt": "e0c99bf90b749331496811d4c16f4e14d78c31f33c225ce4442380aca9d7730c",
+   "experiments/composability_mechanisms_v14/local/do_gemma_month_train.pt": "3037450a8e7c00fa1d0e90ab795a71a3d165e5693bc43ccb47ac1ffdec8a7479",
+   "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_train.pt": "4dc3fd2d7ee2362e483e9760fb82fd1681aa71f3f31a643386301634135499c4",
+   "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_train.pt": "aa23220d77829ad54131bcd27989ff96fb9ccdf2ec44cb77ce3859373634f49d",
+   "experiments/composability_mechanisms_v14/local/do_mistral_small_weekday_train.pt": "70121d9633f7995a39e97cbe881d8d0b62ea5352f2ef1f4b286dc37e6021e1c5",
+   "experiments/composability_mechanisms_v14/local/do_mistral_small_month_train.pt": "61baf30c38070868ebbcb222bfaafcda4bdf641d6af4618347ad5598ca23594e"
   }
  }
 }

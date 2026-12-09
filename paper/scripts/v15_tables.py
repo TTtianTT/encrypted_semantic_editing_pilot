@@ -1,4 +1,4 @@
-"""Round 20 B60 (LEAD_ROUND20 section 4, B60 item 4): generated/tables/v15.tex, a complete float (table [H], \\caption, \\label{tab:v15})
+"""Round 20 B60 (LEAD_ROUND20 section 4, B60 item 4): generated/tables/v15.tex, complete floats (two: (a) and (b) in tab:v15, (c) in tab:v15-do)
 of the fifteenth round (experiments/composability_mechanisms_v14), three panels:
 (a) the 16 locked verdicts: test, population, rule, verdict, the expectation the plan named at the lock, and the count class
     (results/predictions.json, written by analyze15);
@@ -30,10 +30,11 @@ TESTS = [('SL', 'C1 restricted to the slot (C1-slot), seeds 65--67',
          ('DO', 'the ninth round\'s units on confirm7, seeds 68--70', 'replicates: DO1a and DO2--DO6 hold (panel c; conditions removed before the lock left out)')]
 CAP = ('The fifteenth round. (a) Locked verdicts, with the expectation the plan named at the lock and how each counted. (b) C1-slot (SL) and '
        'C3-U4-slot (SS) per seed on confirm5 (160 worlds); off span: share of the step-1 write at the slot outside the span of the clean codes. '
-       '(c) Decoder-only units per (model, domain) on the ninth round\'s confirmation worlds, by the ninth round\'s rules; DO4 and DO5 give the '
-       'seed median and every seed (68, 69, 70); \\emph{removed}: the condition was removed before the lock because the latent pre-check on dev put it '
-       'on the other side of its threshold (dev prediction in brackets); the decoded value is shown and not counted. Gemma 2 2B month is descriptive. '
-       'Mistral-Small\'s prompts lacked the model\'s control tokens (Appendix~\\ref{app:deviations}).')
+       'Panel (c), the decoder-only units, is Table~\\ref{tab:v15-do}.')
+CAP_C = ('The fifteenth round, continued from Table~\\ref{tab:v15}. (c) Decoder-only units per (model, domain) on the ninth round\'s confirmation worlds, by the ninth round\'s rules; DO4 and DO5 give the '
+         'seed median and every seed (68, 69, 70); \\emph{removed}: the condition was removed before the lock because the latent pre-check on dev put it '
+         'on the other side of its threshold (dev prediction in brackets); the decoded value is shown and not counted. Gemma 2 2B month is descriptive. '
+         'Mistral-Small\'s prompts lacked the model\'s control tokens (Appendix~\\ref{app:deviations}).')
 
 
 def yn(h): return {True: 'holds', False: 'fails', None: '--'}[h]
@@ -68,7 +69,7 @@ def main():
                                          f"{pnum(c['plus']['R2'])} / {pnum(c['minus']['R2'])}", ' / '.join(pnum(c[p]['R2N']) for p in ('plus', 'minus', 'alt')),
                                          pnum(c['D']), pnum(e['wl']['slot_off_plane'])]) + ' \\\\')
         L.append('\\addlinespace')
-    L += ['\\bottomrule', '\\end{tabular}', '\\\\[6pt]']
+    L += ['\\bottomrule', '\\end{tabular}', '}', '\\end{table}', '', '\\begin{table}[H]', '\\centering', f'\\caption{{{CAP_C}}}\\label{{tab:v15-do}}', '{\\scriptsize\\setlength{\\tabcolsep}{2pt}']   # round 20: (c) in a second float (one float overflowed the page)
     # (c)
     cols = []
     for k, where in DO_COLS:

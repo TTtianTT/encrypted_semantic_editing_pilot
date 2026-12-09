@@ -1,7 +1,7 @@
 """Round 19 B58 (LEAD_ROUND19 section 2; descriptive, CPU only): does the theory of Section 5 survive non-ideal codes? A simulation.
 Ideal code: c_w(x) = mu + sum_k a_k [cos(2 pi k x / N) u_k + sin(2 pi k x / N) v_k], d = 64, N in {7, 12}, k = 1..floor(N/2) (for even N the
 plane k = N/2 has only its cosine line, so dim S = N - 1), a_k = 1/k, orthonormal u_k, v_k; 96 training and 160 test worlds; 5 simulation
-seeds. Perturbations, one factor at a time (the others ideal), then one combination 'close to measured':
+seeds. Perturbations, one factor at a time (the others ideal), then one combination 'all factors at moderate levels' (round 20 B63: renamed from 'close to measured'):
  (a) planes not orthogonal: every pair of basis vectors of different planes has cosine c in {0, 0.2, 0.45} (within a plane they stay orthogonal);
  (b) per-world phases phi_{w,k} ~ N(0, s^2), s in {0, 0.3, 1.0};
  (c) per-world amplitudes a_k (1 + eps_{w,k}), eps ~ N(0, s^2), s in {0, 0.1, 0.3};
@@ -11,7 +11,7 @@ seeds. Perturbations, one factor at a time (the others ideal), then one combinat
  (g) encoding noise, s in {0, 0.05, 0.1} chords, drawn once per (world, state) (the world's codes, also those the readout compares with).
  Offsets and noise are isotropic Gaussians scaled so that their expected norm is s chords; a chord is the mean distance between the ideal
  codes of neighbouring states.
- Combination 'close to measured' (chosen here; the plan fixes only the measured largest cosine 0.45): c = 0.45 and the middle level of every
+ Combination 'all factors at moderate levels' (not calibrated; chosen in round 19; the plan fixes only the measured largest cosine 0.45): c = 0.45 and the middle level of every
  other factor (phase 0.3, amplitude 0.1, offset in S 0.1, offset outside S 0.1, orientation 0.1, noise 0.05).
 Operator: closed-form affine reduced-rank regression of the update, y = x + U V x + b with rank(UV) = r (the form of lib11's fits): ridge
 regression of Delta = c(x +- 1) - c(x) on the centred c(x) with a relative ridge of 1e-3, projected on the top r directions of the fitted
@@ -27,7 +27,7 @@ from common import *
 D, NTR, NTE, SEEDS, RIDGE = 64, 96, 160, (0, 1, 2, 3, 4), 1e-3
 LEVELS = {'a': (0, .2, .45), 'b': (0, .3, 1.0), 'c': (0, .1, .3), 'd': (0, .1, .3), 'e': (0, .1, .3), 'f': (0, .1, .3), 'g': (0, .05, .1)}
 FNAME = {'a': '(a) plane cosine', 'b': '(b) phase', 'c': '(c) amplitude', 'd': '(d) offset in S', 'e': '(e) offset outside S', 'f': '(f) orientation',
-         'g': '(g) noise', 'combo': 'close to measured'}
+         'g': '(g) noise', 'combo': 'all factors at moderate levels'}
 COMBO = dict(a=.45, b=.3, c=.1, d=.1, e=.1, f=.1, g=.05)
 COMPOSE = 0.90
 
@@ -108,6 +108,44 @@ def run_level(N, f, ranks):
     return dict(R2N=R, R2N_per_seed=seeds_r, r_star=rstar, r_star_is_lowest_tested=rstar == min(ranks), at_N_minus_1=R[N - 1])
 
 
+# Round 20 B63: the simulation calibrated to each measured cell (generated/code_stats.json, written by code_stats.py: every factor at the
+# cell's measured level, N the cell's N), compared with the real slot fit S-RRR of rank r on that cell's confirmation worlds: encoder-decoder
+# cells from the tenth round's rank split (RK, cells RKslot<r>: one-way plus R_2N and alternating R_2N; no minus path was run), decoder-only
+# cells from the DO units (cells SRRR<r>/plus, one-way plus only): Gemma 2 2B weekday of the ninth round, the others of the fifteenth.
+# Real r* = the smallest tested rank whose plus R_2N >= 0.90 (marked 'lowest tested' if it is the lowest one the round fitted).
+CS = 'paper/generated/code_stats.json'
+RK10 = 'experiments/composability_mechanisms_v9/results/predictions.json'
+P15 = 'experiments/composability_mechanisms_v14/results/predictions.json'
+P9 = 'experiments/composability_mechanisms_v8/results/predictions.json'
+
+
+def real_cell(key):
+    """{rank: {'plus': R_2N, 'alt': R_2N or None}} of the real slot fit on the cell's confirmation worlds, and the source."""
+    m, d = key.split('/')
+    if m in ('bart', 't5'):
+        c = read(RK10)['RK'][key]['cells']; return {int(k[6:]): dict(plus=v['R2N'], alt=v['R2N_alt']) for k, v in c.items() if k.startswith('RKslot')}, RK10
+    if (m, d) == ('gemma', 'weekday'): c, src = read(P9)['DO']['gemma']['weekday']['cells'], P9
+    else:
+        p = read(P15); c = (p['tests'].get(f'DO/{m}/{d}') or p['descriptive'][f'DO/{m}/{d}'])['cells']; src = P15
+    return {int(k[4:].split('/')[0]): dict(plus=v['R2N'], alt=None) for k, v in c.items() if k.startswith('SRRR')}, src
+
+
+def calibrated():
+    cs = read(CS)['cells']; out = {}
+    for key, c in cs.items():
+        N = c['N']; f = {fac: c[fac]['level'] for fac in 'abcdefg'}
+        ranks = sorted(set(list(range(max(1, N - 3), N + 4)) + [16]))
+        sim = run_level(N, f, ranks); real, src = real_cell(key)
+        ok = sorted(r for r, v in real.items() if v['plus'] >= COMPOSE)
+        out[key] = dict(N=N, levels=f, sim=dict(r_star=sim['r_star'], r_star_is_lowest_tested=sim['r_star_is_lowest_tested'], at_N_minus_1=sim['R2N'][N - 1],
+                                                at_N_minus_2=sim['R2N'][N - 2], R2N=sim['R2N']),
+                        real=dict(source=src, ranks=sorted(real), r_star=ok[0] if ok else None, r_star_is_lowest_tested=bool(ok) and ok[0] == min(real),
+                                  at_N_minus_1=real.get(N - 1), at_N_minus_2=real.get(N - 2)))
+        print('calibrated', key, 'N', N, 'sim r*', sim['r_star'], 'real r*', out[key]['real']['r_star'], 'sim N-1', sim['R2N'][N - 1], 'real N-1', real.get(N - 1),
+              'sim N-2', sim['R2N'][N - 2], 'real N-2', real.get(N - 2), flush=True)
+    return out
+
+
 def main():
     require_slurm(); out = dict(note=__doc__, d=D, train_worlds=NTR, test_worlds=NTE, seeds=list(SEEDS), ridge=RIDGE, combo=COMBO, results={})
     for N in (7, 12):
@@ -117,13 +155,14 @@ def main():
         res['combo'] = run_level(N, dict(COMBO), ranks)
         out['results'][f'N={N}'] = dict(ranks=ranks, levels=res)
         print('N', N, {k: (v['r_star'], round(min(v['at_N_minus_1']['plus'], v['at_N_minus_1']['minus']), 3), round(v['at_N_minus_1']['alt'], 3)) for k, v in res.items()}, flush=True)
+    out['calibrated'] = calibrated()
     (PAPER / 'generated/theory_sim.json').write_text(json.dumps(out, indent=1) + '\n')
     # table
     L = ['% generated by paper/scripts/theory_sim.py; do not edit', '\\begin{table}[H]', '\\centering',
          '\\caption{Simulation of the slot-code theory on non-ideal codes ($d = 64$; 96 training and 160 test worlds; 5 simulation seeds; one factor '
          'at a time, then all at moderate levels). $r^*$: the smallest rank of the affine reduced-rank fit whose one-way $\\Rk{2N}$ are both at least 0.90 '
-         '(ranks $N-3$ to $N+3$ and 16; $\\leq$: already the lowest rank tested; -- if none); then $\\Rk{2N}$ at rank $N-1$, plus / minus / alternating, means over the simulation seeds.}\\label{tab:theory-sim}',
-         '{\\scriptsize\\setlength{\\tabcolsep}{3pt}', '\\begin{tabular}{llrlrl}', '\\toprule',
+         '(ranks $N-3$ to $N+3$ and 16; $\\leq$: already the lowest rank tested; -- if none); then $\\Rk{2N}$ at rank $N-1$, plus / minus / alternating, means over the simulation seeds. (b) Every factor at the level measured on the cell\'s clean training codes, $N$ the cell\'s, against the real slot fit S-RRR on its confirmation worlds (encoder-decoder models: the tenth round\'s rank split, plus and alternating chains; decoder-only models: the ninth and fifteenth rounds\' units, plus chains only); the real $r^*$ uses the plus chain. $^\\dagger$Prompts without the model\'s control tokens.}\\label{tab:theory-sim}',
+         '{\\scriptsize\\setlength{\\tabcolsep}{3pt}', '\\textbf{(a) One factor at a time, then all at moderate levels}\\\\[2pt]', '\\begin{tabular}{llrlrl}', '\\toprule',
          '& & \\multicolumn{2}{c}{$N = 7$} & \\multicolumn{2}{c}{$N = 12$} \\\\', 'factor & level & $r^*$ & $\\Rk{2N}$ at $N-1$ & $r^*$ & $\\Rk{2N}$ at $N-1$ \\\\', '\\midrule']
     keys = [f'{fac}={l:g}' for fac, lv in LEVELS.items() for l in lv] + ['combo']
     for k in keys:
@@ -133,6 +172,20 @@ def main():
             v = out['results'][f'N={N}']['levels'][k]; a = v['at_N_minus_1']
             cells += ['--' if v['r_star'] is None else ('$\\leq$ ' if v['r_star_is_lowest_tested'] else '') + str(v['r_star']), ' / '.join(pnum(a[p]) for p in ('plus', 'minus', 'alt'))]
         L.append(' & '.join([FNAME[fac], lvl] + cells) + ' \\\\')
+    # (b) round 20 B63: every factor at the cell's measured level (Table code-stats) against the real slot fit S-RRR
+    MN = {'bart': 'BART-base', 't5': 'T5Gemma', 'gemma': 'Gemma 2 2B', 'gemma3_12b': 'Gemma 3 12B', 'mistral_small': 'Mistral-Small 24B$^\\dagger$'}
+    rs = lambda r, low: '--' if r is None else ('$\\leq$ ' if low else '') + str(r)
+    tri = lambda a: ' / '.join(pnum(a[p]) for p in ('plus', 'minus', 'alt'))
+    duo = lambda a: '--' if a is None else pnum(a['plus']) + ' / ' + ('--' if a['alt'] is None else pnum(a['alt']))
+    L += ['\\bottomrule', '\\end{tabular}', '\\\\[6pt]', '\\textbf{(b) Calibrated to each measured code, against the real slot fit (S-RRR)}\\\\[2pt]',
+          '\\begin{tabular}{llr@{\\hspace{8pt}}rll@{\\hspace{8pt}}rll}', '\\toprule',
+          '& & & \\multicolumn{3}{c}{simulated (plus / minus / alt.)} & \\multicolumn{3}{c}{real (plus / alt.)} \\\\',
+          'model & domain & $N$ & $r^*$ & $\\Rk{2N}$ at $N-1$ & at $N-2$ & $r^*$ & $\\Rk{2N}$ at $N-1$ & at $N-2$ \\\\', '\\midrule']
+    for key, c in out['calibrated'].items():
+        m, d = key.split('/'); s, r = c['sim'], c['real']
+        L.append(' & '.join([MN[m], d, str(c['N']), rs(s['r_star'], s['r_star_is_lowest_tested']), tri(s['at_N_minus_1']), tri(s['at_N_minus_2']),
+                             rs(r['r_star'], r['r_star_is_lowest_tested']), duo(r['at_N_minus_1']), duo(r['at_N_minus_2'])]) + ' \\\\')
+        if key == 't5/compass8': L.append('\\midrule')
     L += ['\\bottomrule', '\\end{tabular}}', '\\end{table}']
     (PAPER / 'generated/tables/theory_sim.tex').write_text('\n'.join(L) + '\n')
     # figure: per N, R_2N at rank N-1 (smaller one-way path) and r* - (N-1) against the level index, one line per factor
@@ -140,7 +193,9 @@ def main():
     plt.rcParams.update({'font.size': 9, 'pdf.fonttype': 42})
     COL = dict(zip('abcdefg', ('#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00')))
     MK = dict(zip('abcdefg', 'osD^v<>'))
-    fig, axs = plt.subplots(2, 2, figsize=(6.75, 5.4), sharex=True)      # drawn at the text width (6.75 in): fonts stay at >= 8 pt
+    fig = plt.figure(figsize=(6.75, 8.4), layout='constrained')         # drawn at the text width (6.75 in): fonts stay at >= 8 pt
+    top, bot = fig.subfigures(2, 1, height_ratios=[5.6, 2.8])
+    axs = top.subplots(2, 2, sharex=True)
     for i, N in enumerate((7, 12)):
         lv = out['results'][f'N={N}']['levels']
         for fac, levels in LEVELS.items():
@@ -154,13 +209,25 @@ def main():
         axs[i, 0].set_ylim(-.03, 1.03)
     for ax in axs[1]: ax.set_xticks(range(3)); ax.set_xticklabels(['none', 'middle', 'high']); ax.set_xlabel('factor level')
     axs[0, 0].set_title('accuracy of the rank-$(N-1)$ fit'); axs[0, 1].set_title('smallest composing rank')
-    h, l = axs[0, 0].get_legend_handles_labels(); h.append(plt.Line2D([], [], color='grey', ls=':')); l.append('close to measured (all factors)')
-    fig.legend(h, l, loc='lower center', ncol=3, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.06))
-    fig.tight_layout(rect=(0, 0.09, 1, 1)); (PAPER / 'generated/figs').mkdir(parents=True, exist_ok=True)
-    fig.savefig(PAPER / 'generated/figs/theory_sim.pdf', bbox_inches='tight'); plt.close(fig)
+    h, l = axs[0, 0].get_legend_handles_labels(); h.append(plt.Line2D([], [], color='grey', ls=':')); l.append('all factors at moderate levels')
+    top.legend(h, l, loc='outside lower center', ncol=3, fontsize=8, frameon=False)
+    # round 20 B63: calibrated simulation against the real S-RRR, plus chains, at ranks N-1 and N-2
+    ax = bot.subplots(); cal = out['calibrated']; keys = list(cal); xs = np.arange(len(keys))
+    SH = {'bart': 'BART', 't5': 'T5G', 'gemma': 'G2', 'gemma3_12b': 'G3', 'mistral_small': 'Mis.*'}; DA = {'weekday': 'wd', 'month': 'mo', 'hour': 'hr', 'compass8': 'c8'}
+    for off, (lab, col) in enumerate(((1, '#0072B2'), (2, '#D55E00'))):
+        sim = [cal[k]['sim'][f'at_N_minus_{lab}']['plus'] for k in keys]; real = [(cal[k]['real'][f'at_N_minus_{lab}'] or {}).get('plus', np.nan) for k in keys]
+        ax.plot(xs + (off - .5) * .3, sim, ls='none', marker='o', mfc='white', mec=col, ms=6, label=f'simulated, rank $N-{lab}$')
+        ax.plot(xs + (off - .5) * .3, real, ls='none', marker='x', color=col, ms=6, mew=1.5, label=f'real S-RRR, rank $N-{lab}$')
+    ax.axvline(7.5, color='grey', lw=.6); ax.set_xticks(xs); ax.set_xticklabels([f"{SH[k.split('/')[0]]} {DA[k.split('/')[1]]}" for k in keys], fontsize=8, rotation=40, ha='right', rotation_mode='anchor')
+    ax.set_ylim(-.05, 1.05); ax.set_ylabel('one-way plus $R_{2N}$'); ax.set_title('calibrated to each measured code (G2/G3: Gemma 2/3; Mis.*: Mistral, prompts without control tokens;\nwd weekday, mo month, hr hour, c8 compass8)', fontsize=8)
+    ax.legend(fontsize=8, ncol=4, loc='upper center', bbox_to_anchor=(0.5, -0.38), frameon=False)
+    (PAPER / 'generated/figs').mkdir(parents=True, exist_ok=True)
+    fig.savefig(PAPER / 'generated/figs/theory_sim.pdf', bbox_inches='tight')
+    if os.environ.get('PREVIEW_DIR'): fig.savefig(Path(os.environ['PREVIEW_DIR']) / 'theory_sim.png', bbox_inches='tight', dpi=100)   # review copy outside paper/
+    plt.close(fig)
     for mf, key in ((PAPER / 'generated/tables/manifest.json', 'theory_sim'),):   # tables manifest only (figs/manifest.json lists figs/make_*.py)
         man = json.loads(mf.read_text()) if mf.exists() else {}
-        man[key] = dict(script='paper/scripts/theory_sim.py', outputs=['paper/generated/tables/theory_sim.tex', 'paper/generated/figs/theory_sim.pdf', 'paper/generated/theory_sim.json'], inputs={})
+        man[key] = dict(script='paper/scripts/theory_sim.py', outputs=['paper/generated/tables/theory_sim.tex', 'paper/generated/figs/theory_sim.pdf', 'paper/generated/theory_sim.json'], inputs={f: sha(f) for f in (CS, RK10, P15, P9)})
         mf.write_text(json.dumps(man, indent=1))
 
 
