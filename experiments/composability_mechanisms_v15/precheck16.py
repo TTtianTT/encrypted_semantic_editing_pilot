@@ -15,6 +15,8 @@ if not torch.cuda.is_available():
     torch.Tensor.cuda = lambda self, *a, **k: self
 from lib16 import *
 import do_sim as DS
+import ws13_chains as WC
+import run16 as R16
 
 NW = 32
 
@@ -47,7 +49,7 @@ def ssp_part():
             ed = load_ssp(dim, ROOT / r['path'], Q); ops = ssp_ops(ed, bb, d, 'dev'); L = {p: lat_chain(bb, d, ops, P[p]) for p in P}
             ow = 'holds' if min(L[p]['R2N'] for p in ('plus', 'minus')) >= .90 else 'fails' if min(L[p]['R2N'] for p in ('plus', 'minus')) <= .50 else 'mixed'
             al = 'alt' if L['alt']['R2N'] >= .90 else 'noalt' if L['alt']['R2N'] <= .50 else 'mixed'
-            seeds[s] = dict(admitted=True, latent=L, pre_oneway=ow, pre_alt=al)
+            seeds[s] = dict(admitted=True, latent=L, pre_oneway=ow, pre_alt=al, dev_write_shares=WC.wl_shares(bb, d, ops, 'dev'), dev_planes=R16.plane_diag(bb, d, ops, 'dev'))   # descriptive, no decode (exercises run16's code before the lock)
             f15 = EXP / 'composability_mechanisms_v14/results/train15' / f'SS_{bb}_{d}_s{s}.json'
             if f15.exists():
                 r15 = read(f15); ed15 = lib15.load_ed('SS', dim, EXP / 'composability_mechanisms_v14' / r15['path']); o15 = lib15.ops_of('SS', ed15, bb, d, 'dev')
