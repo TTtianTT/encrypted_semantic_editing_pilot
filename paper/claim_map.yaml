@@ -19,6 +19,7 @@ rounds:
   v12: {dir: experiments/composability_mechanisms_v11, predictions: results/predictions.json}
   v13: {dir: experiments/composability_mechanisms_v12, predictions: results/predictions.json}
   v14: {dir: experiments/composability_mechanisms_v13, predictions: results/predictions.json}
+  v15: {dir: experiments/composability_mechanisms_v14, predictions: results/predictions.json}
 
 claims:
   - id: CL1
@@ -465,6 +466,7 @@ claims:
       - {macro: CLmetaGpuVtwelve, file: experiments/composability_mechanisms_v11/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)'}
       - {macro: CLmetaGpuVthirteen, file: experiments/composability_mechanisms_v12/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v13: every c13 job in sacct (round 13 B45)'}
       - {macro: CLmetaGpuVfourteen, file: experiments/composability_mechanisms_v13/run_ledger.json, path: total_gpu_hours, fmt: '{:.1f}', note: 'v14: every c14 job in sacct, cancelled ones included (round 18 B54)'}
+      - {macro: CLmetaGpuVfifteen, derived: v15_gpu_total, fmt: '{:.1f}', note: 'v15: compmech15 jobs in sacct, pre-lock and post-lock (results/gpu15.json); B60 may move it to run_ledger.json'}
       - {macro: CLmetaUpdatesOneStep, file: experiments/symmetry_composability_v1/protocol.json, path: training/updates, fmt: '{:d}', note: 'round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)'}
       - {macro: CLmetaUpdatesUnrolled, file: experiments/composability_mechanisms_v8/protocol.json, path: train9/bart_S/C3U4~1weekday~1s45/updates, fmt: '{:d}', note: 'unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)'}
       - {macro: CLmetaUpdatesBfour, derived: v9_b4_updates, fmt: '{:d}', note: 'v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)'}
@@ -1188,6 +1190,11 @@ claims:
       - {macro: CLthirtyeightFourteenAgainst, derived: v14_against, fmt: '{:d}'}
       - {macro: CLthirtyeightFourteenNone, derived: v14_none, fmt: '{:d}'}
       - {macro: CLthirtyeightFourteenMixed, derived: v14_mixed, fmt: '{:d}'}
+      - {macro: CLthirtyeightFifteenTests, derived: v15_tests, fmt: '{:d}', note: 'v15: locked tests (gate aside), report15 classes'}
+      - {macro: CLthirtyeightFifteenAsExpected, derived: v15_as_expected, fmt: '{:d}'}
+      - {macro: CLthirtyeightFifteenAgainst, derived: v15_against, fmt: '{:d}'}
+      - {macro: CLthirtyeightFifteenNone, derived: v15_none, fmt: '{:d}'}
+      - {macro: CLthirtyeightFifteenMixed, derived: v15_mixed, fmt: '{:d}'}
   - id: CL39
     zh: 只给状态标签（冻结探针）的目标不产生可组合的编辑器（v11 PC）
     en: A state target given only as a label, through a frozen probe on the slot, does not yield composing editors; unrolled ones compose only within their training horizon.
@@ -1734,6 +1741,120 @@ claims:
       - {macro: CLsixtyfiveAltMonthHi, derived: v6_m5_sc_alt_month_max, fmt: '{:.2f}'}
       - {macro: CLsixtyfiveAltHourLo, derived: v6_m5_sc_alt_hour_min, fmt: '{:.2f}'}
       - {macro: CLsixtyfiveAltHourHi, derived: v6_m5_sc_alt_hour_max, fmt: '{:.2f}'}
+  - id: CL66
+    zh: 写入位置（v15 SL）：解码器目标的编辑器只改槽位时仍写指令（四个组合、每个 seed 都是 R_2 = 0、D = 1），写入几乎全在干净编码的张成之外，离 c(x+1) 3 到 8 个弦长；只改上下文时第一步也能学会（R_1 = 1），第二步失败
+    en: Restricted to the slot, the decoder objective still writes an instruction (R_2 = 0 and D = 1 in every seed of the four combinations), almost entirely outside the span of the clean codes and 3 to 8 chords from c(x+1); restricted to the other tokens it takes the first step through the context alone and fails the second.
+    nature: decided (fifteenth round, SL); H-slot-instr in all four combinations, as expected; C1-ctx and C1-all descriptive
+    predictions: [v15/SL/bart/weekday, v15/SL/bart/month, v15/SL/t5/weekday, v15/SL/t5/month]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtysixSlotRtwoMax, derived: v15_sl_slot_r2_max, fmt: '{:.2f}', note: 'C1-slot, both one-way paths, every admitted seed (65-67), confirm5, 160 worlds'}
+      - {macro: CLsixtysixSlotDMin, derived: v15_sl_slot_d_min, fmt: '{:.2f}'}
+      - {macro: CLsixtysixSlotOffMin, derived: v15_sl_slot_off_min, fmt: '{:.2f}', note: 'share of the step-1 write at the slot outside the span of the clean codes (WL definition)'}
+      - {macro: CLsixtysixSlotDistLo, derived: v15_sl_slot_dist_lo, fmt: '{:.1f}', note: 'median distance of the edited slot from c(x+1), in chords, per editor'}
+      - {macro: CLsixtysixSlotDistHi, derived: v15_sl_slot_dist_hi, fmt: '{:.1f}'}
+      - {macro: CLsixtysixCtxROneMin, derived: v15_sl_ctx_r1_min, fmt: '{:.2f}', note: 'C1-ctx (descriptive)'}
+      - {macro: CLsixtysixCtxRtwoMax, derived: v15_sl_ctx_r2_max, fmt: '{:.2f}'}
+      - {macro: CLsixtysixRtwoNMax, derived: v15_sl_r2n_max, fmt: '{:.2f}', note: 'every SL editor (slot, context, all tokens), one-way and alternating'}
+      - {macro: CLsixtysixAllCtxLo, derived: v15_sl_all_ctx_lo, fmt: '{:.2f}', note: 'C1-all: share of the step-1 write on the other tokens'}
+      - {macro: CLsixtysixAllCtxHi, derived: v15_sl_all_ctx_hi, fmt: '{:.2f}'}
+  - id: CL67
+    zh: 只改槽位的 state target（v15 SS）：两个骨干、两个领域的每个 seed 两条单向链都组合（R_2N = 1，D = 0）；交替链在 BART 上组合（0.93、0.94），在 T5Gemma 上不组合（0.45、0.34），T5Gemma 上约四分之一的写入在张成之外
+    en: Restricted to the slot, the state target keeps both one-way chains in every seed on both backbones and domains (R_2N = 1, D = 0), and the alternating chains on BART-base but not on T5Gemma, where about a quarter of its write leaves the span of the clean codes.
+    nature: decided (fifteenth round, SS); H-ssl-oneway in all four combinations, as expected; alternating H-ssl-alt on BART-base and H-ssl-noalt on T5Gemma, no expectation
+    predictions: [v15/SS-oneway/bart/weekday, v15/SS-oneway/bart/month, v15/SS-oneway/t5/weekday, v15/SS-oneway/t5/month, v15/SS-alt/bart/weekday, v15/SS-alt/bart/month, v15/SS-alt/t5/weekday, v15/SS-alt/t5/month]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtysevenOneWayMin, derived: v15_ss_oneway_min, fmt: '{:.2f}', note: 'C3-U4-slot, both one-way paths, every admitted seed (65-67), confirm5'}
+      - {macro: CLsixtysevenDMax, derived: v15_ss_d_max, fmt: '{:.2f}'}
+      - {macro: CLsixtysevenAltBartLo, derived: v15_ss_alt_bart_lo, fmt: '{:.2f}', note: 'alternating R_2N pooled over seeds, per domain'}
+      - {macro: CLsixtysevenAltBartHi, derived: v15_ss_alt_bart_hi, fmt: '{:.2f}'}
+      - {macro: CLsixtysevenAltTfiveLo, derived: v15_ss_alt_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtysevenAltTfiveHi, derived: v15_ss_alt_t5_hi, fmt: '{:.2f}'}
+      - {macro: CLsixtysevenOffBartMax, derived: v15_ss_off_bart_max, fmt: '{:.2f}', note: 'share of the step-1 write at the slot outside the span of the clean codes'}
+      - {macro: CLsixtysevenOffTfiveLo, derived: v15_ss_off_t5_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtysevenOffTfiveHi, derived: v15_ss_off_t5_hi, fmt: '{:.2f}'}
+  - id: CL68
+    zh: decoder-only 的推广（v15 DO）：Mistral-Small 24B 两个领域与 Gemma 3 12B weekday 复现第九轮的全部检验；Gemma 3 12B month 只在谱的次序（DO3）上失败；秩 N−1 的槽位算子在四个组合都组合、N−2 不组合；解码器目标的槽位编辑器都写指令；Gemma 3 上 state target 的槽位编辑器被预检在锁定前去掉，解码后 6 个 seed-领域中只有 1 个组合；Mistral 的提示未按其聊天格式编码
+    en: Two further decoder-only models repeat the ninth round's picture - the slot operator of rank N-1 composes and the next lower rank does not, a decoder-trained slot editor writes an instruction, the readout agrees with decoding - and the full replication rule holds in three of four locked combinations (Gemma 3 12B month fails the order of the plane spectrum).
+    nature: decided (fifteenth round, DO); replicates on Mistral-Small 24B weekday and month (prompts encoded without the model's control tokens, deviation 4) and Gemma 3 12B weekday, as expected; does not replicate on Gemma 3 12B month (DO3), against the expectation; Gemma 2 2B month descriptive; DO5 removed before the lock on Gemma 3 12B by the latent pre-check
+    predictions: [v15/DO/mistral_small/weekday, v15/DO/mistral_small/month, v15/DO/gemma3_12b/weekday]
+    counter_predictions: [v15/DO/gemma3_12b/month]
+    figures: []
+    numbers:
+      - {macro: CLsixtyeightLocked, derived: v15_do_locked, fmt: '{:d}', note: 'confirm7; the ninth round rules (DO1a, DO2-DO6)'}
+      - {macro: CLsixtyeightReplicates, derived: v15_do_replicates, fmt: '{:d}'}
+      - {macro: CLsixtyeightSRRRMin, derived: v15_do_srrr_n1_min, fmt: '{:.2f}', note: 'S-RRR at rank N-1, plus path, one-way R_2N'}
+      - {macro: CLsixtyeightSRRRBelowMax, derived: v15_do_srrr_n2_max, fmt: '{:.2f}', note: 'S-RRR at rank N-2'}
+      - {macro: CLsixtyeightCOneRtwoNMax, derived: v15_do_c1_r2n_max, fmt: '{:.2f}', note: 'decoder-trained slot editor, seeds 68-70'}
+      - {macro: CLsixtyeightCOneDMin, derived: v15_do_c1_d_min, fmt: '{:.2f}', note: 'seed median per combination (DO4)'}
+      - {macro: CLsixtyeightAgreeLo, derived: v15_do_agree_lo, fmt: '{:.2f}', note: 'DO6 latent readout against decoding'}
+      - {macro: CLsixtyeightAgreeHi, derived: v15_do_agree_hi, fmt: '{:.2f}'}
+      - {macro: CLsixtyeightNaiveLo, derived: v15_do_naive_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtyeightNaiveHi, derived: v15_do_naive_hi, fmt: '{:.2f}'}
+      - {macro: CLsixtyeightGthreeSone, derived: v15_do_g3_s1, fmt: '{:.0f}', note: 'DO3 on Gemma 3 12B month: s_1 is not the smallest'}
+      - {macro: CLsixtyeightGthreeSsix, derived: v15_do_g3_s6, fmt: '{:.0f}'}
+      - {macro: CLsixtyeightGthreeCthreeCompose, derived: v15_do_g3_c3_compose, fmt: '{:d}', note: 'state-supervised slot editor on Gemma 3 12B, decoded although removed before the lock; seeds composing (one-way R_2N >= 0.95)'}
+      - {macro: CLsixtyeightGthreeCthreeN, derived: v15_do_g3_c3_n, fmt: '{:d}'}
+      - {macro: CLsixtyeightMistralCthreeCompose, derived: v15_do_mistral_c3_compose, fmt: '{:d}', note: 'state-supervised slot editor on Mistral-Small 24B, seeds composing (one-way R_2N >= 0.95), weekday and month'}
+      - {macro: CLsixtyeightMistralCthreeSeedMin, derived: v15_do_mistral_c3_seed_min, fmt: '{:.2f}'}
+      - {macro: CLsixtyeightGtwoMonth, derived: v15_do_g2_month_replicates, fmt: '{:d}', note: 'Gemma 2 2B month, descriptive: 1 if every test held'}
+  - id: CL69
+    zh: C1 的正则对照（v15，描述性）：范数惩罚与输入噪声都不改变结果（R_2N = 0，D 接近 1）；范数惩罚把写入拉近到约 1 个弦长
+    en: Neither a norm penalty nor input noise during training changes what C1 writes (R_2N = 0, D near 1); the penalty only brings the write within about one chord of c(x+1).
+    nature: descriptive (fifteenth round, C1-all-norm and C1-all-noise, month, seeds 65-67)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLsixtynineRtwoMax, derived: v15_ctrl_r2_max, fmt: '{:.2f}'}
+      - {macro: CLsixtynineRtwoNMax, derived: v15_ctrl_r2n_max, fmt: '{:.2f}'}
+      - {macro: CLsixtynineDMin, derived: v15_ctrl_d_min, fmt: '{:.2f}'}
+      - {macro: CLsixtynineNormDistLo, derived: v15_ctrl_norm_dist_lo, fmt: '{:.1f}'}
+      - {macro: CLsixtynineNormDistHi, derived: v15_ctrl_norm_dist_hi, fmt: '{:.1f}'}
+  - id: CL70
+    zh: minus 路径的诊断（B57，描述性）：61 个 C3-U4 类编辑器中，潜空间链的 R_2N 最能预测解码 minus 是否组合（AUC 0.89）；单步在谐波平面上的增益与角度误差与之相关（Spearman 约 -0.6）
+    en: Over the C3-U4 class editors, a latent simulation of the minus chain predicts which compose when decoded, and the editors that fail rotate some harmonic plane with the wrong gain or angle.
+    nature: descriptive (round 19 B57; each editor on the split of its decoded minus record)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLseventyN, derived: b57_n, fmt: '{:d}'}
+      - {macro: CLseventyLatentAUC, derived: b57_latent_auc, fmt: '{:.2f}'}
+      - {macro: CLseventyGainRho, derived: b57_gain_rho, fmt: '{:.2f}', note: 'max |log gain| over the planes, Spearman with decoded minus R_2N'}
+      - {macro: CLseventyAngleRho, derived: b57_angle_rho, fmt: '{:.2f}', note: 'max |angle error| over the planes'}
+  - id: CL71
+    zh: 理论在非理想编码下的模拟（B58）：平面不正交时，最小可组合秩升到 N−1（余弦 0.45）；相位、幅度、张成外偏移、平面转动与噪声都不破坏秩 N−1 的组合；张成内随 world 变化的偏移（0.3 弦长）使单向链在任何秩都失败
+    en: In simulation, non-orthogonal planes raise the smallest sufficient rank to N-1, world-varying phases, amplitudes, off-span offsets, plane rotations and noise leave rank N-1 sufficient, and world-varying offsets inside the state subspace break one-way chains at every rank.
+    nature: simulation (round 19 B58); the combined row is not calibrated to measured codes
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLseventyoneRstarSeven, derived: b58_rstar_cos45_n7, fmt: '{:d}', note: 'plane cosine 0.45, N = 7'}
+      - {macro: CLseventyoneRstarTwelve, derived: b58_rstar_cos45_n12, fmt: '{:d}', note: 'plane cosine 0.45, N = 12'}
+      - {macro: CLseventyoneOffsetOneWayMax, derived: b58_offset_in_oneway_max, fmt: '{:.2f}', note: 'offset inside S of 0.3 chords, rank N-1, one-way'}
+      - {macro: CLseventyoneOffsetAltMin, derived: b58_offset_in_alt_min, fmt: '{:.2f}'}
+  - id: CL72
+    zh: seed 层的区间（B55）：92 行中 24 行的 seed 不全在边界上；这些行按 seed 聚类的区间远宽于按 world 聚类的区间（例如表 1 C3-U4 BART month minus 0.80：world 区间 [0.77, 0.83]，seed 区间 [0.49, 1.00]）
+    en: Where seeds disagree, two-level intervals that resample seeds are much wider than the world-clustered intervals of the main text.
+    nature: descriptive (round 19 B55)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLseventytwoRows, derived: b55_rows, fmt: '{:d}'}
+      - {macro: CLseventytwoNonBoundary, derived: b55_nonboundary, fmt: '{:d}'}
+      - {macro: CLseventytwoWiderTwice, derived: b55_wider_twice, fmt: '{:d}', note: 'rows whose seed-level interval is at least twice as wide as the world-level one'}
+      - {macro: CLseventytwoMedianRatio, derived: b55_median_ratio, fmt: '{:.1f}', note: 'median width ratio over those rows'}
+      - {macro: CLseventytwoExPooled, derived: b55_ex_pooled, fmt: '{:.2f}', note: 'Table 1, C3-U4, BART-base month, minus, R_2N'}
+      - {macro: CLseventytwoExWorldLo, derived: b55_ex_world_lo, fmt: '{:.2f}'}
+      - {macro: CLseventytwoExWorldHi, derived: b55_ex_world_hi, fmt: '{:.2f}'}
+      - {macro: CLseventytwoExSeedLo, derived: b55_ex_seed_lo, fmt: '{:.2f}'}
+      - {macro: CLseventytwoExSeedHi, derived: b55_ex_seed_hi, fmt: '{:.2f}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

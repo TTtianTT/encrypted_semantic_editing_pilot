@@ -26,9 +26,11 @@ score it. $\Rk{k}$ is the fraction of worlds whose decoded sentence is correct a
 A cell (editor, backbone, domain, path) \emph{composes} if its one-way $\Rk{2N}$ is at least 90\% (longer chains can still fail,
 Section~\ref{sec:prediction}) and \emph{fails} if it is at most 20\%;
 unless stated, one-way results are on the plus path. $r^\star$ is the smallest rank at which a closed-form operator reaches 95\%. Intervals are 95\% world-cluster bootstraps, or exact
-(Clopper--Pearson) intervals over the distinct worlds where every or no world succeeds; they pool seeds, so where a claim depends on
-how many seeds compose we give per-seed ranges. Individual tests use the locked thresholds of
-Appendix~\ref{app:protocol}.
+(Clopper--Pearson) intervals over the distinct worlds where every or no world succeeds. They pool seeds and are too narrow where
+seeds disagree: resampling seeds as well widens \CLseventytwoExPooled{} on the minus path of Table~\ref{tab:table1} (BART-base) from
+[\CLseventytwoExWorldLo, \CLseventytwoExWorldHi] to [\CLseventytwoExSeedLo, \CLseventytwoExSeedHi] (Table~\ref{tab:seed-ci} gives
+both for every trained-editor result), so where a claim depends on how many seeds compose we give per-seed values.\claim{CL72}
+Individual tests use the locked thresholds of Appendix~\ref{app:protocol}.
 
 \paragraph{Reading the slot.}
 To ask what an edit wrote, we read the edited slot against the clean encodings $E(x)$ of the same world's candidate states. The
@@ -43,8 +45,8 @@ paths and lengths (C3, C3-U4), and exact steps on the slot (S-RRR at rank $N-1$)
 \paragraph{Protocol.}
 The work ran in \CLmetaRounds{} rounds, each planned after the previous round's report. In each, predictions, thresholds and decision
 rules were committed before the round decoded any confirmation chain; confirmation worlds were freshly generated (from the third round
-on, deduplicated against all earlier renders; the rank, fit-versus-apply, warm-start, unrolling and long-chain tests of the last five rounds reused
-earlier rounds' worlds),
+on, deduplicated against all earlier renders; the rank, fit-versus-apply, warm-start, unrolling, long-chain and write-location tests of
+the last six rounds reused earlier rounds' worlds),
 and sanity gates had to pass first. In the eleventh round the dev chains of the label-target and target-free editors were decoded before
 the lock and every confirmation verdict equals its dev verdict, so those units replicate dev results; its optional re-encoding unit was
 specified after the lock and is exploratory. Two twelfth-round tests, the minus-path screen and the readout comparison, were locked

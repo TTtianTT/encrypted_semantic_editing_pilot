@@ -280,6 +280,8 @@ from derived_v14 import DERIVED_V14          # round 18 (lead): the fourteenth r
 DERIVED.update(DERIVED_V14)
 from derived_r19 import DERIVED_R19          # round 19 B56: sixth-round evidence (M2, M5 SC3U4)
 DERIVED.update(DERIVED_R19)
+from derived_v15 import DERIVED_V15          # round 20 (lead): the fifteenth round and the round-19 B-line (B55, B57, B58)
+DERIVED.update(DERIVED_V15)
 
 # ---------------------------------------------------------------- round 7 (LEAD_ROUND7 B8): r*, protocol constants, item-19 numbers
 P8 = 'experiments/composability_mechanisms_v7/results/predictions.json'

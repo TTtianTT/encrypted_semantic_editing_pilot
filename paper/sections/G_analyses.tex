@@ -300,6 +300,91 @@ For the AU and WL2 editors, latent simulation and decoding agree on the alternat
 disagreements are worlds simulated to succeed that decode to a failure (at most \CLsixtythreeSimOkMax{} worlds in one chain;
 descriptive).
 
+\subsection{The fifteenth round in full}\label{app:v15}
+
+The fifteenth round took up three requests of two external reviews: whether C1 writes an instruction only because it acts on every
+token (SL), whether the state target composes when it may write only the slot (SS), and whether the decoder-only results hold beyond one
+model and one domain (DO); two descriptive controls regularized C1. Its gate passed on both backbones, and its
+\CLthirtyeightFifteenTests{} locked verdicts split into \CLthirtyeightFifteenAsExpected{} as expected, \CLthirtyeightFifteenAgainst{}
+against and \CLthirtyeightFifteenNone{} without an expectation (\CLthirtyeightFifteenMixed{} mixed).
+
+\IfFileExists{generated/tables/v15.tex}{\input{generated/tables/v15.tex}}{}
+
+\paragraph{Where the decoder objective writes (SL).}\claim{CL66}\claim{CL64}
+C1's recipe (rank 16, one-step cross-entropy, 600 updates) was trained on seeds 65--67 to act on the slot only (C1-slot, locked), on
+every other non-pad token (C1-ctx) and on every token (C1-all, this round's reference), on both backbones, weekday and month; every
+editor passed admission. C1-slot has $\Rk{2}=\CLsixtysixSlotRtwoMax$ and $D=\CLsixtysixSlotDMin$ in every seed, with at least
+\CLsixtysixSlotOffMin{} of its write outside the span of the clean codes and the edited slot \CLsixtysixSlotDistLo--\CLsixtysixSlotDistHi{}
+chords from $c(x+1)$: it moves the slot off the code, not along it. C1-ctx leaves the slot at the source state and still takes the
+first step ($R_1=\CLsixtysixCtxROneMin$, $\Rk{2}\le\CLsixtysixCtxRtwoMax$), an instruction by construction. C1-all puts
+\CLsixtysixAllCtxLo--\CLsixtysixAllCtxHi{} of its write on the other tokens. No SL editor composes on any path
+($\Rk{2N}=\CLsixtysixRtwoNMax$). Trained on the sixth round's pool of several templates, C1 never took a second step either
+($\Rk{2}=\CLsixtyfourRtwoMax$ in all \CLsixtyfourCombos{} combinations, $D$ \CLsixtyfourDMin--\CLsixtyfourDMax; locked, with the verdict
+neither because on BART-base the first step reached only \CLsixtyfourROneBartLo--\CLsixtyfourROneBartHi).
+
+\paragraph{Regularized C1 (descriptive).}\claim{CL69}
+On month, C1-all was trained with a penalty on the size of its update relative to the encodings, at the largest of four weights that
+kept the first step on dev, and with Gaussian noise on the encodings. Neither composes ($\Rk{2N}=\CLsixtynineRtwoNMax$,
+$\Rk{2}\le\CLsixtynineRtwoMax$, $D\ge\CLsixtynineDMin$); the penalty leaves the edited slot \CLsixtynineNormDistLo--\CLsixtynineNormDistHi{}
+chords from $c(x+1)$, about where the source state lies.
+
+\paragraph{The state target at the slot (SS).}\claim{CL67}\claim{CL65}
+The sixth round's slot-only C3-U4 (cross-entropy on every step's sentence plus the slot's $L_2$ distance to the next clean code; up to
+four steps on plus, minus and alternating paths; 1200 updates) was retrained on the same combinations and seeds. Every seed keeps both
+one-way chains ($\Rk{2N}=\CLsixtysevenOneWayMin$, $D=\CLsixtysevenDMax$), as on three BART-base domains in the sixth round
+(\CLsixtyfiveUnits{} units, at least \CLsixtyfiveOneWayMin; alternating, exploratory: \CLsixtyfiveAltWeekdayLo--\CLsixtyfiveAltWeekdayHi{}
+on weekday, \CLsixtyfiveAltMonthLo--\CLsixtyfiveAltMonthHi{} on month, \CLsixtyfiveAltHourLo--\CLsixtyfiveAltHourHi{} on hour). Pooled
+over seeds, its alternating chains reach \CLsixtysevenAltBartLo{} and \CLsixtysevenAltBartHi{} on BART-base and \CLsixtysevenAltTfiveLo{}
+and \CLsixtysevenAltTfiveHi{} on T5Gemma, where \CLsixtysevenOffTfiveLo--\CLsixtysevenOffTfiveHi{} of the write at the slot leaves the
+span of the clean codes (at most \CLsixtysevenOffBartMax{} on BART-base).
+
+\paragraph{Decoder-only models (DO).}\claim{CL68}
+Units, thresholds and rules were the ninth round's (Section~\ref{sec:scope}), on its confirmation worlds, with seeds 68--70 for the
+trained editors. Mistral-Small~24B (Instruct-2501) and Gemma~3~12B (instruction-tuned) repeated every dev sentence exactly on both
+domains; Qwen3~32B, in its default thinking mode, repeated none, so Mistral entered as the first model of another family to pass.
+Layers 16 (Mistral) and 18 (Gemma~3) were chosen on dev as the lower median of the layers tied for the best single-step success of
+S-RRR-16. The latent pre-check removed before the lock the test of the state-supervised editor (DO5) on Gemma~3 in both domains, the
+alternating half of the freeze test on Gemma~3 weekday and the rank test (DO1a) on Gemma~3 month. On Gemma~3 month the spectrum was not
+ordered as predicted: the weakest plane was the Nyquist plane ($s_6=\CLsixtyeightGthreeSsix$), not the fundamental
+($s_1=\CLsixtyeightGthreeSone$). Decoded anyway, every removed test held except DO5, which composed in
+\CLsixtyeightGthreeCthreeCompose{} of \CLsixtyeightGthreeCthreeN{} seed--domain pairs; on Mistral, where the test held, it composed in
+\CLsixtyeightMistralCthreeCompose{} of \CLsixtyeightGthreeCthreeN{} (the other at \CLsixtyeightMistralCthreeSeedMin). Gemma~2~2B month, whose chains the eighth round's pilot had decoded, was run descriptively and every
+test held. Mistral's prompts lacked the model's control tokens (Appendix~\ref{app:deviations}).
+
+\subsection{Seed-level intervals}\label{app:seed-ci}
+Table~\ref{tab:seed-ci} gives, for \CLseventytwoRows{} trained-editor results, the world-cluster interval of the main text beside one that
+resamples seeds and then worlds. In the \CLseventytwoNonBoundary{} rows whose seeds are not all at 0 or 1, the second is at least as
+wide in every row and at least twice as wide in \CLseventytwoWiderTwice{} (median ratio \CLseventytwoMedianRatio).\claim{CL72}
+
+\input{generated/tables/seed_ci.tex}
+
+\subsection{Why state-supervised editors fail on the minus path}\label{app:minus-diag}
+Table~\ref{tab:minus-diag} and Figure~\ref{fig:minus-diag} relate the decoded minus chains of \CLseventyN{} C3-U4-class editors to
+quantities of a single step and of a latent chain, each on the split of the editor's decoded record. No single-step quantity separates
+the editors as well as the latent chain does (AUC \CLseventyLatentAUC); the largest deviation of a plane's gain from one and of its
+angle from the target's are the best single-step correlates ($\rho=\CLseventyGainRho$ and $\CLseventyAngleRho$), while where the write
+lands matters little (descriptive).\claim{CL70}
+
+\input{generated/tables/minus_diag.tex}
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{generated/figs/minus_diag.pdf}
+\caption{Minus-path diagnostics of the C3-U4-class editors (Table~\ref{tab:minus-diag}). (a) The latent chain's $\Rk{2N}$ (minus less
+plus) against the decoded minus $\Rk{2N}$; (b, c) median gain and angle error of each harmonic plane in one minus step, by whether the
+editor composes; (d) Spearman correlation of every quantity with the decoded minus $\Rk{2N}$.}\label{fig:minus-diag}
+\end{figure}
+
+\subsection{The slot-code theory on codes that are not ideal}\label{app:theory-sim}
+Table~\ref{tab:theory-sim} simulates the closed-form fit of Section~\ref{sec:fourier} on synthetic slot codes, one departure from an
+ideal code at a time.\claim{CL71} On an ideal code with decaying harmonic amplitudes, the nearest-state readout tolerates dropping the
+weakest planes, so ranks below $N-1$ compose (Proposition~3(d)); planes that are not orthogonal remove that slack, and at the largest
+cosine we measured the smallest composing rank is $N-1$. World-varying phases and amplitudes leave the exact map unchanged, offsets
+outside the span and small rotations of the planes or noise barely touch it, whereas offsets inside the span that vary across worlds
+cannot be absorbed by a shared affine map and break one-way chains at every rank, while alternating chains, whose errors cancel, mostly
+survive (\CLseventyoneOffsetAltMin). The last row combines all factors at moderate levels that were not calibrated to the measured
+codes, so it does not predict the real fits.
+
+\input{generated/tables/theory_sim.tex}
+
 \subsection{Further analyses}
 
 \paragraph{The readout model.}\claim{CL6}

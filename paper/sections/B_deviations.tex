@@ -142,3 +142,11 @@ descriptive long-chain units of the Table~\ref{tab:table1} editors on BART-base 
 them with the wrong operator, which the world-by-world check against the fifth round's records exposed; they were rerun, and the first
 results are kept beside the new ones. An analysis script failed once on a duplicated argument and was rerun after the fix, with no
 effect on any value.
+
+\paragraph{v15.} Before the lock: the job scheduler split the list of units passed to the first training jobs, so the slot-restricted
+state editors, the penalty grid and the noise controls were trained in later jobs with the same settings; a syntax error stopped the
+first latent pre-check, which ran after the fix, and the lock records the corrected script. After the lock: the decoder-only pipeline,
+reused from the ninth round, renders the chat template to text and then tokenizes it without special tokens. For Gemma~2, Gemma~3 and
+Qwen3 this gives the same tokens as the template applied directly, but Mistral's tokenizer splits its beginning-of-sequence and
+instruction markers into ordinary characters, so Mistral's gate, layer scan, latents and trained editors all used a prompt without the
+model's control tokens. The Mistral units ran as locked; their verdicts hold for that prompt (Section~\ref{sec:scope}).

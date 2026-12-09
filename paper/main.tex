@@ -35,11 +35,13 @@ that pass representations on without decoding them need edits that compose, movi
 Studying single-token attributes (weekdays, months, number words) of sentences that frozen encoder--decoder models reconstruct from their
 encoder states (BART-base; T5Gemma up to 9B--9B), we find that editors trained from the identity with the decoder objective alone pass
 the one-step test yet write an instruction that the decoder carries out rather than the next state, so their chains break. This holds
-for every editor form we tried and with closure or inverse constraints, and a probe's label of the target state does not help; started
+for every editor form we tried, wherever on the sentence it may write, in three decoder-only models, and with closure or inverse
+constraints, and a probe's label of the target state does not help; started
 from a state-writing editor, these objectives keep at most some of its paths. Composable edits move the slot along its state code,
 harmonic for the cyclic attributes, but learned ones compose only in part: editors trained with the next state's encoding as the target
 compose on one-way chains over two cycles, yet a fifth of these chains fail within four and editors trained over unrolled chains
-mostly fail on alternating ones, even when trained on chains as long as the test, whereas the exact closed-form step on the slot, which
+mostly fail on alternating ones, even when trained on chains as long as the test (restricted to the slot, they keep them on one
+backbone of two), whereas the exact closed-form step on the slot, which
 needed rank $N-1$ wherever we fitted it, held on every one-way chain over ten cycles; fitted on all tokens, operators spend rank on the context and retain the fundamental least, as
 preregistered. Comparing a latent readout of the slot with the decoded output after one step flags every editor trained from the
 identity with the decoder objective alone that takes the step, but most editors trained against a probe, and every editor started from a
