@@ -1,0 +1,196 @@
+{
+  "model": "gemma",
+  "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+  "role": "descriptive (the eighth-round pilot decoded Gemma 2 2B month chains on confirm7)",
+  "domains": {
+    "month": {
+      "gate": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "gate_v15": {
+        "token_check": {
+          "not_single_token": {
+            "train": 0,
+            "dev": 0,
+            "confirm7": 0
+          },
+          "passes": true
+        },
+        "reconstruction": {
+          "n": 384,
+          "k": 384,
+          "rate": 1.0,
+          "ci95": [
+            0.9900952857583228,
+            0.9999999999999999
+          ]
+        },
+        "dev_worlds": 32,
+        "passes": true,
+        "seconds": 5.997553110122681,
+        "seconds_per_generation": 0.015618628511826197
+      },
+      "amplitudes": {
+        "1": {
+          "dim": 2,
+          "a": 24.577350918365347,
+          "s": 12.901958456620045
+        },
+        "2": {
+          "dim": 2,
+          "a": 17.48465257410132,
+          "s": 17.550665503091388
+        },
+        "3": {
+          "dim": 2,
+          "a": 13.41851547519182,
+          "s": 18.936252339083712
+        },
+        "4": {
+          "dim": 2,
+          "a": 13.758596391731489,
+          "s": 23.805501612440555
+        },
+        "5": {
+          "dim": 2,
+          "a": 12.58653865615126,
+          "s": 24.29924865500922
+        },
+        "6": {
+          "dim": 1,
+          "a": 10.720932813727217,
+          "s": 21.441865627454433
+        }
+      },
+      "rstar_pred": 11,
+      "ranks": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        16
+      ],
+      "latents_sha256": {
+        "train": "3037450a8e7c00fa1d0e90ab795a71a3d165e5693bc43ccb47ac1ffdec8a7479",
+        "dev": "fc36ad0e8bb1db49932d0c49dcbc63a25dc5388ed84691629f80217b2a3be12a",
+        "confirm7": "4b0fd4787a699fbde63a730e80d4bf02b8b6fff1b8da251db11e88bba3fd6656"
+      },
+      "base_dev_single": {
+        "n": 384,
+        "k": 384,
+        "rate": 1.0,
+        "ci95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ]
+      },
+      "dev_single_seconds": 3.7632925510406494,
+      "editors": {
+        "C1/s68": {
+          "updates": 600,
+          "dev": {
+            "n": 768,
+            "k": 768,
+            "rate": 1.0,
+            "ci95": [
+              0.9950229949728752,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "train_seconds": 90.52427315711975,
+          "sha256": "4de660e47e7456adf2a67816e5ea4862808bc06009eec60a7d5f2d0df90ee449"
+        },
+        "C1/s69": {
+          "updates": 600,
+          "dev": {
+            "n": 768,
+            "k": 768,
+            "rate": 1.0,
+            "ci95": [
+              0.9950229949728752,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "train_seconds": 33.43041634559631,
+          "sha256": "437d9e480a8cebebdb04c1a6c3e300f625bb431c9d568d19d8a5ecd829a867b5"
+        },
+        "C1/s70": {
+          "updates": 600,
+          "dev": {
+            "n": 768,
+            "k": 768,
+            "rate": 1.0,
+            "ci95": [
+              0.9950229949728752,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "train_seconds": 76.58873844146729,
+          "sha256": "17738539da87c73c225ffdad24f5766f62202a68aaf9096b5b86159a08f7674e"
+        },
+        "C3U4/s68": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "train_seconds": 155.4428894519806,
+          "sha256": "ead35c7ef7813e4828053e0a5728f4cd0c31c7e4fdbe4ae782cc77dfb564c7b7"
+        },
+        "C3U4/s69": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "train_seconds": 247.92120552062988,
+          "sha256": "5b31a3caef6d3d96ab3f83c63c5c8988454d5142178f8e492f4fc83c18c59992"
+        },
+        "C3U4/s70": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "train_seconds": 140.63611817359924,
+          "sha256": "61f28a18ff38a4b4e0964ed00c7ffa62ae81613dbe904b8936a9e55d597c7c6f"
+        }
+      }
+    }
+  },
+  "layer_rule": "Gemma 2 2B: layer 10 (PLAN v15; the eighth-round rule)",
+  "layer": 10,
+  "resources": {
+    "max_memory_gb": 12.881930752,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "seconds": 827.2362470626831
+}

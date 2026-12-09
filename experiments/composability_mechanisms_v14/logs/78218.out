@@ -1,0 +1,5 @@
+[transformers] `MistralCommonBackend.apply_chat_template(..., tokenize=False)` is unsafe and may lead to unexpected behavior. Please consider using `tokenize=True` instead and don't encode the output manually.
+tokcheck15 mistral_small MistralCommonBackend identical False used ['<', 's', '>[', 'IN', 'ST', ']', 'Repeat', ' this'] direct ['<s>', '[INST]', 'Repeat', ' this', ' sentence', ' exactly', ':', ' Today']
+tokcheck15 gemma3_12b GemmaTokenizer identical True used ['<bos>', '<start_of_turn>', 'user', '\n', 'Repeat', '▁this', '▁sentence', '▁exactly'] direct ['<bos>', '<start_of_turn>', 'user', '\n', 'Repeat', '▁this', '▁sentence', '▁exactly']
+tokcheck15 gemma GemmaTokenizer identical True used ['<bos>', '<start_of_turn>', 'user', '\n', 'Repeat', '▁this', '▁sentence', '▁exactly'] direct ['<bos>', '<start_of_turn>', 'user', '\n', 'Repeat', '▁this', '▁sentence', '▁exactly']
+tokcheck15 qwen3_32b Qwen2Tokenizer identical True used ['<|im_start|>', 'user', 'Ċ', 'Repeat', 'Ġthis', 'Ġsentence', 'Ġexactly', ':'] direct ['<|im_start|>', 'user', 'Ċ', 'Repeat', 'Ġthis', 'Ġsentence', 'Ġexactly', ':']

@@ -1,0 +1,42 @@
+{
+  "entered": {
+    "mistral_small": {
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "role": "test"
+    },
+    "gemma3_12b": {
+      "domains": [
+        "weekday",
+        "month"
+      ],
+      "role": "test"
+    },
+    "gemma": {
+      "domains": [
+        "month"
+      ],
+      "role": "descriptive (the eighth-round pilot decoded Gemma 2 2B month chains on confirm7)"
+    }
+  },
+  "gates": {
+    "mistral_small": {
+      "weekday": true,
+      "month": true
+    },
+    "qwen3_32b": {
+      "weekday": false,
+      "month": false
+    },
+    "gemma3_12b": {
+      "weekday": true,
+      "month": true
+    },
+    "gemma": {
+      "month": true
+    }
+  },
+  "rule": "first non-Gemma model (Mistral-Small 24B, then Qwen3 32B) passing weekday and month; Gemma 3 12B on its passing domains; Gemma 2 2B month descriptive"
+}

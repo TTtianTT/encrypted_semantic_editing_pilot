@@ -1,0 +1,53 @@
+{
+  "name": "C1-all-norm_bart_month_s67_lam10",
+  "kind": "C1-all-norm",
+  "backbone": "bart",
+  "domain": "month",
+  "seed": 67,
+  "lam": 10.0,
+  "sigma": null,
+  "updates": 600,
+  "path": "local/C1-all-norm_bart_month_s67_lam10_u600.pt",
+  "sha256": "229abda8b0a256933e602a88a07b8f51ede8169dedb7933672c995cb08ea33f2",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    },
+    "minus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    }
+  },
+  "train_seconds": 44.04905438423157,
+  "decode_seconds": 2.944317102432251,
+  "train_terms": {
+    "ce": {
+      "first_k": 0.17437825091183184,
+      "last_k": 0.005942614357918501,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.03802846073056571,
+      "last_k": 0.022026913869194687,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.21240671187639237,
+      "last_k": 0.02796952829696238,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}

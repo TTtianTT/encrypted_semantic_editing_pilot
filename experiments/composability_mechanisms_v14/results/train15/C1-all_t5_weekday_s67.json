@@ -1,0 +1,53 @@
+{
+  "name": "C1-all_t5_weekday_s67",
+  "kind": "C1-all",
+  "backbone": "t5",
+  "domain": "weekday",
+  "seed": 67,
+  "lam": null,
+  "sigma": null,
+  "updates": 600,
+  "path": "local/C1-all_t5_weekday_s67_u600.pt",
+  "sha256": "a3f66a17e1c4246e1d78ee12beb5e5566cd9924f13c4cf7130f96d4fc9e3fd45",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 224,
+      "k": 224,
+      "rate": 1.0,
+      "ci95": [
+        0.9831397725393022,
+        1.0
+      ]
+    },
+    "minus": {
+      "n": 224,
+      "k": 224,
+      "rate": 1.0,
+      "ci95": [
+        0.9831397725393022,
+        1.0
+      ]
+    }
+  },
+  "train_seconds": 421.3955190181732,
+  "decode_seconds": 11.694249391555786,
+  "train_terms": {
+    "ce": {
+      "first_k": 0.22991532123152866,
+      "last_k": 7.00771862284455e-06,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.0,
+      "last_k": 0.0,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.22991532123152866,
+      "last_k": 7.00771862284455e-06,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}

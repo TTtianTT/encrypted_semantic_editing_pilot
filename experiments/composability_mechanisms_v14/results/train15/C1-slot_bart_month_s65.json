@@ -1,0 +1,53 @@
+{
+  "name": "C1-slot_bart_month_s65",
+  "kind": "C1-slot",
+  "backbone": "bart",
+  "domain": "month",
+  "seed": 65,
+  "lam": null,
+  "sigma": null,
+  "updates": 600,
+  "path": "local/C1-slot_bart_month_s65_u600.pt",
+  "sha256": "40e5e021970df5d4fac1c11847f0d51f29c96cac5b150d104a73f13c50f180ae",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    },
+    "minus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    }
+  },
+  "train_seconds": 17.02295422554016,
+  "decode_seconds": 1.755624771118164,
+  "train_terms": {
+    "ce": {
+      "first_k": 0.17667497128248214,
+      "last_k": 0.0016266407624061685,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.0,
+      "last_k": 0.0,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.17667497128248214,
+      "last_k": 0.0016266407624061685,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}

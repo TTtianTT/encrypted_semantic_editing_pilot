@@ -1,0 +1,53 @@
+{
+  "name": "C1-ctx_bart_month_s65",
+  "kind": "C1-ctx",
+  "backbone": "bart",
+  "domain": "month",
+  "seed": 65,
+  "lam": null,
+  "sigma": null,
+  "updates": 600,
+  "path": "local/C1-ctx_bart_month_s65_u600.pt",
+  "sha256": "215e32f69d285eca593b0e91077588e99646f54713a37d2da07e44b0cb2ff577",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    },
+    "minus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    }
+  },
+  "train_seconds": 14.667799234390259,
+  "decode_seconds": 1.8231019973754883,
+  "train_terms": {
+    "ce": {
+      "first_k": 0.18011791370809077,
+      "last_k": 0.0020826095411757705,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.0,
+      "last_k": 0.0,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.18011791370809077,
+      "last_k": 0.0020826095411757705,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}
