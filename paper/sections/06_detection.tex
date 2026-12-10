@@ -1,27 +1,28 @@
 \section{Checking composability}\label{sec:prediction}
 
-\paragraph{One decoded step flags decoder-trained instruction writes.}\claim{CL9}\claim{CL36}\claim{CL39}\claim{CL55}\claim{CL47}
+\paragraph{One decoded step flags decoder-trained instruction writes.}\claim{CL9}\claim{CL36}\claim{CL39}\claim{CL55}\claim{CL47}\claim{CL78}
 Because an instruction leaves the slot at the source while the decoder outputs the target, the step-1 disagreement $D$ exposes it. In the
 locked tests of the fifth round every decoder-trained cell had $D\ge\Dhi$ and failed, and every state-supervised cell had $D\le\Dlo$
 (the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is \CLnineCEDMin, the largest over the \CLnineStateDCells{}
-state-supervised cells \CLnineStateDMax; Figure~\ref{fig:fig5full}b), also at 9B--9B and for every later editor trained from the
-identity on the decoder objective alone. $D$ misses other failing editors: it flags the instruction writes of editors trained against
+state-supervised cells \CLnineStateDMax; Figure~\ref{fig:fig5full}b), also at 9B--9B and for the instruction writes of every later
+editor trained from the identity on the decoder objective alone; a readout that uses no harmonic model, the nearest clean code, gives
+the same $D$ in all \CLseventyeightCells{} cells of the fifth round (descriptive; Table~\ref{tab:readout-nearest}). $D$ misses other failing editors: it flags the instruction writes of editors trained against
 a probe of the slot in only \CLthirtynineFlagged{} of \CLthirtynineCells{} cells, and C1 started from a state write passes it although
-its chains break. Nor is $D$ a certificate of composition: \CLthirtysixFalseAccept{} of the
+most of its chains break. Nor is $D$ a certificate of composition: \CLthirtysixFalseAccept{} of the
 \CLthirtysixFalseAcceptN{} cells of one round's full grid with $D\le\Dlo$ do not compose, and across five rounds
 \CLfiftyfiveTrainedFail{} of the \CLfiftyfiveTrainedAccepted{} passing units of trained editors do not compose (both descriptive;
 Table~\ref{tab:d-accept}). $D$ tells whether the first step moved the slot's readout, not whether the chain will hold.
 
 \begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}
-\caption{(a) Unrolled decoder-trained editors are exact inside their training horizon and fail after it, a step counter. (b) Step-1
-disagreement $D$ against one-way $\Rk{2N}$ in the locked tests of the fifth round: decoder-trained and state-supervised editors are
-completely separated by $D$, but $D$ does not tell which state-supervised editors compose.}\label{fig:fig5full}\end{figure*}
+\caption{(a) Unrolled decoder-trained editors are exact inside their training horizon and fail after it: a step counter. (b) Step-1
+disagreement $D$ against one-way $\Rk{2N}$ (fifth round, locked): $D$ separates the two families but not which
+state-supervised editors compose.}\label{fig:fig5full}\end{figure*}
 
 \paragraph{Latent chains screen, mostly at the level of whole cells.}\claim{CL8}\claim{CL34}\claim{CL70}
 Running a chain on encoder states and reading the slot after every step predicts the decoded outcome for \CLeightAgreeBart{} of
 (world, cell) pairs on BART-base and \CLeightAgreeTfive{} on T5Gemma, against \CLeightNaiveBart{} and \CLeightNaiveTfive{} for a
-prediction from the first decoded step (locked; over all later cells \CLeightLatentBartVal{} and \CLeightLatentTfiveVal{} against
-\CLeightNaiveBartVal{} and \CLeightNaiveTfiveVal, descriptive; Figure~\ref{fig:fig6}). Most of the gain is at the level of whole cells: a baseline
+prediction from the first decoded step (locked; over all non-CE cells of the fifth round \CLeightLatentBartVal{} and
+\CLeightLatentTfiveVal{} against \CLeightNaiveBartVal{} and \CLeightNaiveTfiveVal, descriptive; Figure~\ref{fig:fig6}). Most of the gain is at the level of whole cells: a baseline
 that predicts from the same cell's dev chains falls short of it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi, and when the readout
 predicts that a chain composes it does in \CLthirtyfourPrecLo--\CLthirtyfourPrecHi{} of the worlds, its errors being mostly
 over-estimates (a locked estimate without a directional prediction; Table~\ref{tab:readout}). As a score, the latent
@@ -40,11 +41,10 @@ slot-only operator at rank $N-1$ held nearly everywhere: all \CLfiftythreeSRRRN{
 \includegraphics[width=\linewidth]{figs/fig_lc2_main.pdf}
 \caption{Long chains separate operators that one-step tests and short chains cannot. Share of worlds whose chain is still correct after
 each step, for the units that compose over $2N$ steps: one-way chains to $10N$ (top) and alternating chains to $4N$ (bottom). Thin lines
-are units, thick lines family medians. Only the slot-only operator at rank $N-1$ stays near one (one of its alternating units ends at
-\CLfiftynineSRRRMin); the C3-U4 editors of Table~\ref{tab:table1} fail within a few cycles.}\label{fig:lc2main}
+are units, thick lines family medians. The C3-U4 editors of Table~\ref{tab:table1} fail within a few cycles.}\label{fig:lc2main}
 \end{figure}
 
 \paragraph{What to check.}
 An edit that will be applied again should be tested as it will be used: on both one-way paths and on alternating chains, for at least as
-many steps as it will be applied. The step-1 disagreement cheaply rejects editors trained on the decoder objective alone, and a latent
-screen can rank candidates, but neither replaces decoded chains of that length.
+many steps as it will be applied. The step-1 disagreement cheaply rejects the instruction writes of editors trained from the identity on the
+decoder objective alone, and a latent screen can rank candidates, but neither replaces decoded chains of that length.

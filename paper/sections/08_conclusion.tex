@@ -6,9 +6,7 @@ decoder carries out, in encoder--decoder and decoder-only models alike. What com
 attribute's token, at rank $N-1$, the least an exact step can have, held on every one-way chain over ten cycles, whereas learned state
 writes held only in part, least on alternating chains and over longer horizons.
 
-Three consequences follow for latent edits. Decoding one step is the wrong acceptance test for an edit that will be applied again: test
-chains as they will be used. Among editors trained from the identity, only those given targets that encode the next state composed, so
-pipelines that cannot supply such targets at inference time should still use them in training. And no constant steering vector writes states exactly, so steering a
-variable that will be edited again needs a write that depends on the current state. The systems that motivate this work transform
-representations without decoding them; our results do not transfer to them directly, but they name the property such systems need from
-any edit applied inside them (limits: Section~\ref{sec:scope}).
+For latent edits, one decoded step is the wrong acceptance test for an edit that will be applied again: test chains as they will be
+used, train with targets that encode the next state where they can be had, and expect no constant steering vector to write states.
+Our results do not transfer directly to the systems that motivate this work, but they name the property those systems need from any
+edit applied inside them (limits: Section~\ref{sec:scope}).

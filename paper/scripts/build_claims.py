@@ -290,6 +290,8 @@ from derived_r22 import DERIVED_R22          # round 23 (lead): the round-22 B-l
 DERIVED.update(DERIVED_R22)
 from derived_r24 import DERIVED_R24          # round 24 (lead): counts the R7 review asked for
 DERIVED.update(DERIVED_R24)
+from derived_r25 import DERIVED_R25          # round 25 (lead): the round-24 B-line B80 (CL78, CL79)
+DERIVED.update(DERIVED_R25)
 
 # ---------------------------------------------------------------- round 7 (LEAD_ROUND7 B8): r*, protocol constants, item-19 numbers
 P8 = 'experiments/composability_mechanisms_v7/results/predictions.json'

@@ -17,37 +17,41 @@ descriptive), so we orthonormalize them in order of $k$ (Appendix~\ref{app:imple
 \emph{fundamental} ($k=1$) fixes the position on the whole cycle; higher harmonics separate neighbouring states. The one-step change of
 plane $k$ is $s_k\propto a_k\sin(\pi k/N)$ for amplitude $a_k$, and measured $s_1$ is the smallest in all \CLsevenCellsAll{} cells of
 the two main backbones (\CLsevenSoneSmallest{} of them in a locked test, the others exploratory), though not on Gemma~3 month
-(Section~\ref{sec:instructions}).
+(Section~\ref{sec:instructions}). Any $N$ centred points decompose so; the account claims which planes carry the state and how edits treat them
+(with the state words scrambled, closed-form operators still compose, at another rank, in \CLelevenScrComposable{} of
+\CLelevenScrTotal{} cells; descriptive).\claim{CL11}
 
 \paragraph{Rank $N-1$.}\claim{CL5}\claim{CL31}\claim{CL76}\claim{CL75}\claim{CL77}
 Write the clean slot code as $c(x)=\mu+\tilde c(x)$, with centred states spanning a subspace $S$ with orthogonal projector $P_S$, and
 let $\Omega$ be the linear map on $S$ that sends $\tilde c(x)$ to $\tilde c(x+1)$; it exists whenever the $N$ codes are in general
-position, and it advances harmonic plane $k$ by the angle $2\pi k/N$.
+position, and it advances each harmonic plane $k$, before orthonormalization, by the angle $2\pi k/N$.
 
 \emph{Proposition~1 (Appendix~\ref{app:theory}).} If an edit $T(h)=h+\Delta h+b$ sends every state exactly to the next, $T(c(x))=c(x+1)$
 for all $x$ with $N-1\mapsto0$, then $\operatorname{rank}\Delta\ge\dim S$, which is $N-1$ for $N$ codes in general position, and
 $\Delta^\star=(\Omega-I)P_S$, $b^\star=-\Delta^\star\mu$ attains the bound. Averaging the $N$ equations gives $\Delta\mu+b=0$, so $\Delta$
-equals $\Omega-I$ on $S$; a vector of $S$ that $\Omega$ fixes equals its own average over the cycle, which is zero, so $\Omega-I$ maps
-$S$ onto itself. One map serves all worlds when their offsets lie outside $S$ (Proposition~2).
+equals $\Omega-I$ on $S$; a vector of $S$ that $\Omega$ fixes equals its average over the cycle, and that average vanishes on every
+$\tilde c(x)$, which span $S$, so $\Omega-I$ maps $S$ onto itself. Worlds that share $\tilde c$ share one exact map when their offset
+differences are orthogonal to $S$ (Proposition~2).
 
 So an exact step must move every harmonic plane. $N-1$ is also the dimension of the affine span of $N$ points in general position and
 of the cyclic group's regular representation without its trivial part: the bound is elementary, and the question is whether edits of
 real codes reach it. Fitted on the slot alone, the operators compose at rank $N-1$ and fail one rank below in all
-\CLseventysixCombos{} model--domain combinations, and they fail there also when replayed in latent space without the decoder
-(Figure~\ref{fig:rank}), so the threshold belongs to the operators on these codes. The bound alone does not force it, since a chain
-survives an inexact step as long as the readout does. Short of rank, a least-squares fit on the slot keeps the planes in order of
-their one-step change per dimension (Proposition~2); at rank $N-2$ it keeps one line of the plane that changes least, on which the
-step pulls the state off the code (Remark~2, Appendix~\ref{app:theory}), at a cost that grows with that plane's share of the code.
-With amplitudes decaying as $1/k$ that plane is a high harmonic, and a simulation of non-ideal codes composes below $N-1$ in
-\CLseventyfiveBelow{} of \CLseventyfiveCells{} combinations. The measured amplitudes decay far more slowly ($a_k\propto k^{-\alpha}$,
-$\alpha$ from \CLseventysevenAlphaLo{} to \CLseventysevenAlphaHi), which makes the fundamental the plane that changes least in
-\CLseventysevenFundLeast{} of the \CLseventysevenCells{} combinations (\CLseventysevenFundLeastInvK{} under $1/k$) and the largest in
-\CLseventysevenFundLargest; with them the simulation puts the threshold at $N-1$ in \CLseventysevenMeasMatch, all but Gemma~3, which it
-does not capture at any rank (descriptive, measured after the first simulation missed; Appendix~\ref{app:theory-sim}).
+\CLseventysixCombos{} model--domain combinations; in latent space, without the decoder, they also fail below $N-1$ in all of them and
+compose at $N-1$ in all but Gemma~3 (descriptive; Figure~\ref{fig:rank}), so the threshold belongs to the operators on these codes. The bound alone does not force it, since a chain
+survives an inexact step as long as the readout does. On an ideal code, a least-squares fit short of rank keeps the planes in order of
+their one-step change per dimension (Proposition~2); at rank $N-2$ it keeps one line of the plane that changes least, and the step
+pulls that plane's coordinates up to $a_k/\sin(\pi k/N)$ from the centre (Remark~2, Appendix~\ref{app:theory}). With amplitudes
+decaying as $1/k$ that plane is a high harmonic of small $a_k$; with the measured amplitudes, which decay far more slowly
+($a_k\propto k^{-\alpha}$, $\alpha$ from \CLseventysevenAlphaLo{} to \CLseventysevenAlphaHi), it is the fundamental in
+\CLseventysevenFundLeast{} of the \CLseventysevenCells{} combinations measured (the encoder--decoder ones, Gemma~2 and~3, and
+Mistral-Small without control tokens), and the fundamental has the largest amplitude in \CLseventysevenFundLargest{} of them, one a tie. A simulation of non-ideal codes composes below $N-1$ in
+\CLseventyfiveBelow{} of these combinations with the $1/k$ spectrum and in none with the measured one, which puts the threshold at
+$N-1$ in \CLseventysevenMeasMatch, all but Gemma~3, whose codes it does not capture at any rank (descriptive, measured after the first
+simulation missed; Appendix~\ref{app:theory-sim}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figs/fig_rank.pdf}
-\caption{The rank threshold is already there without the decoder. One-way $\Rk{2N}$ (plus path) of the closed-form step fitted on the
+\caption{The rank threshold is already there without the decoder (descriptive). One-way $\Rk{2N}$ (plus path) of the closed-form step fitted on the
 slot, at ranks $N-3$ to $N+1$, in the model--domain combinations run in the model's own prompt format: decoded (solid; decoder-only
 models up to rank $N$) and replayed in latent space with the nearest clean code as readout (dashed). Every combination fails at $N-2$
 under both, and composes at $N-1$ when decoded; in latent space Gemma~3 stays below 90\% (Appendix~\ref{app:theory-sim}). Families are
@@ -62,12 +66,6 @@ need, they give up the fundamental first, as Proposition~2 predicts for slot fit
 \CLthirtytwoCells{} combinations judged). Freezing the fundamental breaks one-way chains at large displacements while alternating chains
 survive, as Proposition~3 predicts when the fundamental carries most of the readout's distance, as the locked weights give it near
 half a turn; this held in all \CLfiveVoneN{} locked cells of its first test (Figure~\ref{fig:fig2full}, Appendix~\ref{app:figures};
-Appendix~\ref{app:analyses}).
-
-\paragraph{What the account claims.}\claim{CL11}\claim{CL35}
-Any $N$ centred points decompose into harmonic planes; the content of the account is which planes carry the state and how edits treat
-them. Scrambling the order of the state words still gives composable closed-form operators (\CLelevenScrComposable{} of
-\CLelevenScrTotal{} cells), at a different rank, and editors that compose keep the slot near the gold code on every plane (descriptive;
 Appendix~\ref{app:analyses}).
 
 \paragraph{Learned state writes compose only in part.}\claim{CL48}\claim{CL54}\claim{CL57}\claim{CL67}\claim{CL73}\claim{CL70}

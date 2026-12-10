@@ -40,9 +40,9 @@ instruction write and $D\le\Dlo$ a readout-consistent first step, which says not
 
 \paragraph{Protocol.}\claim{CL37}
 The work ran in \CLmetaRounds{} rounds, each planned after the previous round's results. Each round committed its predictions, thresholds
-and decision rules to the repository (from the tenth round on as a tagged commit) before decoding any of its confirmation chains, on
-freshly generated worlds (the last seven rounds reused earlier rounds' worlds for their rank, fit-versus-apply, warm-start, unrolling,
-long-chain, write-location and projection tests), and sanity gates had to pass first. Two re-analyses in the twelfth round used chains
+and decision rules to the repository before decoding any of its confirmation chains, on freshly generated worlds (the last seven rounds
+reused earlier rounds' worlds for their rank, fit-versus-apply, warm-start, unrolling, long-chain, write-location, projection and
+decoder-only tests), and sanity gates had to pass first. Two re-analyses in the twelfth round used chains
 decoded earlier (Appendix~\ref{app:protocol}). The lock is ours, not an external registry's, and it does not protect the choice of what to test next, so the appendix lists
 every locked prediction and every cell we ran, the \CLthirtysevenDemotedAll{} conditions removed or demoted before or at their lock,
 and the units whose dev chains were decoded before a lock (Appendix~\ref{app:protocol}). Counting an expectation wherever a plan named a

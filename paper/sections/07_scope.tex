@@ -12,15 +12,14 @@ the first-order account of that drift, under which one-way errors cancel over ea
 locked tests (Remark~1 in Appendix~\ref{app:theory}; Appendix~\ref{app:analyses}).
 
 \paragraph{What this means for latent pipelines.}
-In the systems that motivate this work, edits or adapters trained end to end through a decoder see only the decoded output, which is
-C1's signal; on our attributes that signal produced instruction writes in every form that learned the step. Two remedies helped here,
-for learned editors only in part: a target that encodes the next state, needed only in training but not available where no encoder of
-the next state exists, as for a step of latent reasoning; and edits confined to the attribute's own state subspace, which the exact
-step uses and projecting learned writes onto it approximates. Either way, the edit should be tested on chains as long as its use.
+Edits or adapters trained end to end through a decoder see only the decoded output, C1's signal, which here produced instruction
+writes in every form that learned the step. Two remedies helped, for learned editors only in part: a target that encodes the next
+state, needed only in training but unavailable where no encoder of the next state exists, as for a step of latent reasoning; and edits
+confined to the attribute's own state subspace, which the exact step uses and projection approximates.
 
 \paragraph{Other limits.}\claim{CL28}\claim{CL43}\claim{CL13}\claim{CL40}\claim{CL50}
-States are single tokens, and natural text covers months only. With two attributes in one sentence, state writes applied in turn still
-decode correctly, though a frozen reader of the edited states misreads the weekday for several of them (Appendix~\ref{app:v12}); edits that must look content up elsewhere in the sentence did not compose: a two-layer attention
+States are single tokens, and natural text covers months only. With two attributes in one sentence, state writes applied in turn mostly
+still decode correctly, though a frozen reader of the edited states misreads the weekday for several of them (Appendix~\ref{app:v12}); edits that must look content up elsewhere in the sentence did not compose: a two-layer attention
 editor that points the slot to the next of three listed participants decays by 100 steps on all eight seeds
 ($\Rk{100}=\CLthirteenBindRhundredVal$), even given oracle routing (Appendix~\ref{app:analyses}). Decoding is greedy; with beam search
 (width 4) C1 still fails at the second step and RRR-16 still composes, but one C3-U4 cell falls from \CLfortythreeGreedy{} to

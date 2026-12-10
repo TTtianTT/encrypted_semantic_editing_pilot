@@ -331,12 +331,19 @@ C1's recipe (rank 16, one-step cross-entropy, 600 updates) was trained on seeds 
 every other non-pad token (C1-ctx) and on every token (C1-all, this round's reference), on both backbones, weekday and month; every
 editor passed admission. C1-slot has $\Rk{2}=\CLsixtysixSlotRtwoMax$ and $D=\CLsixtysixSlotDMin$ in every seed, with at least
 \CLsixtysixSlotOffMin{} of its write outside the span of the clean codes and the edited slot \CLsixtysixSlotDistLo--\CLsixtysixSlotDistHi{}
-chords from $c(x+1)$: it moves the slot off the code, not along it. C1-ctx leaves the slot at the source state and still takes the
+chords from $c(x+1)$: it moves the slot off the code, not along it. Projected onto the span of the clean codes, onto which SS-P projects its update
+(Appendix~\ref{app:v16}), the first writes of the \CLseventynineEditors{} C1-slot editors keep, as medians per backbone and domain,
+\CLseventynineNormLo--\CLseventynineNormHi{} of their norm and \CLseventynineStepLo--\CLseventynineStepHi{} of the distance between
+the clean codes of source and target (as trained, \CLseventynineWriteLo--\CLseventynineWriteHi{} times that distance), and every world
+still reads as the source state in latent space (descriptive; Table~\ref{tab:c1-proj}): the part of the write that lies in the span
+does not move the slot to the next state.\claim{CL79} C1-ctx leaves the slot at the source state and still takes the
 first step ($R_1=\CLsixtysixCtxROneMin$, $\Rk{2}\le\CLsixtysixCtxRtwoMax$), an instruction by construction. C1-all puts
 \CLsixtysixAllCtxLo--\CLsixtysixAllCtxHi{} of its write on the other tokens. No SL editor composes on any path
 ($\Rk{2N}=\CLsixtysixRtwoNMax$). Trained on the sixth round's pool of several templates, C1 never took a second step either
 ($\Rk{2}=\CLsixtyfourRtwoMax$ in all \CLsixtyfourCombos{} combinations, $D$ \CLsixtyfourDMin--\CLsixtyfourDMax; locked, with the verdict
 neither because on BART-base the first step reached only \CLsixtyfourROneBartLo--\CLsixtyfourROneBartHi).
+
+\input{generated/tables/c1_proj.tex}
 
 \paragraph{Regularized C1 (descriptive).}\claim{CL69}
 On month, C1-all was trained with a penalty on the size of its update relative to the encodings, at the largest of four weights that
@@ -425,7 +432,7 @@ Table~\ref{tab:theory-sim} simulates the closed-form fit of Section~\ref{sec:fou
 ideal code at a time.\claim{CL71} On an ideal code with decaying harmonic amplitudes, the nearest-state readout tolerates dropping the
 weakest planes, so ranks below $N-1$ compose (Proposition~3(d)); planes that are not orthogonal remove that slack, and at the largest
 cosine we measured the smallest composing rank is $N-1$. World-varying phases and amplitudes leave the exact map unchanged, offsets
-outside the span and small rotations of the planes or noise barely touch it, whereas offsets inside the span that vary across worlds
+orthogonal to the span and small rotations of the planes or noise barely touch it, whereas offsets inside the span that vary across worlds
 cannot be absorbed by a shared affine map and break one-way chains at every rank, while alternating chains, whose errors cancel, mostly
 survive (\CLseventyoneOffsetAltMin).
 
@@ -438,8 +445,9 @@ account for the real threshold.
 
 Nor does the decoder. Table~\ref{tab:latent-replay} replays the real fits in latent space, on the confirmation worlds' clean codes, with
 the nearest-state readout and with the vote readout of Section~\ref{sec:prediction}.\claim{CL76} At rank $N-2$ the latent chains fail in
-all \CLseventysixCells{} combinations (at most \CLseventysixNtwoLatentMax) as the decoded ones do (at most \CLseventysixNtwoDecodedMax;
-\CLseventysixNtwoLatentOnly{} combinations compose in latent space only), and at rank $N-1$ both compose in \CLseventysixNoneAgree; on
+all \CLseventysixCells{} runs (at most \CLseventysixNtwoLatentMax) as the decoded ones do (at most \CLseventysixNtwoDecodedMax;
+\CLseventysixNtwoLatentOnly{} runs compose in latent space only), and at rank $N-1$ both compose in \CLseventysixNoneAgree{} of
+the \CLseventysixCells{} runs (\CLseventysixCombos{} model--domain combinations, Mistral-Small run with and without its control tokens); on
 Gemma~3 the latent readouts reach only \CLseventysixGthreeLo--\CLseventysixGthreeHi{} where decoding reaches 1, so there the decoder
 corrects small latent errors rather than adding them. The threshold is a property of the fitted operators on these codes. The
 simulated codes differ from them in at least one way that bears on it: their harmonic amplitudes decay as $1/k$, so their weakest planes
@@ -458,11 +466,15 @@ does (at most \CLseventysevenMeasNtwoSeedMax{} in a seed, at most \CLseventyseve
 composes at no rank under any of the three spectra: with their large offsets inside the span it fails where the real fits compose,
 so it misses something about those codes beyond their amplitudes. With equal amplitudes and $N=12$ the simulated threshold is not
 monotone in rank: rank $N-3$ composes and $N-2$ does not, in \CLseventysevenFlatBelow{} combinations. Remark~2
-(Appendix~\ref{app:theory}) accounts for this: at rank $N-3$ the fit drops the whole fundamental, which then stays at the start state on
-the code, while at rank $N-2$ it keeps one line of it and pulls the chain off the code. Under the measured spectra the fundamental is the
-plane that changes least in \CLseventysevenFundLeast{} of the \CLseventysevenCells{} combinations, against \CLseventysevenFundLeastInvK{}
-under $1/k$, and the plane with the largest amplitude in \CLseventysevenFundLargest, so the plane that a fit of rank $N-2$ cuts carries
-much of the code. As far as this simulation goes, that is why the real threshold sits at the bound of Proposition~1.
+(Appendix~\ref{app:theory}) suggests why, though we have not tested it beyond ideal codes: at rank $N-3$ the fit drops the whole
+fundamental, which then stays at the start state on the code, while at rank $N-2$ it keeps one line of it and pulls the chain off the
+code. Under the measured spectra (the \CLseventysevenCells{} combinations of Table~\ref{tab:amp-profile}, without Qwen3 and with
+Mistral-Small without its control tokens) the fundamental is the plane that changes least in \CLseventysevenFundLeast{} of them,
+against \CLseventysevenFundLeastInvK{} under $1/k$, and the plane with the largest amplitude in \CLseventysevenFundLargest{} (one a tie),
+so the plane that a fit of rank $N-2$ cuts carries much of the code. These orderings use the root mean square over the training worlds;
+the locked per-plane test of the spectrum found the Nyquist plane changing less than the fundamental on Gemma~3 month
+(Appendix~\ref{app:v15}), and with the ridge of our fits the plane given up first can differ (Appendix~\ref{app:implementation}). As far
+as this simulation goes, that is why the real threshold sits at the bound of Proposition~1.
 
 \input{generated/tables/amp_profile.tex}
 
@@ -479,6 +491,15 @@ The decoder reads the state as a nearest neighbour that weighs the planes: a vot
 with the decoded state on \CLsixFullBart{} (BART) and \CLsixFullTfive{} (T5Gemma) of the steps of the fourth round's chains; equal
 plane weights give \CLsixEqualBart{} and \CLsixEqualTfive{}, the fundamental alone only \CLsixFundBart{} and \CLsixFundTfive{}. The
 multi-scale reading of these weights is exploratory.
+
+\paragraph{The step-1 check without the harmonic readout.}\claim{CL78}
+The readout of $D$ is built on the harmonic planes. Recomputed with the nearest clean code of the same world instead, $D$ is unchanged
+in all \CLseventyeightCells{} cells of the fifth round's locked test, \CLseventyeightCEDMin{} for each of the \CLseventyeightCE{}
+decoder-trained cells and \CLseventyeightStateDMax{} for each of the \CLseventyeightState{} state-supervised ones (descriptive;
+Table~\ref{tab:readout-nearest}). The step-1 vectors were recomputed from the cached clean encodings and the stored editors, and the
+locked vote readout of them matches the readout the chains recorded in every world.
+
+\input{generated/tables/readout_nearest.tex}
 
 \paragraph{The step-1 check across rounds.}\claim{CL55}
 Table~\ref{tab:d-accept} applies $D\le\Dlo$ as an acceptance rule to the one-way chains of every round that recorded $D$ (descriptive).

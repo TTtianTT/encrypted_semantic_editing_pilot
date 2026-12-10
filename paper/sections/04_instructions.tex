@@ -32,13 +32,16 @@ Nothing in C1's objective rewards a write that the decoder would accept again as
 write only has to change what the decoder reads, and one nearly constant write does that from every source state, whereas a state write
 must depend on the source: by Proposition~1 (Section~\ref{sec:fourier}) it rotates every harmonic plane of the slot code. We read the
 instruction as the cheaper solution of the one-step objective, which a target encoding the next state rules out (an interpretation; the
-measurements above are locked).
-\paragraph{Neither form, location nor constraints change what it writes.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}
+measurements above are locked, except the random-direction null).
+\paragraph{Neither form, location nor constraints change what it writes.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL79}
 Trained with C1's objective, a LoReFT intervention, a full-rank linear map, an MLP and a single optimised vector all write instructions
-(Table~\ref{tab:instr} in Appendix~\ref{app:analyses}; at C1's own learning rate the vector does not learn the step on T5Gemma). Where the editor may write does not matter either (Figure~\ref{fig:write}): restricted to the slot it still
+(Table~\ref{tab:instr} in Appendix~\ref{app:analyses}; at C1's own learning rate the vector learns only the minus step on BART-base
+and no step on T5Gemma). Where the editor may write does not matter either (Figure~\ref{fig:write}): restricted to the slot it still
 writes an instruction in every seed of the four combinations ($\Rk{2}=\CLsixtysixSlotRtwoMax$, $D=\CLsixtysixSlotDMin$; locked, as
-expected), with at least \CLsixtysixSlotOffMin{} of its write outside the span of the clean codes, and restricted to the other tokens it
-takes the first step through the context alone ($R_1=\CLsixtysixCtxROneMin$). Trained along chains of four steps, editors become exact
+expected), with at least \CLsixtysixSlotOffMin{} of its write outside the span of the clean codes; projected onto that span, its first
+write keeps a median \CLseventynineNormLo--\CLseventynineNormHi{} of its norm and leaves the slot read as the source state (share
+\CLseventynineSource; descriptive, Table~\ref{tab:c1-proj}). Restricted to the other tokens it takes the first step through the context
+alone ($R_1=\CLsixtysixCtxROneMin$). Trained along chains of four steps, editors become exact
 inside the horizon and fail past it, a step counter (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and
 \CLthreeCOneUfourTfiveVal). Closure and inversion constraints, which use no target encoding, are met without writing the state, and no one-way chain composes at
 any weight we tried (locked); under inversion, alternating chains often hold because each minus step undoes the plus step before it
@@ -76,11 +79,11 @@ in \CLseventyfourGthreeWdCthree{} of \CLseventyfourCthreeSeedsPer{} on weekday a
 decoded anyway, \CLseventyfourRemovedFail{} of the \CLseventyfourRemovedN{} conditions that the latent pre-check had removed before the
 lock fail (the state-supervised editor on Gemma~3, the alternating half of the freeze signature on Mistral weekday), so every condition
 holds in only \CLseventyfourAllCondHold. The locked failures are the order of the plane spectrum on Gemma~3 month and the freeze
-signature on Mistral month (against our expectation; Appendix~\ref{app:v16}).
+signature on Mistral month (against our expectation; Appendices~\ref{app:v15} and~\ref{app:v16}).
 
 \input{generated/tables/do_summary.tex}
 
 \paragraph{Started from a state write.}\claim{CL47}\claim{CL51}\claim{CL58}
-Trained from RRR-16 instead of the identity, every objective keeps a readout-consistent first step; without the state target each
-loses every chain its objective does not constrain, and with it not every chain (locked; \CLfiftyeightAllAgainst{} of the
+Trained from RRR-16 instead of the identity, every objective keeps a readout-consistent first step; without the state target most
+of the chains break, and with it not every chain (locked; \CLfiftyeightAllAgainst{} of the
 \CLfiftyeightAllTests{} verdicts went against our expectation; Appendices~\ref{app:v13} and~\ref{app:v14}).

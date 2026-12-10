@@ -37,16 +37,22 @@ on the Nyquist direction, $a_k^2(\cos\pi x-\cos\pi y)^2=2a_k^2(1-\cos\pi(x-y))=\
 for integers; for $k\notin K$ both sides are zero. $\square$
 
 \paragraph{Proposition 1 (rank threshold).}
+This holds for any code $c(x)=\mu+\tilde c(x)$, not only the ideal one; $S$ is the span of the $\tilde c(x)$.
 Let $T(h)=h+\Delta h+b$ with $\operatorname{rank}\Delta=r$. If $T(c(x))=c(x+1)$ for every $x$, the successor being cyclic
-($N-1\mapsto0$), then $r\ge\dim S$, which is $N-1$ when
-every harmonic is present. The bound is attained by $\Delta^\star=(\Omega-I)P_S$ and $b^\star=-\Delta^\star\mu$.
+($N-1\mapsto0$), then $r\ge\dim S$, which is $N-1$ for $N$ codes in general position and for the ideal code with every harmonic
+present. A linear map $\Omega:S\to S$ with $\Omega\tilde c(x)=\tilde c(x+1)$ then exists, and the bound is attained by
+$\Delta^\star=(\Omega-I)P_S$ and $b^\star=-\Delta^\star\mu$; such an $\Omega$ exists whenever the $N$ codes are in general position.
 
 \emph{Proof.} Averaging $\Delta c(x)+b=c(x+1)-c(x)$ over $x$ and using $\sum_x\tilde c(x)=0$ gives $\Delta\mu+b=0$, hence
-$\Delta\tilde c(x)=\tilde c(x+1)-\tilde c(x)=(\Omega-I)\tilde c(x)$ for every $x$. The $\tilde c(x)$ span $S$, so $\Delta$ agrees with
-$\Omega-I$ on $S$ and, by Lemma~1(b), maps $S$ onto $S$; hence $\operatorname{rank}\Delta\ge\dim S$. The pair $(\Delta^\star,b^\star)$
-satisfies every equation, since $T(c(x))=\mu+\Omega\tilde c(x)=c(x+1)$, and has rank $\dim S$. $\square$
+$\Delta\tilde c(x)=\tilde c(x+1)-\tilde c(x)$ for every $x$, and $\Omega=I+\Delta$ restricted to $S$ maps each $\tilde c(x)$ to
+$\tilde c(x+1)$, so $S$ to itself. If $\Omega v=v$ for some $v\in S$, then $v=\frac1N\sum_{t<N}\Omega^tv$; this average maps every
+$\tilde c(x)$ to $\frac1N\sum_x\tilde c(x)=0$ and the $\tilde c(x)$ span $S$, so $v=0$. Thus $\Delta=\Omega-I$ is injective on $S$ and
+$\operatorname{rank}\Delta\ge\dim S$. The pair $(\Delta^\star,b^\star)$ satisfies every equation, since
+$T(c(x))=\mu+\Omega\tilde c(x)=c(x+1)$, and has rank $\dim S$. For $N$ codes in general position the only linear relation among the
+$\tilde c(x)$ is $\sum_x\tilde c(x)=0$, which the cyclic shift preserves, so $\Omega$ is well defined; on the ideal code it is the
+rotation of Lemma~1(b). $\square$
 
-The bound concerns exact maps on one ideal code. As a check of our implementation, the closed-form fit on ideal codes first becomes exact
+The bound concerns exact maps on one code. As a check of our implementation, the closed-form fit on ideal codes first becomes exact
 at rank $\dim S$ in all \CLtheoryPoneCases{} codes tried (\CLtheoryPoneHolds{} of \CLtheoryPoneCases; $N\in\{4,7,8,12\}$, including a
 decaying amplitude profile and codes with missing harmonics). Under a nearest-state readout a chain can compose at a lower rank: if a gap
 in Proposition~2(b) drops exactly one plane $j$, the chain is correct at every step when $\lambda_j\max_t\delta_j(t)$ stays below the
@@ -73,7 +79,8 @@ $\mu_w+S$ that chains visit, every minimizer then rotates these planes exactly a
 $e_{(r)}=e_{(r+1)}$, a minimizer need not preserve the plane decomposition: $U$ may contain a single line of a tied plane, or mix two
 tied planes, in which case $P_U(\Omega-I)$ maps part of one plane into another.
 \item[(c)] Suppose $1\in K$ and $|K|\ge2$. At $r=\dim S-1$, every minimizer retains all planes except one direction of the fundamental
-(it keeps one line of the fundamental, which can be any line of it, and acts there as a projection of the rotation; Remark~2)
+(it keeps one line $\ell$ of the fundamental, which can be any line of it, and acts there as $I+P_\ell(\Omega_1-I)$: the coordinate
+along $\ell$ becomes that of the rotated vector and the one along $\ell^\perp$ is kept; Remark~2)
 if and only if $e_1<e_k$ for every other $k\in K$, that is, $a_1\sin(\pi/N)<a_k\sin(\pi k/N)$ for every $k\in K$ with $1<k<N/2$, and,
 if $N$ is even and $N/2\in K$, $a_1^2\sin^2(\pi/N)<2a_{N/2}^2$. In that case, at $r=\dim S-2\ge1$ the fundamental is the plane that every
 minimizer leaves unchanged. With equal amplitudes on $K$ the condition always holds.
@@ -132,14 +139,16 @@ line of it, and acts on the fundamental as $I+P_\ell(\Omega_1-I)$. In coordinate
 this is $\bigl(\begin{smallmatrix}\cos\theta_1&-\sin\theta_1\\0&1\end{smallmatrix}\bigr)$: the coordinate along $\ell^\perp$ keeps its
 initial value $y_0$, and the coordinate along $\ell$ follows $x_{t+1}=x_t\cos\theta_1-y_0\sin\theta_1$, which converges geometrically,
 with ratio $\cos\theta_1$, to $-y_0\cot(\pi/N)$. With $|y_0|$ up to $a_1$, the chain's projection onto the fundamental therefore tends
-to a point up to $a_1/\sin(\pi/N)\approx a_1N/\pi$ from the centre, far outside the circle of radius $a_1$ on which the fundamental's
-codes lie, whereas a frozen fundamental (rank $\dim S-2$) stays on that circle, at the start state. In the readout of
+to the point $(-y_0\cot(\pi/N),y_0)$, at distance $|y_0|/\sin(\pi/N)$ from the centre: off the circle of radius $a_1$ on which the
+fundamental's codes lie, outside it when $|y_0|>a_1\sin(\pi/N)$, and up to $a_1/\sin(\pi/N)\approx a_1N/\pi$ away; a frozen
+fundamental (rank $\dim S-2$) stays on that circle, at the start state. In the readout of
 Proposition~3 the fundamental contributes $2\lambda_1\langle P_1(h-\mu),P_1(c(y)-c(y'))\rangle$ to the score difference between two
 candidates $y,y'$, linear in the chain's projection onto it, because the codes of a plane all have the same norm there. A cut
 fundamental can therefore weigh up to $1/\sin(\pi/N)$ times as much as a frozen one, and a chain can fail at rank $\dim S-1$ where it
-succeeds at $\dim S-2$: the simulation of Appendix~\ref{app:theory-sim} shows this with equal amplitudes at $N=12$. The same holds for
-whichever two-dimensional plane changes least, with $\theta_k$ in place of $\theta_1$; a Nyquist line that changes least is dropped
-whole instead.
+succeeds at $\dim S-2$. Whether it does depends on $N$ and the amplitudes: with equal amplitudes and $N=12$ the frozen chain is correct
+at every step and the cut one is not, as in the simulation of Appendix~\ref{app:theory-sim}, while for $N\le8$ freezing the fundamental
+can cost more than cutting it. The same holds for whichever two-dimensional plane changes strictly least, with $\theta_k$ in place of
+$\theta_1$; a Nyquist line that changes least is dropped whole instead.
 
 As a check of our implementation on ideal codes, the planes retained by the fitted operator match the per-dimension ranking at \CLtheoryPtwoDim{} of
 the \CLtheoryPtwoRanks{} ranks compared, none of which cuts a plane. A ranking per plane instead of per dimension matches
@@ -219,9 +228,10 @@ observed frozen-fundamental chains at \CLtheoryTtwoBAgree{} of \CLtheoryTtwoBN{}
 Let the plus and minus operators be the exact maps $\Delta_+=(\Omega-I)P_S$ and $\Delta_-=(\Omega^{-1}-I)P_S$ (with the biases of
 Proposition~1). Suppose each step adds an off-manifold error that is linear in the centred code, $\epsilon_+(x)=B_+\tilde c(x)$ for the
 plus step and $\epsilon_-(x)=B_-\tilde c(x)$ for the minus step, both evaluated at the exact state before the step, with the ranges of
-$B_\pm$ orthogonal to $S$; evaluating each new error at the exact state, not at the state that earlier errors have already moved,
-neglects terms of order $\|B_\pm\|\,\|\epsilon\|$ and is the first-order part of this model, valid while $t\|B_\pm\|\ll1$; assume also that
-later steps carry an earlier error forward unchanged. Under these assumptions the formulas below are exact. The exact operators do so, because they vanish on the orthogonal complement of $S$, and so does a
+$B_\pm$ orthogonal to $S$, and assume that later steps carry an earlier error forward unchanged. Under these assumptions the formulas
+below are exact. They are the first order of a model in which the error map acts on the whole latent, $\epsilon_\pm(h)=B_\pm(h-\mu_w)$:
+there the error of a later step also acts on the earlier errors, terms of order $\|B_\pm\|\,\|\epsilon\|$ that are small while
+$t\|B_\pm\|\ll1$. The exact operators carry errors forward unchanged, because they vanish on the orthogonal complement of $S$, and so does a
 minimizer of Proposition~2 with $A=0$, such as the minimum-norm one; a general minimizer also carries such an error $\epsilon$ forward
 but adds $P_UA\epsilon$ to it. Minimizers cannot themselves create errors $B_\pm$, since their range lies in $S$; the remark concerns
 operators fitted on real encodings, whose leakage into $S$ it ignores. Under these assumptions:
