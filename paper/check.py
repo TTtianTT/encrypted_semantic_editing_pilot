@@ -6,7 +6,8 @@
     confirmed or decided (failed, mixed, not evaluable or demoted ones go to counter_predictions); a claim marked confirmed or decided has
     at least one confirmed or decided supporting prediction;
 4. no bare decimal numbers in the section text outside macros (numbers come from numbers.tex), except in comments and figure sizes;
-5. every "`\\macro` = value" in paper/FACTS.md equals the macro in generated/numbers.tex.
+5. every "`\\macro` = value" in paper/FACTS.md equals the macro in generated/numbers.tex;
+5b. every number with round: up / down (bound macros, round 22 B69) prints fmt_num(fmt, value, round) in claims.yaml and numbers.tex.
 Exit status 1 on failure."""
 import re
 import sys
@@ -51,6 +52,13 @@ def main():
             v = v[:-1] if v.endswith('.') and nums.get(m) != v else v   # a value that ends a sentence
             if nums.get(m) != v: errs.append(f'FACTS.md: \\{m} = {v} but numbers.tex has {nums.get(m)}')
         print('FACTS.md values checked:', k, flush=True)
+    nums = dict(re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}$', (PAPER / 'generated/numbers.tex').read_text(), re.M)); k = 0
+    for c in claims.values():                           # 5b. a bound macro (round: up / down) prints the directed value, in claims.yaml and numbers.tex
+        for n in c['numbers']:
+            if not n.get('round') or n.get('pending'): continue
+            k += 1; want = fmt_num(n['fmt'], n['value'], n['round'])
+            if not (n['text'] == want == nums.get(n['macro'])): errs.append(f"{n['macro']}: round {n['round']} of {n['value']} is {want}, claims.yaml {n['text']}, numbers.tex {nums.get(n['macro'])}")
+    print('directed-rounding macros checked:', k, flush=True)
     print('\n'.join(errs) if errs else 'check passed', flush=True); sys.exit(1 if errs else 0)
 
 

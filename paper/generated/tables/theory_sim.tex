@@ -56,5 +56,31 @@ Gemma 3 12B & month & 12 & -- & 0.00 / 0.00 / 0.48 & 0.00 / 0.00 / 0.19 & 11 & 1
 Mistral-Small 24B$^\dagger$ & weekday & 7 & 6 & 0.999 / 1.00 / 0.999 & 0.31 / 0.21 / 0.81 & 6 & 1.00 / -- & 0.00 / -- \\
 Mistral-Small 24B$^\dagger$ & month & 12 & $\leq$ 9 & 1.00 / 1.00 / 1.00 & 0.996 / 0.99 / 0.94 & 11 & 1.00 / -- & 0.00 / -- \\
 \bottomrule
+\end{tabular}
+\\[6pt]
+\textbf{(c) Calibrated, with three amplitude spectra $a_k$: $1/k$ (as in (b)), flat, and measured on the clean training codes; one-way plus $\Rk{2N}$}\\[2pt]
+\begin{tabular}{llr@{\hspace{8pt}}rl@{\hspace{8pt}}rl@{\hspace{8pt}}rl@{\hspace{8pt}}rl}
+\toprule
+& & & \multicolumn{2}{c}{real} & \multicolumn{2}{c}{simulated, $1/k$} & \multicolumn{2}{c}{simulated, flat} & \multicolumn{2}{c}{simulated, measured} \\
+model & domain & $N$ & $r^*$ & at $N-1$ / $N-2$ & $r^*$ & at $N-1$ / $N-2$ & $r^*$ & at $N-1$ / $N-2$ & $r^*$ & at $N-1$ / $N-2$ \\
+\midrule
+BART-base & weekday & 7 & 6 & 1.00 / 0.00 & $\leq$ 4 & 1.00 / 0.997 & 6 & 1.00 / 0.27 & 6 & 1.00 / 0.12 \\
+BART-base & month & 12 & 11 & 1.00 / 0.00 & $\leq$ 9 & 1.00 / 1.00 & $\leq$ 9 & 1.00 / 0.32 & 11 & 1.00 / 0.00 \\
+BART-base & hour & 12 & 11 & 1.00 / 0.17 & 10 & 1.00 / 1.00 & $\leq$ 9 & 1.00 / 0.31 & 11 & 1.00 / 0.00 \\
+BART-base & compass8 & 8 & 7 & 1.00 / 0.00 & $\leq$ 5 & 1.00 / 0.99 & 7 & 1.00 / 0.28 & 7 & 1.00 / 0.16 \\
+T5Gemma & weekday & 7 & 6 & 1.00 / 0.16 & 6 & 1.00 / 0.80 & 6 & 1.00 / 0.24 & 6 & 1.00 / 0.15 \\
+T5Gemma & month & 12 & 11 & 1.00 / 0.09 & $\leq$ 9 & 1.00 / 1.00 & $\leq$ 9 & 1.00 / 0.32 & 11 & 1.00 / 0.00 \\
+T5Gemma & hour & 12 & 11 & 1.00 / 0.03 & 10 & 1.00 / 1.00 & $\leq$ 9 & 1.00 / 0.30 & 11 & 1.00 / 0.00 \\
+T5Gemma & compass8 & 8 & 7 & 1.00 / 0.00 & 7 & 1.00 / 0.73 & 7 & 1.00 / 0.30 & 7 & 1.00 / 0.02 \\
+\midrule
+Gemma 2 2B & weekday & 7 & 6 & 1.00 / 0.14 & 6 & 1.00 / 0.58 & 6 & 1.00 / 0.22 & 6 & 1.00 / 0.02 \\
+Gemma 2 2B & month & 12 & 11 & 1.00 / 0.07 & $\leq$ 9 & 1.00 / 1.00 & $\leq$ 9 & 1.00 / 0.30 & 11 & 1.00 / 0.001 \\
+Gemma 3 12B & weekday & 7 & 6 & 1.00 / 0.00 & -- & 0.08 / 0.06 & -- & 0.00 / 0.00 & -- & 0.00 / 0.00 \\
+Gemma 3 12B & month & 12 & 11 & 1.00 / 0.03 & -- & 0.00 / 0.00 & -- & 0.00 / 0.00 & -- & 0.00 / 0.00 \\
+Mistral-Small 24B$^\dagger$ & weekday & 7 & 6 & 1.00 / 0.00 & 6 & 0.999 / 0.31 & 6 & 1.00 / 0.12 & 6 & 1.00 / 0.00 \\
+Mistral-Small 24B$^\dagger$ & month & 12 & 11 & 1.00 / 0.00 & $\leq$ 9 & 1.00 / 0.996 & 11 & 1.00 / 0.18 & 11 & 1.00 / 0.00 \\
+\midrule
+\multicolumn{5}{l}{cells whose simulated $r^*$ equals the real $r^*$} & \multicolumn{2}{l}{4 of 14} & \multicolumn{2}{l}{7 of 14} & \multicolumn{2}{l}{12 of 14} \\
+\bottomrule
 \end{tabular}}
 \end{table}

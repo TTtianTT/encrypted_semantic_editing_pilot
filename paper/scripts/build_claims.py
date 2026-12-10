@@ -438,11 +438,11 @@ def main():
                 if 'derived' in n: fn, fs = DERIVED[n['derived']]; v = fn(); files.update(fs); src = f"derived:{n['derived']}"
                 else: v = cp_worlds(n['file'], n['path'], get(read(n['file']), n['path'])); files.add(n['file'])
                 if 'scale' in n: v = v * n['scale']
-                txt = n['fmt'].format(v); pend = False
+                txt = fmt_num(n['fmt'], v, n.get('round')); pend = False
             except (FileNotFoundError, KeyError):
                 if not n.get('pending'): raise
                 v, txt, pend = None, None, True
-            nums.append(dict(macro=name, value=v, text=txt, source=src, path=n.get('path'), note=n.get('note'), pending=pend))
+            nums.append(dict(macro=name, value=v, text=txt, source=src, path=n.get('path'), note=n.get('note'), pending=pend, **({'fmt': n['fmt'], 'round': n['round']} if n.get('round') else {})))
             tex.append(f'\\newcommand{{\\{name}}}{{\\TODO{{v6}}}}' if pend else f'\\newcommand{{\\{name}}}{{{txt}}}')
         out.append(dict(id=c['id'], zh=c['zh'], en=c['en'], nature=c['nature'], predictions=c.get('predictions', []),
                         counter_predictions=c.get('counter_predictions', []), exploratory_sources=c.get('exploratory_sources', []), figures=c.get('figures', []),

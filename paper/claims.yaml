@@ -461,6 +461,8 @@ claims:
     path: null
     note: 'BART compass, egoside, daysago: largest relative fraction'
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLtwobRelTfiveMin
     value: 1.0
     text: '1.00'
@@ -1512,11 +1514,13 @@ claims:
     pending: false
   - macro: CLtenRRRMax
     value: 0.6125
-    text: '0.613'
+    text: '0.62'
     source: derived:v5_f_rrr_max
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLtenFFMin
     value: 1.0
     text: '1.00'
@@ -1539,6 +1543,8 @@ claims:
     path: null
     note: largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLtenBartFFMax
     value: 0.5375
     text: '0.54'
@@ -1729,6 +1735,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirteenEtwoDistLo
     value: 9.18698132619043
     text: '9'
@@ -1764,6 +1772,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLthirteenBtwo
     value: 0.8
     text: '0.80'
@@ -1871,11 +1881,13 @@ claims:
     pending: false
   - macro: CLthirteenHundredMax
     value: 0.0625
-    text: '0.062'
+    text: '0.07'
     source: derived:v7_k5_r100_max
     path: null
     note: 'v7 K5: max R_100 of Att2L-U8 over the 8 seeds'
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirteenSurvivors
     value: 5
     text: '5'
@@ -3268,11 +3280,13 @@ claims:
     pending: false
   - macro: CLseventeenDMin
     value: 0.9665271966527197
-    text: '0.967'
+    text: '0.96'
     source: derived:v8_n3_d_min
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLseventeenFoneBart
     value: 0.0
     text: '0.00'
@@ -4743,18 +4757,22 @@ claims:
     pending: false
   - macro: CLtwentythreeEllLo
     value: 0.8487512688996072
-    text: '0.849'
+    text: '0.84'
     source: derived:v9_p9b_ell_lo
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLtwentythreeAngHi
     value: 0.14337477218822006
-    text: '0.143'
+    text: '0.15'
     source: derived:v9_p9b_ang_hi
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLtwentythreeScrAngLo
     value: 0.2529875344640006
     text: '0.25'
@@ -4762,6 +4780,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLtwentythreeFundLo
     value: 0.30472553083666865
     text: '0.30'
@@ -4834,6 +4854,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLtwentyfourSBartWeekdayCOneRtwoVal
     value: 0.0
     text: '0.00'
@@ -5477,11 +5499,13 @@ claims:
     pending: false
   - macro: CLtwentysevenVfiveLo
     value: 0.028583499527608806
-    text: '0.029'
+    text: '0.02'
     source: derived:v9_p9c_v5_lo
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLtwentysevenNatTfive
     value: 0.004861111111111094
     text: '0.005'
@@ -5722,11 +5746,13 @@ claims:
   numbers:
   - macro: CLtwentynineBestROneMin
     value: 0.9875
-    text: '0.988'
+    text: '0.98'
     source: derived:v10_best_r1_min
     path: null
     note: CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLtwentynineBestRTwoMax
     value: 0.0
     text: '0.00'
@@ -5772,11 +5798,13 @@ claims:
     pending: false
   - macro: CLtwentynineDefPlusMax
     value: 0.19375
-    text: '0.19'
+    text: '0.20'
     source: derived:v10_def_plus_max
     path: null
     note: BART, C1 setting (CVc1, CVslot), plus path R_1, max over seeds
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLtwentynineDefMinusMin
     value: 1.0
     text: '1.00'
@@ -5786,11 +5814,13 @@ claims:
     pending: false
   - macro: CLtwentynineDefTfiveMax
     value: 0.38125
-    text: '0.38'
+    text: '0.39'
     source: derived:v10_def_t5_max
     path: null
     note: T5Gemma, C1 setting, R_1 max over seeds and both paths
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLtwentynineStMax
     value: 0.0
     text: '0.00'
@@ -6007,14 +6037,18 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLthirtyResidMax
     value: 0.4708990454673767
-    text: '0.471'
+    text: '0.48'
     source: derived:v10_tf_resid_max
     path: null
     note: dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor
       median, max over admitted editors
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirtyInvAltBartLo
     value: 0.35625
     text: '0.36'
@@ -6128,6 +6162,8 @@ claims:
     path: null
     note: RK-slot one-way R_2N at r = N - 2, max over combinations
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirtyoneJudged
     value: 5
     text: '5'
@@ -6200,6 +6236,8 @@ claims:
     note: 'the bound of the locked RK rule: RK-full one-way R_2N <= 0.50 at r = N
       - 1'
     pending: false
+    fmt: '{:.2f}'
+    round: up
 - id: CL32
   zh: 全序列算子牺牲的是基频（v10 RK_fund）
   en: A full-sequence operator at rank N - 1 sacrifices the fundamental plane.
@@ -6245,11 +6283,13 @@ claims:
     pending: false
   - macro: CLthirtytwoRhoOtherMin
     value: 0.5260129036479497
-    text: '0.526'
+    text: '0.52'
     source: derived:v10_rho_other_min
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
 - id: CL33
   zh: 非循环的序数属性（v10 ORD）
   en: On a non-cyclic ordinal attribute the CE editor again writes an instruction,
@@ -6294,11 +6334,13 @@ claims:
     pending: false
   - macro: CLthirtythreeRRRBart
     value: 0.9888888888888889
-    text: '0.989'
+    text: '0.98'
     source: derived:v10_ord_rrr_bart
     path: null
     note: min of the plus and minus R_6
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLthirtythreeRRRTfive
     value: 0.0
     text: '0.00'
@@ -6443,12 +6485,14 @@ claims:
   numbers:
   - macro: CLthirtyfiveStateMax
     value: 0.532370665784249
-    text: '0.53'
+    text: '0.54'
     source: derived:v10_hp_state_max
     path: null
     note: RRR-16 and C3-U4, max over backbones, domains, planes and steps of the median
       d_k
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirtyfiveLoReFTBartLow
     value: 0.2580918464129389
     text: '0.26'
@@ -6456,6 +6500,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirtyfiveLoReFTBartHigh
     value: 1.029411673980162
     text: '1.03'
@@ -6619,6 +6665,8 @@ claims:
     path: null
     note: CV-best and admitted TF on 3 paths, ORD-C1 on 2 paths
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLthirtysixInstrPaths
     value: 132
     text: '132'
@@ -7143,11 +7191,13 @@ claims:
     pending: false
   - macro: CLthirtynineDTenMax
     value: 0.021875
-    text: '0.022'
+    text: '0.03'
     source: derived:v11_pc_d10_max
     path: null
     note: PC1 and PC-U4 at beta 10, max D over combinations and seeds
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirtyninePConlyROneLo
     value: 0.7093750000000001
     text: '0.71'
@@ -7237,11 +7287,20 @@ claims:
     pending: false
   - macro: CLfortyReaderRRRMin
     value: 0.9750000238418579
-    text: '0.975'
+    text: '0.98'
     source: derived:v11_cons_reader_rrr_min
     path: null
     note: frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
     pending: false
+  - macro: CLfortyReaderRRRMinBd
+    value: 0.9750000238418579
+    text: '0.97'
+    source: derived:v11_cons_reader_rrr_min
+    path: null
+    note: frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
+    pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLfortyReaderCThreeBartLo
     value: 0.30000001192092896
     text: '0.30'
@@ -7315,6 +7374,8 @@ claims:
     note: FA-as one-way R_2N at r = N - 1, max over the H-fit combinations and both
       paths
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfortyoneSsMin
     value: 1.0
     text: '1.00'
@@ -7413,6 +7474,8 @@ claims:
     path: null
     note: admitted seeds at the judged betas
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLfortytwoRtwoMax
     value: 0.0
     text: '0.00'
@@ -7427,13 +7490,17 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLfortytwoUnadmittedROneMax
     value: 0.553125
-    text: '0.553'
+    text: '0.56'
     source: derived:v11_tfb_unadmitted_r1_max
     path: null
     note: editors that failed admission (descriptive)
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfortytwoResidLo
     value: 0.020476236939430237
     text: '0.02'
@@ -7498,11 +7565,13 @@ claims:
     pending: false
   - macro: CLfortythreeCOneBeamMax
     value: 0.00625
-    text: '0.006'
+    text: '0.01'
     source: derived:v11_ds_c1_beam_max
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfortythreeSeeds
     value: 5
     text: '5'
@@ -7805,6 +7874,8 @@ claims:
     path: null
     note: dev step-1 success of the plus editor after retraining, max over seeds
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfortysixTfiveAdmitted
     value: 3
     text: '3'
@@ -7971,6 +8042,8 @@ claims:
     path: null
     note: share of the step-1 write in the slot planes, WS-C1, max (descriptive)
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfortysevenRefInplaneLo
     value: 0.8623692065851114
     text: '0.86'
@@ -8335,6 +8408,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLfiftyAgainst
     value: 6
     text: '6'
@@ -9037,11 +9112,13 @@ claims:
     pending: false
   - macro: CLfiftyfourTfiveMonthMax
     value: 0.34375
-    text: '0.34'
+    text: '0.35'
     source: derived:v13_alt_t5_month_max
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
 - id: CL55
   zh: 以 D ≤ 0.20 作接受规则（跨轮，描述性）：记录了逐路径 D 的各轮中，被接受的单位里有相当一部分不组合
   en: Used as an acceptance rule across the rounds that recorded D per path, the step-1
@@ -9242,6 +9319,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfiftysevenAltBartLo
     value: 0.0375
     text: '0.037'
@@ -9409,11 +9488,13 @@ claims:
     pending: false
   - macro: CLfiftyeightWsAltBartHi
     value: 0.825
-    text: '0.825'
+    text: '0.83'
     source: derived:v14_wl2_ws_alt_bart_hi
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfiftyeightWsStayTfive
     value: 1
     text: '1'
@@ -9874,6 +9955,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLsixtythreeWlAltAgree
     value: 0.64375
     text: '0.64'
@@ -9975,6 +10058,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLsixtyfiveDMax
     value: 0.0
     text: '0.00'
@@ -10070,6 +10155,8 @@ claims:
     note: share of the step-1 write at the slot outside the span of the clean codes
       (WL definition)
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLsixtysixSlotDistLo
     value: 2.957921528109613
     text: '3.0'
@@ -10093,11 +10180,13 @@ claims:
     pending: false
   - macro: CLsixtysixCtxRtwoMax
     value: 0.03125
-    text: '0.031'
+    text: '0.04'
     source: derived:v15_sl_ctx_r2_max
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLsixtysixRtwoNMax
     value: 0.0
     text: '0.00'
@@ -10195,6 +10284,8 @@ claims:
     path: null
     note: share of the step-1 write at the slot outside the span of the clean codes
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLsixtysevenOffTfiveLo
     value: 0.2229476125728152
     text: '0.22'
@@ -10259,7 +10350,7 @@ claims:
     pending: false
   - macro: CLsixtyeightSRRRBelowMax
     value: 0.03125
-    text: '0.031'
+    text: '0.03'
     source: derived:v15_do_srrr_n2_max
     path: null
     note: S-RRR at rank N-2
@@ -10375,11 +10466,13 @@ claims:
   numbers:
   - macro: CLsixtynineRtwoMax
     value: 0.0125
-    text: '0.013'
+    text: '0.02'
     source: derived:v15_ctrl_r2_max
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLsixtynineRtwoNMax
     value: 0.0
     text: '0.00'
@@ -10394,6 +10487,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLsixtynineNormDistLo
     value: 1.0123168582887216
     text: '1.0'
@@ -10467,7 +10562,7 @@ claims:
   figures: []
   lock_commits: {}
   evidence:
-    paper/generated/theory_sim.json: 46bd417fab6b6d1f5250310303fe668a19312c08f68b302fc607512f15c2a37c
+    paper/generated/theory_sim.json: 5118694dd6040ad8815ecf9d86dda3278f84396e943ff911135eb06e95dbc46b
   numbers:
   - macro: CLseventyoneRstarSeven
     value: 6
@@ -10657,11 +10752,13 @@ claims:
     pending: false
   - macro: CLseventythreeOffMax
     value: 0.010665729235269782
-    text: '0.011'
+    text: '0.02'
     source: derived:v16_ssp_off_max
     path: null
     note: share of the step-1 write at the slot outside the span of the clean codes
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLseventythreeRfourNLo
     value: 0.19375
     text: '0.19'
@@ -10678,11 +10775,13 @@ claims:
     pending: false
   - macro: CLseventythreeShareMin
     value: 0.9893014238842909
-    text: '0.989'
+    text: '0.98'
     source: derived:v16_ssp_s_share_min
     path: null
     note: share of the world-centred variance of the training codes in S
     pending: false
+    fmt: '{:.2f}'
+    round: down
 - id: CL74
   zh: decoder-only（v16 DO-M、DO-Q，以及全部按模型自身提示格式运行的锁定组合）：Mistral（正确提示）weekday 复现、month
     在冻结检验上失败（F{1} plus 0.31 > 0.20）；Qwen3 32B 两个领域都复现；七个组合中五个复现；秩 N−1 都组合、N−2 都不组合，解码器目标的槽位编辑器都写指令
@@ -10736,6 +10835,8 @@ claims:
     path: null
     note: S-RRR at rank N-2, all seven combinations
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLseventyfourAllCOneRtwoNMax
     value: 0.0
     text: '0.00'
@@ -10745,11 +10846,13 @@ claims:
     pending: false
   - macro: CLseventyfourAllCOneDMin
     value: 0.8375
-    text: '0.838'
+    text: '0.83'
     source: derived:do_all_c1_d_min
     path: null
     note: seed median per combination (DO4)
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLseventyfourAllAgreeLo
     value: 0.8802083333333334
     text: '0.88'
@@ -10787,11 +10890,13 @@ claims:
     pending: false
   - macro: CLseventyfourSRRRBelowMax
     value: 0.075
-    text: '0.075'
+    text: '0.08'
     source: derived:v16_do_srrr_n2_max
     path: null
     note: rank N-2
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLseventyfourCOneRtwoNMax
     value: 0.0
     text: '0.00'
@@ -10801,11 +10906,13 @@ claims:
     pending: false
   - macro: CLseventyfourCOneDMin
     value: 0.90625
-    text: '0.906'
+    text: '0.90'
     source: derived:v16_do_c1_d_min
     path: null
     note: seed median per combination (DO4)
     pending: false
+    fmt: '{:.2f}'
+    round: down
   - macro: CLseventyfourAgreeLo
     value: 0.9510416666666667
     text: '0.95'
@@ -10883,7 +10990,7 @@ claims:
   figures: []
   lock_commits: {}
   evidence:
-    paper/generated/theory_sim.json: 46bd417fab6b6d1f5250310303fe668a19312c08f68b302fc607512f15c2a37c
+    paper/generated/theory_sim.json: 5118694dd6040ad8815ecf9d86dda3278f84396e943ff911135eb06e95dbc46b
   numbers:
   - macro: CLseventyfiveCells
     value: 14
@@ -10915,11 +11022,13 @@ claims:
     pending: false
   - macro: CLseventyfiveOffsetOtherMax
     value: 0.07054662148340671
-    text: '0.071'
+    text: '0.08'
     source: derived:b63_ins_offset_max_other
     path: null
     note: world-varying offsets inside S, in chords, every cell but Gemma 3
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLseventyfiveOffsetGthreeLo
     value: 0.26357014854962146
     text: '0.26'
@@ -10931,6 +11040,74 @@ claims:
     value: 0.4430023660499999
     text: '0.44'
     source: derived:b63_ins_offset_gemma3_hi
+    path: null
+    note: null
+    pending: false
+- id: CL76
+  zh: 在潜空间重放真实拟合的 S-RRR（B66，描述性）：18 个组合中秩 N−2 在潜空间与解码都失败（潜空间至多 0.16，解码至多 0.17）；秩 N−1
+    在 16 个组合中潜空间与解码都组合，Gemma 3 的潜空间读出只有 0.84–0.95 而解码为 1.00；阈值是算子在这些编码上的性质，不来自解码器
+  en: Replayed in latent space without the decoder, the fitted slot operators show
+    the same rank threshold in every combination, so the threshold is a property of
+    the operator on these codes rather than of the decoder.
+  nature: descriptive (round 21 B66; existing caches, CPU only)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits: {}
+  evidence:
+    paper/generated/latent_replay.json: 8909836c781c47895ea5f585f5034b159d33ce0ff5dfcfcc17aa1ee89eae3e47
+  numbers:
+  - macro: CLseventysixCells
+    value: 18
+    text: '18'
+    source: derived:b66_cells
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysixNtwoLatentMax
+    value: 0.1625
+    text: '0.17'
+    source: derived:b66_n2_latent_max
+    path: null
+    note: rank N-2, plus, either readout
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLseventysixNtwoDecodedMax
+    value: 0.16875
+    text: '0.17'
+    source: derived:b66_n2_decoded_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLseventysixNtwoLatentOnly
+    value: 0
+    text: '0'
+    source: derived:b66_n2_latent_ok_decoded_fail
+    path: null
+    note: combinations where the latent chain composes at rank N-2 and decoding fails
+    pending: false
+  - macro: CLseventysixNoneAgree
+    value: 16
+    text: '16'
+    source: derived:b66_n1_agree
+    path: null
+    note: 'rank N-1: both readouts and decoding at least 0.90'
+    pending: false
+  - macro: CLseventysixGthreeLo
+    value: 0.84375
+    text: '0.84'
+    source: derived:b66_g3_n1_latent_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysixGthreeHi
+    value: 0.95
+    text: '0.95'
+    source: derived:b66_g3_n1_latent_hi
     path: null
     note: null
     pending: false

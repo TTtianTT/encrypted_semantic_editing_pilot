@@ -1,17 +1,18 @@
-"""Round 21 B68 (LEAD_ROUND21 section 4; CPU): submission checks on a fresh tectonic build of the paper and on the anonymous supplement.
+"""Round 21 B68 / round 22 B72 (CPU): submission checks on a fresh tectonic build of the paper and on the anonymous supplement.
 Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job_cpu.slurm   (defq; no GPU). Output: generated/submission_check.md.
 (1) Page limit: the page holding '(limits: Section 7).' must be <= 8; the lines left on page 8 below that sentence (to the lowest body line
     of the page, in baselines of its column).
-(2) Anonymity: the words below, case-insensitive, in the PDF text (and its metadata) and in main.tex and every file it \\input's
-    (recursively). Hits are reported as file, line and word only; no text is changed. The words are stored rot13-encoded so that this file
-    does not itself contain them (supplement_anon.py asserts that no packaged file holds an author string). Distinctive words match as
-    substrings; the short words 'NTU' and the surname match as whole words only (as substrings 'ntu' would hit 'until', 'quantum', ...).
+(2) Anonymity: the author strings of anon_words.py, case-insensitive, in the PDF text (and its metadata) and in main.tex and every file it
+    \\input's (recursively). Hits are reported as file, line and word only; no text is changed. B72: the words are stored only as SHA-256
+    hashes (anon_words.py, n-gram matching), so no file of the package holds them in a reversible form; distinctive words match as
+    substrings, the short ones as whole words only.
 (3) Fonts: every font resource of every page (and of its form XObjects), via pypdf; embedded = a FontFile/FontFile2/FontFile3 in its
     descriptor (for Type0 fonts, in the descendant font's descriptor); Type3 fonts carry their glyphs as content streams and count as
     embedded. Also the file size.
 (4) Impact Statement and AI Disclosure Statement: present (as headings), their pages, and whether they come before or after the References.
 (5) Supplement: supplement_anon.py --write into a temporary directory (the default variant, without lock_commit); file count, total size,
-    size as a zip archive, and check (2) on every file. The temporary build and package directories are removed at the end."""
+    size as a zip archive, and check (2) on every file, also on its rot13 and reversed text (B72: no encoded copy either). The temporary
+    build and package directories are removed at the end."""
 import codecs
 import re
 import shutil
@@ -19,17 +20,14 @@ import subprocess
 import tempfile
 import zipfile
 from common import *
+from anon_words import find
 
-ROT = ['mnvybat', 'gggvnagg', 'tvguho.pbz', 'anaonat', '/qngnfrg1', '/ubzr/']          # substring words (rot13)
-ROT_WORD = ['agh', 'gvna']                                                              # whole-word words (rot13)
-WORDS = [codecs.decode(w, 'rot13') for w in ROT]; WHOLE = [codecs.decode(w, 'rot13') for w in ROT_WORD]
-PAT = re.compile('|'.join([re.escape(w) for w in WORDS] + [rf'\b{re.escape(w)}\b' for w in WHOLE]), re.I)
 MAIN = Path(subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()).parent
 TECTONIC = MAIN.parents[1] / 'envs' / 'tectonic' / 'bin' / 'tectonic'
 
 
-def scan_text(name, text):
-    return [dict(file=name, line=i, word=m.group(0)) for i, l in enumerate(text.split('\n'), 1) for m in PAT.finditer(l)]
+def scan_text(name, text, variants='plain'):
+    return [dict(file=name, line=i, word=w) for i, w in find(text, variants)]
 
 
 def input_files(f, seen):
@@ -112,7 +110,7 @@ def supplement(tmp):
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for p in files: zf.write(p, p.relative_to(d))
     hits = []
-    for p in files: hits += scan_text(str(p.relative_to(d)), p.read_text(errors='replace'))
+    for p in files: hits += scan_text(str(p.relative_to(d)), p.read_text(errors='replace'), 'all')
     return dict(files=len(files), bytes=size, zip_bytes=z.stat().st_size), hits
 
 
@@ -127,7 +125,7 @@ def main():
         tex_hits = [h for f in tex for h in scan_text(f, (PAPER / f).read_text())]
         pdf_hits = [dict(file=f'main.pdf p.{i + 1}', line=h['line'], word=h['word']) for i, t in enumerate(texts) for h in scan_text('', t)]
         meta = {str(k): str(v) for k, v in (R.metadata or {}).items()}
-        pdf_hits += [dict(file='main.pdf metadata', line=k, word=m.group(0)) for k, v in meta.items() for m in PAT.finditer(v)]
+        pdf_hits += [dict(file='main.pdf metadata', line=k, word=w) for k, v in meta.items() for _, w in find(v)]
         F = fonts(R)
         pos = {t: heading_pos(texts, t) for t in ('Impact Statement', 'AI Disclosure Statement', 'References')}
         sup, sup_hits = supplement(tmp)
@@ -146,7 +144,9 @@ def main():
         L.append(f'- Page 8: the sentence sits {pg["p8_y"]} pt from the page top; {pg["p8_space_pt"]} pt to the lowest body line of the page, '
                  f'i.e. {pg["p8_lines"]} lines at a baseline skip of {pg["p8_skip"]} pt.')
     L += ['', '## (2) Anonymity (PDF text, PDF metadata, main.tex and its \\input files)', '',
-          f'{len(tex)} tex files scanned; {len(R.pages)} PDF pages; metadata fields: {", ".join(sorted(meta)) or "none"}.', '']
+          f'{len(tex)} tex files scanned; {len(R.pages)} PDF pages; metadata fields: {", ".join(sorted(meta)) or "none"}.', '',
+          'Self-test of the hashed matcher on the absolute path of the local repository (a runtime value, held in no file): '
+          f'{len(find(str(MAIN)))} hits in the path, {len(find(codecs.encode(str(MAIN), "rot13"), "all"))} in its rot13 encoding (both expected > 0 on the machine the package is built on; counts only).', '']
     hits = tex_hits + pdf_hits
     L += [f'{len(hits)} hits.' if hits else 'No hits.']
     if hits: L += ['', '| file | line | word |', '| --- | --- | --- |'] + [f'| `{h["file"]}` | {h["line"]} | `{h["word"]}` |' for h in hits]

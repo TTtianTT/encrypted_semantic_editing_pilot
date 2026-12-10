@@ -9,7 +9,9 @@ Fresh tectonic build of `paper/` in a temporary directory: exit 0, 107 pages, un
 
 ## (2) Anonymity (PDF text, PDF metadata, main.tex and its \input files)
 
-48 tex files scanned; 107 PDF pages; metadata fields: /Author, /CreationDate, /Creator, /Keywords, /Producer, /Subject, /Title.
+49 tex files scanned; 107 PDF pages; metadata fields: /Author, /CreationDate, /Creator, /Keywords, /Producer, /Subject, /Title.
+
+Self-test of the hashed matcher on the absolute path of the local repository (a runtime value, held in no file): 2 hits in the path, 2 in its rot13 encoding (both expected > 0 on the machine the package is built on; counts only).
 
 1 hits.
 
@@ -19,7 +21,7 @@ Fresh tectonic build of `paper/` in a temporary directory: exit 0, 107 pages, un
 
 ## (3) Fonts and file size
 
-PDF size: 877,259 bytes (0.84 MiB). 60 fonts; not embedded: 0.
+PDF size: 880,114 bytes (0.84 MiB). 60 fonts; not embedded: 0.
 
 | font | type | embedded |
 | --- | --- | --- |
@@ -92,10 +94,5 @@ PDF size: 877,259 bytes (0.84 MiB). 60 fonts; not embedded: 0.
 
 ## (5) Anonymous supplement (`supplement_anon.py --write`, default variant without lock_commit)
 
-- 528 files, 8,636,799 bytes (8.24 MiB); as a zip archive 2,110,123 bytes (2.01 MiB).
-- Anonymity check (2) on every file: 2 hits.
-
-| file | line | word |
-| --- | --- | --- |
-| `paper/scripts/supplement_anon.py` | 17 | `/dataset1` |
-| `paper/scripts/supplement_anon.py` | 17 | `zailong` |
+- 535 files, 8,687,797 bytes (8.29 MiB); as a zip archive 2,131,508 bytes (2.03 MiB).
+- Anonymity check (2) on every file: no hits.

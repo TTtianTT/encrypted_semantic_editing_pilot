@@ -1,0 +1,277 @@
+{
+ "note": "Round 22 B71 (LEAD_ROUND22 section 4): Figure 3 of the rewrite, figs/fig_rank.pdf, one column (3.3 in): the rank threshold of the real slot\nfit S-RRR, decoded and replayed in latent space, from generated/latent_replay.json (B66).\nCombinations (16), each run in the model's own prompt format: the 8 encoder-decoder ones (BART-base and T5Gemma x weekday, month, hour,\ncompass8; the tenth round's rank split) and Gemma 2 2B weekday (ninth round) and month (fifteenth, descriptive), Gemma 3 12B weekday and\nmonth (fifteenth), Mistral-Small 24B weekday and month (sixteenth) and Qwen3 32B weekday and month (sixteenth). The fifteenth round's\nMistral-Small units (prompts without the model's control tokens) are not drawn.\nx = rank - (N - 1) in {-2, ..., 2} (ranks N-3 to N+1); y = one-way plus R_2N. One line per combination: solid with filled dots = decoded\n(the decoder-only rounds did not decode rank N+1, so those lines stop at x = 1), dashed with small open dots = latent replay read by the\nnearest clean code of the same world. Colour = model family (Okabe-Ito). The families are drawn at small horizontal offsets (at most\n+-0.1) so that coinciding lines stay visible; the offsets carry no meaning.",
+ "cells": {
+  "bart/weekday": {
+   "N": 7,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "bart/month": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "bart/hour": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.16875,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.06875,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "bart/compass8": {
+   "N": 8,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "t5/weekday": {
+   "N": 7,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.1625,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.1625,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "t5/month": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.29375,
+    "-1": 0.09375,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.09375,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "t5/hour": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.03125,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "t5/compass8": {
+   "N": 8,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "v9/gemma/weekday": {
+   "N": 7,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.1375,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.03125,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "v15/gemma/month": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.10625,
+    "-1": 0.075,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.00625,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "v15/gemma3_12b/weekday": {
+   "N": 7,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 0.8625,
+    "1": 0.94375,
+    "2": 0.94375
+   }
+  },
+  "v15/gemma3_12b/month": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.03125,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 0.84375,
+    "1": 0.925,
+    "2": 0.925
+   }
+  },
+  "v16/mistral_small/weekday": {
+   "N": 7,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.075,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "v16/mistral_small/month": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.06875,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "v16/qwen3_32b/weekday": {
+   "N": 7,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.03125,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.0,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  },
+  "v16/qwen3_32b/month": {
+   "N": 12,
+   "decoded": {
+    "-2": 0.0,
+    "-1": 0.04375,
+    "0": 1.0,
+    "1": 1.0,
+    "2": null
+   },
+   "latent_nearest": {
+    "-2": 0.0,
+    "-1": 0.04375,
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+   }
+  }
+ }
+}
