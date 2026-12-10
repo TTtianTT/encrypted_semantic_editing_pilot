@@ -73,6 +73,7 @@ $\mu_w+S$ that chains visit, every minimizer then rotates these planes exactly a
 $e_{(r)}=e_{(r+1)}$, a minimizer need not preserve the plane decomposition: $U$ may contain a single line of a tied plane, or mix two
 tied planes, in which case $P_U(\Omega-I)$ maps part of one plane into another.
 \item[(c)] Suppose $1\in K$ and $|K|\ge2$. At $r=\dim S-1$, every minimizer retains all planes except one direction of the fundamental
+(it keeps one line of the fundamental, which can be any line of it, and acts there as a projection of the rotation; Remark~2)
 if and only if $e_1<e_k$ for every other $k\in K$, that is, $a_1\sin(\pi/N)<a_k\sin(\pi k/N)$ for every $k\in K$ with $1<k<N/2$, and,
 if $N$ is even and $N/2\in K$, $a_1^2\sin^2(\pi/N)<2a_{N/2}^2$. In that case, at $r=\dim S-2\ge1$ the fundamental is the plane that every
 minimizer leaves unchanged. With equal amplitudes on $K$ the condition always holds.
@@ -122,7 +123,23 @@ rotate exactly. When exactly one plane $j$ of $K$ is dropped, that is, $r=\dim S
 frozen plane of Proposition~3; the minus-direction fit has the same $e_k$, because $|\exp(-\mathrm{i}\theta)-1|=|\exp(\mathrm{i}\theta)-1|$, so under the gap it
 drops the same plane, as Proposition~3(e) assumes. When several planes $F$ are dropped, the proof of Proposition~3 carries over with
 $\lambda_j\delta_j$ replaced by $\sum_{j\in F}\lambda_j\delta_j$, and revival then holds at multiples of
-$\operatorname{lcm}_{j\in F}N/\gcd(j,N)$; at ranks that cut a plane the proposition gives no frozen plane.
+$\operatorname{lcm}_{j\in F}N/\gcd(j,N)$; at ranks that cut a plane the proposition gives no frozen plane, and Remark~2 describes
+what happens instead.
+
+\paragraph{Remark 2 (a cut plane).}
+Under the condition of Proposition~2(c), at $r=\dim S-1$ every minimizer keeps one line $\ell$ of the fundamental, which can be any
+line of it, and acts on the fundamental as $I+P_\ell(\Omega_1-I)$. In coordinates along $\ell$ and $\ell^\perp$, oriented as $u_1,v_1$,
+this is $\bigl(\begin{smallmatrix}\cos\theta_1&-\sin\theta_1\\0&1\end{smallmatrix}\bigr)$: the coordinate along $\ell^\perp$ keeps its
+initial value $y_0$, and the coordinate along $\ell$ follows $x_{t+1}=x_t\cos\theta_1-y_0\sin\theta_1$, which converges geometrically,
+with ratio $\cos\theta_1$, to $-y_0\cot(\pi/N)$. With $|y_0|$ up to $a_1$, the chain's projection onto the fundamental therefore tends
+to a point up to $a_1/\sin(\pi/N)\approx a_1N/\pi$ from the centre, far outside the circle of radius $a_1$ on which the fundamental's
+codes lie, whereas a frozen fundamental (rank $\dim S-2$) stays on that circle, at the start state. In the readout of
+Proposition~3 the fundamental contributes $2\lambda_1\langle P_1(h-\mu),P_1(c(y)-c(y'))\rangle$ to the score difference between two
+candidates $y,y'$, linear in the chain's projection onto it, because the codes of a plane all have the same norm there. A cut
+fundamental can therefore weigh up to $1/\sin(\pi/N)$ times as much as a frozen one, and a chain can fail at rank $\dim S-1$ where it
+succeeds at $\dim S-2$: the simulation of Appendix~\ref{app:theory-sim} shows this with equal amplitudes at $N=12$. The same holds for
+whichever two-dimensional plane changes least, with $\theta_k$ in place of $\theta_1$; a Nyquist line that changes least is dropped
+whole instead.
 
 As a check of our implementation on ideal codes, the planes retained by the fitted operator match the per-dimension ranking at \CLtheoryPtwoDim{} of
 the \CLtheoryPtwoRanks{} ranks compared, none of which cuts a plane. A ranking per plane instead of per dimension matches
@@ -202,8 +219,9 @@ observed frozen-fundamental chains at \CLtheoryTtwoBAgree{} of \CLtheoryTtwoBN{}
 Let the plus and minus operators be the exact maps $\Delta_+=(\Omega-I)P_S$ and $\Delta_-=(\Omega^{-1}-I)P_S$ (with the biases of
 Proposition~1). Suppose each step adds an off-manifold error that is linear in the centred code, $\epsilon_+(x)=B_+\tilde c(x)$ for the
 plus step and $\epsilon_-(x)=B_-\tilde c(x)$ for the minus step, both evaluated at the exact state before the step, with the ranges of
-$B_\pm$ orthogonal to $S$; treat the errors to first order, which is valid while $t\|B_\pm\|\ll1$, and assume that later steps carry an
-earlier error forward unchanged. The exact operators do so, because they vanish on the orthogonal complement of $S$, and so does a
+$B_\pm$ orthogonal to $S$; evaluating each new error at the exact state, not at the state that earlier errors have already moved,
+neglects terms of order $\|B_\pm\|\,\|\epsilon\|$ and is the first-order part of this model, valid while $t\|B_\pm\|\ll1$; assume also that
+later steps carry an earlier error forward unchanged. Under these assumptions the formulas below are exact. The exact operators do so, because they vanish on the orthogonal complement of $S$, and so does a
 minimizer of Proposition~2 with $A=0$, such as the minimum-norm one; a general minimizer also carries such an error $\epsilon$ forward
 but adds $P_UA\epsilon$ to it. Minimizers cannot themselves create errors $B_\pm$, since their range lies in $S$; the remark concerns
 operators fitted on real encodings, whose leakage into $S$ it ignores. Under these assumptions:
@@ -221,6 +239,6 @@ about $\|B_+\|a_1N/\pi$), so at short horizons the one-way error can be the larg
 identity, not a result. The drift is invisible to the readout of Proposition~3, which scores only the planes of $K$; it can affect
 decoding only through the decoder's sensitivity to directions orthogonal to $S$ or through leakage into $S$. The assumption that errors
 are carried forward unchanged is itself in question for real encodings: the operators we fitted on them contract the off-manifold part,
-which exact minimizers of Proposition~2 cannot do, and exact inverses enlarge it (exploratory; Section~\ref{sec:scope}). Of the preregistered tests on held-out templates, the drift asymmetry was confirmed, while
+which exact minimizers of Proposition~2 cannot do, and exact inverses enlarge it (exploratory; Section~\ref{sec:scope}). Of the locked tests on held-out templates, the drift asymmetry was confirmed, while
 first-order cancellation and the pairing with exact inverses were not (Section~\ref{sec:scope}). The remark therefore remains an
 unconfirmed explanation.

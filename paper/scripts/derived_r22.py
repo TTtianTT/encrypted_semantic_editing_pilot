@@ -65,7 +65,8 @@ DERIVED_R22 = {
     'b70_real_n2_max': (lambda: max(v['real']['at_N_minus_2']['plus'] for v in _panel('measured').values()), [TS]),
     'b70_invk_n2_all_seeds': (lambda: _count('1/k', lambda v: all(x >= 0.90 for x in _seeds(v, 'N-2'))), [TS]),
 
-    # B73 (CL74, Table 3): the state-supervised slot editor in the decoder-only combinations (threshold 0.95, as in Table 3)
-    'do_all_c3_compose': (lambda: sum(v >= 0.95 for v in _do_c3()), [P9, P15, P16]),
+    # B73 (CL74, Table 3): the state-supervised slot editor in the decoder-only combinations; round 24: the paper's own criterion
+    # 'composes' (one-way R_2N >= 0.90), which gives the same 13 as the 0.95 first used (no seed lies in between)
+    'do_all_c3_compose': (lambda: sum(v >= 0.90 for v in _do_c3()), [P9, P15, P16]),
     'do_all_c3_n': (lambda: len(_do_c3()), [P9, P15, P16]),
 }

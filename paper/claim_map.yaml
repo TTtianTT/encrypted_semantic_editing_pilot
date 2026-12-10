@@ -1077,7 +1077,7 @@ claims:
   - id: CL34
     zh: 读出与各基线（v10 PB）
     en: The locked latent readout against six other predictors on five populations.
-    nature: descriptive (v10 PB, preregistered estimate)
+    nature: descriptive (v10 PB, locked estimate)
     predictions: []
     exploratory_sources: [v10 PB]
     figures: []
@@ -1148,6 +1148,7 @@ claims:
       - {macro: CLthirtysevenRemoved, file: experiments/composability_mechanisms_v9/results/dr.json, path: counts/dropped, fmt: '{:d}'}
       - {macro: CLthirtysevenMet, file: experiments/composability_mechanisms_v9/results/dr.json, path: counts/meets, fmt: '{:d}'}
       - {macro: CLthirtysevenNotMet, file: experiments/composability_mechanisms_v9/results/dr.json, path: counts/misses, fmt: '{:d}'}
+      - {macro: CLthirtysevenDemotedAll, derived: pa_demoted, fmt: '{:d}', note: 'round 24 (R7): entries removed or demoted before or at their lock, all rounds'}
       - {macro: CLthirtysevenNotEval, file: experiments/composability_mechanisms_v9/results/dr.json, path: counts/not_evaluable, fmt: '{:d}'}
       - {macro: CLthirtysevenRateTable, derived: v19_rate_without, fmt: '{:.3f}', note: 'round 15 B47: (confirmed + decided) / all locked rows of v1-v9 in predictions_all (G3_0 included)'}
       - {macro: CLthirtysevenRateAll, derived: v19_rate_with, fmt: '{:.3f}', note: 'round 15 B47: as RateTable plus the demoted rows that meet their original threshold'}
@@ -1584,6 +1585,7 @@ claims:
       - {macro: CLfiftysixCosMaxBart, file: paper/generated/plane_angles.json, path: raw_max_by_backbone/bart, fmt: '{:.2f}'}
       - {macro: CLfiftysixCosMaxTfive, file: paper/generated/plane_angles.json, path: raw_max_by_backbone/t5, fmt: '{:.2f}'}
       - {macro: CLfiftysixCells, file: paper/generated/plane_angles.json, path: cells, fmt: '{:d}', note: 'backbone-domain combinations'}
+      - {macro: CLfiftysixCosMaxDec, derived: do_dec_cos_max, fmt: '{:.2f}', round: up, note: 'round 24 (R7): largest plane cosine, decoder-only combinations of code_stats'}
   - id: CL57
     zh: 更长的展开（v14 AU）：在与测试一样长的链上训练（BART hour 到 2N，T5Gemma month 到 N，含交替路径），状态目标编辑器在交替链上仍不组合，在训练过的 world 上也一样；部分 seed 的 minus 路径也失败
     en: Trained on chains as long as the test (2N on BART-base hour, N on T5Gemma month), alternating ones included, state-target editors still do not compose on alternating chains, on their training worlds as well, and some seeds fail on the minus path too.
@@ -1900,8 +1902,16 @@ claims:
       - {macro: CLseventyfourAllAgreeHi, derived: do_all_agree_hi, fmt: '{:.2f}'}
       - {macro: CLseventyfourAllNaiveLo, derived: do_all_naive_lo, fmt: '{:.2f}'}
       - {macro: CLseventyfourAllNaiveHi, derived: do_all_naive_hi, fmt: '{:.2f}'}
-      - {macro: CLseventyfourAllCthreeCompose, derived: do_all_c3_compose, fmt: '{:d}', note: 'B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.95, seven locked combinations'}
+      - {macro: CLseventyfourAllCthreeCompose, derived: do_all_c3_compose, fmt: '{:d}', note: 'B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.90 (composes), seven locked combinations'}
       - {macro: CLseventyfourAllCthreeN, derived: do_all_c3_n, fmt: '{:d}'}
+      - {macro: CLseventyfourRemovedN, derived: do_removed_n, fmt: '{:d}', note: 'round 24 (R7): conditions the pre-check removed before the lock, seven combinations'}
+      - {macro: CLseventyfourRemovedFail, derived: do_removed_fail, fmt: '{:d}', note: 'of those, failing when decoded anyway'}
+      - {macro: CLseventyfourAllCondHold, derived: do_allcond_hold, fmt: '{:d}', note: 'combinations where every locked test and every removed condition holds'}
+      - {macro: CLseventyfourGthreeWdCthree, derived: do_g3_wd_c3, fmt: '{:d}'}
+      - {macro: CLseventyfourGthreeMoCthree, derived: do_g3_mo_c3, fmt: '{:d}'}
+      - {macro: CLseventyfourCthreeSeedsPer, derived: do_c3_seeds_per, fmt: '{:d}'}
+      - {macro: CLseventyfourAllCOneDLo, derived: do_c1_d_lo, fmt: '{:.2f}', note: 'ordinary rounding, as in Table 3'}
+      - {macro: CLseventyfourAllCOneDHi, derived: do_c1_d_hi, fmt: '{:.2f}'}
       - {macro: CLseventyfourSRRRMin, derived: v16_do_srrr_n1_min, fmt: '{:.2f}'}
       - {macro: CLseventyfourSRRRBelowMax, derived: v16_do_srrr_n2_max, fmt: '{:.2f}', round: up, note: 'rank N-2'}
       - {macro: CLseventyfourCOneRtwoNMax, derived: v16_do_c1_r2n_max, fmt: '{:.2f}'}
@@ -1939,6 +1949,7 @@ claims:
     figures: []
     numbers:
       - {macro: CLseventysixCells, derived: b66_cells, fmt: '{:d}'}
+      - {macro: CLseventysixCombos, derived: b66_combos, fmt: '{:d}', note: 'round 24 (R7): distinct model-domain combinations (Mistral-Small counted once)'}
       - {macro: CLseventysixNtwoLatentMax, derived: b66_n2_latent_max, fmt: '{:.2f}', round: up, note: 'rank N-2, plus, either readout'}
       - {macro: CLseventysixNtwoDecodedMax, derived: b66_n2_decoded_max, fmt: '{:.2f}', round: up}
       - {macro: CLseventysixNtwoLatentOnly, derived: b66_n2_latent_ok_decoded_fail, fmt: '{:d}', note: 'combinations where the latent chain composes at rank N-2 and decoding fails'}
@@ -1966,6 +1977,9 @@ claims:
       - {macro: CLseventysevenMeasNtwoMax, derived: b70_meas_n2_max, fmt: '{:.2f}', round: up}
       - {macro: CLseventysevenRealNtwoMax, derived: b70_real_n2_max, fmt: '{:.2f}', round: up}
       - {macro: CLseventysevenInvKNtwoAllSeeds, derived: b70_invk_n2_all_seeds, fmt: '{:d}', note: '1/k spectrum: cells whose 5 seeds all reach 0.90 at rank N-2'}
+      - {macro: CLseventysevenFundLeast, derived: b70_fund_least_meas, fmt: '{:d}', note: 'round 24: measured spectrum, cells where the fundamental has the smallest one-step change per dimension'}
+      - {macro: CLseventysevenFundLeastInvK, derived: b70_fund_least_invk, fmt: '{:d}'}
+      - {macro: CLseventysevenFundLargest, derived: b70_fund_largest, fmt: '{:d}', note: 'measured spectrum, cells where the fundamental has the largest amplitude'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

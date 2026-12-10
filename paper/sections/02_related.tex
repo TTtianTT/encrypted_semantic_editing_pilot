@@ -6,12 +6,17 @@ are unreliable across inputs~\citep{tan2024steering}. We ask whether an edited r
 write instructions, much as function vectors trigger a task by design~\citep{todd2024function}. Distributed alignment
 search~\citep{geiger2024das} writes a state by construction but needs the encoding of the target state at every step, and probe-guided
 interventions change a representation until a probe reads another value~\citep{ravfogel2021counterfactual,tucker2021modified,elazar2021amnesic},
-which our probe-trained editors achieve without writing the state. Weight editing~\citep{meng2022rome} and task
-arithmetic~\citep{ilharco2023task} combine different edits, and sequential weight edits interfere with one another~\citep{gupta2024editing,fang2025alphaedit};
-we apply one edit to its own output. Equivariant and homomorphic representation learning asks a learned representation to carry group
-actions faithfully~\citep{higgins2018definition,keurti2023hae}, and Koopman methods seek coordinates in which a dynamics acts linearly,
-so that it can be iterated~\citep{lusch2018koopman}; our representations are fixed by a frozen model, and we ask which edits act on them
-as the cyclic group does. Cyclic attributes lie on circles in
+which our probe-trained editors achieve without writing the state. Weight editing~\citep{meng2022rome} and task arithmetic~\citep{ilharco2023task} combine different edits, sequential weight edits
+interfere with one another~\citep{gupta2024editing,fang2025alphaedit}, and an edited fact should carry over to its
+consequences~\citep{cohen2024ripple}; we apply one activation edit to its own output. An instruction write resembles the illusion of
+subspace patching, where an intervention changes the output through a pathway other than the variable it seems to
+set~\citep{makelov2024subspace}. Equivariant and homomorphic representation learning asks a learned representation to carry group
+actions faithfully~\citep{higgins2018definition,keurti2023hae}; ours are fixed by a frozen model, and we ask which edits act on them as
+the cyclic group does. The closed-form step is a one-step linear model fitted on successive states, as in dynamic mode
+decomposition~\citep{schmid2010dmd}, which with the mean subtracted reduces to the discrete Fourier transform~\citep{chen2012dmd}, whose
+modes on a cycle of $N$ states are our harmonic planes. Koopman methods seek coordinates in which a dynamics can be iterated
+linearly~\citep{lusch2018koopman}, and one-step models are known to drift when iterated~\citep{venkatraman2015multistep}; we ask where
+in a frozen model's codes an edit must write to be iterated at all. Cyclic attributes lie on circles in
 language models~\citep{engels2025notall} and Fourier features carry modular arithmetic~\citep{nanda2023grokking}; composition here
 depends on the whole multi-plane code. Iterative image editing makes encode--decode cycles idempotent~\citep{shocher2024ign,almog2025reed,alharthi2026idempotent};
 an instruction write is a latent that the decoder maps to the target although the target's encoding differs from it

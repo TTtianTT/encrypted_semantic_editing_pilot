@@ -22,8 +22,11 @@ for C3-U4); gradients flow through the whole chain and both editors are updated 
 RRR-$r$ is penalized reduced-rank regression of the update $E(x\pm1)-E(x)$ on $E(x)$ over all tokens of the training pairs: with
 centred source and update matrices $X$ and $Y$, $C=X^\top X/n+\lambda I$ and the ridge solution $\hat B=C^{-1}X^\top Y/n$, it keeps
 $\hat B_r=\hat BV_rV_r^\top$, where $V_r$ holds the top $r$ right singular vectors of $C^{1/2}\hat B$, the principal output directions
-of the fitted updates; $\lambda$ is chosen per rank on an inner split of the training worlds. This is the reduced-rank regression of
-Proposition~2 (for $\lambda\to0$), not a truncation of the singular values of $\hat B$. FF-$r$ (fundamental-first) differs in one respect: its output subspace is
+of the fitted updates; $\lambda$ is chosen per rank on an inner split of the training worlds. For $\lambda\to0$ this is the reduced-rank
+regression of Proposition~2, not a truncation of the singular values of $\hat B$. With $\lambda>0$ it ranks plane $k$ by
+$e_kv_k/(v_k+\lambda)$ instead of $e_k$, where $v_k$ is the plane's input variance per dimension, which favours planes of large
+amplitude, usually the fundamental; the plane given up first can then differ from the one Proposition~2 names, a bias against the locked
+test of that ordering (Section~\ref{sec:fourier}). FF-$r$ (fundamental-first) differs in one respect: its output subspace is
 forced to contain the slot plane of the fundamental, $Q = \mathrm{orth}([Q_1, V_\perp])$, where $V_\perp$ are the top $r-2$ singular
 vectors of the fitted update with plane~1 removed. The slot-centred variants of v6 (S-RRR-$r$, $E_{\mathrm{all}}$) apply the same fits to
 the slot position only. The \emph{base operator} of a backbone--domain combination is RRR-16, except on T5Gemma hour, where the fourth

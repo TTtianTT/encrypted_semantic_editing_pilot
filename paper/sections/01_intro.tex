@@ -15,34 +15,36 @@ that computes on encrypted representations cannot read them~\citep{chen2022thex}
 text~\citep{fu2026c2c}, and reasoning can run in a continuous latent space~\citep{hao2024coconut}. An edit made there may be edited
 again, and what matters is whether edits \emph{compose}: applied $k$ times, an edit should move the represented variable by $k$ steps.
 We measure this where it can be measured exactly: a single-token cyclic attribute of a sentence (a weekday, a month) that a frozen
-encoder--decoder model reconstructs, edited in the encoder states and scored by decoding after every step, and the same attribute in the
-residual stream of decoder-only models. We find three things.
+encoder--decoder model reconstructs, edited in the encoder states, and the same attribute in the residual stream of decoder-only models.
+As in such a pipeline, each edit is applied to the latent that the previous edit produced, never to a re-encoding; we decode after every
+step only to score the chain. We find three things.
 
 \paragraph{Decoder-trained edits write instructions (Section~\ref{sec:instructions}).}\claim{CL1}\claim{CL2}\claim{CL21}\claim{CL29}\claim{CL30}\claim{CL66}\claim{CL74}
 An editor trained so that the decoder outputs the target sentence after one step does so in every world, yet fails at the second step in
 every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwoBartN$ each), while a closed-form map of the same form,
 fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited token still reads as the source state: the editor writes an
 \emph{instruction} that the decoder carries out, not the next state. No editor form, write location, training horizon, algebraic
-constraint or probe label that we tried changes this, and neither do four decoder-only models.
+constraint or probe label that we tried changes this when training starts from the identity, and neither do four decoder-only models.
 
-\paragraph{What composes is a write of the state (Section~\ref{sec:fourier}).}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}
+\paragraph{What composes is a write of the state (Section~\ref{sec:fourier}).}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}\claim{CL59}\claim{CL57}
 The states of a cyclic attribute lie on harmonic planes. A closed-form step fitted on the attribute's token composes from rank $N-1$,
-the least an exact step on such a code needs, and fails one rank below in all \CLseventysixCells{} model--domain combinations, decoded
-or replayed in latent space without the decoder (Figure~\ref{fig:rank}); at rank $N-1$ it held on every one-way chain over ten cycles
-(locked).
-Editors trained towards the next state's encoding learn state writes that keep one-way chains, but \CLfiftythreeSSFail{} of the
-\CLfiftythreeSSN{} that compose over two cycles fail within four (locked), and most lose alternating chains, even when trained on chains
-as long as the test.
+the least rank an exact step on $N$ states can have, and fails one rank below in all \CLseventysixCombos{} model--domain combinations,
+decoded or replayed in latent space without the decoder (Figure~\ref{fig:rank}); at rank $N-1$ it held on every one-way chain over ten
+cycles (locked). Editors trained towards the next state's encoding learn state writes, but these compose only in part:
+\CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} that compose on one-way chains over two cycles fail within four (locked; mixed, against
+our expectation), and of the \CLfiftynineSSN{} that compose on alternating chains over two cycles only \CLfiftynineSSHold{} still do at
+four (locked), even when trained on chains as long as the test.
 
 \paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL9}\claim{CL36}\claim{CL59}
-Comparing a readout of the edited token with the decoded output after one step flags every instruction write we trained from the
-identity, and running chains in latent space predicts most decoded outcomes. Neither certifies composition: editors trained against a
-probe pass the step-one check without writing the state, and decoded chains of two cycles miss failures that come later, more often on
-alternating paths (Figure~\ref{fig:lc2main}).
+Comparing a readout of the edited token with the decoded output after one step flags every editor that we trained from the identity on
+the decoder objective alone, and running chains in latent space predicts most decoded outcomes. Neither certifies composition: editors
+trained against a probe of the slot write instructions that pass the step-one check, and decoded chains of two cycles miss failures that
+come later, more often on alternating paths (Figure~\ref{fig:lc2main}).
 
 \paragraph{Protocol and scope.}\claim{CL37}
-Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules to a git tag before decoding any confirmation
-chain. We report every locked verdict: of \CLthirtyeightDecided{} decided tests, \CLthirtyeightAsExpected{} went as we expected,
-\CLthirtyeightAgainst{} against our expectation, and \CLthirtyeightNone{} had none (Appendix~\ref{app:protocol}). The evidence covers
-single-token attributes, two encoder--decoder families and four decoder-only models of three families; edits that must look content up
-elsewhere in the sentence did not compose (Section~\ref{sec:scope}).
+Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules to the repository before decoding any of its
+confirmation chains (two re-analyses of earlier chains aside; Appendix~\ref{app:protocol}). We report every locked verdict: of
+\CLthirtyeightDecided{} decided tests, \CLthirtyeightAsExpected{} went as we expected, \CLthirtyeightAgainst{} against our expectation,
+and \CLthirtyeightNone{} had none (Appendix~\ref{app:protocol}). The evidence covers single-token attributes, two encoder--decoder
+families and four decoder-only models of three families; edits that must look content up elsewhere in the sentence did not compose
+(Section~\ref{sec:scope}).

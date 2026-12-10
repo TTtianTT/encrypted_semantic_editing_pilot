@@ -35,13 +35,14 @@ pass representations on without decoding them, such as latent reasoning or model
 compose, moving a variable by $k$ steps when applied $k$ times. We measure composition exactly on single-token cyclic attributes
 (weekdays, months) of sentences that frozen encoder--decoder models reconstruct, and in the residual stream of four decoder-only models.
 Editors trained so that the decoder outputs the edited sentence pass the one-step test, yet they do not write the next state: they write
-an instruction that the decoder carries out, and their chains break at the second step. This holds for every editor form, write
-location, constraint and model we tried. What composes is a write of the state itself: the exact closed-form step on the attribute's
-token composes over ten cycles wherever we fitted it, and needs rank $N-1$ for $N$ states, as an exact step on their harmonic code must;
-learned state writes keep one-way chains but lose alternating ones over longer horizons. Comparing a readout of the edited token with
-the decoded output flags instruction writes after one step, but no short test certifies composition. Every confirmatory test was locked
-before decoding, over \CLmetaRounds{} rounds; we report every verdict, including the \CLthirtyeightAgainst{} that went against our
-expectations.
+an instruction that the decoder carries out, and their chains break as soon as they run past the steps they were trained on. This holds
+for every editor form, write location, constraint and model we trained from the identity. What composes is a write of the state itself:
+a closed-form step fitted on the attribute's token kept every one-way chain we ran over ten cycles, and fails below rank $N-1$ for $N$
+states, the least rank an exact step can have; learned state writes compose only in part, and many lose alternating or longer chains.
+Comparing a readout of the edited token with the decoded output after one step flags the editors trained from the identity on the
+decoder objective alone, but no short test certifies composition. We locked each round's predictions before decoding its confirmation chains (two
+re-analyses of earlier chains aside), over \CLmetaRounds{} rounds, and report every verdict, including the \CLthirtyeightAgainst{}
+decided tests that went against our expectations.
 \end{abstract}
 
 \input{sections/01_intro}

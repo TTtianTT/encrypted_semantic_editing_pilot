@@ -2,13 +2,22 @@
 
 This appendix collects analyses that the main text summarises. Round numbers refer to Table~\ref{tab:rounds}.
 
-\subsection{Details of Sections 4--7}
+\subsection{Details of Sections~\ref{sec:instructions}--\ref{sec:scope}}
 
 \begin{table}[H]\centering\small
 \input{generated/tables/table1_more.tex}
 \caption{Further results in the format of Table~\ref{tab:table1}: the step-1 prediction that the latent readout is compared with,
 unseen templates, natural text, decoding and re-encoding after every step (a reference that needs decoding), and binding.}
 \label{tab:table1-more}\end{table}
+
+\begin{table}[H]\centering\small
+\input{generated/tables/instr_compact.tex}
+\caption{Decoder-trained editors, BART-base / T5Gemma, pooled over worlds, seeds, cells and both one-way paths; one-way $\Rk{2N}=0$
+in every row. CV-best: one optimised vector added to the slot, at the learning rate chosen on dev; LoReFT-C1: a LoReFT intervention
+trained with C1's objective; TFcyc and TFinv: target-free editors constrained so that $N$ plus steps return the input, or so that a
+minus step undoes a plus step. $D$: step-1 disagreement. Target-free rows: admitted seeds only. Intervals, ranges and counts, and
+further editors: Table~\ref{tab:instr-more}.}\label{tab:instr}
+\end{table}
 
 \begin{table}[H]\centering\scriptsize
 \input{generated/tables/instr_full.tex}
@@ -446,10 +455,14 @@ these \CLseventysevenMeasNoneAllSeeds{} all five simulation seeds compose at ran
 does (at most \CLseventysevenMeasNtwoSeedMax{} in a seed, at most \CLseventysevenMeasNtwoMax{} on average, against at most
 \CLseventysevenRealNtwoMax{} for the real fits). Under $1/k$, by contrast, every seed composes at rank $N-2$ in
 \CLseventysevenInvKNtwoAllSeeds{} combinations. The other \CLseventysevenMeasNoRank{} are the Gemma~3 combinations, where the simulation
-composes at no rank under any of the three spectra, so it misses something about those codes beyond their amplitudes. With equal
-amplitudes and $N=12$ the simulated threshold is not monotone in rank: rank $N-3$ composes and $N-2$ does not, in
-\CLseventysevenFlatBelow{} combinations; we have not analysed this. As far as this simulation goes, the real threshold sits at the bound
-of Proposition~1 because the measured codes spread over all of their planes, none weak enough to leave unmoved.
+composes at no rank under any of the three spectra: with their large offsets inside the span it fails where the real fits compose,
+so it misses something about those codes beyond their amplitudes. With equal amplitudes and $N=12$ the simulated threshold is not
+monotone in rank: rank $N-3$ composes and $N-2$ does not, in \CLseventysevenFlatBelow{} combinations. Remark~2
+(Appendix~\ref{app:theory}) accounts for this: at rank $N-3$ the fit drops the whole fundamental, which then stays at the start state on
+the code, while at rank $N-2$ it keeps one line of it and pulls the chain off the code. Under the measured spectra the fundamental is the
+plane that changes least in \CLseventysevenFundLeast{} of the \CLseventysevenCells{} combinations, against \CLseventysevenFundLeastInvK{}
+under $1/k$, and the plane with the largest amplitude in \CLseventysevenFundLargest, so the plane that a fit of rank $N-2$ cuts carries
+much of the code. As far as this simulation goes, that is why the real threshold sits at the bound of Proposition~1.
 
 \input{generated/tables/amp_profile.tex}
 
@@ -494,7 +507,7 @@ predictor does not need decoder calibration.
 With world-cluster bootstrap intervals, the readout beats the per-cell majority reference by \CLtwentysevenVfiveBart{} (BART-base) and
 \CLtwentysevenVfiveTfive{} (T5Gemma) of (world, cell) pairs in the fifth round (lower bounds at least \CLtwentysevenVfiveLo{}), but on
 natural text with T5Gemma by only \CLtwentysevenNatTfive{} (lower bound \CLtwentysevenNatTfiveLo{}). A logistic regression on the latent
-margin and off-manifold distance stored by the locked simulations reaches \CLtwentysevenLbLo{}--\CLtwentysevenLbHi{}, below the readout. Section~\ref{sec:prediction} reports the preregistered comparison with six predictors that supersedes this analysis.
+margin and off-manifold distance stored by the locked simulations reaches \CLtwentysevenLbLo{}--\CLtwentysevenLbHi{}, below the readout. Section~\ref{sec:prediction} reports the locked comparison with six predictors that supersedes this analysis.
 
 \paragraph{Relative or absolute instructions (exploratory).}\claim{CL2b}
 Exploratory analyses suggest that where the decoder natively performs the operation (weekday and month on BART; all three tested
@@ -531,7 +544,7 @@ term calibrated on these probes receives weight zero and cannot change any predi
 from the slot only. On the cells of editors trained for few updates the slot readout agrees with the observed outcome for
 \CLfifteenCtOneAgree{} of the worlds (category accuracy \CLfifteenCtOneCat{}, \CLfifteenCtOneCells{} cells), against
 \CLfifteenCtTwoAgree{} on a reference set of closed-form operators, surgeries and longer-trained editors. We do not use ``unconverged''
-as a category: the preregistered criterion (dev canonical $L_2$ more than 20\% above that of RRR-16) does not separate composable from
+as a category: the locked criterion (dev canonical $L_2$ more than 20\% above that of RRR-16) does not separate composable from
 non-composable editors; C3 with 600 updates composes on weekday (median one-way $\Rk{2N} = \CLfifteenWeekdaySixHundred{}$) while C3 with
 900 updates does not on month ($\CLfifteenMonthNineHundred{}$), and both are ``unconverged'' by the criterion. The drift of the context
 away from the canonical states separates the failures only weakly (AUC \CLfifteenDriftAucCtOne{}; \CLfifteenDriftAucCtTwo{} on the
@@ -539,19 +552,19 @@ reference set).
 
 \paragraph{Why the predictor over-estimates.}\claim{CL15}
 We tested two explanations prospectively. First, adding margin and off-manifold checks to the readout does not help: on dev chains no
-threshold in the preregistered grid raised agreement on either backbone, so the checked predictor reduces to the slot readout (its
+threshold in the locked grid raised agreement on either backbone, so the checked predictor reduces to the slot readout (its
 tests became exploratory before the lock; on unseen templates with T5Gemma the agreement stays at \CLfifteenUFtwoAgree{}). Second, we
 repaired the latent at the first failing step and decoded once. For editors trained for few updates, placing the slot at the correct
 in-plane position while keeping its off-manifold part (PUSH) restores decoding in \CLfifteenRBPush{} of the cases taken from the sixth
 round and \CLfifteenRFourBPush{} of new cases from new seeds; removing only the off-manifold part (PROJ) restores
 \CLfifteenRBProj{} and \CLfifteenRFourBProj{}, and restoring only the context (CTX) restores \CLfifteenRBCtx{} and
 \CLfifteenRFourBCtx{}. This is consistent with under-writing the state, but because the context repair helps much more on the new cases, the
-preregistered rule classifies the result as unstable. An exploratory reading: when the slot is written ambiguously, the context sways
+locked rule classifies the result as unstable. An exploratory reading: when the slot is written ambiguously, the context sways
 the decoder; when the slot is clean, the decoder reads it alone (in all \CLfifteenProbes{} context-swap probes on dev). These repairs are
 diagnostics that use the gold state; they do not yield a better predictor. On T5Gemma's alternating chains on
 unseen templates both components matter (PROJ \CLfifteenRAProj{} and \CLfifteenRFourAProj{}, PUSH \CLfifteenRAPush{} and
 \CLfifteenRFourAPush{} on the original and the replication cases), and this mixed verdict replicated. The repairs leave normal steps
-almost intact, but the context repair keeps \CLfifteenRThreeCtx{} of them, just below the preregistered bound.
+almost intact, but the context repair keeps \CLfifteenRThreeCtx{} of them, just below the locked bound.
 
 \paragraph{Alternating chains on unseen templates.}\claim{CL16}
 The seventh round asked why alternating chains are weaker on unseen templates. On BART-base the failures of the unfrozen operator are
