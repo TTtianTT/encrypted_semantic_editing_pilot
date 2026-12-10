@@ -13,7 +13,8 @@ LOCK = {r: f'experiments/{d}/protocol_lock.json' for r, d in (('v1', 'symmetry_c
                                                              ('v11', 'composability_mechanisms_v10'), ('v12', 'composability_mechanisms_v11'),
                                                              ('v13', 'composability_mechanisms_v12'),       # round 14 B45: protocol_lock.json from tag v13-lock
                                                              ('v14', 'composability_mechanisms_v13'),       # round 19 B54: protocol_lock.json from tag v14-lock
-                                                             ('v15', 'composability_mechanisms_v14'))}      # round 20 B60: lock15's protocol_lock.json, lock_commit added from tag v15-lock (ledger15.py)
+                                                             ('v15', 'composability_mechanisms_v14'),       # round 20 B60: lock15's protocol_lock.json, lock_commit added from tag v15-lock (ledger15.py)
+                                                             ('v16', 'composability_mechanisms_v15'))}      # round 21 B65: lock16's protocol_lock.json, lock_commit added from tag v16-lock (ledger16.py)
 P = {r: f'experiments/{d}/results/predictions.json' for r, d in (('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
                                                                 ('v5', 'composability_mechanisms_v4'))}
 P['v1'] = 'experiments/symmetry_composability_v1/results/e1_predictions.json'
@@ -37,7 +38,7 @@ _s9 = lambda: [v['S'] for bb in ('bart', 't5') for v in read(P9R)['B'][bb].value
 _do9 = lambda: read(P9R)['DO']['gemma']['weekday']
 P5B = 'experiments/composability_mechanisms_v3/results/patch/p5_transplant_bart.json'; P5T = 'experiments/composability_mechanisms_v3/results/patch/p5_transplant_t5.json'
 V3AUD = 'experiments/composability_mechanisms_v2/data/audit.json'
-ROUND_DIRS = ['symmetry_composability_v1', 'composability_mechanisms_v1', 'composability_mechanisms_v2', 'composability_mechanisms_v3', 'composability_mechanisms_v4', 'composability_mechanisms_v5', 'composability_mechanisms_v6', 'composability_mechanisms_v7', 'composability_mechanisms_v8', 'composability_mechanisms_v9', 'composability_mechanisms_v10', 'composability_mechanisms_v11', 'composability_mechanisms_v12', 'composability_mechanisms_v13', 'composability_mechanisms_v14']
+ROUND_DIRS = ['symmetry_composability_v1', 'composability_mechanisms_v1', 'composability_mechanisms_v2', 'composability_mechanisms_v3', 'composability_mechanisms_v4', 'composability_mechanisms_v5', 'composability_mechanisms_v6', 'composability_mechanisms_v7', 'composability_mechanisms_v8', 'composability_mechanisms_v9', 'composability_mechanisms_v10', 'composability_mechanisms_v11', 'composability_mechanisms_v12', 'composability_mechanisms_v13', 'composability_mechanisms_v14', 'composability_mechanisms_v15']
 
 
 def _v3_sk():

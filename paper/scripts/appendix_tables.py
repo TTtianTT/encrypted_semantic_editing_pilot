@@ -11,7 +11,8 @@ from locked_en import LOCKED_EN
 ROUNDS = [('v1', 'symmetry_composability_v1'), ('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
           ('v5', 'composability_mechanisms_v4'), ('v6', 'composability_mechanisms_v5'), ('v7', 'composability_mechanisms_v6'), ('v8', 'composability_mechanisms_v7'),
           ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'), ('v11', 'composability_mechanisms_v10'), ('v12', 'composability_mechanisms_v11'),
-          ('v13', 'composability_mechanisms_v12'), ('v14', 'composability_mechanisms_v13'), ('v15', 'composability_mechanisms_v14')]
+          ('v13', 'composability_mechanisms_v12'), ('v14', 'composability_mechanisms_v13'), ('v15', 'composability_mechanisms_v14'),
+          ('v16', 'composability_mechanisms_v15')]
 UNITS = {  # one line per round: the units of the plan (from each round's protocol predictions and plan)
     'v1': 'rank threshold, symmetry, write geometry (P1--P8)', 'v2': 'gate, scrambled cycles (A), binding (B), write geometry (M), rank (R), questions Q1--Q4',
     'v3': 'gate, harmonic freezes (H), binding (B), native operations (N), token writes (T)', 'v4': 'gate, spectrum and multi-scale readout (V), allocation (R), unrolled CE (U), attention editors (X), long chains (S)',
@@ -23,7 +24,8 @@ UNITS = {  # one line per round: the units of the plan (from each round's protoc
     'v12': 'gate (G12-0), editors trained from a closed-form state write (WS), inventory of the minus path and latent screen (MP), other readouts on the label-target cells (DXP), two attributes over 48 alternating steps (CONS2); descriptive: WS write location and distance from the start, the full minus-path inventory',
     'v13': 'gate (G13-0), warm starts with a state target, a label-target objective and on weekday (WSC, WSP, WSD), latent screen of the warm-started editors (WSS), chains to four cycles (LC); descriptive: reader controls (RC), C3-U4 from the identity on the same worlds (WSC-ref), alternating chains of the state-supervised seed-cells (ALT)',
     'v14': 'gate (G14-0), longer unrolls of C3-U4 (AU), the $L_2$ state target alone (WL2), alternating chains to $4N$ (LC2 a), S-RRR one-way chains to $10N$ (LC2 b); descriptive: WL2 from the identity, the other LC2 (b) units and their drift (LC2 c), AU on training worlds, simulated against decoded chains, $D_{\\mathrm{re}}$ on warm starts (DRE), slot motion (SM)',
-    'v15': 'gate (G15-0), C1 restricted to the slot (SL), the state target restricted to the slot on one-way and alternating chains (SS), decoder-only replication on Mistral-Small 24B and Gemma 3 12B (DO); descriptive: C1 on the other tokens and on every token, C1 with a norm penalty or input noise, Gemma 2 2B month, write location'}
+    'v15': 'gate (G15-0), C1 restricted to the slot (SL), the state target restricted to the slot on one-way and alternating chains (SS), decoder-only replication on Mistral-Small 24B and Gemma 3 12B (DO); descriptive: C1 on the other tokens and on every token, C1 with a norm penalty or input noise, Gemma 2 2B month, write location',
+    'v16': 'gate (G16-0), the slot-only state editor with its update projected onto the span of the clean codes on one-way and alternating chains (SS-P), decoder-only replication in each model\'s own chat format on Mistral-Small 24B (DO-M) and Qwen3 32B without thinking (DO-Q); descriptive: chains to $4N$, write shares, per-plane gain and angle error, comparison with the fifteenth round\'s SS and Mistral results'}
 MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-slot': 'v2: is symmetry necessary? On a single-token slot every cyclic permutation is implemented and composed by a linear edit. v4: no long-range symmetry effect at a composable rank. v6: a context term does not repair the readout.',
     'H-bind': 'Failures come from binding: the target token depends on other positions, which a per-token shared linear map cannot read.',
@@ -90,6 +92,11 @@ MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-ssl-oneway-fails': '(rival of H-ssl-oneway) At least 2 seeds with $\\Rk{2N} \\leq 0.50$ on at least one one-way path.',
     'H-ssl-alt': 'C3-U4-slot also composes on alternating chains: at least 2 seeds with alternating $\\Rk{2N} \\geq 0.90$.',
     'H-ssl-noalt': '(rival of H-ssl-alt) At least 2 seeds with alternating $\\Rk{2N} \\leq 0.50$.',
+    # round 21 B65: the sixteenth round
+    'H-ssp-oneway': 'The slot-only state editor with its update projected onto the span of the clean codes (SS-P) keeps both one-way chains: at least 2 seeds with $\\Rk{2N} \\geq 0.90$ on plus and on minus.',
+    'H-ssp-oneway-fails': '(rival of H-ssp-oneway) At least 2 seeds with $\\Rk{2N} \\leq 0.50$ on at least one one-way path.',
+    'H-ssp-alt': 'SS-P also composes on alternating chains: at least 2 seeds with alternating $\\Rk{2N} \\geq 0.90$.',
+    'H-ssp-noalt': '(rival of H-ssp-alt) At least 2 seeds with alternating $\\Rk{2N} \\leq 0.50$.',
 }
 
 
@@ -127,7 +134,8 @@ V12_RULES = ('G12_0', 'WS_admission', 'WS', 'MP', 'DXP', 'CONS2')   # v12 protoc
 V13_RULES = ('G13_0', 'WS_admission', 'WS', 'WSS', 'LC')   # round 14 B45: v13 protocol.json, the locked tests (RC is descriptive; budget, run order, intervals general)
 V14_RULES = ('G14_0', 'admission', 'AU', 'WL2-ws', 'LC2a', 'LC2b')   # round 19 B54: v14 protocol.json, the locked tests (WL2-id, LC2c, DRE, SM descriptive)
 V15_RULES = ('G15-0', 'admission', 'SL', 'SS-oneway', 'SS-alt', 'DO')   # round 20 B60: v15 protocol.json (hypotheses and admission; controls and Gemma 2 descriptive)
-RULES = {'v12': V12_RULES, 'v13': V13_RULES, 'v14': V14_RULES, 'v15': V15_RULES}
+V16_RULES = ('G16-0', 'SS-P-oneway', 'SS-P-alt', 'DO-M', 'DO-Q')   # round 21 B65: v16 protocol.json (hypotheses; no admission block in the protocol)
+RULES = {'v12': V12_RULES, 'v13': V13_RULES, 'v14': V14_RULES, 'v15': V15_RULES, 'v16': V16_RULES}
 
 
 def thresholds():
@@ -138,6 +146,7 @@ def thresholds():
     for r, d in ROUNDS:
         pr = read(f'experiments/{d}/protocol.json')
         if r == 'v15': items = [(k, pr['admission'] if k == 'admission' else pr['hypotheses'][k]) for k in RULES[r]]   # v15: no thresholds summary; the hypotheses block
+        elif r == 'v16': items = [(k, pr['hypotheses'][k]) for k in RULES[r]]   # round 21 B65: v16, the hypotheses block
         else: items = pr['predictions'].items() if 'predictions' in pr else ((k, v) for k, v in pr['thresholds'].items() if k in RULES[r])   # v12, v13: thresholds summary
         for k, v in items:
             assert (r, k) in LOCKED_EN, f'no English rendering of the locked rule {r}/{k} (locked_en.py)'

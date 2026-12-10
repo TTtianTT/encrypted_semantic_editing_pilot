@@ -4517,7 +4517,7 @@
   "outcome": "decided",
   "expected": "replicates",
   "expected_source": "v15 plan l. 123",
-  "decided_class": "against"
+  "decided_class": "against expectation"
  },
  {
   "round": "v15",
@@ -4608,6 +4608,468 @@
   "experiment": "composability_mechanisms_v14",
   "lock": "2026-12-09",
   "id": "DO/gemma3_12b/month/DO1b (secondary)",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "G16_0 (post-lock gate)",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-oneway/bart/weekday",
+  "verdict": "H-ssp-oneway",
+  "outcome": "decided",
+  "expected": "H-ssp-oneway",
+  "expected_source": "v16 plan l. 69",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-alt/bart/weekday",
+  "verdict": "H-ssp-alt",
+  "outcome": "decided",
+  "expected": "H-ssp-alt",
+  "expected_source": "v16 plan l. 74",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-oneway/bart/month",
+  "verdict": "H-ssp-oneway",
+  "outcome": "decided",
+  "expected": "H-ssp-oneway",
+  "expected_source": "v16 plan l. 69",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-alt/bart/month",
+  "verdict": "H-ssp-alt",
+  "outcome": "decided",
+  "expected": "H-ssp-alt",
+  "expected_source": "v16 plan l. 74",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-oneway/t5/weekday",
+  "verdict": "H-ssp-oneway",
+  "outcome": "decided",
+  "expected": "H-ssp-oneway",
+  "expected_source": "v16 plan l. 69",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-alt/t5/weekday",
+  "verdict": "mixed",
+  "outcome": "mixed",
+  "expected": "H-ssp-alt",
+  "expected_source": "v16 plan l. 74"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-oneway/t5/month",
+  "verdict": "H-ssp-oneway",
+  "outcome": "decided",
+  "expected": "H-ssp-oneway",
+  "expected_source": "v16 plan l. 69",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "SS-P-alt/t5/month",
+  "verdict": "H-ssp-alt",
+  "outcome": "decided",
+  "expected": "H-ssp-alt",
+  "expected_source": "v16 plan l. 74",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday",
+  "verdict": "replicates",
+  "outcome": "decided",
+  "expected": "replicates",
+  "expected_source": "v16 plan l. 32",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO1a",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO2 F{1} alternating",
+  "verdict": "dropped before the lock (dev prediction 0.781; decoded 0.887)",
+  "outcome": "demoted",
+  "removed": {
+   "test": "DO-M/mistral_small/weekday",
+   "sub": "DO2",
+   "condition": "F{1} alternating",
+   "rule": "F{1} alt >= F_empty alt - 0.10",
+   "pred": 0.78125,
+   "pred_ref": 0.9,
+   "decoded": 0.8875,
+   "decoded_ref": 0.9,
+   "meets": false
+  },
+  "expected": "none",
+  "expected_source": ""
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO2 (kept conditions)",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO3",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO4",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO5",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO6",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/weekday/DO1b (secondary)",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month",
+  "verdict": "does not replicate",
+  "outcome": "decided",
+  "expected": "replicates",
+  "expected_source": "v16 plan l. 32",
+  "decided_class": "against expectation"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month/DO1a",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month/DO2",
+  "verdict": false,
+  "outcome": "failed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month/DO3",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month/DO4",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month/DO5 slot C3-U4 one-way (seed median)",
+  "verdict": "dropped before the lock (dev prediction 0.938; decoded 1.000 (seeds 1.000, 1.000, 0.281; 2 of 3 at the threshold))",
+  "outcome": "demoted",
+  "removed": {
+   "test": "DO-M/mistral_small/month",
+   "sub": "DO5",
+   "condition": "slot C3-U4 one-way (seed median)",
+   "rule": "R_2N >= 0.95",
+   "pred": 0.9375,
+   "pred_per_seed": {
+    "s71": 1.0,
+    "s72": 0.9375,
+    "s73": 0.71875
+   },
+   "decoded": 1.0,
+   "per_seed": {
+    "71": 1.0,
+    "72": 1.0,
+    "73": 0.28125
+   },
+   "seeds_meeting": 2,
+   "meets": true
+  },
+  "expected": "none",
+  "expected_source": ""
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month/DO6",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-M/mistral_small/month/DO1b (secondary)",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday",
+  "verdict": "replicates",
+  "outcome": "decided",
+  "expected": "replicates",
+  "expected_source": "v16 plan l. 47",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday/DO1a",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday/DO2",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday/DO3",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday/DO4",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday/DO5",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday/DO6",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/weekday/DO1b (secondary)",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month",
+  "verdict": "replicates",
+  "outcome": "decided",
+  "expected": "replicates",
+  "expected_source": "v16 plan l. 47",
+  "decided_class": "as expected"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month/DO1a",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month/DO2",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month/DO3",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month/DO4",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month/DO5",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month/DO6",
+  "verdict": true,
+  "outcome": "confirmed",
+  "expected": "prediction",
+  "expected_source": "the locked rule (Table 8)"
+ },
+ {
+  "round": "v16",
+  "experiment": "composability_mechanisms_v15",
+  "lock": "2026-12-09",
+  "id": "DO-Q/qwen3_32b/month/DO1b (secondary)",
   "verdict": true,
   "outcome": "confirmed",
   "expected": "prediction",

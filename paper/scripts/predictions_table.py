@@ -13,7 +13,7 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v9', 'composability_mechanisms_v8', 'results/predictions.json'), ('v10', 'composability_mechanisms_v9', 'results/predictions.json'),
           ('v11', 'composability_mechanisms_v10', 'results/predictions.json'), ('v12', 'composability_mechanisms_v11', 'results/predictions.json'),
           ('v13', 'composability_mechanisms_v12', 'results/predictions.json'), ('v14', 'composability_mechanisms_v13', 'results/predictions.json'),
-          ('v15', 'composability_mechanisms_v14', 'results/predictions.json')]
+          ('v15', 'composability_mechanisms_v14', 'results/predictions.json'), ('v16', 'composability_mechanisms_v15', 'results/predictions.json')]
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
 # LEAD_ROUND12 B44: the third round's gate is a node of its predictions file whose verdict key is 'pass' (not 'pass_'), so walk() does not
 # pick it up; it is read here and entered as v3/G3_0 in the same form as the other gates.
@@ -75,7 +75,8 @@ EXPECT_RULE = ('written = an explicit expectation or a prediction table that nam
 STRICT = ('v3 plan l. 323', 'v10 plan l. 110', 'v10 plan l. 133', 'v11 plan l. 108', 'v11 plan l. 132', 'v11 plan l. 181', 'v11 plan l. 225',
           'v11 plan l. 246', 'v11 plan l. 263', 'v11 plan l. 272', 'v12 plan l. 105', 'v12 plan l. 136', 'v12 plan l. 151', 'v12 plan l. 168',
           'v13 plan l. 78', 'v13 plan l. 90', 'v13 plan l. 102', 'v13 plan l. 115', 'v13 plan l. 138',
-          'v14 plan l. 80', 'v14 plan l. 92', 'v14 plan l. 106', 'v14 plan l. 117', 'v15 plan l. 57', 'v15 plan l. 83', 'v15 plan l. 88', 'v15 plan l. 123')   # round 20 B60: v14 (omitted in B54) and v15   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
+          'v14 plan l. 80', 'v14 plan l. 92', 'v14 plan l. 106', 'v14 plan l. 117', 'v15 plan l. 57', 'v15 plan l. 83', 'v15 plan l. 88', 'v15 plan l. 123',
+          'v16 plan l. 32', 'v16 plan l. 47', 'v16 plan l. 69', 'v16 plan l. 74')   # round 21 B65: v16; round 20 B60: v14 (omitted in B54) and v15   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
 
 
 def expectation(r, pid):
@@ -351,6 +352,67 @@ def v15_rows(d):
     return out
 
 
+# Round 21 (B65): the sixteenth round; expectation lines of paper/PLAN_v16.md (= experiments/composability_mechanisms_v15/PLAN_v16.md).
+# results/predictions.json (analyze16) is read as written.
+V16_SOURCE = {'SS-P-oneway': 'v16 plan l. 69', 'SS-P-alt': 'v16 plan l. 74', 'DO-M': 'v16 plan l. 32', 'DO-Q': 'v16 plan l. 47'}
+V16_DO = ('DO-M/', 'DO-Q/')
+
+
+def v16_removed(d):
+    """As v15_removed, for the sixteenth round: the DO conditions the ninth round's latent pre-check (precheck16, first 32 dev worlds)
+    removed before the lock (results/do_sim16_<model>_summary.json, keep false), with the dev prediction, the decoded value (per seed and
+    the number of seeds meeting the threshold for DO5) and whether the decoded value meets the original locked threshold."""
+    p = read(f"experiments/{d}/results/predictions.json"); out = []
+    for k, t in p['tests'].items():
+        if not k.startswith(V16_DO): continue
+        _, m, dm = k.split('/'); pc = read(f"experiments/{d}/results/do_sim16_{m}_summary.json")['precheck'][dm]
+        for c, x in pc.items():
+            if x['keep']: continue
+            if c == 'DO2_F1_alt':
+                o = t['DO2']['observed']; ref = o['Fempty_alt'] - 0.10
+                out.append(dict(test=k, sub='DO2', condition='F{1} alternating', rule='F{1} alt >= F_empty alt - 0.10', pred=x['pred'], pred_ref=x['ref'] - 0.10,
+                                decoded=o['F1_alt'], decoded_ref=ref, meets=o['F1_alt'] >= ref - 1e-12))
+            elif c == 'DO1a':
+                out.append(dict(test=k, sub='DO1a', condition=f"S-RRR-{t['DO1a']['rstar_pred']} one-way", rule='R_2N >= 0.95', pred=x['pred'], decoded=t['DO1a']['R2N'],
+                                meets=t['DO1a']['R2N'] >= .95))
+            elif c == 'DO5':
+                seeds = {s.split('_s')[1].split('/')[0]: v['R2N'] for s, v in t['cells'].items() if s.startswith('C3U4_s')}
+                out.append(dict(test=k, sub='DO5', condition='slot C3-U4 one-way (seed median)', rule='R_2N >= 0.95', pred=x['pred'], pred_per_seed=x.get('per_seed'),
+                                decoded=t['DO5']['R2N'], per_seed=seeds, seeds_meeting=sum(v >= .95 for v in seeds.values()), meets=t['DO5']['R2N'] >= .95))
+            else: raise KeyError(c)
+    return out
+
+
+def v16_rows(d):
+    """v16 (round 21 B65): G16_0 (both backbones), then one entry per locked test of analyze16's predictions.json (id = the tests key,
+    cited as v16/<key>): SS-P-oneway and SS-P-alt per (backbone, domain), DO-M and DO-Q per (model, domain) with verdict replicates /
+    does not replicate. Expectation and three-way class as analyze16 recorded them (PLAN v16: mixed against a written expectation =
+    against; SS-P-alt/t5/weekday is mixed and enters the mixed column as in v12-v15). The DO sub-tests are entered as in the ninth and
+    fifteenth rounds (DO1a, DO2-DO6, DO1b secondary); conditions removed by the pre-check before the lock are demoted ('dropped before the
+    lock') with the dev prediction and the decoded value."""
+    p = read(f"experiments/{d}/results/predictions.json"); out = []
+    tf = lambda v: 'confirmed' if v is True else 'failed' if v is False else 'not evaluable'
+    g = all(x['holds'] for x in p['G16_0'].values()); out.append(dict(id='G16_0 (post-lock gate)', verdict=g, outcome='confirmed' if g else 'failed'))
+    rem = {}
+    for r in v16_removed(d): rem.setdefault((r['test'], r['sub']), []).append(r)
+    f3 = lambda v: f'{v:.3f}'
+    for k, t in p['tests'].items():
+        v = t['verdict']; oc = 'mixed' if v == 'mixed' else 'not evaluable' if str(v).startswith('not evaluable') else 'decided'
+        src = V16_SOURCE[k.split('/')[0]]
+        out.append(dict(id=k, verdict=v, outcome=oc, v12_expected=(t['expected'], src) if t['expected'] else ('none', src), v12_cls=t['cls']))
+        if not k.startswith(V16_DO): continue
+        for sk, name in V15_DO_SUB:
+            for r in rem.get((k, sk), []):
+                dec = f"decoded {f3(r['decoded'])}" + (f" (seeds {', '.join(f3(x) for x in r['per_seed'].values())}; {r['seeds_meeting']} of {len(r['per_seed'])} at the threshold)" if 'per_seed' in r else '')
+                out.append(dict(id=f"{k}/{sk} {r['condition']}", verdict=f"dropped before the lock (dev prediction {f3(r['pred'])}; {dec})", outcome='demoted',
+                                removed=r))
+            h = t[sk]['holds']
+            if h is None or t[sk].get('exploratory'): continue          # removed as a whole: entered above
+            label = name + (' (kept conditions)' if sk == 'DO2' and (k, sk) in rem else '')
+            out.append(dict(id=f'{k}/{label}', verdict=h, outcome=tf(h)))
+    return out
+
+
 def walk(node, path, out):
     if isinstance(node, dict):
         if path and (any(k in node for k in ("verdict", "pass_", "holds")) or isinstance(node.get("frozen"), bool) or "winner" in node): out.append((path, node))
@@ -371,8 +433,8 @@ def main():
         if not p.exists(): continue
         lock = __import__('subprocess').run(['git', '-C', str(REPO), 'show', '-s', '--format=%cs', read(f"experiments/{d}/protocol_lock.json")["lock_commit"]],
                                             capture_output=True, text=True, check=True).stdout.strip()          # B2: the lock date, not the hash
-        if r in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15"):       # one entry per locked prediction, with its kind
-            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows, "v12": v12_rows, "v13": v13_rows, "v14": v14_rows, "v15": v15_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
+        if r in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16"):   # one entry per locked prediction, with its kind
+            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows, "v12": v12_rows, "v13": v13_rows, "v14": v14_rows, "v15": v15_rows, "v16": v16_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
             continue
         found = []; walk(read(p), "", found)
         for path, node in found:
@@ -392,6 +454,7 @@ def main():
             x["expected"], x["expected_source"] = ("prediction", "the locked rule (Table 8)") if x["outcome"] in ("confirmed", "failed") else ("none", note or "")
         if any(x["id"].startswith(k) for k in EXCLUDED.get(x["round"], ())): x["outcome"], x["excluded"] = EXCLUDED_OUTCOME, True
         c12 = x.pop("v12_cls", None)
+        if c12 == "against": c12 = "against expectation"   # round 21 B65: analyze15 and analyze16 write "against"; before this line the v15 entry fell out of Table 2
         if x["outcome"] == "decided": x["decided_class"] = c12 or decided_class(x)
     (PAPER / 'generated').mkdir(exist_ok=True); (PAPER / 'generated/predictions_all.json').write_text(json.dumps(rows_, indent=1, ensure_ascii=False, default=str))
     L = ['% generated by paper/scripts/predictions_table.py', '\\begin{longtable}{lp{0.26\\linewidth}p{0.2\\linewidth}p{0.13\\linewidth}p{0.22\\linewidth}}',

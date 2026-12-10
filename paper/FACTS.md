@@ -1012,17 +1012,17 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 433
-   - `\CLthirtyeightDecided` = 183
-   - `\CLthirtyeightAsExpected` = 91
-   - `\CLthirtyeightAgainst` = 20
+   - `\CLthirtyeightTotal` = 476
+   - `\CLthirtyeightDecided` = 195
+   - `\CLthirtyeightAsExpected` = 101
+   - `\CLthirtyeightAgainst` = 22
    - `\CLthirtyeightNone` = 72
-   - `\CLthirtyeightConfirmed` = 145
-   - `\CLthirtyeightWritten` = 144 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 116
-   - `\CLthirtyeightRatePublished` = 0.76 — (confirmed + decided) / all
-   - `\CLthirtyeightRateExpected` = 0.55 — (confirmed + decided as expected) / all
-   - `\CLthirtyeightRateExpectedExcl` = 0.65 — as above, without the decided entries that had no expectation
+   - `\CLthirtyeightConfirmed` = 172
+   - `\CLthirtyeightWritten` = 156 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 128
+   - `\CLthirtyeightRatePublished` = 0.77 — (confirmed + decided) / all
+   - `\CLthirtyeightRateExpected` = 0.57 — (confirmed + decided as expected) / all
+   - `\CLthirtyeightRateExpectedExcl` = 0.68 — as above, without the decided entries that had no expectation
    - `\CLthirtyeightElevenTests` = 43 — v11: locked tests classified under its rule 8 (analyze11 class_counts)
    - `\CLthirtyeightElevenAsExpected` = 24
    - `\CLthirtyeightElevenAgainst` = 8
@@ -1047,6 +1047,11 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyeightFifteenAgainst` = 1
    - `\CLthirtyeightFifteenNone` = 4
    - `\CLthirtyeightFifteenMixed` = 0
+   - `\CLthirtyeightSixteenTests` = 12 — v16: locked tests (gate aside), report16 classes
+   - `\CLthirtyeightSixteenAsExpected` = 10
+   - `\CLthirtyeightSixteenAgainst` = 2
+   - `\CLthirtyeightSixteenNone` = 0
+   - `\CLthirtyeightSixteenMixed` = 1
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
    - Notes: Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.
@@ -1685,7 +1690,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLsixtysixSlotDistLo` = 3.0 — median distance of the edited slot from c(x+1), in chords, per editor
    - `\CLsixtysixSlotDistHi` = 8.0
    - `\CLsixtysixCtxROneMin` = 1.00 — C1-ctx (descriptive)
-   - `\CLsixtysixCtxRtwoMax` = 0.03
+   - `\CLsixtysixCtxRtwoMax` = 0.031
    - `\CLsixtysixRtwoNMax` = 0.00 — every SL editor (slot, context, all tokens), one-way and alternating
    - `\CLsixtysixAllCtxLo` = 0.54 — C1-all: share of the step-1 write on the other tokens
    - `\CLsixtysixAllCtxHi` = 0.93
@@ -1723,7 +1728,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLsixtyeightLocked` = 4 — confirm7; the ninth round rules (DO1a, DO2-DO6)
    - `\CLsixtyeightReplicates` = 3
    - `\CLsixtyeightSRRRMin` = 1.00 — S-RRR at rank N-1, plus path, one-way R_2N
-   - `\CLsixtyeightSRRRBelowMax` = 0.03 — S-RRR at rank N-2
+   - `\CLsixtyeightSRRRBelowMax` = 0.031 — S-RRR at rank N-2
    - `\CLsixtyeightCOneRtwoNMax` = 0.00 — decoder-trained slot editor, seeds 68-70
    - `\CLsixtyeightCOneDMin` = 1.00 — seed median per combination (DO4)
    - `\CLsixtyeightAgreeLo` = 0.88 — DO6 latent readout against decoding
@@ -1747,7 +1752,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (fifteenth round, C1-all-norm and C1-all-noise, month, seeds 65-67)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLsixtynineRtwoMax` = 0.01
+   - `\CLsixtynineRtwoMax` = 0.013
    - `\CLsixtynineRtwoNMax` = 0.00
    - `\CLsixtynineDMin` = 0.96
    - `\CLsixtynineNormDistLo` = 1.0
@@ -1803,6 +1808,79 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL73
+
+1. **Statement.** With its update projected onto the span of the clean codes, the slot-only state editor keeps every one-way chain and the alternating chains of 2N steps in three of four combinations; every T5Gemma seed improves on the unprojected editor, but alternating chains still decay by 4N.
+2. **Status.** decided (sixteenth round, SS-P); one-way H-ssp-oneway in all four combinations and alternating H-ssp-alt in three, as expected; T5Gemma weekday alternating mixed, against the expectation
+   - Supporting predictions: v16/SS-P-oneway/bart/weekday (decided, H-ssp-oneway); v16/SS-P-oneway/bart/month (decided, H-ssp-oneway); v16/SS-P-oneway/t5/weekday (decided, H-ssp-oneway); v16/SS-P-oneway/t5/month (decided, H-ssp-oneway); v16/SS-P-alt/bart/weekday (decided, H-ssp-alt); v16/SS-P-alt/bart/month (decided, H-ssp-alt); v16/SS-P-alt/t5/month (decided, H-ssp-alt)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventythreeOneWayMin` = 1.00 — SS-P, both one-way paths, every admitted seed (65-67), confirm5
+   - `\CLseventythreeAltBartLo` = 0.93 — alternating R_2N pooled over seeds, per domain
+   - `\CLseventythreeAltBartHi` = 0.97
+   - `\CLseventythreeAltTfiveLo` = 0.81
+   - `\CLseventythreeAltTfiveHi` = 0.89
+   - `\CLseventythreeTfivePairs` = 6 — T5Gemma seed-domain pairs shared with the fifteenth round SS
+   - `\CLseventythreeTfiveRaised` = 6
+   - `\CLseventythreeOffMax` = 0.011 — share of the step-1 write at the slot outside the span of the clean codes
+   - `\CLseventythreeRfourNLo` = 0.19 — T5Gemma alternating R_4N per seed
+   - `\CLseventythreeRfourNHi` = 0.90
+   - `\CLseventythreeShareMin` = 0.989 — share of the world-centred variance of the training codes in S
+5. **Counter-predictions and failed predictions.** v16/SS-P-alt/t5/weekday (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL74
+
+1. **Statement.** With every model in its own prompt format, the decoder-only picture holds in five of seven locked combinations across four models of three families; the rank threshold, the instruction write and the readout's agreement hold in all seven.
+2. **Status.** decided (sixteenth round, DO-M and DO-Q); replicates on Mistral-Small 24B weekday and Qwen3 32B weekday and month, as expected; Mistral month fails the freeze test, against the expectation
+   - Supporting predictions: v16/DO-M/mistral_small/weekday (decided, replicates); v16/DO-Q/qwen3_32b/weekday (decided, replicates); v16/DO-Q/qwen3_32b/month (decided, replicates)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventyfourAllLocked` = 7 — Gemma 2 2B weekday (ninth round), Gemma 3 12B (fifteenth), Mistral-Small 24B and Qwen3 32B (sixteenth), each in its own prompt format
+   - `\CLseventyfourAllReplicate` = 5
+   - `\CLseventyfourAllNoneMin` = 1.00 — S-RRR at rank N-1, plus, all seven combinations
+   - `\CLseventyfourAllNtwoMax` = 0.14 — S-RRR at rank N-2, all seven combinations
+   - `\CLseventyfourAllCOneRtwoNMax` = 0.00 — decoder-trained slot editor, every seed, all seven combinations
+   - `\CLseventyfourAllCOneDMin` = 0.838 — seed median per combination (DO4)
+   - `\CLseventyfourAllAgreeLo` = 0.88
+   - `\CLseventyfourAllAgreeHi` = 0.99
+   - `\CLseventyfourAllNaiveLo` = 0.47
+   - `\CLseventyfourAllNaiveHi` = 0.67
+   - `\CLseventyfourSRRRMin` = 1.00
+   - `\CLseventyfourSRRRBelowMax` = 0.075 — rank N-2
+   - `\CLseventyfourCOneRtwoNMax` = 0.00
+   - `\CLseventyfourCOneDMin` = 0.906 — seed median per combination (DO4)
+   - `\CLseventyfourAgreeLo` = 0.95
+   - `\CLseventyfourAgreeHi` = 0.99
+   - `\CLseventyfourNaiveLo` = 0.57
+   - `\CLseventyfourNaiveHi` = 0.67
+   - `\CLseventyfourMistralFonePlus` = 0.31 — DO2 on Mistral month: plus chains with plane 1 frozen (threshold 0.20)
+   - `\CLseventyfourMistralFonePlusVfifteen` = 0.20
+   - `\CLseventyfourMistralFoneAlt` = 0.89 — removed before the lock; the condition asks at least 0.90
+   - `\CLseventyfourCthreeCompose` = 9 — state-supervised slot editor, Mistral and Qwen3, seed-domain pairs at one-way R_2N >= 0.95
+   - `\CLseventyfourCthreeN` = 12
+5. **Counter-predictions and failed predictions.** v16/DO-M/mistral_small/month (decided, does not replicate)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL75
+
+1. **Statement.** Calibrated to the levels measured on our codes, the simulation reproduces the real smallest composing rank in only four of fourteen combinations, so the departures it models do not explain the threshold.
+2. **Status.** simulation (round 20 B63)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventyfiveCells` = 14
+   - `\CLseventyfiveMatch` = 4
+   - `\CLseventyfiveBelow` = 8
+   - `\CLseventyfiveFailNone` = 2 — simulated chains fail at rank N-1
+   - `\CLseventyfiveOffsetOtherMax` = 0.071 — world-varying offsets inside S, in chords, every cell but Gemma 3
+   - `\CLseventyfiveOffsetGthreeLo` = 0.26
+   - `\CLseventyfiveOffsetGthreeHi` = 0.44
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
@@ -1841,14 +1919,15 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVseven` = 4.2
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
-   - `\CLmetaGpuTotal` = 152.3
-   - `\CLmetaRounds` = 15 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaGpuTotal` = 164.2
+   - `\CLmetaRounds` = 16 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
    - `\CLmetaGpuVthirteen` = 6.0 — v13: every c13 job in sacct (round 13 B45)
    - `\CLmetaGpuVfourteen` = 5.9 — v14: every c14 job in sacct, cancelled ones included (round 18 B54)
    - `\CLmetaGpuVfifteen` = 15.0 — v15: every compmech15 job in sacct, cancelled ones included (round 20 B60, ledger15.py)
+   - `\CLmetaGpuVsixteen` = 11.9 — v16: every compmech16 job in sacct, GPU and CPU (round 21 B65, ledger16.py)
    - `\CLmetaUpdatesOneStep` = 600 — round 7 B8 (1.5 item 5): one-step editors (C1, C3) train for 600 updates unless stated (v1 protocol, kept in every later round)
    - `\CLmetaUpdatesUnrolled` = 1200 — unrolled editors (C1-U4, C3-U4) train for 1200 updates (v4 plan; v9 S record)
    - `\CLmetaUpdatesBfour` = 2400 — v9 B4 (U8, U16, Urand): every editor was trained for 2400 updates (all retrained after failing admission at 1200; IMPL_V9 item 1)

@@ -15,6 +15,7 @@ lock_commits:
   v13: f5b086866bf168f2a9461715be932eaa6e2db9be
   v14: aa665960a1641d4588423630b9cc0f4049dcd555
   v15: d43eca552f5b393b1902e8556b82811a53c7b405
+  v16: 3fd90d1cc0253bd16836ae0b340d635bb75389e0
 claims:
 - id: CL1
   zh: 单步解码正确 ≠ 可组合
@@ -2508,6 +2509,8 @@ claims:
     experiments/composability_mechanisms_v13/run_ledger.json: 07d94d6891d439265c7eab2a2efd29b131cca21924bad074d72015700d3eeccf
     experiments/composability_mechanisms_v14/protocol_lock.json: 4037741783f352699fe96f66c1faa562876054dfa4f73d7bee124d1a06903c8f
     experiments/composability_mechanisms_v14/run_ledger.json: 53464fca78d23ed71f160e24fe6afa2cc8ffdfee708a76ed287d43b669522b58
+    experiments/composability_mechanisms_v15/protocol_lock.json: 4329084cb39f4e4d6b9c94c5e79edbfa9979d09fff768edcb8d8171e2b4e7dc6
+    experiments/composability_mechanisms_v15/run_ledger.json: 14095abed8aa18891b3fbbda94867f7416b4ee56401aafdae2c6993d42d2611f
     experiments/composability_mechanisms_v2/data/audit.json: 990e4a7e126d4867ebac5cc22e7fe07c9da4d2b48b534d1726de00dd17661e67
     experiments/composability_mechanisms_v2/protocol.json: d15fc2a4ca05b8c2427aadd742345655d86c19aa6fa96d072e0d0a740d11a5c6
     experiments/composability_mechanisms_v2/protocol_lock.json: 243843c87ada9ad4bbda95a7d173a0da51a579d1532bab77cc030c6f0b176c65
@@ -2616,15 +2619,15 @@ claims:
     note: null
     pending: false
   - macro: CLmetaGpuTotal
-    value: 152.25722222222223
-    text: '152.3'
+    value: 164.1822222222222
+    text: '164.2'
     source: derived:gpu_total
     path: null
     note: null
     pending: false
   - macro: CLmetaRounds
-    value: 15
-    text: '15'
+    value: 16
+    text: '16'
     source: derived:rounds_locked
     path: null
     note: preregistered rounds with a lock commit; regenerate after v8
@@ -2671,6 +2674,13 @@ claims:
     path: total_gpu_hours
     note: 'v15: every compmech15 job in sacct, cancelled ones included (round 20 B60,
       ledger15.py)'
+    pending: false
+  - macro: CLmetaGpuVsixteen
+    value: 11.924999999999999
+    text: '11.9'
+    source: experiments/composability_mechanisms_v15/run_ledger.json
+    path: total_gpu_hours
+    note: 'v16: every compmech16 job in sacct, GPU and CPU (round 21 B65, ledger16.py)'
     pending: false
   - macro: CLmetaUpdatesOneStep
     value: 600
@@ -6659,7 +6669,7 @@ claims:
   lock_commits: {}
   evidence:
     experiments/composability_mechanisms_v9/results/dr.json: ca27acb1183320b7d38ca0cf675f17e2e42e1ecc54e350efd78836ee4cc8a012
-    paper/generated/predictions_all.json: 9d64083c02f8a7656ee085fb4c512a54fbdeb5ea89041d19980cf454552c4a3e
+    paper/generated/predictions_all.json: b19e4a9e80241b815b16ae8475e9afc7138869c56a4ee478248df1ff895e8bea
   numbers:
   - macro: CLthirtysevenConditions
     value: 17
@@ -6766,32 +6776,33 @@ claims:
     experiments/composability_mechanisms_v12/results/predictions.json: 647ae7de4737700121b69d3fd285450ca4c7f9c48b43fbb861ce14b81d953fc8
     experiments/composability_mechanisms_v13/results/analysis14.json: 64a6ca525926527ebf50737cb52c25274464d4329fd114a95c9833afec4e650c
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
-    paper/generated/expectations.json: db94f4012d815136a8be19a1fe34dd9d1fe2bef006b3a21b11b9a03026d9fa8f
+    experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
+    paper/generated/expectations.json: cdbabf763010279fd63faa321ce9bc187cedf6f04339667a668adc67f4ba301d
   numbers:
   - macro: CLthirtyeightTotal
-    value: 433
-    text: '433'
+    value: 476
+    text: '476'
     source: paper/generated/expectations.json
     path: all/total
     note: null
     pending: false
   - macro: CLthirtyeightDecided
-    value: 183
-    text: '183'
+    value: 195
+    text: '195'
     source: derived:r7_decided_total
     path: null
     note: null
     pending: false
   - macro: CLthirtyeightAsExpected
-    value: 91
-    text: '91'
+    value: 101
+    text: '101'
     source: paper/generated/expectations.json
     path: all/decided_as_expected
     note: null
     pending: false
   - macro: CLthirtyeightAgainst
-    value: 20
-    text: '20'
+    value: 22
+    text: '22'
     source: paper/generated/expectations.json
     path: all/decided_against_expectation
     note: null
@@ -6804,43 +6815,43 @@ claims:
     note: null
     pending: false
   - macro: CLthirtyeightConfirmed
-    value: 145
-    text: '145'
+    value: 172
+    text: '172'
     source: paper/generated/expectations.json
     path: all/confirmed
     note: null
     pending: false
   - macro: CLthirtyeightWritten
-    value: 144
-    text: '144'
+    value: 156
+    text: '156'
     source: paper/generated/expectations.json
     path: all/written
     note: entries whose plan named a hypothesis (any outcome)
     pending: false
   - macro: CLthirtyeightStrict
-    value: 116
-    text: '116'
+    value: 128
+    text: '128'
     source: paper/generated/expectations.json
     path: all/strict_written
     note: null
     pending: false
   - macro: CLthirtyeightRatePublished
-    value: 0.7575057736720554
-    text: '0.76'
+    value: 0.7710084033613446
+    text: '0.77'
     source: paper/generated/expectations.json
     path: all/rate_published
     note: (confirmed + decided) / all
     pending: false
   - macro: CLthirtyeightRateExpected
-    value: 0.5450346420323325
-    text: '0.55'
+    value: 0.5735294117647058
+    text: '0.57'
     source: paper/generated/expectations.json
     path: all/rate_expected
     note: (confirmed + decided as expected) / all
     pending: false
   - macro: CLthirtyeightRateExpectedExcl
-    value: 0.6537396121883656
-    text: '0.65'
+    value: 0.6757425742574258
+    text: '0.68'
     source: paper/generated/expectations.json
     path: all/rate_expected_excl_none
     note: as above, without the decided entries that had no expectation
@@ -7011,6 +7022,41 @@ claims:
     value: 0
     text: '0'
     source: derived:v15_mixed
+    path: null
+    note: null
+    pending: false
+  - macro: CLthirtyeightSixteenTests
+    value: 12
+    text: '12'
+    source: derived:v16_tests
+    path: null
+    note: 'v16: locked tests (gate aside), report16 classes'
+    pending: false
+  - macro: CLthirtyeightSixteenAsExpected
+    value: 10
+    text: '10'
+    source: derived:v16_as_expected
+    path: null
+    note: null
+    pending: false
+  - macro: CLthirtyeightSixteenAgainst
+    value: 2
+    text: '2'
+    source: derived:v16_against
+    path: null
+    note: null
+    pending: false
+  - macro: CLthirtyeightSixteenNone
+    value: 0
+    text: '0'
+    source: derived:v16_none
+    path: null
+    note: null
+    pending: false
+  - macro: CLthirtyeightSixteenMixed
+    value: 1
+    text: '1'
+    source: derived:v16_mixed
     path: null
     note: null
     pending: false
@@ -10047,7 +10093,7 @@ claims:
     pending: false
   - macro: CLsixtysixCtxRtwoMax
     value: 0.03125
-    text: '0.03'
+    text: '0.031'
     source: derived:v15_sl_ctx_r2_max
     path: null
     note: null
@@ -10213,7 +10259,7 @@ claims:
     pending: false
   - macro: CLsixtyeightSRRRBelowMax
     value: 0.03125
-    text: '0.03'
+    text: '0.031'
     source: derived:v15_do_srrr_n2_max
     path: null
     note: S-RRR at rank N-2
@@ -10329,7 +10375,7 @@ claims:
   numbers:
   - macro: CLsixtynineRtwoMax
     value: 0.0125
-    text: '0.01'
+    text: '0.013'
     source: derived:v15_ctrl_r2_max
     path: null
     note: null
@@ -10526,6 +10572,365 @@ claims:
     value: 1.0
     text: '1.00'
     source: derived:b55_ex_seed_hi
+    path: null
+    note: null
+    pending: false
+- id: CL73
+  zh: 写入投影到干净编码的张成里（v16 SS-P）：两个骨干的单向链每个 seed 都组合；交替链在 2N 时四格中三格组合（T5Gemma weekday
+    为 mixed），T5Gemma 的 6 个 seed 全部高于 v15 的 SS，但到 4N 仍衰减
+  en: With its update projected onto the span of the clean codes, the slot-only state
+    editor keeps every one-way chain and the alternating chains of 2N steps in three
+    of four combinations; every T5Gemma seed improves on the unprojected editor, but
+    alternating chains still decay by 4N.
+  nature: decided (sixteenth round, SS-P); one-way H-ssp-oneway in all four combinations
+    and alternating H-ssp-alt in three, as expected; T5Gemma weekday alternating mixed,
+    against the expectation
+  predictions:
+  - v16/SS-P-oneway/bart/weekday
+  - v16/SS-P-oneway/bart/month
+  - v16/SS-P-oneway/t5/weekday
+  - v16/SS-P-oneway/t5/month
+  - v16/SS-P-alt/bart/weekday
+  - v16/SS-P-alt/bart/month
+  - v16/SS-P-alt/t5/month
+  counter_predictions:
+  - v16/SS-P-alt/t5/weekday
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v16: 3fd90d1cc0253bd16836ae0b340d635bb75389e0
+  evidence:
+    experiments/composability_mechanisms_v14/results/ss_t5.json: cc46081943c750bdcd52ab6dfeb8631579b539eabb79c205b6bb006df818718a
+    experiments/composability_mechanisms_v15/results/ssp_S_bart.json: a9e2662f207bfabba8d629a9ce832d9bdd164f825aa91b1ed106858ea48fc202
+    experiments/composability_mechanisms_v15/results/ssp_S_t5.json: a530a8befcbf5eb903bae47923ecaf8eca6f4219f167fecaa142c58e9aed81bf
+    experiments/composability_mechanisms_v15/results/ssp_bart.json: 0f14a2dcf0b35540088bb2b2f443e2d826ac88114184996480c2fb6c2ef17d42
+    experiments/composability_mechanisms_v15/results/ssp_t5.json: 785772ebded839ac59a06cd6f4676ceaeb0ffac9b075c1a45514f72dd822e3a3
+  numbers:
+  - macro: CLseventythreeOneWayMin
+    value: 1.0
+    text: '1.00'
+    source: derived:v16_ssp_oneway_min
+    path: null
+    note: SS-P, both one-way paths, every admitted seed (65-67), confirm5
+    pending: false
+  - macro: CLseventythreeAltBartLo
+    value: 0.9333333333333333
+    text: '0.93'
+    source: derived:v16_ssp_alt_bart_lo
+    path: null
+    note: alternating R_2N pooled over seeds, per domain
+    pending: false
+  - macro: CLseventythreeAltBartHi
+    value: 0.96875
+    text: '0.97'
+    source: derived:v16_ssp_alt_bart_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventythreeAltTfiveLo
+    value: 0.80625
+    text: '0.81'
+    source: derived:v16_ssp_alt_t5_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventythreeAltTfiveHi
+    value: 0.8875
+    text: '0.89'
+    source: derived:v16_ssp_alt_t5_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventythreeTfivePairs
+    value: 6
+    text: '6'
+    source: derived:v16_ssp_t5_pairs
+    path: null
+    note: T5Gemma seed-domain pairs shared with the fifteenth round SS
+    pending: false
+  - macro: CLseventythreeTfiveRaised
+    value: 6
+    text: '6'
+    source: derived:v16_ssp_t5_raised
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventythreeOffMax
+    value: 0.010665729235269782
+    text: '0.011'
+    source: derived:v16_ssp_off_max
+    path: null
+    note: share of the step-1 write at the slot outside the span of the clean codes
+    pending: false
+  - macro: CLseventythreeRfourNLo
+    value: 0.19375
+    text: '0.19'
+    source: derived:v16_ssp_t5_r4n_alt_lo
+    path: null
+    note: T5Gemma alternating R_4N per seed
+    pending: false
+  - macro: CLseventythreeRfourNHi
+    value: 0.9
+    text: '0.90'
+    source: derived:v16_ssp_t5_r4n_alt_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventythreeShareMin
+    value: 0.9893014238842909
+    text: '0.989'
+    source: derived:v16_ssp_s_share_min
+    path: null
+    note: share of the world-centred variance of the training codes in S
+    pending: false
+- id: CL74
+  zh: decoder-only（v16 DO-M、DO-Q，以及全部按模型自身提示格式运行的锁定组合）：Mistral（正确提示）weekday 复现、month
+    在冻结检验上失败（F{1} plus 0.31 > 0.20）；Qwen3 32B 两个领域都复现；七个组合中五个复现；秩 N−1 都组合、N−2 都不组合，解码器目标的槽位编辑器都写指令
+  en: With every model in its own prompt format, the decoder-only picture holds in
+    five of seven locked combinations across four models of three families; the rank
+    threshold, the instruction write and the readout's agreement hold in all seven.
+  nature: decided (sixteenth round, DO-M and DO-Q); replicates on Mistral-Small 24B
+    weekday and Qwen3 32B weekday and month, as expected; Mistral month fails the
+    freeze test, against the expectation
+  predictions:
+  - v16/DO-M/mistral_small/weekday
+  - v16/DO-Q/qwen3_32b/weekday
+  - v16/DO-Q/qwen3_32b/month
+  counter_predictions:
+  - v16/DO-M/mistral_small/month
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v16: 3fd90d1cc0253bd16836ae0b340d635bb75389e0
+  evidence:
+    experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
+    experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
+    experiments/composability_mechanisms_v8/results/predictions.json: 526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09
+  numbers:
+  - macro: CLseventyfourAllLocked
+    value: 7
+    text: '7'
+    source: derived:do_all_locked
+    path: null
+    note: Gemma 2 2B weekday (ninth round), Gemma 3 12B (fifteenth), Mistral-Small
+      24B and Qwen3 32B (sixteenth), each in its own prompt format
+    pending: false
+  - macro: CLseventyfourAllReplicate
+    value: 5
+    text: '5'
+    source: derived:do_all_replicates
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourAllNoneMin
+    value: 1.0
+    text: '1.00'
+    source: derived:do_all_n1_min
+    path: null
+    note: S-RRR at rank N-1, plus, all seven combinations
+    pending: false
+  - macro: CLseventyfourAllNtwoMax
+    value: 0.1375
+    text: '0.14'
+    source: derived:do_all_n2_max
+    path: null
+    note: S-RRR at rank N-2, all seven combinations
+    pending: false
+  - macro: CLseventyfourAllCOneRtwoNMax
+    value: 0.0
+    text: '0.00'
+    source: derived:do_all_c1_r2n_max
+    path: null
+    note: decoder-trained slot editor, every seed, all seven combinations
+    pending: false
+  - macro: CLseventyfourAllCOneDMin
+    value: 0.8375
+    text: '0.838'
+    source: derived:do_all_c1_d_min
+    path: null
+    note: seed median per combination (DO4)
+    pending: false
+  - macro: CLseventyfourAllAgreeLo
+    value: 0.8802083333333334
+    text: '0.88'
+    source: derived:do_all_agree_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourAllAgreeHi
+    value: 0.9920138888888889
+    text: '0.99'
+    source: derived:do_all_agree_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourAllNaiveLo
+    value: 0.475
+    text: '0.47'
+    source: derived:do_all_naive_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourAllNaiveHi
+    value: 0.6697916666666667
+    text: '0.67'
+    source: derived:do_all_naive_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourSRRRMin
+    value: 1.0
+    text: '1.00'
+    source: derived:v16_do_srrr_n1_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourSRRRBelowMax
+    value: 0.075
+    text: '0.075'
+    source: derived:v16_do_srrr_n2_max
+    path: null
+    note: rank N-2
+    pending: false
+  - macro: CLseventyfourCOneRtwoNMax
+    value: 0.0
+    text: '0.00'
+    source: derived:v16_do_c1_r2n_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourCOneDMin
+    value: 0.90625
+    text: '0.906'
+    source: derived:v16_do_c1_d_min
+    path: null
+    note: seed median per combination (DO4)
+    pending: false
+  - macro: CLseventyfourAgreeLo
+    value: 0.9510416666666667
+    text: '0.95'
+    source: derived:v16_do_agree_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourAgreeHi
+    value: 0.9899305555555555
+    text: '0.99'
+    source: derived:v16_do_agree_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourNaiveLo
+    value: 0.571875
+    text: '0.57'
+    source: derived:v16_do_naive_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourNaiveHi
+    value: 0.6697916666666667
+    text: '0.67'
+    source: derived:v16_do_naive_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourMistralFonePlus
+    value: 0.30625
+    text: '0.31'
+    source: derived:v16_do_m_month_f1plus
+    path: null
+    note: 'DO2 on Mistral month: plus chains with plane 1 frozen (threshold 0.20)'
+    pending: false
+  - macro: CLseventyfourMistralFonePlusVfifteen
+    value: 0.2
+    text: '0.20'
+    source: derived:v15_do_m_month_f1plus
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourMistralFoneAlt
+    value: 0.8875
+    text: '0.89'
+    source: derived:v16_do_m_weekday_f1alt
+    path: null
+    note: removed before the lock; the condition asks at least 0.90
+    pending: false
+  - macro: CLseventyfourCthreeCompose
+    value: 9
+    text: '9'
+    source: derived:v16_do_c3_compose
+    path: null
+    note: state-supervised slot editor, Mistral and Qwen3, seed-domain pairs at one-way
+      R_2N >= 0.95
+    pending: false
+  - macro: CLseventyfourCthreeN
+    value: 12
+    text: '12'
+    source: derived:v16_do_c3_n
+    path: null
+    note: null
+    pending: false
+- id: CL75
+  zh: 用实测编码水平校准的模拟（B63，描述性）：14 个格子中只有 4 个的模拟 r* 等于真实值，8 个偏低，Gemma 3 的 2 个在 N−1 也失败；张成内偏移除
+    Gemma 3（0.26、0.44 弦长）外都在 0.08 以下
+  en: Calibrated to the levels measured on our codes, the simulation reproduces the
+    real smallest composing rank in only four of fourteen combinations, so the departures
+    it models do not explain the threshold.
+  nature: simulation (round 20 B63)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits: {}
+  evidence:
+    paper/generated/theory_sim.json: 46bd417fab6b6d1f5250310303fe668a19312c08f68b302fc607512f15c2a37c
+  numbers:
+  - macro: CLseventyfiveCells
+    value: 14
+    text: '14'
+    source: derived:b63_cells
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfiveMatch
+    value: 4
+    text: '4'
+    source: derived:b63_match
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfiveBelow
+    value: 8
+    text: '8'
+    source: derived:b63_below
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfiveFailNone
+    value: 2
+    text: '2'
+    source: derived:b63_fail_n1
+    path: null
+    note: simulated chains fail at rank N-1
+    pending: false
+  - macro: CLseventyfiveOffsetOtherMax
+    value: 0.07054662148340671
+    text: '0.071'
+    source: derived:b63_ins_offset_max_other
+    path: null
+    note: world-varying offsets inside S, in chords, every cell but Gemma 3
+    pending: false
+  - macro: CLseventyfiveOffsetGthreeLo
+    value: 0.26357014854962146
+    text: '0.26'
+    source: derived:b63_ins_offset_gemma3_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfiveOffsetGthreeHi
+    value: 0.4430023660499999
+    text: '0.44'
+    source: derived:b63_ins_offset_gemma3_hi
     path: null
     note: null
     pending: false

@@ -4,7 +4,7 @@
   "inputs": {
    "experiments/composability_mechanisms_v9/results/st.json": "5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5",
    "paper/generated/c3u4_minus_v5.json": "0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396",
-   "paper/claims.yaml": "92d4c34ae073e3906e49300f652070fb71a078fc7cd7b6209476f4c83074ce12"
+   "paper/claims.yaml": "9052be813d5f459a7febcba43930e9f70679bbd7bdeaf749dd012dcee34337bb"
   }
  },
  "scale": {
@@ -49,13 +49,14 @@
    "experiments/composability_mechanisms_v11/protocol.json": "958f9d952b880b8db3166c1697dff850ca4ee8899f87b65c4f574ca39c8d82b2",
    "experiments/composability_mechanisms_v12/protocol.json": "612cd165b486fcbccec86123d2ea522423de929deff9dbc3824285ac408d1837",
    "experiments/composability_mechanisms_v13/protocol.json": "f16d36924ffcb75a0a90a53ecf12fa06e7ae5fe34a20fe1deb8f14ee72c84aa3",
-   "experiments/composability_mechanisms_v14/protocol.json": "ecbd92c9c1b298ca08c064fc6e44bb9635eceb751b09d7cfcf8087a9da719a08"
+   "experiments/composability_mechanisms_v14/protocol.json": "ecbd92c9c1b298ca08c064fc6e44bb9635eceb751b09d7cfcf8087a9da719a08",
+   "experiments/composability_mechanisms_v15/protocol.json": "cf990208185be5000f6f9a77d78cc3573634b7c410dd16e6dd497bfb7954eb09"
   }
  },
  "claim_table": {
   "script": "paper/scripts/claim_table.py",
   "inputs": {
-   "paper/claim_map.yaml": "e3e187593616f55df63bed3d08aa49c2602e75295e37d6644f574a880b28c6a6"
+   "paper/claim_map.yaml": "b8d70c5a20cd224cdb30f3c85c4190bbddad9bcdf92fd877f82f821b99bcd943"
   }
  },
  "v11_tables": {
@@ -259,6 +260,20 @@
    "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_train.pt": "aa23220d77829ad54131bcd27989ff96fb9ccdf2ec44cb77ce3859373634f49d",
    "experiments/composability_mechanisms_v14/local/do_mistral_small_weekday_train.pt": "70121d9633f7995a39e97cbe881d8d0b62ea5352f2ef1f4b286dc37e6021e1c5",
    "experiments/composability_mechanisms_v14/local/do_mistral_small_month_train.pt": "61baf30c38070868ebbcb222bfaafcda4bdf641d6af4618347ad5598ca23594e"
+  }
+ },
+ "v16": {
+  "script": "paper/scripts/v16_tables.py",
+  "inputs": {
+   "experiments/composability_mechanisms_v15/results/predictions.json": "eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69",
+   "experiments/composability_mechanisms_v14/results/predictions.json": "fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a",
+   "experiments/composability_mechanisms_v15/results/ssp_bart.json": "0f14a2dcf0b35540088bb2b2f443e2d826ac88114184996480c2fb6c2ef17d42",
+   "experiments/composability_mechanisms_v14/results/ss_bart.json": "df5cbfb0882087cf0b30872a6ca2e2b142defc73d4dcf6c8e6dc8867b995bc33",
+   "experiments/composability_mechanisms_v15/results/ssp_t5.json": "785772ebded839ac59a06cd6f4676ceaeb0ffac9b075c1a45514f72dd822e3a3",
+   "experiments/composability_mechanisms_v14/results/ss_t5.json": "cc46081943c750bdcd52ab6dfeb8631579b539eabb79c205b6bb006df818718a",
+   "experiments/composability_mechanisms_v15/results/do_sim16_mistral_small_summary.json": "a7a05b289335a532b02e85782e5bce6b40a74f6548a5702fdf7f8b7355e41030",
+   "experiments/composability_mechanisms_v15/results/do_sim16_qwen3_32b_summary.json": "2368035ee1f6751733b3fd06552542e3d53468cb85abdbf16834ba2804a7fc68",
+   "experiments/composability_mechanisms_v14/results/do_sim_mistral_small_summary.json": "fdfdb6a37f61b7b2b2cad1493d49b5088772b87e83ca608ed24b549d7bdc5144"
   }
  }
 }
