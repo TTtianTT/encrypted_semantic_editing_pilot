@@ -3,7 +3,8 @@
 \begin{tabular}{llll}
 \toprule & BART-base & T5Gemma & status \\
 & value [95\% CI] ($n$; seed range) & value [95\% CI] ($n$; seed range) & \\ \midrule
-Naive step-1 prediction, agreement & 0.630 [0.622, 0.637] (46,080) & 0.641 [0.626, 0.654] (33,120) & reference \\
+Closed-form RRR-16, one-step $R_1$ & 1.00 [0.977, 1]$^\dagger$ (160) & 1.00 [0.977, 1]$^\dagger$ (160) & gate \\
+Naive step-1 prediction, agreement & 0.583 [0.576, 0.589] (38,880) & 0.639 [0.624, 0.653] (32,160) & reference \\
 Unseen templates, slot-only S-RRR-16, one-way plus $\Rk{2N}$ & 1.00 [0.977, 1]$^\dagger$ (160) & 1.00 [0.977, 1]$^\dagger$ (160) & decided \\
 Natural text (WikiText), slot-only S-RRR-16, one-way plus $\Rk{2N}$ & 0.996 [0.988, 1.000] (240) & 0.996 [0.988, 1.000] (240) & decided \\
 Natural text, CE editor C1, $\Rk{2}$ & 0.00 [0, 0.015]$^\dagger$ (720) & 0.00 [0, 0.015]$^\dagger$ (720) & decided \\

@@ -18,12 +18,13 @@ KEYS = [f'{bb}/{d}' for bb in ('bart', 't5') for d in ('weekday', 'month', 'hour
     'v9/gemma/weekday', 'v15/gemma/month', 'v15/gemma3_12b/weekday', 'v15/gemma3_12b/month',
     'v16/mistral_small/weekday', 'v16/mistral_small/month', 'v16/qwen3_32b/weekday', 'v16/qwen3_32b/month']
 XS = (-2, -1, 0, 1, 2)
+H = 2.3         # round 25 B84 (LEAD_ROUND25 section 4): 2.6 -> 2.3 in; family legend in two rows below, line-style legend inside the axes
 
 
 def main():
     require_slurm(); main_style(); cells = read(LR)['cells']; assert all(k in cells for k in KEYS) and len(KEYS) == 16
     fams = list(FAM); off = {f: (i - (len(fams) - 1) / 2) * .04 for i, f in enumerate(fams)}
-    fig, ax = plt.subplots(figsize=(COL_W, 2.6)); fig.subplots_adjust(left=.14, right=.98, top=.97, bottom=.355)
+    fig, ax = plt.subplots(figsize=(COL_W, H)); fig.subplots_adjust(left=.14, right=.98, top=.97, bottom=.34)   # round 25 B84: 2.3 in high
     rec = {}
     for key in KEYS:
         c = cells[key]; fam = key.split('/')[-2] if key.count('/') == 2 else key.split('/')[0]; col = FAM[fam][1]
@@ -37,12 +38,12 @@ def main():
     ax.set_xticks(XS); ax.set_xticklabels(['$N-3$', '$N-2$', '$N-1$', '$N$', '$N+1$']); ax.set_xlim(-2.35, 2.35)
     ax.set_xlabel('rank of the slot fit'); ax.set_ylabel('one-way plus $R_{2N}$'); ax.set_ylim(-.04, 1.04); ax.set_yticks([0, .5, 1])
     hf = [plt.Line2D([], [], color=FAM[f][1], lw=1.6) for f in fams]
-    l1 = fig.legend(hf, [FAM[f][0] for f in fams], loc='lower left', bbox_to_anchor=(.0, 0.0), ncol=2, frameon=False, handlelength=1.4, columnspacing=.8, labelspacing=.2)
+    l1 = fig.legend(hf, [FAM[f][0] for f in fams], loc='lower center', bbox_to_anchor=(.5, 0.0), ncol=3, frameon=False, handlelength=1.4, columnspacing=.8, labelspacing=.2)
     hl = [plt.Line2D([], [], color='black', lw=1.0, marker='o', ms=3.2), plt.Line2D([], [], color='black', lw=.9, ls=(0, (3, 2)), marker='o', ms=2.4, mfc='white', mew=.7)]
-    fig.legend(hl, ['decoded', 'latent replay'], loc='lower right', bbox_to_anchor=(1.0, 0.0), ncol=1, frameon=False, handlelength=2.2, labelspacing=.2)
+    ax.legend(hl, ['decoded', 'latent replay'], loc='upper left', ncol=1, frameon=False, handlelength=2.2, labelspacing=.2)   # round 25 B84: inside, in the empty upper left
     (PAPER / 'generated/fig_rank.json').write_text(json.dumps(dict(note=__doc__, cells=rec), indent=1) + '\n')
     for k, v in rec.items(): print(k, 'dec', v['decoded'], 'lat', v['latent_nearest'], flush=True)
-    save_main(fig, 'fig_rank', [LR])
+    save_main(fig, 'fig_rank', [LR], max_h=H)
 
 
 if __name__ == '__main__':

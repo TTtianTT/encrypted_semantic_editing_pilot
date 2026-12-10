@@ -4,7 +4,7 @@ Round 23 B75 (LEAD_ROUND23 section 4): the main-text style of figs/_style.py (ST
 colours), drawn at the text width 6.75 in and 2.2 in high, legends inside the panels; data, curves, labels and annotations unchanged."""
 from _style import *
 V4 = 'experiments/composability_mechanisms_v3/results/chains.csv'; P5 = 'experiments/composability_mechanisms_v4/results/predictions.json'
-H = 2.2
+H = 1.9         # round 25 B84 (LEAD_ROUND25 section 4): 2.2 -> 1.9 in
 DOM_COL = (('compass', OKABE['orange']), ('weekday', OKABE['green']), ('month', OKABE['purple']))
 FAM_COL = {'CE': OKABE['vermillion'], 'state': OKABE['blue']}
 
@@ -36,13 +36,13 @@ def panel_b(ax, title='(b) $D$ separates the two families', legend_fs=None, lege
 
 def main():
     require_slurm(); main_style(); ch = chains4(V4)
-    fig, axs = plt.subplots(1, 2, figsize=(TEXT_W, H)); fig.subplots_adjust(left=.065, right=.99, bottom=.185, top=.905, wspace=.2)
+    fig, axs = plt.subplots(1, 2, figsize=(TEXT_W, H)); fig.subplots_adjust(left=.065, right=.99, bottom=.215, top=.89, wspace=.2)
     panel_a(axs[0], ch, legend_kw=dict(loc='upper right', frameon=False, handlelength=1.6, labelspacing=.3))
-    panel_b(axs[1], legend_kw=dict(loc='upper right', frameon=False, handletextpad=.3, labelspacing=.3))
+    panel_b(axs[1], legend_kw=dict(loc='upper right', frameon=False, handletextpad=.3, labelspacing=.15, borderaxespad=.3))   # round 25 B84: tighter, the note below stays clear
     ax = axs[1]; ce = [v for v in read(P5)['L']['L3']['cells'].values() if v['D'] is not None and v['family'] == 'CE']   # round 9 (B33): self-contained panel
     at = sorted({(v['D'], v['R2N']) for v in ce})
     if len(at) == 1:
-        ax.annotate(f'all {len(ce)} decoder-trained cells\n($D={at[0][0]:g}$, $R_{{2N}}={at[0][1]:g}$)', xy=at[0], xytext=(.77, .2), ha='center', arrowprops=dict(arrowstyle='->', lw=.6))
+        ax.annotate(f'all {len(ce)} decoder-trained cells\n($D={at[0][0]:g}$, $R_{{2N}}={at[0][1]:g}$)', xy=at[0], xytext=(.75, .13), ha='center', arrowprops=dict(arrowstyle='->', lw=.6))
     ax.text(.485, .62, 'flag: $D \\geq 0.5$', rotation=90, va='center', ha='right')   # left of the line: the legend is on the right
     for a in axs: a.set_yticks([0, .5, 1]); a.set_yticklabels(['0', '0.5', '1'])
     save_main(fig, 'fig5', [V4, P5], width=TEXT_W, max_h=H)
