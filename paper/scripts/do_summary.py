@@ -119,7 +119,7 @@ def main():
         if r['descriptive']: L.append('\\midrule')
         L.append(' & '.join([NAME[r['model']] + ('$^\\ast$' if r['descriptive'] else ''), {'weekday': 'wd', 'month': 'mo'}[r['domain']],
                              num(r['srrr']['N-2']), num(r['c1_median_D']), f"{r['ss_seeds_ge']}/3",
-                             f"{num(r['agreement'])}/{num(r['naive'])}", ', '.join(r['failed']) or '\\checkmark', removed_cell(r)]) + ' \\\\')
+                             f"{num(r['agreement'])}/{num(r['naive'])}", '--' if r['descriptive'] else (', '.join(r['failed']) or '\\checkmark'), removed_cell(r)]) + ' \\\\')   # round 26 B88: '--' (no locked test) in a descriptive row
     L += ['\\bottomrule', '\\end{tabular}}', '\\end{table}']
     (PAPER / 'generated/tables/do_summary.tex').write_text('\n'.join(L) + '\n')
     mf = PAPER / 'generated/tables/manifest.json'; man = json.loads(mf.read_text()) if mf.exists() else {}

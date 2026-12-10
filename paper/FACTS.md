@@ -1974,6 +1974,27 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL80
+
+1. **Statement.** The ridge of the real slot fits is far too small to change the order of Proposition 2, and the real fits of rank N-2 give up the fundamental in every case.
+2. **Status.** descriptive (round 25 B85; CPU, train codes only, nothing decoded)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightyCombos` = 16
+   - `\CLeightyFits` = 64
+   - `\CLeightyLamPctMax` = 0.03 — largest lambda / v_1 over the fits, in percent
+   - `\CLeightyGammaPctMax` = 0.12 — largest 1 - gamma_k of a retained plane, in percent
+   - `\CLeightyFundFirst` = 64
+   - `\CLeightyCritMin` = 0.18 — smallest lambda / v_1 at which another plane would rank below the fundamental
+   - `\CLeightyNtwoFits` = 32
+   - `\CLeightyNtwoDropFund` = 32
+   - `\CLeightyRhoOneLo` = 0.55
+   - `\CLeightyRhoOneHi` = 0.80
+   - `\CLeightyRhoOtherMin` = 0.91 — smallest rho_k of a plane other than the fundamental at rank N-2
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
@@ -1991,6 +2012,33 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLtheoryTtwoBN` = 52
    - `\CLtheoryTtwoAWorst` = 17
    - `\CLtheoryTtwoARanks` = 28
+   - `\CLtheoryRtwoLines` = 180 — round 26 B90: Remark 2 check (remark2_check.py), lines through the fundamental
+   - `\CLtheoryRtwoSteps` = 20 — chain length in multiples of N
+   - `\CLtheoryRtwoFrozenNoneMax` = 8 — largest N at which no start composes with the fundamental frozen
+   - `\CLtheoryRtwoFrozenAllMin` = 9 — smallest N from which every start composes with it frozen
+   - `\CLtheoryRtwoCutNoneMax` = 4 — largest N at which no (line, start) pair composes with the fundamental cut
+   - `\CLtheoryRtwoInsideAllMin` = 8 — smallest N from which every pair with |y0| <= a1 sin(pi/N) composes
+   - `\CLtheoryRtwoOutsideNoneMax` = 8 — largest N up to which no pair outside that band composes
+   - `\CLtheoryRtwoCutThree` = 0.000 — N = 3: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideThree` = 0.000 — N = 3: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutFour` = 0.000 — N = 4: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideFour` = 0.000 — N = 4: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutFive` = 0.128 — N = 5: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideFive` = 0.315 — N = 5: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutSix` = 0.328 — N = 6: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideSix` = 0.967 — N = 6: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutSeven` = 0.226 — N = 7: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideSeven` = 0.789 — N = 7: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutEight` = 0.250 — N = 8: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideEight` = 1.000 — N = 8: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutNine` = 0.294 — N = 9: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideNine` = 1.000 — N = 9: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutTen` = 0.350 — N = 10: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideTen` = 1.000 — N = 10: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutEleven` = 0.338 — N = 11: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideEleven` = 1.000 — N = 11: the same share among pairs with |y0| <= a1 sin(pi/N)
+   - `\CLtheoryRtwoCutTwelve` = 0.361 — N = 12: share of (line, start) pairs composing with the fundamental cut
+   - `\CLtheoryRtwoInsideTwelve` = 1.000 — N = 12: the same share among pairs with |y0| <= a1 sin(pi/N)
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Numerical checks for the propositions behind CL5, CL7, CL10, CL16.
