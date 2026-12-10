@@ -244,7 +244,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 3. **Cells and n.** v5 F / Q16 (T5Gemma rank-deficient cells).
 4. **Key numbers.**
    - `\CLtenCells` = 4
-   - `\CLtenRRRMax` = 0.61
+   - `\CLtenRRRMax` = 0.613
    - `\CLtenFFMin` = 1.00
    - `\CLtenOtherN` = 4 — v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells
    - `\CLtenOtherFFMax` = 0.45 — largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)
@@ -318,7 +318,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirteenSeedB` = 0.97
    - `\CLthirteenSeedC` = 0.99
    - `\CLthirteenNameSeedB` = 0.49 — name3 Att2L-U8 seed 43
-   - `\CLthirteenHundredMax` = 0.06 — v7 K5: max R_100 of Att2L-U8 over the 8 seeds
+   - `\CLthirteenHundredMax` = 0.062 — v7 K5: max R_100 of Att2L-U8 over the 8 seeds
    - `\CLthirteenSurvivors` = 5 — Att2L-U8 seeds with R_30 >= 0.90 (v7, of 8)
    - `\CLthirteenOrEightThirty` = 0.04 — v7 K7 horizon-matched OR-U8 median R_30
    - `\CLthirteenDistTen` = 0.3 — exploratory: median over 8 seeds of the slot distance to the clean gold encoding over R_w at step 10
@@ -462,7 +462,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventeenSynTfive` = 1.00
    - `\CLseventeenCOneRoneMin` = 0.95
    - `\CLseventeenCOneRtwoMax` = 0.00
-   - `\CLseventeenDMin` = 0.97
+   - `\CLseventeenDMin` = 0.967
    - `\CLseventeenFoneBart` = 0.00
    - `\CLseventeenFoneTfive` = 0.31
    - `\CLseventeenFoneAltMin` = 1.00
@@ -661,8 +661,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 4. **Key numbers.**
    - `\CLtwentythreeRotTzero` = 1.00
    - `\CLtwentythreeRotNat` = 0.996
-   - `\CLtwentythreeEllLo` = 0.85
-   - `\CLtwentythreeAngHi` = 0.14
+   - `\CLtwentythreeEllLo` = 0.849
+   - `\CLtwentythreeAngHi` = 0.143
    - `\CLtwentythreeScrAngLo` = 0.25
    - `\CLtwentythreeFundLo` = 0.30
    - `\CLtwentythreeFundHi` = 0.57
@@ -801,7 +801,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - Exploratory or descriptive sources: v10 CVst (descriptive control)
 3. **Cells and n.** v10 CV-best: both backbones x weekday, month (4 cells x 3 seeds, both one-way paths); CV with the C1 setting: same cells x placements CVc1, CVslot; CVst descriptive. n per ST cell: `\CLtwentynineCVROneBartN` = 3,840; `\CLtwentynineCVROneTfiveN` = 3,840; `\CLtwentynineCVPooledDBartN` = 3,840; `\CLtwentynineCVPooledDTfiveN` = 3,840
 4. **Key numbers.**
-   - `\CLtwentynineBestROneMin` = 0.99 — CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1
+   - `\CLtwentynineBestROneMin` = 0.988 — CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1
    - `\CLtwentynineBestRTwoMax` = 0.00
    - `\CLtwentynineBestDMin` = 1.00
    - `\CLtwentynineBestSeeds` = 12
@@ -838,7 +838,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyROneMin` = 0.97 — TFcyc and TFinv admitted seeds, plus path
    - `\CLthirtyRTwoMax` = 0.00
    - `\CLthirtyDMin` = 0.97
-   - `\CLthirtyResidMax` = 0.47 — dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors
+   - `\CLthirtyResidMax` = 0.471 — dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors
    - `\CLthirtyInvAltBartLo` = 0.36 — TFinv alternating-path R_2N over admitted seeds
    - `\CLthirtyInvAltBartHi` = 0.98
    - `\CLthirtyInvAltTfiveLo` = 0.94
@@ -888,7 +888,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtytwoFund` = 5
    - `\CLthirtytwoRhoOneLo` = 0.12
    - `\CLthirtytwoRhoOneHi` = 0.89
-   - `\CLthirtytwoRhoOtherMin` = 0.53
+   - `\CLthirtytwoRhoOtherMin` = 0.526
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Confirmatory counterpart of CL10 and CL7 for full-sequence fits.
@@ -903,7 +903,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtythreeCOneROne` = 1.00
    - `\CLthirtythreeCOneRTwo` = 0.00
    - `\CLthirtythreeCOneD` = 1.00
-   - `\CLthirtythreeRRRBart` = 0.99 — min of the plus and minus R_6
+   - `\CLthirtythreeRRRBart` = 0.989 — min of the plus and minus R_6
    - `\CLthirtythreeRRRTfive` = 0.00
    - `\CLthirtythreeRRRTfiveROne` = 1.00
    - `\CLthirtythreeRRRTfiveD` = 0.00
@@ -1072,7 +1072,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtynineROneMin` = 1.00
    - `\CLthirtynineUfourRfourMin` = 0.95 — PC-U4, min over cells, seeds and the two one-way paths of R_4
    - `\CLthirtynineUfourRsevenMax` = 0.00
-   - `\CLthirtynineDTenMax` = 0.02 — PC1 and PC-U4 at beta 10, max D over combinations and seeds
+   - `\CLthirtynineDTenMax` = 0.022 — PC1 and PC-U4 at beta 10, max D over combinations and seeds
    - `\CLthirtyninePConlyROneLo` = 0.71 — PC-only-U4 (descriptive)
    - `\CLthirtyninePConlyROneHi` = 0.99
 5. **Counter-predictions and failed predictions.** none listed
@@ -1094,7 +1094,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortyCOneTwoTfiveLo` = 0.88
    - `\CLfortyCOneTwoTfiveHi` = 1.00
    - `\CLfortyWorlds` = 160
-   - `\CLfortyReaderRRRMin` = 0.98 — frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
+   - `\CLfortyReaderRRRMin` = 0.975 — frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
    - `\CLfortyReaderCThreeBartLo` = 0.30 — frozen reader after step 24, BART C3-U4, weekday, range over seeds
    - `\CLfortyReaderCThreeBartHi` = 0.62
    - `\CLfortyReaderOtherWdMin` = 0.30 — frozen reader after step 24, S-RRR and C3-U4, weekday, min over backbones and seeds (descriptive)
@@ -1137,7 +1137,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortytwoROneMin` = 0.97 — admitted seeds at the judged betas
    - `\CLfortytwoRtwoMax` = 0.00
    - `\CLfortytwoDMin` = 0.97
-   - `\CLfortytwoUnadmittedROneMax` = 0.55 — editors that failed admission (descriptive)
+   - `\CLfortytwoUnadmittedROneMax` = 0.553 — editors that failed admission (descriptive)
    - `\CLfortytwoResidLo` = 0.02 — relative closure or inverse residual, cell median, confirmation worlds (descriptive)
    - `\CLfortytwoResidHi` = 0.21
 5. **Counter-predictions and failed predictions.** none listed

@@ -285,7 +285,7 @@ claims:
     notes: ['The four Q16 cells were locked because FF-r had reached 1.0 there in the exploratory v4 R1 run (v5 PLAN, unit F). At the other T5Gemma cells of that run with r >= N - 1 where RRR-r fails (hour r11 and r12, compass8 r7 and r8), FF-r reached at most {CLtenOtherFFMax}.']
     numbers:
       - {macro: CLtenCells, file: experiments/composability_mechanisms_v4/results/predictions.json, path: F/Q16/n, fmt: '{:d}'}
-      - {macro: CLtenRRRMax, derived: v5_f_rrr_max, fmt: '{:.2f}'}
+      - {macro: CLtenRRRMax, derived: v5_f_rrr_max, fmt: '{:.3f}'}
       - {macro: CLtenFFMin, derived: v5_f_ff_min, fmt: '{:.2f}'}
       - {macro: CLtenOtherN, derived: v4_r1_t5_other_n, fmt: '{:d}', note: 'v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells'}
       - {macro: CLtenOtherFFMax, derived: v4_r1_t5_other_ffmax, fmt: '{:.2f}', note: 'largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)'}
@@ -348,7 +348,7 @@ claims:
       - {macro: CLthirteenSeedB, file: experiments/composability_mechanisms_v5/results/report_ci.json, path: bart~1bind3~1Att2LU8_s43~1plus~1R30/rate, fmt: '{:.2f}'}
       - {macro: CLthirteenSeedC, file: experiments/composability_mechanisms_v5/results/report_ci.json, path: bart~1bind3~1Att2LU8_s44~1plus~1R30/rate, fmt: '{:.2f}'}
       - {macro: CLthirteenNameSeedB, file: experiments/composability_mechanisms_v5/results/report_ci.json, path: bart~1name3~1Att2LU8_s43~1plus~1R30/rate, fmt: '{:.2f}', note: 'name3 Att2L-U8 seed 43'}
-      - {macro: CLthirteenHundredMax, derived: v7_k5_r100_max, fmt: '{:.2f}', note: 'v7 K5: max R_100 of Att2L-U8 over the 8 seeds'}
+      - {macro: CLthirteenHundredMax, derived: v7_k5_r100_max, fmt: '{:.3f}', note: 'v7 K5: max R_100 of Att2L-U8 over the 8 seeds'}
       - {macro: CLthirteenSurvivors, derived: v7_k_survivors, fmt: '{:d}', note: 'Att2L-U8 seeds with R_30 >= 0.90 (v7, of 8)'}
       - {macro: CLthirteenOrEightThirty, file: experiments/composability_mechanisms_v6/results/predictions.json, path: K/K7/median, fmt: '{:.2f}', note: 'v7 K7 horizon-matched OR-U8 median R_30'}
       - {macro: CLthirteenDistTen, derived: v7_k_dist10_med, fmt: '{:.1f}', note: 'exploratory: median over 8 seeds of the slot distance to the clean gold encoding over R_w at step 10'}
@@ -560,7 +560,7 @@ claims:
       - {macro: CLseventeenSynTfive, derived: v8_n2_t5, fmt: '{:.2f}'}
       - {macro: CLseventeenCOneRoneMin, derived: v8_n3_r1_min, fmt: '{:.2f}'}
       - {macro: CLseventeenCOneRtwoMax, derived: v8_n3_r2_max, fmt: '{:.2f}'}
-      - {macro: CLseventeenDMin, derived: v8_n3_d_min, fmt: '{:.2f}'}
+      - {macro: CLseventeenDMin, derived: v8_n3_d_min, fmt: '{:.3f}'}
       - {macro: CLseventeenFoneBart, derived: v8_n4_f1p_bart, fmt: '{:.2f}'}
       - {macro: CLseventeenFoneTfive, derived: v8_n4_f1p_t5, fmt: '{:.2f}'}
       - {macro: CLseventeenFoneAltMin, derived: v8_n4_f1a_min, fmt: '{:.2f}'}
@@ -799,8 +799,8 @@ claims:
     numbers:
       - {macro: CLtwentythreeRotTzero, derived: v9_b5_t0_min, fmt: '{:.2f}'}
       - {macro: CLtwentythreeRotNat, derived: v9_b5_nat_min, fmt: '{:.3f}'}
-      - {macro: CLtwentythreeEllLo, derived: v9_p9b_ell_lo, fmt: '{:.2f}'}
-      - {macro: CLtwentythreeAngHi, derived: v9_p9b_ang_hi, fmt: '{:.2f}'}
+      - {macro: CLtwentythreeEllLo, derived: v9_p9b_ell_lo, fmt: '{:.3f}'}
+      - {macro: CLtwentythreeAngHi, derived: v9_p9b_ang_hi, fmt: '{:.3f}'}
       - {macro: CLtwentythreeScrAngLo, derived: v9_p9b_scr_ang_lo, fmt: '{:.2f}'}
       - {macro: CLtwentythreeFundLo, derived: v9_p9b_f1share_lo, fmt: '{:.2f}'}
       - {macro: CLtwentythreeFundHi, derived: v9_p9b_f1share_hi, fmt: '{:.2f}'}
@@ -968,7 +968,7 @@ claims:
     notes: ['CV-best and CV differ only in the learning rate and the number of updates (DEVIATIONS 13 of v10).']
     figures: []
     numbers:
-      - {macro: CLtwentynineBestROneMin, derived: v10_best_r1_min, fmt: '{:.2f}', note: 'CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1'}
+      - {macro: CLtwentynineBestROneMin, derived: v10_best_r1_min, fmt: '{:.3f}', note: 'CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1'}
       - {macro: CLtwentynineBestRTwoMax, derived: v10_best_r2_max, fmt: '{:.2f}'}
       - {macro: CLtwentynineBestDMin, derived: v10_best_d_min, fmt: '{:.2f}'}
       - {macro: CLtwentynineBestSeeds, derived: v10_best_seeds, fmt: '{:d}'}
@@ -1013,7 +1013,7 @@ claims:
       - {macro: CLthirtyROneMin, derived: v10_tf_r1_min, fmt: '{:.2f}', note: 'TFcyc and TFinv admitted seeds, plus path'}
       - {macro: CLthirtyRTwoMax, derived: v10_tf_r2_max, fmt: '{:.2f}'}
       - {macro: CLthirtyDMin, derived: v10_tf_d_min, fmt: '{:.2f}'}
-      - {macro: CLthirtyResidMax, derived: v10_tf_resid_max, fmt: '{:.2f}', note: 'dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors'}
+      - {macro: CLthirtyResidMax, derived: v10_tf_resid_max, fmt: '{:.3f}', note: 'dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors'}
       - {macro: CLthirtyInvAltBartLo, derived: v10_inv_alt_bart_lo, fmt: '{:.2f}', note: 'TFinv alternating-path R_2N over admitted seeds'}
       - {macro: CLthirtyInvAltBartHi, derived: v10_inv_alt_bart_hi, fmt: '{:.2f}'}
       - {macro: CLthirtyInvAltTfiveLo, derived: v10_inv_alt_t5_lo, fmt: '{:.2f}'}
@@ -1056,7 +1056,7 @@ claims:
       - {macro: CLthirtytwoFund, derived: v10_fund_n, fmt: '{:d}'}
       - {macro: CLthirtytwoRhoOneLo, derived: v10_rho1_lo, fmt: '{:.2f}'}
       - {macro: CLthirtytwoRhoOneHi, derived: v10_rho1_hi, fmt: '{:.2f}'}
-      - {macro: CLthirtytwoRhoOtherMin, derived: v10_rho_other_min, fmt: '{:.2f}'}
+      - {macro: CLthirtytwoRhoOtherMin, derived: v10_rho_other_min, fmt: '{:.3f}'}
   - id: CL33
     zh: 非循环的序数属性（v10 ORD）
     en: On a non-cyclic ordinal attribute the CE editor again writes an instruction, and state-supervised editors compose.
@@ -1068,7 +1068,7 @@ claims:
       - {macro: CLthirtythreeCOneROne, derived: v10_ord_c1_r1, fmt: '{:.2f}'}
       - {macro: CLthirtythreeCOneRTwo, derived: v10_ord_c1_r2, fmt: '{:.2f}'}
       - {macro: CLthirtythreeCOneD, derived: v10_ord_c1_d, fmt: '{:.2f}'}
-      - {macro: CLthirtythreeRRRBart, derived: v10_ord_rrr_bart, fmt: '{:.2f}', note: 'min of the plus and minus R_6'}
+      - {macro: CLthirtythreeRRRBart, derived: v10_ord_rrr_bart, fmt: '{:.3f}', note: 'min of the plus and minus R_6'}
       - {macro: CLthirtythreeRRRTfive, derived: v10_ord_rrr_t5, fmt: '{:.2f}'}
       - {macro: CLthirtythreeRRRTfiveROne, derived: v10_ord_rrr_t5_r1, fmt: '{:.2f}'}
       - {macro: CLthirtythreeRRRTfiveD, derived: v10_ord_rrr_t5_d, fmt: '{:.2f}'}
@@ -1218,7 +1218,7 @@ claims:
       - {macro: CLthirtynineROneMin, derived: v11_pc_r1_min, fmt: '{:.2f}'}
       - {macro: CLthirtynineUfourRfourMin, derived: v11_pcu4_r4_min, fmt: '{:.2f}', note: 'PC-U4, min over cells, seeds and the two one-way paths of R_4'}
       - {macro: CLthirtynineUfourRsevenMax, derived: v11_pcu4_r7_max, fmt: '{:.2f}'}
-      - {macro: CLthirtynineDTenMax, derived: v11_pc_d10_max, fmt: '{:.2f}', note: 'PC1 and PC-U4 at beta 10, max D over combinations and seeds'}
+      - {macro: CLthirtynineDTenMax, derived: v11_pc_d10_max, fmt: '{:.3f}', note: 'PC1 and PC-U4 at beta 10, max D over combinations and seeds'}
       - {macro: CLthirtyninePConlyROneLo, derived: v11_pconly_r1_min, fmt: '{:.2f}', note: 'PC-only-U4 (descriptive)'}
       - {macro: CLthirtyninePConlyROneHi, derived: v11_pconly_r1_max, fmt: '{:.2f}'}
   - id: CL40
@@ -1235,7 +1235,7 @@ claims:
       - {macro: CLfortyCOneTwoTfiveLo, derived: v11_cons_c1_r2_t5_lo, fmt: '{:.2f}'}
       - {macro: CLfortyCOneTwoTfiveHi, derived: v11_cons_c1_r2_t5_hi, fmt: '{:.2f}'}
       - {macro: CLfortyWorlds, derived: v11_cons_worlds, fmt: '{:d}'}
-      - {macro: CLfortyReaderRRRMin, derived: v11_cons_reader_rrr_min, fmt: '{:.2f}', note: 'frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)'}
+      - {macro: CLfortyReaderRRRMin, derived: v11_cons_reader_rrr_min, fmt: '{:.3f}', note: 'frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)'}
       - {macro: CLfortyReaderCThreeBartLo, derived: v11_cons_reader_c3_bart_wd_lo, fmt: '{:.2f}', note: 'frozen reader after step 24, BART C3-U4, weekday, range over seeds'}
       - {macro: CLfortyReaderCThreeBartHi, derived: v11_cons_reader_c3_bart_wd_hi, fmt: '{:.2f}'}
       - {macro: CLfortyReaderOtherWdMin, derived: v11_cons_reader_other_wd_min, fmt: '{:.2f}', note: 'frozen reader after step 24, S-RRR and C3-U4, weekday, min over backbones and seeds (descriptive)'}
@@ -1271,7 +1271,7 @@ claims:
       - {macro: CLfortytwoROneMin, derived: v11_tfb_r1_min, fmt: '{:.2f}', note: 'admitted seeds at the judged betas'}
       - {macro: CLfortytwoRtwoMax, derived: v11_tfb_r2_max, fmt: '{:.2f}'}
       - {macro: CLfortytwoDMin, derived: v11_tfb_d_min, fmt: '{:.2f}'}
-      - {macro: CLfortytwoUnadmittedROneMax, derived: v11_tfb_unadmitted_r1_max, fmt: '{:.2f}', note: 'editors that failed admission (descriptive)'}
+      - {macro: CLfortytwoUnadmittedROneMax, derived: v11_tfb_unadmitted_r1_max, fmt: '{:.3f}', note: 'editors that failed admission (descriptive)'}
       - {macro: CLfortytwoResidLo, derived: v11_tfb_resid_lo, fmt: '{:.2f}', note: 'relative closure or inverse residual, cell median, confirmation worlds (descriptive)'}
       - {macro: CLfortytwoResidHi, derived: v11_tfb_resid_hi, fmt: '{:.2f}'}
   - id: CL43
