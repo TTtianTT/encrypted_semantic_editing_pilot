@@ -1,0 +1,896 @@
+{
+ "note": "Round 22 B71 (LEAD_ROUND22 section 4): Figure 2 of the rewrite, figs/fig_write.pdf, one column (3.3 in): where the learned editors write,\nand what that does to their chains.\nRows (10): editor x backbone, editors C1 (all tokens, 'C1-all'), C1-ctx, C1-slot (fifteenth round, sl_<bb>.json), C3-U4-slot (fifteenth round,\nss_<bb>.json, kind 'SS') and SS-P (sixteenth round, ssp_<bb>.json), backbones BART-base and T5Gemma; every editor has 2 domains (weekday,\nmonth) x 3 seeds (65-67), all admitted.\nLeft: horizontal stacked bar of the first-step write shares 'wl' (slot inside the span of the clean codes, slot outside it, context tokens;\nthey sum to 1), mean over the 6 (domain, seed) units. Right: dot plot on [0, 1] in the same rows: filled = one-way R_2N, the plus and minus\nchains pooled over the 6 units (each chain has the same number of worlds, so the pooled value is the mean of the 12 chain values); open =\nalternating R_2N pooled over the 6 units. Every unit's values are written to generated/fig_write.json (per seed, with the number of units at\n>= 0.90).",
+ "max_abs_share_sum_minus_1": 0.00017043051596465908,
+ "rows": [
+  {
+   "editor": "C1 (all tokens)",
+   "kind": "C1-all",
+   "backbone": "bart",
+   "label": "C1 (all tokens), BART-base",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0017327915038482114,
+      "slot_off_plane": 0.32567862274381904,
+      "context": 0.6725801099027477
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.002062589371558105,
+      "slot_off_plane": 0.2977209791157106,
+      "context": 0.7002579189948186
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0019643965610232185,
+      "slot_off_plane": 0.3484678970654157,
+      "context": 0.6495903893726982
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0014030153412633649,
+      "slot_off_plane": 0.36014094016832177,
+      "context": 0.6385253472447675
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.0014613967250480123,
+      "slot_off_plane": 0.4574739117217653,
+      "context": 0.5411295123363249
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0011243868219306472,
+      "slot_off_plane": 0.4349725143710502,
+      "context": 0.5640735293229837
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.0016247627207785931,
+    "slot_off_plane": 0.3707424775310138,
+    "context": 0.6276928011957235
+   },
+   "oneway": 0.0,
+   "alt": 0.0,
+   "units_oneway_both_ge_090": 0,
+   "units_alt_ge_090": 0
+  },
+  {
+   "editor": "C1 (all tokens)",
+   "kind": "C1-all",
+   "backbone": "t5",
+   "label": "C1 (all tokens), T5Gemma",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0003585471590680884,
+      "slot_off_plane": 0.06844284259238768,
+      "context": 0.931197146196739
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.0002991675799612002,
+      "slot_off_plane": 0.07152372283399197,
+      "context": 0.928179313126599
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.00044377198957424745,
+      "slot_off_plane": 0.08674438209973215,
+      "context": 0.9127811607335928
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0002759734699350834,
+      "slot_off_plane": 0.09062715686425547,
+      "context": 0.9090825385702352
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.00027422336117572933,
+      "slot_off_plane": 0.0901019959246632,
+      "context": 0.9096313115608725
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0004948727402414542,
+      "slot_off_plane": 0.11041183608271332,
+      "context": 0.8890729383056145
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.0003577593833259672,
+    "slot_off_plane": 0.08630865606629062,
+    "context": 0.9133240680822755
+   },
+   "oneway": 0.0,
+   "alt": 0.0,
+   "units_oneway_both_ge_090": 0,
+   "units_alt_ge_090": 0
+  },
+  {
+   "editor": "C1-ctx",
+   "kind": "C1-ctx",
+   "backbone": "bart",
+   "label": "C1-ctx, BART-base",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.0,
+    "slot_off_plane": 0.0,
+    "context": 1.0
+   },
+   "oneway": 0.0,
+   "alt": 0.0,
+   "units_oneway_both_ge_090": 0,
+   "units_alt_ge_090": 0
+  },
+  {
+   "editor": "C1-ctx",
+   "kind": "C1-ctx",
+   "backbone": "t5",
+   "label": "C1-ctx, T5Gemma",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0,
+      "slot_off_plane": 0.0,
+      "context": 1.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.0,
+    "slot_off_plane": 0.0,
+    "context": 1.0
+   },
+   "oneway": 0.0,
+   "alt": 0.0,
+   "units_oneway_both_ge_090": 0,
+   "units_alt_ge_090": 0
+  },
+  {
+   "editor": "C1-slot",
+   "kind": "C1-slot",
+   "backbone": "bart",
+   "label": "C1-slot, BART-base",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.00980431938629189,
+      "slot_off_plane": 0.9901956796436049,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.010233696439035973,
+      "slot_off_plane": 0.9897663083869819,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.01568969251327416,
+      "slot_off_plane": 0.9843103036068342,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.008273722807109536,
+      "slot_off_plane": 0.9917262659446713,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.009530424308790093,
+      "slot_off_plane": 0.9904695597715808,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.006458659393275111,
+      "slot_off_plane": 0.9935413543747393,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.009998419141296127,
+    "slot_off_plane": 0.9900015786214021,
+    "context": 0.0
+   },
+   "oneway": 0.0,
+   "alt": 0.0,
+   "units_oneway_both_ge_090": 0,
+   "units_alt_ge_090": 0
+  },
+  {
+   "editor": "C1-slot",
+   "kind": "C1-slot",
+   "backbone": "t5",
+   "label": "C1-slot, T5Gemma",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.002598224362425292,
+      "slot_off_plane": 0.997401785746079,
+      "context": -2.5251987081822075e-09
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.003116275705844058,
+      "slot_off_plane": 0.9968837281373124,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.0025212103772875574,
+      "slot_off_plane": 0.9974787896180213,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.002111141759708202,
+      "slot_off_plane": 0.997888856590172,
+      "context": 0.0
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.002244024326961828,
+      "slot_off_plane": 0.9977559853733102,
+      "context": -3.1912382312505122e-09
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.001670517526074119,
+      "slot_off_plane": 0.9983294731122783,
+      "context": -3.079290188098466e-09
+     },
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.0023768990097168432,
+    "slot_off_plane": 0.9976231030961955,
+    "context": -1.4659545212551975e-09
+   },
+   "oneway": 0.0,
+   "alt": 0.0,
+   "units_oneway_both_ge_090": 0,
+   "units_alt_ge_090": 0
+  },
+  {
+   "editor": "C3-U4-slot",
+   "kind": "SS",
+   "backbone": "bart",
+   "label": "C3-U4-slot, BART-base",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.9943181957946131,
+      "slot_off_plane": 0.005681796494233154,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.81875
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.9941670172092176,
+      "slot_off_plane": 0.005832984759152338,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.9941798217610658,
+      "slot_off_plane": 0.00582017630896472,
+      "context": -3.899256130181019e-09
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.9937800315256721,
+      "slot_off_plane": 0.006219965460051569,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.9935876435069811,
+      "slot_off_plane": 0.006412339732627847,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.775
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.9934993567572533,
+      "slot_off_plane": 0.006500652361721787,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.993922011092467,
+    "slot_off_plane": 0.006077985852791903,
+    "context": -6.498760216968365e-10
+   },
+   "oneway": 1.0,
+   "alt": 0.9322916666666666,
+   "units_oneway_both_ge_090": 6,
+   "units_alt_ge_090": 4
+  },
+  {
+   "editor": "C3-U4-slot",
+   "kind": "SS",
+   "backbone": "t5",
+   "label": "C3-U4-slot, T5Gemma",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.7693344057382214,
+      "slot_off_plane": 0.23066558781657792,
+      "context": 3.1084097744214016e-09
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.24375
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.7693292281625057,
+      "slot_off_plane": 0.23067078005156993,
+      "context": 3.0444884219906818e-09
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.3
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.777052382455268,
+      "slot_off_plane": 0.2229476125728152,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.4625
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.753806732477293,
+      "slot_off_plane": 0.24619326229053629,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.59375
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.7688883556856037,
+      "slot_off_plane": 0.2311116261711576,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.3
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.7710261428183333,
+      "slot_off_plane": 0.22897385420589322,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.44375
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.7682395412228709,
+    "slot_off_plane": 0.23176045385142505,
+    "context": 1.0254830327353472e-09
+   },
+   "oneway": 1.0,
+   "alt": 0.390625,
+   "units_oneway_both_ge_090": 6,
+   "units_alt_ge_090": 0
+  },
+  {
+   "editor": "SS-P",
+   "kind": "SS-P",
+   "backbone": "bart",
+   "label": "SS-P, BART-base",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.9948033306679713,
+      "slot_off_plane": 0.005196674898382235,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.90625
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.9948100891417755,
+      "slot_off_plane": 0.005189924188127332,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.9948090278088488,
+      "slot_off_plane": 0.005190983944361127,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.9940359019636205,
+      "slot_off_plane": 0.00596407811227569,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.9940350244310808,
+      "slot_off_plane": 0.005964959005680634,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.8
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.9940327621483361,
+      "slot_off_plane": 0.005967247612301562,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.9944210226936055,
+    "slot_off_plane": 0.005578977960188097,
+    "context": 0.0
+   },
+   "oneway": 1.0,
+   "alt": 0.9510416666666667,
+   "units_oneway_both_ge_090": 6,
+   "units_alt_ge_090": 5
+  },
+  {
+   "editor": "SS-P",
+   "kind": "SS-P",
+   "backbone": "t5",
+   "label": "SS-P, T5Gemma",
+   "units": [
+    {
+     "domain": "month",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.9932901244260949,
+      "slot_off_plane": 0.006709874400470389,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.825
+    },
+    {
+     "domain": "month",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.9932953986679591,
+      "slot_off_plane": 0.006704607725591338,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.90625
+    },
+    {
+     "domain": "month",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.9932827148311025,
+      "slot_off_plane": 0.006717275555393665,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.93125
+    },
+    {
+     "domain": "weekday",
+     "seed": 65,
+     "wl": {
+      "slot_in_plane": 0.9894434022595266,
+      "slot_off_plane": 0.010556592456644528,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    {
+     "domain": "weekday",
+     "seed": 66,
+     "wl": {
+      "slot_in_plane": 0.9894862169319747,
+      "slot_off_plane": 0.01051378088981607,
+      "context": 3.577962138094657e-09
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.56875
+    },
+    {
+     "domain": "weekday",
+     "seed": 67,
+     "wl": {
+      "slot_in_plane": 0.9893342677348297,
+      "slot_off_plane": 0.010665729235269782,
+      "context": 0.0
+     },
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.85
+    }
+   ],
+   "wl": {
+    "slot_in_plane": 0.9913553541419146,
+    "slot_off_plane": 0.00864464337719763,
+    "context": 5.963270230157761e-10
+   },
+   "oneway": 1.0,
+   "alt": 0.8468749999999999,
+   "units_oneway_both_ge_090": 6,
+   "units_alt_ge_090": 3
+  }
+ ]
+}

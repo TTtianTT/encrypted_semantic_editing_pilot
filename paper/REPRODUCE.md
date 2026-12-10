@@ -43,6 +43,9 @@ SCRIPT=figs/make_figHP.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_figS1.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_figS2.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_figS3.py sbatch --parsable --export=ALL paper/job_cpu.slurm
+SCRIPT=figs/make_fig_lc2_main.py sbatch --parsable --export=ALL paper/job_cpu.slurm
+SCRIPT=figs/make_fig_rank.py sbatch --parsable --export=ALL paper/job_cpu.slurm
+SCRIPT=figs/make_fig_write.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_lc2_survival.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/bound_audit.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/facts.py sbatch --parsable --export=ALL paper/job_cpu.slurm
@@ -101,6 +104,17 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  |  | `experiments/composability_mechanisms_v6/results/shards_bart_bind3fix.tar.xz` | `cd55be77c137cd3e3386a442d69fe05faa3a6b2e219d6dcee24ea769e516db08` |
 |  |  | `experiments/composability_mechanisms_v6/results/shards_bart_name3.tar.xz` | `7dd8733c8a390224b227fab28f7e07e6804ddf5ab061896036bc9b9ad9921947` |
 | figS3 | `SCRIPT=figs/make_figS3.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `experiments/composability_mechanisms_v6/results/predictions.json` | `d160bd40dc928c8e949ccc06af4a85390a856fb87e53a11ca7441693dc392f01` |
+| fig_lc2_main | `SCRIPT=figs/make_fig_lc2_main.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `experiments/composability_mechanisms_v13/results/lc2a_bart.json` | `199cd1f655d19f38e0d6634fd5f6db5826cf2a9dff02ff8e3a6522fc0cf3fdec` |
+|  |  | `experiments/composability_mechanisms_v13/results/lc2a_t5.json` | `96e087037497bf46d61f0a3f46eb63262d6af8b936a4793bbbe38d2c489f4f7b` |
+|  |  | `experiments/composability_mechanisms_v13/results/lc2b_bart.json` | `032822c193b3b75553324f3d725813053e53d69e6f3269a3fef40ec305d25b83` |
+|  |  | `experiments/composability_mechanisms_v13/results/lc2b_t5.json` | `7d7c6ea6b0fae6eba44b67e203824c5ef22c16eaf78adbf5f08a52e50b17526b` |
+| fig_rank | `SCRIPT=figs/make_fig_rank.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `paper/generated/latent_replay.json` | `8909836c781c47895ea5f585f5034b159d33ce0ff5dfcfcc17aa1ee89eae3e47` |
+| fig_write | `SCRIPT=figs/make_fig_write.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `experiments/composability_mechanisms_v14/results/sl_bart.json` | `fe7693ffc1b946d697c6ced963234ebc7520c4a4e59ce99ea6c449b6b9391699` |
+|  |  | `experiments/composability_mechanisms_v14/results/sl_t5.json` | `d428d9badab0e1cd27f310eac1cf98243888c1ad3ec44bea7d943cab54c11cbd` |
+|  |  | `experiments/composability_mechanisms_v14/results/ss_bart.json` | `df5cbfb0882087cf0b30872a6ca2e2b142defc73d4dcf6c8e6dc8867b995bc33` |
+|  |  | `experiments/composability_mechanisms_v14/results/ss_t5.json` | `cc46081943c750bdcd52ab6dfeb8631579b539eabb79c205b6bb006df818718a` |
+|  |  | `experiments/composability_mechanisms_v15/results/ssp_bart.json` | `0f14a2dcf0b35540088bb2b2f443e2d826ac88114184996480c2fb6c2ef17d42` |
+|  |  | `experiments/composability_mechanisms_v15/results/ssp_t5.json` | `785772ebded839ac59a06cd6f4676ceaeb0ffac9b075c1a45514f72dd822e3a3` |
 | lc2_survival | `SCRIPT=figs/make_lc2_survival.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `experiments/composability_mechanisms_v13/results/lc2a_bart.json` | `199cd1f655d19f38e0d6634fd5f6db5826cf2a9dff02ff8e3a6522fc0cf3fdec` |
 |  |  | `experiments/composability_mechanisms_v13/results/lc2a_t5.json` | `96e087037497bf46d61f0a3f46eb63262d6af8b936a4793bbbe38d2c489f4f7b` |
 |  |  | `experiments/composability_mechanisms_v13/results/lc2b_bart.json` | `032822c193b3b75553324f3d725813053e53d69e6f3269a3fef40ec305d25b83` |

@@ -43,3 +43,29 @@ def finish(fig, name, inputs):
     m = FIG / 'manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
     man[name] = dict(script=f'paper/figs/make_{name}.py', inputs={f: sha(f) for f in inputs}); m.write_text(json.dumps(man, indent=1))
     print('wrote', name, flush=True)
+
+
+# Round 22 B71: the main-text figures (one column, 3.3 in): Times-like serif (matplotlib's bundled STIX fonts, which match the paper's
+# Times), every text 8 pt at the printed width, Okabe-Ito colours. The figures are saved without a tight bounding box, so the PDF is
+# exactly COL_W wide and 8 pt in the file is 8 pt in print; check_width() asserts it.
+COL_W = 3.3
+OKABE = dict(black='#000000', orange='#E69F00', sky='#56B4E9', green='#009E73', yellow='#F0E442', blue='#0072B2', vermillion='#D55E00', purple='#CC79A7')
+
+
+def main_style():
+    plt.rcParams.update({'font.family': 'serif', 'font.serif': ['STIXGeneral'], 'mathtext.fontset': 'stix', 'font.size': 8, 'axes.titlesize': 8,
+                         'axes.labelsize': 8, 'xtick.labelsize': 8, 'ytick.labelsize': 8, 'legend.fontsize': 8, 'pdf.fonttype': 42,
+                         'axes.linewidth': .6, 'xtick.major.width': .6, 'ytick.major.width': .6})
+
+
+def save_main(fig, name, inputs, extra=None):
+    """figs/<name>.pdf at the column width; records the inputs in figs/manifest.json; returns the PDF width in inches."""
+    out = FIG / f'{name}.pdf'; fig.savefig(out)
+    if os.environ.get('PREVIEW_DIR'): fig.savefig(Path(os.environ['PREVIEW_DIR']) / f'{name}.png', dpi=200)   # review copy outside paper/
+    plt.close(fig)
+    from pypdf import PdfReader
+    w = float(PdfReader(str(out)).pages[0].mediabox.width) / 72; assert abs(w - COL_W) < 0.01, (name, w)
+    m = FIG / 'manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
+    man[name] = dict(script=f'paper/figs/make_{name}.py', inputs={f: sha(f) for f in inputs}, **(extra or {})); m.write_text(json.dumps(man, indent=1))
+    print('wrote', name, 'pdf width in', round(w, 3), '(all text 8 pt at this width)', flush=True)
+    return w
