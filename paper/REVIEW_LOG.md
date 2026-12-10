@@ -5076,3 +5076,305 @@ Ledger-internal notes (not main-text claims, for the maintainers):
 - 0.075 is printed "0.08" (CLseventyfourSRRRBelowMax) where Table 3 prints .07.
 - 0.8375 is printed "0.84" (CLtwentyfiveCOneD) and "0.83" (CLseventyfourAllCOneDMin).
 - The App. D Figure 6 caption ("stay at 1 on both") contradicts the 0.89 in its own text.
+
+## 2026-12-10，R7b 复核（R7b，LEAD_ROUND24 B82）
+
+冷启动子代理，只读 B81 的 PDF 与台账；复核 R7 中非 SUPPORTED 的 48 行与本轮改过的句子。数学复核见 paper/REVIEW_R7b.md。
+
+# R7b audit: claim re-check
+
+Materials used: `paper.pdf` (page texts in `text/`; the PDF could not be rendered, so Table 2's marks were read from the PDF's glyph stream: the Dingbats cross follows Gemma 3 wd DO5, Gemma 3 mo DO5 and Mistral wd DO2a, and nothing else), `claims.yaml`, `numbers.tex`, `predictions_all.json`, `R7_rows.md`, `changed_wordiff.txt`. Page numbers are those of the current PDF. Main text is pp. 1-8; the statements are on p. 9.
+
+Verdicts: SUPPORTED, SCOPE, STATUS, UNSUPPORTED (as defined in REQ_audit.md); DELETED = the sentence is no longer in the PDF.
+
+## (a) Counts
+
+### Set 1: the 48 R7 rows (old verdict to new verdict)
+
+| R7 verdict \ new | SUPPORTED | SCOPE | STATUS | UNSUPPORTED | DELETED | total |
+|---|---|---|---|---|---|---|
+| SCOPE | 22 | 8 | 2 | 0 | 1 | 33 |
+| STATUS | 7 | 1 | 2 | 0 | 0 | 10 |
+| UNSUPPORTED | 2 | 3 | 0 | 0 | 0 | 5 |
+| **total** | **31** | **12** | **4** | **0** | **1** | **48** |
+
+- One sentence was deleted: S4-13 ("On these codes no direction of S is weak enough to leave unmoved.").
+- 39 of the 48 rows were reworded. The rows not touched in the text are S2-16 and F3-1. T1-10 and the four Table-3 rows (now Table 2) changed because the tables were regenerated, not through the word diff.
+- No row is still UNSUPPORTED. All five old UNSUPPORTED rows are fixed or reduced to SCOPE.
+
+### Set 2: sentences changed or added since R7 (main text, statements, and Appendices A, C, D, G of the diff)
+
+| section | rows | SUPPORTED | SCOPE | STATUS | UNSUPPORTED | of which also in set 1 |
+|---|---|---|---|---|---|---|
+| Abstract (p. 1) | 6 | 3 | 3 | 0 | 0 | 6 |
+| 1 Introduction (pp. 1-2) | 7 | 4 | 2 | 1 | 0 | 4 |
+| 2 Setting and protocol (pp. 2-3) | 7 | 5 | 1 | 0 | 1 | 2 |
+| 3 Decoder-trained edits (pp. 3-5, incl. Fig. 2, Table 1 caption) | 12 | 9 | 2 | 1 | 0 | 8 |
+| 4 What composes (pp. 4-6) | 15 | 12 | 2 | 1 | 0 | 4 |
+| 5 Checking composability (pp. 6-7, incl. Fig. 5) | 9 | 5 | 4 | 0 | 0 | 6 |
+| 6 Related work (pp. 7-8) | 5 | 5 | 0 | 0 | 0 | 0 |
+| 7 Scope and limits (pp. 7-8) | 7 | 6 | 1 | 0 | 0 | 6 |
+| 8 Conclusion (p. 8) | 3 | 3 | 0 | 0 | 0 | 2 |
+| AI disclosure (p. 9) | 1 | 1 | 0 | 0 | 0 | 1 |
+| Appendices A, C, D.1/D.10, G (changed sentences with a number or claim) | 14 | 12 | 2 | 0 | 0 | 0 |
+| **total** | **86** | **65** | **17** | **3** | **1** | **39** |
+
+The 39 set-2 rows that are also set-1 rows have the same verdict in both sets. They cover 40 set-1 rows because A10 and A11 are now one sentence.
+
+### Total
+
+There are 95 distinct sentences: 48 set-1 rows (one deleted) plus 47 set-2 rows not in set 1. Of the 94 sentences still in the paper:
+- 71 are SUPPORTED: 31 in set 1, 40 new;
+- 18 are SCOPE: 12 in set 1, 6 new (In2, S4g, S4l, S5c, AG4, AG5);
+- 4 are STATUS, all in set 1;
+- 1 is UNSUPPORTED, new (S2d′).
+
+Merging sentences that share one cause, the 23 non-SUPPORTED sentences make 13 ranked items in (c).
+
+## (b) Tables
+
+### Set 1: the R7 rows
+
+| # | R7 row | sentence now (shortened, numbers kept) | page | R7 | new | ledger entry | reason (one line) |
+|---|---|---|---|---|---|---|---|
+| 1 | A4 | Decoder-trained editors pass the one-step test, write an instruction, "chains break as soon as they run past the steps they were trained on" (reworded) | 1 | SCOPE | SUPPORTED | CL2, CL3, CL39 (PC-U4 R4 >= 0.95, R7 0.00), CL30 (TFcycU R2 1.00 inside horizon) | The horizon now covers C1-U4, PC-U4 and TFcycU. The exceptions to "pass the one-step test" are carried by A5. |
+| 2 | A5 | "This holds for every editor form, write location, constraint and model we trained from the identity." (reworded) | 1 | SCOPE | SCOPE | CL29 (CV at C1 setting: T5Gemma R1 0.05, H-const-weak; BART minus only); CL64 (multi-template C1 BART R1 0.65-0.78); CL30 (BART TFcycU 0 of 6 admitted) | "Pass the one-step test" fails for several decoder-objective editors trained from the identity. The conclusion (p. 8) and p. 8 Sec. 7 add "that learned the step"; the abstract does not. |
+| 3 | A6 | Closed-form step on the token "kept every one-way chain we ran over ten cycles, and fails below rank N−1" (reworded) | 1 | SCOPE | SCOPE | CL60 (16/16 at 10N, decided as expected); CL31 CLthirtyoneSlotBelowMax 0.29; Table 28 p. 91 | 10N part fixed. "Fails" is defined on p. 3 as R2N <= 20%, but T5Gemma month at N−3 reaches 0.29 decoded (0.53 vote readout). Below N−1 it does not compose; it does not always fail. Minor. |
+| 4 | A8 | "learned state writes compose only in part, and many lose alternating or longer chains" | 1 | SCOPE | SUPPORTED | CL53 (33/167), CL59 (19/63), CL60 (10/10 C3-U4 by 10N) | Now matches. |
+| 5 | A9 | Readout vs decoded output "flags the editors trained from the identity on the decoder objective alone" | 1 | SCOPE | SCOPE | CL9 (detects "the instruction writes" of such editors); CL29 CLtwentynineCVDTfiveMax 0.39 | Label-target and warm-start issues fixed. Residual: the CV at C1's learning rate (decoder objective, from zero) has D <= 0.39 on T5Gemma and is not flagged. It also learns no step, so this is harmless, but "flags the editors" is literal. Needs "that learned the step". Minor. |
+| 6 | A10 | "We locked each round's predictions before decoding its confirmation chains (two re-analyses of earlier chains aside), over 16 rounds" | 1 | SCOPE | SUPPORTED | CLmetaRounds 16; App. A p. 14 (v12 re-analyses; v11 dev chains are dev, not confirmation) | The exception is now stated. |
+| 7 | A11 | "...report every verdict, including the 22 decided tests that went against our expectations" (same sentence as A10) | 1 | SCOPE | SUPPORTED | CL38 CLthirtyeightAgainst 22 of 195 decided; Table 4 | "Decided tests" now qualifies the 22. The v11 DR entries are exploratory and not counted (Table 4 caption). |
+| 8 | I8 | Composes from N−1, "fails one rank below in all 16 model–domain combinations, decoded or replayed in latent space without the decoder (Figure 3)"; 10N "(locked)" | 1-2 | SCOPE | STATUS | CL76 (descriptive, round 21, existing caches) CLseventysixCombos 16; CL31 (slot r* = N−1 descriptive); DO1b locks N−3, not N−2 | The count is fixed (16 distinct). The rank-threshold and latent-replay claim is descriptive and post hoc, but carries no label. The only label in the sentence, "(locked)", belongs to the 10N clause. App. D.10 p. 90 still says "all 18 combinations ... both compose in 16", so the same "16" means distinct combinations in the main text and cells excluding Gemma 3 in the appendix. |
+| 9 | I10 | State writes "compose only in part: 33 of the 167 ... (locked; mixed, against our expectation), and of the 63 ... only 19 still do at four (locked)" | 2 | SCOPE | SUPPORTED | CL53 (partial, mixed, against expectation); CL59 (decided, no expectation); CL57 | Numbers and status now match. |
+| 10 | I11 | "flags every editor that we trained from the identity on the decoder objective alone" | 2 | UNSUPPORTED | SCOPE | CL9; CL29 (CV at C1 setting, D <= 0.39 on T5Gemma) | Label-target editors are now excluded, so the claim is no longer contradicted. Same residual as A5/A9: needs "that learned the step". Minor. |
+| 11 | I14 | "Each of 16 rounds committed ... to the repository before decoding any of its confirmation chains (two re-analyses of earlier chains aside; Appendix A)" | 2 | SCOPE | SUPPORTED | App. A pp. 12-15 | "Tag" replaced by "repository"; the re-analyses are named. |
+| 12 | S2-13 | "...on freshly generated worlds (the last seven rounds reused earlier rounds' worlds for their rank, fit-versus-apply, warm-start, unrolling, long-chain, write-location and projection tests)" | 3 | UNSUPPORTED | SCOPE | App. A pp. 14-15 (v10-v16) | Seven is now right. The list still omits the decoder-only units of v15 and v16, which "used the ninth round's confirmation worlds" (App. A p. 15). |
+| 13 | S2-14 | Appendix lists "the 24 conditions removed or demoted before or at their lock" | 3 | UNSUPPORTED | SUPPORTED | CL37 CLthirtysevenDemotedAll 24; Table 4 demoted 24; predictions_all 24 "demoted" | Matches. |
+| 14 | S2-16 | "Results that were not locked are labelled exploratory or descriptive; Table 9 lists every claim with its status." (unchanged) | 3 | SCOPE | SCOPE | CL76 (descriptive), CL75 (simulation) | Most R7 instances are now labelled. Still unlabelled: the latent replay and N−2 threshold (p. 2, p. 5, Fig. 3 caption) and the 8-of-14 simulation (p. 5). |
+| 15 | S3-5 | C1 writes "(median cosine 0.986 ...) ... (median cosine 0.003; locked), below the 0.014–0.025 of random directions (exploratory)" | 3 | STATUS | SUPPORTED | CL2 CLtwoWriteCosSource 0.986, CLtwoWriteCosCanon 0.003 (v2 M1/M2 locked); CL26 null 0.0136-0.0250 (exploratory) | Status now right. |
+| 16 | S3-8 | "(an interpretation; the measurements above are locked)" | 3 | STATUS | STATUS | CL2 (locked); CL26 (exploratory) | Reversed overcorrection: the paragraph above includes "0.014–0.025 of random directions (exploratory)". Write "the measurements above are locked except the random-direction null". Minor. |
+| 17 | S3-9 | LoReFT, full-rank, MLP and a single vector "all write instructions (Table 13 in Appendix D; at C1's own learning rate the vector does not learn the step on T5Gemma)" | 3 | SCOPE | SCOPE | CL29 (CV-best H-const-instr 4/4; CV at C1 setting: BART mixed, minus direction only; T5Gemma H-const-weak) | T5Gemma exception added. The BART half is still missing: at C1's rate the vector learns only the minus step (4 mixed verdicts). Minor. |
+| 18 | S3-12 | Closure/inversion "are met without writing the state, and no one-way chain composes at any weight we tried (locked); under inversion, alternating chains often hold ..." | 4 | SCOPE | SUPPORTED | CL30 (H-target-needed 10/10; TFinv alternating 0.36-0.98 BART, 0.94-1.00 T5Gemma); CL42 | Both R7 points addressed. |
+| 19 | S3-14 | Norm penalty, input noise, several templates "leave R2≤ 0.02 (descriptive; with several templates C1 also misses the first step on BART-base)" | 4 | STATUS | SUPPORTED | CL69 CLsixtynineRtwoMax 0.0125 (printed 0.02, rounded up for a bound, correct); CL64 (descriptive; v6 M2 verdict neither, BART R1 0.65-0.78) | Labels and exception added. |
+| 20 | S3-19 | "Every locked test held in 5 of the 7 combinations; decoded anyway, 3 of the 6 conditions ... fail ..., so every condition holds in only 3." | 4 | SCOPE | SUPPORTED | CL74 (AllReplicate 5/7, RemovedN 6, RemovedFail 3, AllCondHold 3); predictions_all v15/v16 demoted entries | Checked against the six demoted entries: Gemma 3 wd DO2a passes (0.988), DO5 fails (0.875); Gemma 3 mo DO1a passes, DO5 fails; Mistral wd DO2a fails (0.887); Mistral mo DO5 passes (median 1.000). |
+| 21 | S3-20 | From RRR-16 "without the state target each loses every chain its objective does not constrain, and with it not every chain (locked; 10 of the 20 ...)" | 4 | SCOPE | SCOPE | CL51 (WS-C1 on T5Gemma weekday keeps the plus path, CLfiftyoneCOneTfivePlusLo 0.83 to 1.00; WSD C1 mixed, against expectation); CL47; CL58 (10/20) | The old point (WS-C3U4) is now covered by "not every chain". New wording is contradicted by WS-C1 on T5Gemma weekday: C1's objective constrains no chain, yet it keeps the plus path. The cited Appendices D.4/D.5 omit D.3 (the twelfth-round WS). |
+| 22 | T1-10 | Table 1: latent prediction 0.922 [0.919, 0.926] (38,880) / 0.959 [0.956, 0.962] (32,160), decided | 4 | STATUS | SUPPORTED | CL8 CLeightAgreeBart 0.922, CLeightAgreeTfive 0.959 (v5 L1 locked, decided H-latent as expected); CLtwentysevenVfive*Records 38,880 / 32,160 | Now the locked L1 statistic. No macro holds the BART interval [0.919, 0.926]; the T5Gemma interval equals the re-pooled one (CLeightLatentTfiveLo/Hi), plausibly because both values are 0.959. |
+| 23 | T3-cap | Table 2 caption: "✓ if all held, else the failed ones. Removed: conditions that the latent pre-check removed before the lock, ✗ if they fail when decoded (DO2a ...)" | 5 | SCOPE | SUPPORTED | predictions_all v15 DO / v16 DO-M demoted entries; CL74 | Every removed condition is now listed; crosses match the decoded outcomes. |
+| 24 | T3-2 | Gemma 3 wd: 0.00 / 1.00 / 1/3 / 0.88/0.61 / ✓ / DO2a, DO5✗ | 5 | SCOPE | SUPPORTED | v15 DO/gemma3_12b/weekday DO2 alt (decoded 0.988), DO5 (0.875) | Matches. |
+| 25 | T3-3 | Gemma 3 mo: 0.03 / 1.00 / 0/3 / 0.90/0.47 / DO3 / DO1a, DO5✗ | 5 | SCOPE | SUPPORTED | CL68 (DO3 against expectation); v15 DO1a (decoded 1.000), DO5 (0.000) | Matches. |
+| 26 | T3-4 | Mistral wd: 0.07 / 1.00 / 3/3 / 0.99/0.67 / ✓ / DO2a✗ | 5 | SCOPE | SUPPORTED | v16 DO-M/mistral_small/weekday DO2 alt (decoded 0.887 < 0.90) | Matches. |
+| 27 | S4-4 | "cosines up to 0.45 on the encoder–decoder models and 0.80 on the decoder-only ones; descriptive" | 5 | SCOPE | SUPPORTED | CL56 CLfiftysixCosMax 0.448, CLfiftysixCosMaxDec 0.796 | Both bounds rounded up, correct for "up to". |
+| 28 | S4-5 | "s1 is the smallest in all 13 cells ... (6 of them in a locked test, the others exploratory), though not on Gemma 3 month" | 5 | STATUS | SUPPORTED | CL7 (6 locked, 7 exploratory; v4 V0 failed on its a1 condition, not on s1); CL68 | Status given. V0's failure concerns another condition. |
+| 29 | S4-9 | "Fitted on the slot alone, the operators compose at rank N−1 and fail one rank below in all 16 ..., and they fail there also when replayed in latent space ... (Figure 3), so the threshold belongs to the operators on these codes." | 5 | SCOPE | STATUS | CL76 (descriptive, round 21, existing caches; Gemma 3 latent 0.84-0.95 at N−1); CL31 (slot r* descriptive) | Count fixed. The sentence carries no status, although the whole claim, including its inference, rests on descriptive post-hoc replay. |
+| 30 | S4-13 | "On these codes no direction of S is weak enough to leave unmoved." | – | SCOPE | DELETED | CL77 | Removed. The replacement text is rows 59-61 of set 2. |
+| 31 | S4-23 | "Failing on the minus path goes with turning some harmonic plane with the wrong gain or angle ... (ρ = −0.60 and −0.61 over 61 editors; descriptive)" | 6 | SCOPE | SUPPORTED | CL70 CLseventyGainRho −0.60, CLseventyAngleRho −0.61, N 61 | Now an association, not a property of every editor. |
+| 32 | F2-1 | Fig. 2: "Where the first step writes, and whether chains compose"; "Only the editors that write inside the span compose." | 5 | SCOPE | SUPPORTED | CL45, CL66, CL67, CL73 | No longer causal. "Only" is a necessary condition and holds for the editors in the figure. |
+| 33 | F3-1 | Fig. 3: "The rank threshold is already there without the decoder." ... "Every combination fails at N−2 under both, and composes at N−1 when decoded" (unchanged) | 6 | STATUS | STATUS | CL76 (descriptive, post hoc); Table 28 | Values match Table 28; the scope conflict is gone (16 in the text). Still no "descriptive" in the caption. |
+| 34 | S5-2 | D separation "also at 9B–9B and for every later editor trained from the identity on the decoder objective alone" | 6 | UNSUPPORTED | SCOPE | CL18 (DsepCells 24); CL9; CL29 (CV at C1 setting, D <= 0.39 on T5Gemma) | Label-target and warm-start cases are now stated as exceptions (next sentence). Residual: the sentence says every such editor "had D ≥ 0.5", but the CV at C1's rate (no step learned) did not. Minor. |
+| 35 | S5-3 | "92 of the 157 ... and ... 250 of the 349 passing units ... do not compose (both descriptive; Table 31)" | 6 | STATUS | SUPPORTED | CL36 (descriptive), CL55 (descriptive) | Labelled. |
+| 36 | S5-5 | "0.922 ... and 0.959 ..., against 0.583 and 0.639 ... (locked; over all later cells 0.931 and 0.959 against 0.630 and 0.641, descriptive; Figure 15)" | 6 | STATUS | SCOPE | CL8 CLeightAgree* (L1 locked), CLeightLatent*Val / CLeightNaive*Val ("pooled over all non-CE L cells"); App. G p. 108 | Status fixed. "All later cells" misdescribes the second population, which is the fifth round's 288 / 207 closed-form and state-supervised cells, fixed in the tenth round (p. 108). They are not later cells. |
+| 37 | S5-10 | "Only the slot-only operator at rank N−1 held nearly everywhere: all 16 ... to 10N, and 7 of its 8 ... to 4N (the eighth ends at 0.89)" | 7 | UNSUPPORTED | SUPPORTED | CL60 (16/16), CL59 (SRRRHold 7 of 8, SRRRMin 0.894) | Self-contradiction removed. |
+| 38 | S5-11 | "The step-1 disagreement cheaply rejects editors trained on the decoder objective alone" | 7 | SCOPE | SCOPE | CL47, CL51 (every warm-started editor has D = 0.00; WS-C1 is trained on the decoder objective alone) | Label-target writers are excluded now. But C1 started from a state write is trained on the decoder objective alone and passes D, as the page says one column earlier ("C1 started from a state write passes it", p. 6). The recommendation needs "from the identity" (the p. 3 convention "start from the identity unless stated" is easy to miss in a recommendation). |
+| 39 | F5-1 | Fig. 5: "Only the slot-only operator at rank N−1 stays near one (one of its alternating units ends at 0.89)" | 7 | SCOPE | SUPPORTED | CL59, CL60 | Fixed. |
+| 40 | S7-2 | "the freeze test holds as locked on both backbones, although on T5Gemma the condition removed before the lock ... does not (R2N = 0.31)" | 8 | STATUS | SUPPORTED | CL17; predictions_all v8 N4/t5 demoted; CLseventeenFoneTfive 0.31 | Status now right. |
+| 41 | S7-3 | "On T5Gemma 9B–9B five of six locked tests hold, the lower side of the rank threshold failing on month ... (exploratory, Table 33)" | 8 | STATUS | SUPPORTED | CL18 (G1, G3-G6 hold, G2 fails) | Fixed. |
+| 42 | S7-5 | "that signal produced instruction writes in every form that learned the step" | 8 | SCOPE | SUPPORTED | CL21, CL29, CL66, CL74 | Qualifier added. |
+| 43 | S7-6 | "Two remedies helped here, for learned editors only in part: ..." | 8 | SCOPE | SUPPORTED | CL48, CL53, CL60, CL73 | Hedged as asked. |
+| 44 | S7-9 | "With two attributes in one sentence, state writes applied in turn still decode correctly, though a frozen reader ... misreads the weekday for several of them (Appendix D.3)" | 8 | SCOPE | SCOPE | CL50 (CONS2: BART C3-U4 both moved down mixed, 0.44 to 0.98; others >= 0.85); CL40 | The reader caveat is added. "Still decode correctly" omits the mixed BART C3-U4 cell. Minor. |
+| 45 | S7-12 | "The main trained-editor results rest on seven or eight seeds in 3 combinations" | 8 | SCOPE | SUPPORTED | CL24 CLtwentyfourCells 3; Table 1 T5Gemma n 320 (2 seeds) + 5 further | Fixed. |
+| 46 | C2 | "Trained from the identity with the decoder objective alone, editors of every form, write location and constraint we tested that learned the step write an instruction ..." | 8 | SCOPE | SUPPORTED | CL21, CL29, CL30, CL66, CL74 | Fixed. |
+| 47 | C5 | "Among editors trained from the identity, only those given targets that encode the next state composed" | 8 | SCOPE | SUPPORTED | CL47, CL51, CL39, CL30, CL46 | Fixed. |
+| 48 | X3 | AI disclosure: "...committed before its confirmation data were decoded (two re-analyses of earlier chains aside; Appendix A)" | 9 | SCOPE | SUPPORTED | App. A p. 14 | Now points to where the re-analyses are described. The v11 dev chains are dev data. |
+
+### Set 2: changed or added sentences, by section
+
+"= R7 X" marks a sentence that is also set-1 row X (same verdict, reason in the set-1 table).
+
+**Abstract (p. 1)**
+
+| # | sentence (shortened) | verdict | ledger | reason |
+|---|---|---|---|---|
+| Ab1 | = R7 A4: chains "break as soon as they run past the steps they were trained on" | SUPPORTED | CL3, CL39, CL30 | see A4 |
+| Ab2 | = R7 A5: "This holds for every editor form ... we trained from the identity." | SCOPE | CL29, CL64, CL30 | see A5 |
+| Ab3 | = R7 A6: "kept every one-way chain we ran over ten cycles, and fails below rank N−1" | SCOPE | CL60; CL31 (0.29 at N−3) | see A6 |
+| Ab4 | = R7 A8: "learned state writes compose only in part ..." | SUPPORTED | CL53, CL59, CL60 | see A8 |
+| Ab5 | = R7 A9: "flags the editors trained from the identity on the decoder objective alone" | SCOPE | CL9, CL29 | see A9 |
+| Ab6 | = R7 A10/A11: "We locked each round's predictions ... (two re-analyses ... aside), over 16 rounds, and report every verdict, including the 22 decided tests ..." | SUPPORTED | CLmetaRounds 16; CL38 22 | see A10/A11 |
+
+**1 Introduction (pp. 1-2)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| In1 | "As in such a pipeline, each edit is applied to the latent that the previous edit produced, never to a re-encoding; we decode after every step only to score the chain." | SUPPORTED | Sec. 2 Metrics; Table 12 (re-encoding only as a reference) | Matches the method. |
+| In2 | "No editor form, write location, training horizon, algebraic constraint or probe label that we tried changes this when training starts from the identity, and neither do four decoder-only models." | SCOPE | CL29 (CV at C1 setting learns no step on T5Gemma, minus only on BART) | Same residual as A5: one form at C1's own setting writes nothing. Needs "that learned the step". Minor. |
+| In3 | = R7 I8: "... fails one rank below in all 16 model–domain combinations, decoded or replayed in latent space ... (locked)" | STATUS | CL76, CL31 | see I8 |
+| In4 | = R7 I10: "33 of the 167 ... (locked; mixed, against our expectation), and of the 63 ... only 19 ..." | SUPPORTED | CL53, CL59, CL57 | see I10 |
+| In5 | = R7 I11: "flags every editor that we trained from the identity on the decoder objective alone" | SCOPE | CL9, CL29 | see I11 |
+| In6 | "Neither certifies composition: editors trained against a probe of the slot write instructions that pass the step-one check, and decoded chains of two cycles miss failures that come later, more often on alternating paths (Figure 5)." | SUPPORTED | CL39 (flagged 2 of 18); CL53 (36/199 one-way), CL59 (50/79 alternating) | Matches. |
+| In7 | = R7 I14: "Each of 16 rounds committed ... to the repository ... (two re-analyses of earlier chains aside; Appendix A)" | SUPPORTED | App. A | see I14 |
+
+**2 Setting and protocol (pp. 2-3)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| S2a | "compass, season and egoside (front, right, back, left; N = 4)" | SUPPORTED | App. H | Definition. |
+| S2b | "The base operator of a combination is RRR-16 (RRR-32 on T5Gemma hour), the reference for warm starts and long chains." | SUPPORTED | App. G p. 104; CL60 (G14-0 retest with RRR-32) | Matches. |
+| S2c | "A chain applies k operations ..., each to the latent the previous one produced." | SUPPORTED | Sec. 2; App. G | Definition. |
+| S2d | = R7 S2-13: "...on freshly generated worlds (the last seven rounds reused ... rank, fit-versus-apply, warm-start, unrolling, long-chain, write-location and projection tests)" | SCOPE | App. A pp. 14-15 | see S2-13 |
+| S2d′ | Same sentence, added clause: "(from the tenth round on as a tagged commit)" | UNSUPPORTED | none: App. A p. 12 says "The commit that adds it is the lock of the round"; Table 3 and claims.yaml list commits only | No source in the paper or ledger for tags. Add the tag names to Table 3 or drop the clause. |
+| S2e | "Two re-analyses in the twelfth round used chains decoded earlier (Appendix A)." | SUPPORTED | App. A p. 14 (v12) | Matches. |
+| S2f | = R7 S2-14: "the 24 conditions removed or demoted" | SUPPORTED | CL37 CLthirtysevenDemotedAll 24 | see S2-14 |
+
+**3 Decoder-trained edits write instructions (pp. 3-5)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| S3a | "RRR-16 ... composes for 2N steps (1.00 and 1.00), and so does the base operator in each of the ten single-template combinations tested." | SUPPORTED | CL1 CLoneRRRRtwoN*Val 1.00; CLoneVfiveBaseMin 1.00 over 10 | Matches. |
+| S3b | = R7 S3-5 (0.986; 0.003 locked; 0.014–0.025 exploratory) | SUPPORTED | CL2, CL26 | see S3-5 |
+| S3c | = R7 S3-8: "(an interpretation; the measurements above are locked)" | STATUS | CL2, CL26 | see S3-8 |
+| S3d | = R7 S3-9: "... at C1's own learning rate the vector does not learn the step on T5Gemma" | SCOPE | CL29 | see S3-9 |
+| S3e | = R7 S3-12: closure/inversion "met without writing the state ... (locked); under inversion, alternating chains often hold ..." | SUPPORTED | CL30, CL42 | see S3-12 |
+| S3f | = R7 S3-14: "R2≤ 0.02 (descriptive; with several templates C1 also misses the first step on BART-base)" | SUPPORTED | CL69, CL64 | see S3-14 |
+| S3g | = R7 F2-1: Fig. 2 title and "Only the editors that write inside the span compose." | SUPPORTED | CL45, CL66, CL67, CL73 | see F2-1 |
+| S3h | Decoder-only: "writes an instruction in all 7 ... (R2N = 0.00, seed-median D 0.84–1.00), the readout agrees with decoding (0.88–0.99 against 0.47–0.67 naive), and the state-supervised slot editor composes in 13 of its 21 seeds, but on Gemma 3 in 1 of 3 on weekday and 0 on month (Table 2)" | SUPPORTED | CL74 (AllCOneRtwoNMax 0.00; AllCOneDLo 0.8375 / Hi 1.00; AllAgree 0.880-0.992; AllNaive 0.475-0.670; AllCthreeCompose 13/21; G3 1, 0 of 3) | All match Table 2. Ranges are not bounds, so the ordinary rounding of 0.8375 to 0.84 is acceptable. |
+| S3i | = R7 S3-19: "Every locked test held in 5 of the 7 ...; ... 3 of the 6 ... fail ...; ... only 3" | SUPPORTED | CL74 | see S3-19 |
+| S3j | "The locked failures are the order of the plane spectrum on Gemma 3 month and the freeze signature on Mistral month (against our expectation; Appendix D.7)." | SUPPORTED | CL68 (DO3 against expectation); CL74 (DO-M month against expectation) | Content right. Cross-reference: the Gemma 3 month failure is reported in D.6 (p. 83), not D.7. |
+| S3k | = R7 S3-20: "without the state target each loses every chain its objective does not constrain ..." | SCOPE | CL51, CL47, CL58 | see S3-20 |
+| S3l | Table 1 caption: "decided (one of the round's locked hypotheses won; Table 7)" | SUPPORTED | predictions_all outcome "decided" | Definition matches. |
+
+**4 What composes, and why rank N−1 (pp. 4-6)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| S4a | "The closed-form operator fitted on the slot alone holds at rank N−1 in all 16 of its one-way units over 4N steps and still at 10N (locked, as expected), where the operator fitted on all tokens fails in 4 of 8 combinations and every C3-U4 unit of Table 1 fails (descriptive; Figure 5)." | SUPPORTED | CL53 (SRRRHold 16/16), CL60 (H-exact-holds as expected; BaseFail 4/8, CThreeFail 10/10 descriptive) | Matches. |
+| S4b | = R7 S4-4 (cosines 0.45 / 0.80; descriptive) | SUPPORTED | CL56 | see S4-4 |
+| S4c | = R7 S4-5 (s1 smallest in all 13; 6 locked) | SUPPORTED | CL7 | see S4-5 |
+| S4d | "let Ω be the linear map on S that sends c̃(x) to c̃(x+1); it exists whenever the N codes are in general position, and it advances harmonic plane k by the angle 2πk/N" | SUPPORTED | App. C | Correct: in general position the only linear relation Σ c̃ = 0 is shift-invariant. Note: App. C's Proposition 1 (p. 55) still says "N−1 when every harmonic is present", while the main text says "for N codes in general position". These are not the same wording; align them. |
+| S4e | Prop. 1: "rank ∆ ≥ dim S, which is N−1 for N codes in general position" | SUPPORTED | App. C p. 55 | Correct (see S4d note). |
+| S4f | "a vector of S that Ω fixes equals its own average over the cycle, which is zero, so Ω−I maps S onto itself" | SUPPORTED | App. C | Correct (Σ_t Ω^t = 0 on S). |
+| S4g | "One map serves all worlds when their offsets lie outside S (Proposition 2)." | SCOPE | App. C Prop. 2 ("offsets µw whose differences are orthogonal to S"); CL71 | One shared exact map needs ∆(µw − µw′) = 0, that is, offset differences orthogonal to S (the hypothesis of Prop. 2). "Lie outside S" is weaker: a vector outside S can still have a component in S, and in-span offsets break one-way chains (CL71, D.10). |
+| S4h | "So an exact step must move every harmonic plane. N−1 is also the dimension of the affine span ... and of the cyclic group's regular representation without its trivial part: the bound is elementary ..." | SUPPORTED | App. C | Correct. |
+| S4i | = R7 S4-9 ("... fail there also when replayed in latent space ..., so the threshold belongs to the operators on these codes") | STATUS | CL76 | see S4-9 |
+| S4j | "Short of rank, a least-squares fit on the slot keeps the planes in order of their one-step change per dimension (Proposition 2); at rank N−2 it keeps one line of the plane that changes least, ... (Remark 2, Appendix C), at a cost that grows with that plane's share of the code." | SUPPORTED | Prop. 2(a),(c); Remark 2 | Correct for the least-squares fit (λ → 0). Not counted as an issue, but note: the real fits use λ > 0 chosen per rank, which by App. G p. 104 "favours planes of large amplitude, usually the fundamental", and the main text does not say this. A Nyquist plane that changes least is dropped whole (Remark 2), not cut. |
+| S4k | "With amplitudes decaying as 1/k that plane is a high harmonic, and a simulation of non-ideal codes composes below N−1 in 8 of 14 combinations." | SUPPORTED | CL75 CLseventyfiveBelow 8 / Cells 14; CL77 FundLeastInvK 0 | Matches. The simulation has no status label (see S2-16). |
+| S4l | "The measured amplitudes decay far more slowly (... α from 0.04 to 0.60), which makes the fundamental the plane that changes least in 14 of the 14 combinations (0 under 1/k) and the largest in 13; with them the simulation puts the threshold at N−1 in 12, all but Gemma 3 ... (descriptive, ...)" | SCOPE | CL77 (AlphaLo 0.037, AlphaHi 0.600, FundLeast 14, FundLargest 13, MeasMatch 12); Table 27 p. 90; App. D.6 p. 83 | Numbers right, but three problems. (1) The "14 combinations" are not the 16 of the sentences before: Table 27 has no Qwen3 and uses Mistral prompts without control tokens (†). (2) "Changes least in 14 of 14" includes Gemma 3 month, where the locked DO3 test found the Nyquist plane changing less (s6 = 308 < s1 = 330, p. 83; this page says s1 is "not" smallest there). The per-dimension measure here and the per-plane s_k of DO3 are not distinguished. (3) The real fits are ridge (App. G p. 104). |
+| S4m | "Fitted on all tokens at rank N−1, ... they give up the fundamental first, as Proposition 2 predicts ... (locked, all 5 combinations judged)." | SUPPORTED | CL32 (RK_fund 5 of 5 confirmed) | Matches. App. G notes the ridge bias works against this test, so a pass is conservative. |
+| S4n | "Freezing the fundamental breaks one-way chains at large displacements ..., as Proposition 3 predicts when the fundamental carries most of the readout's distance, as the locked weights give it near half a turn; this held in all 8 locked cells of its first test" | SUPPORTED | CL5 CLfiveVoneN 8 | Count matches. The "near half a turn" weight statement has no ledger number (not checked). |
+| S4o | = R7 S4-23 (ρ −0.60, −0.61 over 61; descriptive) | SUPPORTED | CL70 | see S4-23 |
+
+**5 Checking composability (pp. 6-7)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| S5a | Heading: "One decoded step flags decoder-trained instruction writes." | SUPPORTED | CL9 | Matches CL9's own wording. |
+| S5b | = R7 S5-2 ("... for every later editor trained from the identity on the decoder objective alone") | SCOPE | CL9, CL29 | see S5-2 |
+| S5c | "D misses other failing editors: it flags the instruction writes of editors trained against a probe of the slot in only 2 of 18 cells, and C1 started from a state write passes it although its chains break." | SCOPE | CL39 (Flagged 2 / Cells 18); CL47; CL51 (WS-C1 T5Gemma weekday plus path 0.83-1.00) | 2/18 is right. "Its chains break" is too broad: started from a state write, C1 on T5Gemma weekday keeps the plus path (WSD mixed, against expectation). Minor. |
+| S5d | = R7 S5-3 (92/157, 250/349, both descriptive) | SUPPORTED | CL36, CL55 | see S5-3 |
+| S5e | = R7 S5-5 ("... over all later cells 0.931 and 0.959 ...") | SCOPE | CL8, App. G p. 108 | see S5-5 |
+| S5f | "... it does in 0.89–0.96 of the worlds, its errors being mostly over-estimates (a locked estimate without a directional prediction; Table 35)" | SUPPORTED | CL34 (descriptive, "locked estimate"; PrecLo 0.890, PrecHi 0.965) | Status wording matches the ledger. |
+| S5g | = R7 S5-10 ("held nearly everywhere ... (the eighth ends at 0.89)") | SUPPORTED | CL59, CL60 | see S5-10 |
+| S5h | = R7 F5-1 (Fig. 5 caption) | SUPPORTED | CL59, CL60 | see F5-1 |
+| S5i | = R7 S5-11 ("cheaply rejects editors trained on the decoder objective alone") | SCOPE | CL47, CL51 | see S5-11 |
+
+**6 Related work (pp. 7-8)**: literature statements, checked only for presence in the reference list and plausibility. The ledger has no entries for them.
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| RW1 | "... sequential weight edits interfere with one another (Gupta et al., 2024; Fang et al., 2025), and an edited fact should carry over to its consequences (Cohen et al., 2024); we apply one activation edit to its own output." | SUPPORTED | references p. 9 | Citations present and apt. |
+| RW2 | "An instruction write resembles the illusion of subspace patching ... (Makelov et al., 2024)." | SUPPORTED | references p. 10 | Analogy, cited. |
+| RW3 | "Equivariant and homomorphic representation learning asks ... (Higgins; Keurti); ours are fixed by a frozen model, and we ask which edits act on them as the cyclic group does." | SUPPORTED | references p. 10 | OK. |
+| RW4 | "The closed-form step is a one-step linear model fitted on successive states, as in dynamic mode decomposition (Schmid, 2010), which with the mean subtracted reduces to the discrete Fourier transform (Chen et al., 2012), whose modes on a cycle of N states are our harmonic planes." | SUPPORTED | references pp. 9-10 | Chen, Tu and Rowley (2012) show mean-subtracted DMD equals the temporal DFT. |
+| RW5 | "Koopman methods ... (Lusch et al., 2018), and one-step models are known to drift when iterated (Venkatraman et al., 2015); we ask where ... an edit must write to be iterated at all." | SUPPORTED | references pp. 10-11 | OK. |
+
+**7 Scope and limits (pp. 7-8)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| S7a | = R7 S7-2 (freeze test as locked; T5Gemma removed condition 0.31) | SUPPORTED | CL17 | see S7-2 |
+| S7b | = R7 S7-3 (9B–9B five of six) | SUPPORTED | CL18 | see S7-3 |
+| S7c | "alternating chains drift further off ... (confirmed), but the first-order account of that drift, under which one-way errors cancel over each cycle while alternating ones accumulate, failed its locked tests (Remark 1 in Appendix C; Appendix D)" | SUPPORTED | CL16 (A1 confirmed; A2, A3 failed) | Matches. |
+| S7d | = R7 S7-5 ("every form that learned the step") | SUPPORTED | CL21, CL29 | see S7-5 |
+| S7e | = R7 S7-6 ("Two remedies helped here, for learned editors only in part ..."; "Either way, the edit should be tested on chains as long as its use.") | SUPPORTED | CL48, CL53, CL60, CL73 | see S7-6 |
+| S7f | = R7 S7-9 (two attributes "still decode correctly ...") | SCOPE | CL50 | see S7-9 |
+| S7g | = R7 S7-12 ("seven or eight seeds in 3 combinations") | SUPPORTED | CL24 | see S7-12 |
+
+**8 Conclusion (p. 8)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| C1 | = R7 C2 ("Trained from the identity ... that learned the step write an instruction ...") | SUPPORTED | CL21, CL29, CL66, CL74 | see C2 |
+| C2 | "What composes is a write of the state: a closed-form step on the attribute's token, at rank N−1, the least an exact step can have, held on every one-way chain over ten cycles, whereas learned state writes held only in part, least on alternating chains and over longer horizons." | SUPPORTED | CL60 (16/16 at 10N), CL53, CL59 | Matches. |
+| C3 | = R7 C5 ("Among editors trained from the identity, only those given targets that encode the next state composed") | SUPPORTED | CL47, CL51 | see C5 |
+
+**AI disclosure (p. 9)**
+
+| # | sentence | verdict | ledger | reason |
+|---|---|---|---|---|
+| X1 | = R7 X3 ("(two re-analyses of earlier chains aside; Appendix A)") | SUPPORTED | App. A p. 14 | see X3 |
+
+**Appendices (changed sentences that state a number or claim)**
+
+| # | sentence | page | verdict | ledger | reason |
+|---|---|---|---|---|---|
+| AA1 | App. A: "The work consists of 16 locked rounds, labelled v1–v16"; renamed headings "Locked protocol ...", "Locked rounds ...", "Timeline of the locked rounds" | 12-13 | SUPPORTED | CLmetaRounds 16; lock_commits v1-v16 | Terminology now matches the lock described on p. 12. |
+| AC1 | Table 33 caption: "9B-9B is the locked unit; B-B and L-L are exploratory." | 101 | SUPPORTED | CL18 ("ladder exploratory") | Matches. |
+| AC2 | Prop. 2(c): "(it keeps one line of the fundamental, which can be any line of it, and acts there as a projection of the rotation; Remark 2)" | 55 | SUPPORTED | App. C proof (iv) | Consistent with the proof (tied e1 eigenspace). |
+| AC3 | "at ranks that cut a plane the proposition gives no frozen plane, and Remark 2 describes what happens instead" | 56 | SUPPORTED | App. C | OK. |
+| AC4 | Remark 2: x_{t+1} = x_t cos θ1 − y0 sin θ1 converges "with ratio cos θ1, to −y0 cot(π/N)"; distance "up to a1/sin(π/N) ≈ a1N/π"; "a chain can fail at rank dim S−1 where it succeeds at dim S−2: the simulation of Appendix D.10 shows this with equal amplitudes at N = 12" | 56 | SUPPORTED | App. C; CL77 FlatBelow 5 | Algebra rechecked: fixed point −y0 sinθ/(1−cosθ) = −y0 cot(π/N); norm |y0|/sin(π/N). The D.10 cross-reference matches. |
+| AC5 | Remark 1 assumptions: "... neglects terms of order ‖B±‖‖ε‖ and is the first-order part of this model, valid while t‖B±‖≪1; ... Under these assumptions the formulas below are exact." | ~58 | SUPPORTED | App. C | Wording of assumptions; no ledger number (left to the math reviewer). |
+| AC6 | "Of the locked tests on held-out templates, the drift asymmetry was confirmed, while ..." | ~58 | SUPPORTED | CL16 | Matches. |
+| AD1 | App. G implementation: "With λ > 0 it ranks plane k by e_k v_k/(v_k + λ) instead of e_k, ... which favours planes of large amplitude, usually the fundamental; the plane given up first can then differ from the one Proposition 2 names, a bias against the locked test of that ordering (Section 4)." | 104 | SUPPORTED | App. G; CL77 FundLargest 13 of 14; CL32 | Rechecked: the per-plane squared singular value of C^{1/2}B̂ is v_k²‖Ω_k−I‖²/(v_k+λ) = e_k v_k/(v_k+λ). |
+| AG2 | Table 13 (moved to D.1) and caption: C1, CV-best, LoReFT-C1, TFcyc, TFinv; "one-way R2N = 0 in every row" | 59 | SUPPORTED | CL21 (LoReFTRtwoBartPooled 0.06), CL29 (BestROneMin 0.98, BestDMin 1.00), CL30 (RtwoNMax 0.00, ROneMin 0.97) | Matches. |
+| AG3 | D.10: "The other 2 are the Gemma 3 combinations, where the simulation composes at no rank under any of the three spectra: with their large offsets inside the span it fails where the real fits compose ..." | 90 | SUPPORTED | CL77 MeasNoRank 2; CL75 offsets 0.26/0.44 | Matches. |
+| AG4 | D.10: "... rank N−3 composes and N−2 does not, in 5 combinations. Remark 2 (Appendix C) accounts for this: at rank N−3 the fit drops the whole fundamental, ..., while at rank N−2 it keeps one line of it and pulls the chain off the code." | 90 | SCOPE | CL77 FlatBelow 5; Remark 2 | 5 is right. The R7 text said "we have not analysed this"; now a post-hoc attribution is stated as fact. It is not checked on the simulated chains (for example, their off-code distance at N−2 against N−3), and Remark 2 is proved for ideal codes while D.10 simulates non-ideal ones. Minor. |
+| AG5 | D.10: "Under the measured spectra the fundamental is the plane that changes least in 14 of the 14 combinations, against 0 under 1/k, and the plane with the largest amplitude in 13, so the plane that a fit of rank N−2 cuts carries much of the code." | 90 | SCOPE | CL77 FundLeast 14, FundLargest 13; App. D.6 p. 83; App. G p. 104 | Same as S4l: Gemma 3 month is among the 14, but DO3 found s6 < s1 there. "The plane that a fit of rank N−2 cuts" assumes λ → 0, while App. G says the ridge fits favour keeping the fundamental. |
+| AG6 | D.10: "As far as this simulation goes, that is why the real threshold sits at the bound of Proposition 1." | 90 | SUPPORTED | CL77 (descriptive, post hoc) | Hedged, and the paragraph states it is post hoc. |
+| AG7 | "preregistered" renamed "locked" in D.11 (pp. 93-94: "Section 5 reports the locked comparison with six predictors ...", "the locked criterion ...", "no threshold in the locked grid ...", "removing only the locked rule ...", "keeps 0.968 of them, just below the locked bound") | 93-94 | SUPPORTED | App. A lock definition | Terminology only; the Section 5 cross-reference is now correct. |
+
+## (c) Sentences still not SUPPORTED, ranked by how much they matter
+
+1. **Rank threshold and latent replay carry no status, though Sec. 4's headline inference rests on them** (I8 / In3, S4-9 / S4i, F3-1; S2-16). Ledger: CL76 is "descriptive (round 21 B66; existing caches, CPU only)"; the N−2 failures are descriptive (DO1b locks N−3; CL31 "slot r* = N − 1 in 8 combinations descriptive").
+   - p. 2: "and fails one rank below in all 16 model–domain combinations, decoded or replayed in latent space without the decoder (Figure 3); at rank N− 1 it held on every one-way chain over ten cycles (locked)."
+   - p. 5: "Fitted on the slot alone, the operators compose at rank N− 1 and fail one rank below in all 16 model–domain combinations, and they fail there also when replayed in latent space without the decoder (Figure 3), so the threshold belongs to the operators on these codes."
+   - p. 6 (Fig. 3): "The rank threshold is already there without the decoder."
+   - These contradict p. 3: "Results that were not locked are labelled exploratory or descriptive". Also, App. D.10 (p. 90) still says "At rank N− 2 the latent chains fail in all 18 combinations ... and at rank N− 1 both compose in 16". There "16" means the cells without Gemma 3, while the main text's 16 counts distinct combinations including Gemma 3.
+
+2. **Warm-start summary contradicted by a locked cell** (S3-20 / S3k). p. 4: "without the state target each loses every chain its objective does not constrain, and with it not every chain (locked; 10 of the 20 verdicts went against our expectation; Appendices D.4 and D.5)". C1's objective constrains no chain, yet started from RRR-16 on T5Gemma weekday it keeps the plus path. CL51 records this ("C1 on T5Gemma weekday keeps the plus path", 0.83–1.00, WSD mixed, against expectation). The twelfth-round warm starts (D.3) are not cited.
+
+3. **Spectrum account: population and measure switch silently** (S4l, AG5). p. 5-6: "which makes the fundamental the plane that changes least in 14 of the 14 combinations (0 under 1/k) and the largest in 13; with them the simulation puts the threshold at N− 1 in 12, all but Gemma 3". p. 90: "so the plane that a fit of rank N− 2 cuts carries much of the code."
+   - The 14 are Table 27's cells: no Qwen3, and Mistral prompts without control tokens (†). They are not the 16 of the sentence before.
+   - Gemma 3 month is counted as "changes least" although the locked DO3 test found "the weakest plane was the Nyquist plane ( s6 = 308 ), not the fundamental ( s1 = 330 )" (p. 83). The text also says on p. 5 that s1 is smallest "though not on Gemma 3 month". The per-dimension and per-plane measures need to be named.
+   - The account assumes the λ → 0 ordering, but App. G p. 104 says the real ridge fits favour keeping the fundamental.
+
+4. **Recommendation omits the warm-start exception** (S5-11 / S5i). p. 7: "The step-1 disagreement cheaply rejects editors trained on the decoder objective alone, and a latent screen can rank candidates". p. 6 states the exception, "C1 started from a state write passes it although its chains break". CL47/CL51 give D = 0.00 for every warm-started editor. Add "from the identity" (the p. 3 convention "editors start from the identity unless stated" is easy to miss in a practical recommendation).
+
+5. **Missing qualifier "that learned the step"** (A5 / Ab2, A9 / Ab5, I11 / In5, In2, S5-2 / S5b). The conclusion and Sec. 7 now carry the qualifier; these five sentences do not:
+   - p. 1: "This holds for every editor form, write location, constraint and model we trained from the identity."
+   - p. 1: "flags the editors trained from the identity on the decoder objective alone"
+   - p. 2: "flags every editor that we trained from the identity on the decoder objective alone"
+   - p. 1: "No editor form, write location, training horizon, algebraic constraint or probe label that we tried changes this when training starts from the identity"
+   - p. 6: "also at 9B–9B and for every later editor trained from the identity on the decoder objective alone."
+   - Counterexamples: the single vector at C1's learning rate does not pass step 1 on T5Gemma (R1 0.05, D ≤ 0.39, CL29 H-const-weak) and learns only the minus step on BART. C1 on several templates misses step 1 on BART (R1 0.65–0.78, CL64), and BART TFcycU admitted no seed (CL30).
+   - These are harmless for D, since such editors fail the one-step test anyway, but the sentences are stated universally. A5 matters most because it is in the abstract.
+
+6. **Protocol transparency** (S2-13 / S2d, S2d′). p. 3: "on freshly generated worlds (the last seven rounds reused earlier rounds’ worlds for their rank, fit-versus-apply, warm-start, unrolling, long-chain, write-location and projection tests)". This omits the decoder-only units of v15 and v16, which "used new seeds on the ninth round’s confirmation worlds" (App. A p. 15). Also p. 3: "(from the tenth round on as a tagged commit)". No source: App. A p. 12 defines the lock as "The commit that adds it", and Table 3 lists no tags (UNSUPPORTED).
+
+7. **Warm-started C1's chains do not all break** (S5c). p. 6: "and C1 started from a state write passes it although its chains break." On T5Gemma weekday it keeps the plus path (CL51).
+
+8. **Two attributes** (S7-9 / S7f). p. 8: "With two attributes in one sentence, state writes applied in turn still decode correctly". BART-base C3-U4 with both attributes moved down is mixed, 0.44–0.98 (CL50).
+
+9. **Abstract's "fails" uses the defined term too broadly** (A6 / Ab3). p. 1: "and fails below rank N− 1 for N states". T5Gemma month at N−3 reaches 0.29 decoded and 0.53 by the vote readout (CLthirtyoneSlotBelowMax; Table 28 p. 91), above the p. 3 failure line of 20%. "Does not compose below N−1" would be exact.
+
+10. **Re-pooled latent agreement population misnamed** (S5-5 / S5e). p. 6: "(locked; over all later cells 0.931 and 0.959 against 0.630 and 0.641, descriptive; Figure 15)". These are the fifth round's 288 / 207 closed-form and state-supervised cells, a population fixed in the tenth round (p. 108). They are not "later cells".
+
+11. **Constant vector at C1's learning rate, BART half missing** (S3-9 / S3d). p. 3: "at C1’s own learning rate the vector does not learn the step on T5Gemma". On BART it learns only the minus step (CL29: BART mixed, minus direction only).
+
+12. **Blanket "locked"** (S3-8 / S3c). p. 3: "(an interpretation; the measurements above are locked)". This comes directly after "below the 0.014–0.025 of random directions (exploratory)".
+
+13. **Theory wording** (S4g, AG4).
+    - p. 5: "One map serves all worlds when their offsets lie outside S (Proposition 2)." Proposition 2 assumes offset differences orthogonal to S, and in-span offsets break chains (CL71); "outside S" is weaker.
+    - p. 90: "Remark 2 (Appendix C) accounts for this". This is a post-hoc attribution, not checked on the simulated chains; until R7 the text read "we have not analysed this".
+
+Minor cross-reference notes (not counted as verdicts):
+- p. 4 cites "Appendix D.7" for the Gemma 3 month DO3 failure, which is in D.6 (p. 83).
+- App. C's Proposition 1 (p. 55) says "N− 1 when every harmonic is present", while the main text now says "for N codes in general position".
