@@ -16,7 +16,7 @@ text~\citep{fu2026c2c}, and reasoning can run in a continuous latent space~\cite
 again, and what matters is whether edits \emph{compose}: applied $k$ times, an edit should move the represented variable by $k$ steps.
 We measure this where it can be measured exactly: a single-token cyclic attribute of a sentence (a weekday, a month) that a frozen
 encoder--decoder model reconstructs, edited in the encoder states, and the same attribute in the residual stream of decoder-only models.
-As in such a pipeline, each edit is applied to the latent that the previous edit produced, never to a re-encoding; we decode after every
+As in such a pipeline, each edit is applied to the latent that the previous edit produced, never to a re-encoding; we decode after each
 step only to score the chain. We find three things.
 
 \paragraph{Decoder-trained edits write instructions (Section~\ref{sec:instructions}).}\claim{CL1}\claim{CL2}\claim{CL21}\claim{CL29}\claim{CL30}\claim{CL66}\claim{CL74}
@@ -37,8 +37,8 @@ our expectation), and of the \CLfiftynineSSN{} that compose on alternating chain
 four (locked), even when trained on chains as long as the test.
 
 \paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL9}\claim{CL36}\claim{CL59}
-Comparing a readout of the edited token with the decoded output after one step flags the instruction writes of every editor that we
-trained from the identity on the decoder objective alone, and running chains in latent space predicts most decoded outcomes. Neither certifies composition: editors
+Comparing a readout of the edited token with the decoded output after one step flags the instruction writes of every editor that
+learned the step from the identity on the decoder objective alone, and running chains in latent space predicts most decoded outcomes. Neither certifies composition: editors
 trained against a probe of the slot write instructions that pass the step-one check, and decoded chains of two cycles miss failures that
 come later, more often on alternating paths (Figure~\ref{fig:lc2main}).
 

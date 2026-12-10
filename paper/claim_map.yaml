@@ -2012,6 +2012,25 @@ claims:
       - {macro: CLseventynineStepHi, derived: cp_step_hi, fmt: '{:.2f}'}
       - {macro: CLseventynineWriteLo, derived: cp_write_lo, fmt: '{:.1f}'}
       - {macro: CLseventynineWriteHi, derived: cp_write_hi, fmt: '{:.1f}'}
+  - id: CL80
+    zh: 真实 S-RRR 拟合的岭参数（B85，描述性，只用训练编码）：16 个组合、64 个拟合中 λ/v₁ 至多 0.03%，保留平面的收缩 1−γ 至多 0.12%，岭排序在全部 64 个拟合中都先放弃基频，要到 λ ≥ 0.18·v₁ 才会改变；秩 N−2 的 32 个拟合中，基频的一步变化留在拟合输出张成中的比例为 0.55–0.80，其余平面至少 0.91，即真实拟合放弃的都是基频
+    en: The ridge of the real slot fits is far too small to change the order of Proposition 2, and the real fits of rank N-2 give up the fundamental in every case.
+    nature: descriptive (round 25 B85; CPU, train codes only, nothing decoded)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLeightyCombos, derived: sr_combos, fmt: '{:d}'}
+      - {macro: CLeightyFits, derived: sr_fits, fmt: '{:d}'}
+      - {macro: CLeightyLamPctMax, derived: sr_lam_pct_max, fmt: '{:.2f}', round: up, note: 'largest lambda / v_1 over the fits, in percent'}
+      - {macro: CLeightyGammaPctMax, derived: sr_one_minus_gamma_pct_max, fmt: '{:.2f}', round: up, note: 'largest 1 - gamma_k of a retained plane, in percent'}
+      - {macro: CLeightyFundFirst, derived: sr_fund_first, fmt: '{:d}'}
+      - {macro: CLeightyCritMin, derived: sr_crit_min, fmt: '{:.2f}', round: down, note: 'smallest lambda / v_1 at which another plane would rank below the fundamental'}
+      - {macro: CLeightyNtwoFits, derived: sr_ntwo_fits, fmt: '{:d}'}
+      - {macro: CLeightyNtwoDropFund, derived: sr_ntwo_drop_fund, fmt: '{:d}'}
+      - {macro: CLeightyRhoOneLo, derived: sr_rho1_lo, fmt: '{:.2f}'}
+      - {macro: CLeightyRhoOneHi, derived: sr_rho1_hi, fmt: '{:.2f}'}
+      - {macro: CLeightyRhoOtherMin, derived: sr_rho_other_min, fmt: '{:.2f}', round: down, note: 'smallest rho_k of a plane other than the fundamental at rank N-2'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

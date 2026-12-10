@@ -5,7 +5,7 @@ Because an instruction leaves the slot at the source while the decoder outputs t
 locked tests of the fifth round every decoder-trained cell had $D\ge\Dhi$ and failed, and every state-supervised cell had $D\le\Dlo$
 (the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is \CLnineCEDMin, the largest over the \CLnineStateDCells{}
 state-supervised cells \CLnineStateDMax; Figure~\ref{fig:fig5full}b), also at 9B--9B and for the instruction writes of every later
-editor trained from the identity on the decoder objective alone; a readout that uses no harmonic model, the nearest clean code, gives
+editor that learned the step from the identity on the decoder objective alone; a readout that uses no harmonic model, the nearest clean code, gives
 the same $D$ in all \CLseventyeightCells{} cells of the fifth round (descriptive; Table~\ref{tab:readout-nearest}). $D$ misses other failing editors: it flags the instruction writes of editors trained against
 a probe of the slot in only \CLthirtynineFlagged{} of \CLthirtynineCells{} cells, and C1 started from a state write passes it although
 most of its chains break. Nor is $D$ a certificate of composition: \CLthirtysixFalseAccept{} of the
@@ -21,7 +21,7 @@ state-supervised editors compose.}\label{fig:fig5full}\end{figure*}
 \paragraph{Latent chains screen, mostly at the level of whole cells.}\claim{CL8}\claim{CL34}\claim{CL70}
 Running a chain on encoder states and reading the slot after every step predicts the decoded outcome for \CLeightAgreeBart{} of
 (world, cell) pairs on BART-base and \CLeightAgreeTfive{} on T5Gemma, against \CLeightNaiveBart{} and \CLeightNaiveTfive{} for a
-prediction from the first decoded step (locked; over all non-CE cells of the fifth round \CLeightLatentBartVal{} and
+prediction from the first decoded step (locked; over all fifth-round cells but the decoder-trained ones \CLeightLatentBartVal{} and
 \CLeightLatentTfiveVal{} against \CLeightNaiveBartVal{} and \CLeightNaiveTfiveVal, descriptive; Figure~\ref{fig:fig6}). Most of the gain is at the level of whole cells: a baseline
 that predicts from the same cell's dev chains falls short of it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi, and when the readout
 predicts that a chain composes it does in \CLthirtyfourPrecLo--\CLthirtyfourPrecHi{} of the worlds, its errors being mostly
@@ -41,7 +41,8 @@ slot-only operator at rank $N-1$ held nearly everywhere: all \CLfiftythreeSRRRN{
 \includegraphics[width=\linewidth]{figs/fig_lc2_main.pdf}
 \caption{Long chains separate operators that one-step tests and short chains cannot. Share of worlds whose chain is still correct after
 each step, for the units that compose over $2N$ steps: one-way chains to $10N$ (top) and alternating chains to $4N$ (bottom). Thin lines
-are units, thick lines family medians. The C3-U4 editors of Table~\ref{tab:table1} fail within a few cycles.}\label{fig:lc2main}
+are units, thick lines family medians. All \CLsixtyCThreeFail{} one-way C3-U4 units of Table~\ref{tab:table1} fail by $10N$, the
+best ending at \CLsixtyCThreeMax{} (descriptive).}\label{fig:lc2main}
 \end{figure}
 
 \paragraph{What to check.}

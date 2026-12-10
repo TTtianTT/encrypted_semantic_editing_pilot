@@ -6,7 +6,7 @@
 world-cluster bootstrap interval ($^\dagger$: exact Clopper--Pearson interval over the distinct worlds, the value being 0 or 1) and
 number $n$ of world--seed records. One-way rows give the path. Further rows: Table~\ref{tab:table1-more}.
 \emph{Status}: confirmed (a directional prediction held), decided (one of the round's locked hypotheses won; Table~\ref{tab:hypotheses}),
-gate or reference; the locked test may have used other worlds or seeds.}\label{tab:table1}
+descriptive, gate or reference; the locked test may have used other worlds or seeds.}\label{tab:table1}
 \end{table*}
 
 \paragraph{One decoded step does not certify composition.}\claim{CL1}\claim{CL24}
@@ -49,7 +49,7 @@ any weight we tried (locked); under inversion, alternating chains often hold bec
 frozen probe of the slot, editors satisfy the probe without writing the state, and none composes ($\Rk{2N}=\CLthirtynineRtwoNMax$;
 locked). A norm penalty, input noise and training on several templates leave $\Rk{2}\le\CLsixtynineRtwoMax$ (descriptive; with several
 templates C1 also misses the first step on BART-base). No constant vector can
-write states exactly at all: the increments $c(x+1)-c(x)$ of a state code sum to zero over a cycle, while a constant $b\ne0$ sums to $Nb$.
+write states exactly: the increments $c(x+1)-c(x)$ of a state code sum to zero over a cycle, a constant $b\ne0$ to $Nb$.
 
 \paragraph{Beyond cycles.}\claim{CL33}
 On number words, which have no cycle, C1 again writes an instruction ($\Rk{2}=\CLthirtythreeCOneRTwo$, $D=\CLthirtythreeCOneD$ on both
@@ -86,4 +86,4 @@ signature on Mistral month (against our expectation; Appendices~\ref{app:v15} an
 \paragraph{Started from a state write.}\claim{CL47}\claim{CL51}\claim{CL58}
 Trained from RRR-16 instead of the identity, every objective keeps a readout-consistent first step; without the state target most
 of the chains break, and with it not every chain (locked; \CLfiftyeightAllAgainst{} of the
-\CLfiftyeightAllTests{} verdicts went against our expectation; Appendices~\ref{app:v13} and~\ref{app:v14}).
+\CLfiftyeightAllTests{} verdicts against our expectation; Appendices~\ref{app:v13} and~\ref{app:v14}).

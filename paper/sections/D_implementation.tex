@@ -25,13 +25,23 @@ $\hat B_r=\hat BV_rV_r^\top$, where $V_r$ holds the top $r$ right singular vecto
 of the fitted updates; $\lambda$ is chosen per rank on an inner split of the training worlds. For $\lambda\to0$ this is the reduced-rank
 regression of Proposition~2, not a truncation of the singular values of $\hat B$. On an ideal slot code with $\lambda>0$ it ranks
 plane $k$ by $e_kv_k/(v_k+\lambda)$ instead of $e_k$, where $v_k$ is the plane's input variance per dimension, which favours planes of
-large amplitude, usually the fundamental, so the plane given up first can differ from the one Proposition~2 names; and it shrinks every
-retained plane by $v_k/(v_k+\lambda)$, so no ridge fit is exact and a chain lags by about $(1-v_k/(v_k+\lambda))\sin\theta_k$ per step in
-plane $k$. For fits on all tokens neither statement applies as such. FF-$r$ (fundamental-first) differs in one respect: its output subspace is
+large amplitude, usually the fundamental, so the plane given up first can differ from the one Proposition~2 names; and a retained plane
+steps by $(1-\gamma_k)I+\gamma_k\Omega_k$ instead of $\Omega_k$, with $\gamma_k=v_k/(v_k+\lambda)$, so no ridge fit is exact: to first
+order in $1-\gamma_k$ each step falls $(1-\gamma_k)\sin\theta_k$ behind the rotation and shrinks the plane's radius by the factor
+$1-(1-\gamma_k)(1-\cos\theta_k)$, which is exact on a Nyquist line ($\theta_k=\pi$, no lag). In our slot fits neither effect is
+visible (Table~\ref{tab:srrr-ridge}; descriptive): over the \CLeightyFits{} S-RRR fits at ranks $N-1$ and $N-2$ in the
+\CLeightyCombos{} combinations of Figure~\ref{fig:rank}, $\lambda$ is at most \CLeightyLamPctMax\% of $v_1$ and $1-\gamma_k$ at most
+\CLeightyGammaPctMax\% on every retained plane, the ordering gives up the fundamental first in \CLeightyFundFirst{} of them, as
+$e_k$ alone does, and another plane would come first only for $\lambda\ge\CLeightyCritMin\,v_1$; at rank $N-2$ the fit's output span
+holds a share \CLeightyRhoOneLo--\CLeightyRhoOneHi{} of the fundamental's squared one-step change and at least \CLeightyRhoOtherMin{}
+of every other plane's, so the real fits give up the fundamental in \CLeightyNtwoDropFund{} of \CLeightyNtwoFits.\claim{CL80} For fits
+on all tokens neither statement applies as such. FF-$r$ (fundamental-first) differs in one respect: its output subspace is
 forced to contain the slot plane of the fundamental, $Q = \mathrm{orth}([Q_1, V_\perp])$, where $V_\perp$ are the top $r-2$ singular
 vectors of the fitted update with plane~1 removed. The slot-centred variants of v6 (S-RRR-$r$, $E_{\mathrm{all}}$) apply the same fits to
 the slot position only. The \emph{base operator} of a backbone--domain combination is RRR-16, except on T5Gemma hour, where the fourth
 round's gate chose rank~32; the gates and the long chains of Section~\ref{sec:prediction} use it.
+
+\input{generated/tables/srrr_ridge.tex}
 
 \paragraph{Harmonic planes, vote model and frozen-plane surgery.}
 The canonical slot encodings are averaged over training worlds after removing each world's mean; their discrete Fourier components,
@@ -155,7 +165,7 @@ at every step; the equal-weight harmonic readout; and the locked readout of the 
 Along one-way plus chains ($2N$ steps from each world's start), $d_k(t) = \lVert P_k(h_t - c_w(g_t))\rVert / a_k$ on the slot, with $P_k$
 the train harmonic planes, $a_k$ the train amplitude of plane $k$, $c_w$ the world's clean slot code and $g_t$ the gold state at step $t$;
 medians and 90\% quantiles over worlds, seeds pooled. Added after the lock (descriptive): the distance to the source code
-$s_k(t) = \lVert P_k(h_t - c_w(x_0))\rVert / a_k$, with $x_0$ the start state, for C1, TFcyc, TFcycU, TFinv and CV-best (CV-best also
+$q_k(t) = \lVert P_k(h_t - c_w(x_0))\rVert / a_k$, with $x_0$ the start state, for C1, TFcyc, TFcycU, TFinv and CV-best (CV-best also
 receives $d_k$), and its reference, the normalised chord $2\lvert\sin(\pi k t / N)\rvert$ between the source and the gold code of a slot that
 stays at the source.
 

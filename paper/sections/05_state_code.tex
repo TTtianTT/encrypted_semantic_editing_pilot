@@ -19,32 +19,39 @@ plane $k$ is $s_k\propto a_k\sin(\pi k/N)$ for amplitude $a_k$, and measured $s_
 the two main backbones (\CLsevenSoneSmallest{} of them in a locked test, the others exploratory), though not on Gemma~3 month
 (Section~\ref{sec:instructions}). Any $N$ centred points decompose so; the account claims which planes carry the state and how edits treat them
 (with the state words scrambled, closed-form operators still compose, at another rank, in \CLelevenScrComposable{} of
-\CLelevenScrTotal{} cells; descriptive).\claim{CL11}
+\CLelevenScrTotal{} cells; locked).\claim{CL11}
 
-\paragraph{Rank $N-1$.}\claim{CL5}\claim{CL31}\claim{CL76}\claim{CL75}\claim{CL77}
+\paragraph{Rank $N-1$.}\claim{CL5}\claim{CL31}\claim{CL76}\claim{CL75}\claim{CL77}\claim{CL80}
 Write the clean slot code as $c(x)=\mu+\tilde c(x)$, with centred states spanning a subspace $S$ with orthogonal projector $P_S$, and
 let $\Omega$ be the linear map on $S$ that sends $\tilde c(x)$ to $\tilde c(x+1)$; it exists whenever the $N$ codes are in general
-position, and it advances each harmonic plane $k$, before orthonormalization, by the angle $2\pi k/N$.
+position, and in the coordinates of each harmonic plane's Fourier pair, before orthonormalization, it is the rotation by $2\pi k/N$
+(Appendix~\ref{app:theory}).
 
 \emph{Proposition~1 (Appendix~\ref{app:theory}).} If an edit $T(h)=h+\Delta h+b$ sends every state exactly to the next, $T(c(x))=c(x+1)$
 for all $x$ with $N-1\mapsto0$, then $\operatorname{rank}\Delta\ge\dim S$, which is $N-1$ for $N$ codes in general position, and
 $\Delta^\star=(\Omega-I)P_S$, $b^\star=-\Delta^\star\mu$ attains the bound. Averaging the $N$ equations gives $\Delta\mu+b=0$, so $\Delta$
-equals $\Omega-I$ on $S$; a vector of $S$ that $\Omega$ fixes equals its average over the cycle, and that average vanishes on every
-$\tilde c(x)$, which span $S$, so $\Omega-I$ maps $S$ onto itself. Worlds that share $\tilde c$ share one exact map when their offset
-differences are orthogonal to $S$ (Proposition~2).
+equals $\Omega-I$ on $S$. If $\Omega v=v$ for some $v\in S$, then $v=\frac1N\sum_{t<N}\Omega^tv$, and this average of the powers of
+$\Omega$ sends every $\tilde c(x)$, and so all of $S$, to $0$; hence $v=0$, $\Omega-I$ is injective on $S$ and
+$\operatorname{rank}\Delta\ge\dim S$. Worlds that share $\tilde c$ share one exact map if and only if their offset differences span a
+space that meets $S$ only at $0$, as when they are orthogonal to $S$ (Appendix~\ref{app:theory}).
 
 So an exact step must move every harmonic plane. $N-1$ is also the dimension of the affine span of $N$ points in general position and
 of the cyclic group's regular representation without its trivial part: the bound is elementary, and the question is whether edits of
 real codes reach it. Fitted on the slot alone, the operators compose at rank $N-1$ and fail one rank below in all
-\CLseventysixCombos{} model--domain combinations; in latent space, without the decoder, they also fail below $N-1$ in all of them and
-compose at $N-1$ in all but Gemma~3 (descriptive; Figure~\ref{fig:rank}), so the threshold belongs to the operators on these codes. The bound alone does not force it, since a chain
+\CLseventysixCombos{} model--domain combinations; replayed in latent space without the decoder and read by the nearest clean code,
+they also fail below $N-1$ in all of them and compose at $N-1$ in all but Gemma~3 (descriptive; Figure~\ref{fig:rank}; for
+the vote readout see Appendix~\ref{app:theory-sim}), so the threshold belongs to the operators on these codes. The bound alone does not force it, since a chain
 survives an inexact step as long as the readout does. On an ideal code, a least-squares fit short of rank keeps the planes in order of
 their one-step change per dimension (Proposition~2); at rank $N-2$ it keeps one line of the plane that changes least, and the step
 pulls that plane's coordinates up to $a_k/\sin(\pi k/N)$ from the centre (Remark~2, Appendix~\ref{app:theory}). With amplitudes
 decaying as $1/k$ that plane is a high harmonic of small $a_k$; with the measured amplitudes, which decay far more slowly
 ($a_k\propto k^{-\alpha}$, $\alpha$ from \CLseventysevenAlphaLo{} to \CLseventysevenAlphaHi), it is the fundamental in
 \CLseventysevenFundLeast{} of the \CLseventysevenCells{} combinations measured (the encoder--decoder ones, Gemma~2 and~3, and
-Mistral-Small without control tokens), and the fundamental has the largest amplitude in \CLseventysevenFundLargest{} of them, one a tie. A simulation of non-ideal codes composes below $N-1$ in
+Mistral-Small without control tokens; per dimension on each world's own planes, unlike the locked test above,
+Appendix~\ref{app:theory-sim}), and the fundamental has the largest amplitude in \CLseventysevenFundLargest{} of them (all but T5Gemma
+compass8). The real fits agree: their ridge is negligible ($\lambda$ at most \CLeightyLamPctMax\% of the fundamental's input
+variance), and at rank $N-2$ they give up the fundamental in \CLeightyNtwoDropFund{} of \CLeightyNtwoFits{} fits (descriptive;
+Appendix~\ref{app:implementation}). A simulation of non-ideal codes composes below $N-1$ in
 \CLseventyfiveBelow{} of these combinations with the $1/k$ spectrum and in none with the measured one, which puts the threshold at
 $N-1$ in \CLseventysevenMeasMatch, all but Gemma~3, whose codes it does not capture at any rank (descriptive, measured after the first
 simulation missed; Appendix~\ref{app:theory-sim}).

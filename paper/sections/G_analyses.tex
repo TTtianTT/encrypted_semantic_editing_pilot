@@ -6,8 +6,9 @@ This appendix collects analyses that the main text summarises. Round numbers ref
 
 \begin{table}[H]\centering\small
 \input{generated/tables/table1_more.tex}
-\caption{Further results in the format of Table~\ref{tab:table1}: the step-1 prediction that the latent readout is compared with,
-unseen templates, natural text, decoding and re-encoding after every step (a reference that needs decoding), and binding.}
+\caption{Further results in the format of Table~\ref{tab:table1}: the one-step gate of the closed-form base operator, the step-1
+prediction that the latent readout is compared with, unseen templates, natural text, decoding and re-encoding after every step (a
+reference that needs decoding), and binding.}
 \label{tab:table1-more}\end{table}
 
 \begin{table}[H]\centering\small
@@ -470,10 +471,13 @@ monotone in rank: rank $N-3$ composes and $N-2$ does not, in \CLseventysevenFlat
 fundamental, which then stays at the start state on the code, while at rank $N-2$ it keeps one line of it and pulls the chain off the
 code. Under the measured spectra (the \CLseventysevenCells{} combinations of Table~\ref{tab:amp-profile}, without Qwen3 and with
 Mistral-Small without its control tokens) the fundamental is the plane that changes least in \CLseventysevenFundLeast{} of them,
-against \CLseventysevenFundLeastInvK{} under $1/k$, and the plane with the largest amplitude in \CLseventysevenFundLargest{} (one a tie),
-so the plane that a fit of rank $N-2$ cuts carries much of the code. These orderings use the root mean square over the training worlds;
-the locked per-plane test of the spectrum found the Nyquist plane changing less than the fundamental on Gemma~3 month
-(Appendix~\ref{app:v15}), and with the ridge of our fits the plane given up first can differ (Appendix~\ref{app:implementation}). As far
+against \CLseventysevenFundLeastInvK{} under $1/k$, and the plane with the largest amplitude in \CLseventysevenFundLargest{} (one a tie; the exception is T5Gemma compass8, whose
+Nyquist line is larger),
+so the plane that a fit of rank $N-2$ cuts carries much of the code. These orderings are per dimension, from the root mean square over the training
+worlds of each world's own Fourier planes; the locked test of the spectrum, which measures each plane's step on planes shared across
+worlds and orthonormalized in order of $k$, found the Nyquist line changing less than the fundamental on Gemma~3 month
+(Appendix~\ref{app:v15}). The ridge of our fits leaves the order unchanged, and the real fits of rank $N-2$ give up the fundamental in
+\CLeightyNtwoDropFund{} of \CLeightyNtwoFits{} (Appendix~\ref{app:implementation}). As far
 as this simulation goes, that is why the real threshold sits at the bound of Proposition~1.
 
 \input{generated/tables/amp_profile.tex}
