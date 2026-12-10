@@ -63,7 +63,7 @@ def col_lines(items, W):
     """Round 26 B88: the body text of a page as lines: {(column, baseline): text in reading order}; a line is every glyph run with the same
     baseline (to 0.5 pt) in the same column, so a phrase split into several runs ('7', ').') is still one line."""
     out = {}
-    for x, y, t, fs in sorted(items, key=lambda i: (i[1], i[0])):
+    for x, y, t, fs in sorted(items, key=lambda i: (round(i[1] * 2) / 2, i[0])):     # baselines of one line differ by ~0.01 pt
         key = ('right' if x >= W / 2 else 'left', round(y * 2) / 2); out[key] = (out.get(key, '') + ' ' + t).strip()
     return out
 
