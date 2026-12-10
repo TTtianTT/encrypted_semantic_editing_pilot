@@ -18,6 +18,22 @@ MAIN = Path(subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--path-format=
 V4 = 'experiments/composability_mechanisms_v4'
 
 
+def two_level(recs, reps=2000, seed=3101):
+    """seed_ci.two_level (round 19 B55), copied: resample units, then worlds within each drawn unit; pooled mean; 95% quantiles."""
+    import numpy as np
+    from collections import defaultdict
+    by = defaultdict(lambda: defaultdict(list))
+    for s, w, v in recs: by[s][w].append(float(v))
+    S = sorted(by); ws = [(np.array([sum(by[s][w]) for w in sorted(by[s])]), np.array([len(by[s][w]) for w in sorted(by[s])], float)) for s in S]
+    rng = np.random.default_rng(seed); out = np.empty(reps)
+    for b in range(reps):
+        num = den = 0.0
+        for j in rng.integers(len(S), size=len(S)):
+            x, c = ws[j]; d = rng.integers(len(x), size=len(x)); num += x[d].sum(); den += c[d].sum()
+        out[b] = num / den
+    return np.quantile(out, [.025, .975]).tolist()
+
+
 def main():
     require_slurm()
     sys.path.insert(0, str(MAIN / V4))
@@ -53,6 +69,14 @@ def main():
         out['per_backbone'][bb] = dict(records=pl['records'], cells=len(main_), worlds=len(set(wid)), latent=pl['latent'], naive=pl['naive'],
                                        latent_ci95=[lo, hi], naive_ci95=[nlo, nhi], latent_minus_naive=pl['latent_minus_naive'], locked_verdict=L1['verdict'],
                                        cells_list=sorted(main_))
+        # round 27 B95.3 (descriptive): two-level interval with the cell's operator (method; a trained editor's seed, or one closed-form
+        # operator) as the unit, then worlds within it; seed_ci.two_level's procedure (2000, default_rng(3101)).
+        meth = {k: p['simulate'][bb]['cells'][k]['method'] for k in main_}; rl, rn = [], []
+        for c, tab in main_.items():
+            for w, x in tab.items(): rl.append((meth[c], f"{p['simulate'][bb]['cells'][c]['domain']}/{w}", x['pred'] == x['obs'])); rn.append(rl[-1][:2] + (x['naive'] == x['obs'],))
+        out['per_backbone'][bb]['two_level'] = dict(latent=two_level(rl), naive=two_level(rn), units=len(set(meth.values())))
+        print(bb, 'two-level (operator, then world): latent', [round(v, 4) for v in out['per_backbone'][bb]['two_level']['latent']], 'naive',
+              [round(v, 4) for v in out['per_backbone'][bb]['two_level']['naive']], 'units', len(set(meth.values())), flush=True)
         print(bb, 'records', pl['records'], 'cells', len(main_), 'worlds', len(set(wid)), 'latent', round(pl['latent'], 4), 'ci95',
               [round(lo, 4), round(hi, 4)], 'naive', round(pl['naive'], 4), [round(nlo, 4), round(nhi, 4)], flush=True)
     (PAPER / 'generated/latent_l1_v5.json').write_text(json.dumps(out, indent=1) + '\n')
