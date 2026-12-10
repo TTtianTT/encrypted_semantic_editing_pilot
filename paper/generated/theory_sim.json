@@ -1,5 +1,5 @@
 {
- "note": "Round 19 B58 (LEAD_ROUND19 section 2; descriptive, CPU only): does the theory of Section 5 survive non-ideal codes? A simulation.\nIdeal code: c_w(x) = mu + sum_k a_k [cos(2 pi k x / N) u_k + sin(2 pi k x / N) v_k], d = 64, N in {7, 12}, k = 1..floor(N/2) (for even N the\nplane k = N/2 has only its cosine line, so dim S = N - 1), a_k = 1/k, orthonormal u_k, v_k; 96 training and 160 test worlds; 5 simulation\nseeds. Perturbations, one factor at a time (the others ideal), then one combination 'all factors at moderate levels' (round 20 B63: renamed from 'close to measured'):\n (a) planes not orthogonal: every pair of basis vectors of different planes has cosine c in {0, 0.2, 0.45} (within a plane they stay orthogonal);\n (b) per-world phases phi_{w,k} ~ N(0, s^2), s in {0, 0.3, 1.0};\n (c) per-world amplitudes a_k (1 + eps_{w,k}), eps ~ N(0, s^2), s in {0, 0.1, 0.3};\n (d) per-world offset mu_w inside S, s in {0, 0.1, 0.3} chords; (e) the same outside S;\n (f) per-world plane orientation: each basis vector turned out of S, towards a random unit direction orthogonal to S, by an angle ~ N(0, s^2),\n     s in {0, 0.1, 0.3};\n (g) encoding noise, s in {0, 0.05, 0.1} chords, drawn once per (world, state) (the world's codes, also those the readout compares with).\n Offsets and noise are isotropic Gaussians scaled so that their expected norm is s chords; a chord is the mean distance between the ideal\n codes of neighbouring states.\n Combination 'all factors at moderate levels' (not calibrated; chosen in round 19; the plan fixes only the measured largest cosine 0.45): c = 0.45 and the middle level of every\n other factor (phase 0.3, amplitude 0.1, offset in S 0.1, offset outside S 0.1, orientation 0.1, noise 0.05).\nOperator: closed-form affine reduced-rank regression of the update, y = x + U V x + b with rank(UV) = r (the form of lib11's fits): ridge\nregression of Delta = c(x +- 1) - c(x) on the centred c(x) with a relative ridge of 1e-3, projected on the top r directions of the fitted\nvalues; r in {N-3, ..., N+3, 16}; plus and minus fitted separately on the training worlds' pairs and applied to the test worlds.\nChains: 2N steps from a start state drawn uniformly per test world, paths plus, minus and alternating (plus, minus, plus, ...); the readout\nis the nearest of the test world's own N codes; R_2N = share of test worlds read correctly at every step.\nReported per (N, factor, level): R_2N per path and rank (mean over the 5 simulation seeds), r* = the smallest rank whose two one-way R_2N\n(seed means) are both >= 0.90 (None if no rank), and R_2N at r = N - 1. Writes generated/theory_sim.json, generated/tables/theory_sim.tex,\ngenerated/figs/theory_sim.pdf; records the script in generated/tables/manifest.json.",
+ "note": "Round 19 B58 (LEAD_ROUND19 section 2; descriptive, CPU only): does the theory of Section 5 survive non-ideal codes? A simulation.\nIdeal code: c_w(x) = mu + sum_k a_k [cos(2 pi k x / N) u_k + sin(2 pi k x / N) v_k], d = 64, N in {7, 12}, k = 1..floor(N/2) (for even N the\nplane k = N/2 has only its cosine line, so dim S = N - 1), a_k = 1/k, orthonormal u_k, v_k; 96 training and 160 test worlds; 5 simulation\nseeds. Perturbations, one factor at a time (the others ideal), then one combination 'all factors at moderate levels' (round 20 B63: renamed from 'close to measured'):\n (a) planes not orthogonal: every pair of basis vectors of different planes has cosine c in {0, 0.2, 0.45} (within a plane they stay orthogonal);\n (b) per-world phases phi_{w,k} ~ N(0, s^2), s in {0, 0.3, 1.0};\n (c) per-world amplitudes a_k (1 + eps_{w,k}), eps ~ N(0, s^2), s in {0, 0.1, 0.3};\n (d) per-world offset mu_w inside S, s in {0, 0.1, 0.3} chords; (e) the same outside S;\n (f) per-world plane orientation: each basis vector turned out of S, towards a random unit direction orthogonal to S, by an angle ~ N(0, s^2),\n     s in {0, 0.1, 0.3};\n (g) encoding noise, s in {0, 0.05, 0.1} chords, drawn once per (world, state) (the world's codes, also those the readout compares with).\n Offsets and noise are isotropic Gaussians scaled so that their expected norm is s chords; a chord is the mean distance between the ideal\n codes of neighbouring states.\n Combination 'all factors at moderate levels' (not calibrated; chosen in round 19; the plan fixes only the measured largest cosine 0.45): c = 0.45 and the middle level of every\n other factor (phase 0.3, amplitude 0.1, offset in S 0.1, offset outside S 0.1, orientation 0.1, noise 0.05).\nOperator: closed-form affine reduced-rank regression of the update, y = x + U V x + b with rank(UV) = r (the form of lib11's fits): ridge\nregression of Delta = c(x +- 1) - c(x) on the centred c(x) with a relative ridge of 1e-3, projected on the top r directions of the fitted\nvalues; r in {N-3, ..., N+3, 16}; plus and minus fitted separately on the training worlds' pairs and applied to the test worlds.\nChains: 2N steps from a start state drawn uniformly per test world, paths plus, minus and alternating (plus, minus, plus, ...); the readout\nis the nearest of the test world's own N codes; R_2N = share of test worlds read correctly at every step.\nReported per (N, factor, level): R_2N per path and rank (mean over the 5 simulation seeds), r* = the smallest rank whose two one-way R_2N\n(seed means) are both >= 0.90 (None if no rank), and R_2N at r = N - 1. Writes generated/theory_sim.json, generated/tables/theory_sim.tex,\ngenerated/figs/theory_sim.pdf; records the script in generated/tables/manifest.json.\nRound 22 B70: the calibrated panel is run with three amplitude spectra a_k: 1/k (the original setting, unchanged: same code path and random\nnumbers), flat (all a_k equal) and measured (generated/amp_profile.json, written by amp_profile.py); json keys calibrated, calibrated_flat,\ncalibrated_measured, and r_star_match (cells whose simulated r* equals the real r*); table panel (c) and the third figure panel.",
  "d": 64,
  "train_worlds": 96,
  "test_worlds": 160,
@@ -10490,6 +10490,8 @@
     "f": 0.07700814865719986,
     "g": 0.05532466038703063
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 4,
     "r_star_is_lowest_tested": true,
@@ -10544,6 +10546,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       0.99375,
+       0.99375
+      ],
+      "minus": [
+       0.925,
+       0.8375,
+       0.975,
+       0.93125,
+       0.875
+      ],
+      "alt": [
+       0.98125,
+       0.98125,
+       0.975,
+       0.96875,
+       0.975
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -10568,7 +10622,8 @@
      "plus": 0.0,
      "alt": 0.84375
     }
-   }
+   },
+   "r_star_equal": false
   },
   "bart/month": {
    "N": 12,
@@ -10581,6 +10636,8 @@
     "f": 0.07786483151256088,
     "g": 0.056081238023127915
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 9,
     "r_star_is_lowest_tested": true,
@@ -10635,6 +10692,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -10658,7 +10767,8 @@
      "plus": 0.0,
      "alt": 1.0
     }
-   }
+   },
+   "r_star_equal": false
   },
   "bart/hour": {
    "N": 12,
@@ -10671,6 +10781,8 @@
     "f": 0.09240953026459456,
     "g": 0.06378969238095548
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 10,
     "r_star_is_lowest_tested": false,
@@ -10725,6 +10837,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -10748,7 +10912,8 @@
      "plus": 0.16875,
      "alt": 0.98125
     }
-   }
+   },
+   "r_star_equal": false
   },
   "bart/compass8": {
    "N": 8,
@@ -10761,6 +10926,8 @@
     "f": 0.11636491856268696,
     "g": 0.07509054373633932
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 5,
     "r_star_is_lowest_tested": true,
@@ -10815,6 +10982,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.99375,
+       0.975,
+       0.975,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       0.9125,
+       0.9,
+       0.9125,
+       0.95,
+       0.9375
+      ],
+      "alt": [
+       0.91875,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -10839,7 +11058,8 @@
      "plus": 0.0,
      "alt": 1.0
     }
-   }
+   },
+   "r_star_equal": false
   },
   "t5/weekday": {
    "N": 7,
@@ -10852,6 +11072,8 @@
     "f": 0.10437960272449034,
     "g": 0.07017606316482278
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 6,
     "r_star_is_lowest_tested": false,
@@ -10906,6 +11128,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.84375,
+       0.74375,
+       0.825,
+       0.81875,
+       0.775
+      ],
+      "minus": [
+       0.875,
+       0.79375,
+       0.86875,
+       0.8625,
+       0.825
+      ],
+      "alt": [
+       0.9,
+       0.95625,
+       0.88125,
+       0.89375,
+       0.93125
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
     }
    },
    "real": {
@@ -10930,7 +11204,8 @@
      "plus": 0.1625,
      "alt": 0.95
     }
-   }
+   },
+   "r_star_equal": true
   },
   "t5/month": {
    "N": 12,
@@ -10943,6 +11218,8 @@
     "f": 0.08271022728591877,
     "g": 0.06404868208783052
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 9,
     "r_star_is_lowest_tested": true,
@@ -10997,6 +11274,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -11020,7 +11349,8 @@
      "plus": 0.09375,
      "alt": 1.0
     }
-   }
+   },
+   "r_star_equal": false
   },
   "t5/hour": {
    "N": 12,
@@ -11033,6 +11363,8 @@
     "f": 0.13163153097180547,
     "g": 0.08410584744516847
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 10,
     "r_star_is_lowest_tested": false,
@@ -11087,6 +11419,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -11111,7 +11495,8 @@
      "plus": 0.03125,
      "alt": 1.0
     }
-   }
+   },
+   "r_star_equal": false
   },
   "t5/compass8": {
    "N": 8,
@@ -11124,6 +11509,8 @@
     "f": 0.15664850408642522,
     "g": 0.09356314293818971
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 7,
     "r_star_is_lowest_tested": false,
@@ -11178,6 +11565,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.7125,
+       0.70625,
+       0.74375,
+       0.75,
+       0.71875
+      ],
+      "minus": [
+       0.70625,
+       0.7375,
+       0.74375,
+       0.7625,
+       0.725
+      ],
+      "alt": [
+       0.9625,
+       0.9375,
+       0.94375,
+       0.9625,
+       0.9625
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
     }
    },
    "real": {
@@ -11202,7 +11641,8 @@
      "plus": 0.0,
      "alt": 1.0
     }
-   }
+   },
+   "r_star_equal": true
   },
   "gemma/weekday": {
    "N": 7,
@@ -11215,6 +11655,8 @@
     "f": 0.13489208019933258,
     "g": 0.09706329485956645
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 6,
     "r_star_is_lowest_tested": false,
@@ -11269,6 +11711,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.60625,
+       0.58125,
+       0.55,
+       0.5875,
+       0.56875
+      ],
+      "minus": [
+       0.725,
+       0.7125,
+       0.78125,
+       0.75,
+       0.675
+      ],
+      "alt": [
+       0.88125,
+       0.94375,
+       0.86875,
+       0.8875,
+       0.91875
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
     }
    },
    "real": {
@@ -11291,7 +11785,8 @@
      "plus": 0.1375,
      "alt": null
     }
-   }
+   },
+   "r_star_equal": true
   },
   "gemma/month": {
    "N": 12,
@@ -11304,6 +11799,8 @@
     "f": 0.12888743100918337,
     "g": 0.1003604986074339
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 9,
     "r_star_is_lowest_tested": true,
@@ -11358,6 +11855,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -11380,7 +11929,8 @@
      "plus": 0.075,
      "alt": null
     }
-   }
+   },
+   "r_star_equal": false
   },
   "gemma3_12b/weekday": {
    "N": 7,
@@ -11393,6 +11943,8 @@
     "f": 0.2522840384661063,
     "g": 0.13322800119674735
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": null,
     "r_star_is_lowest_tested": false,
@@ -11447,6 +11999,58 @@
       "minus": 0.07375000000000001,
       "alt": 0.78125
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       0.0625,
+       0.08125,
+       0.11875,
+       0.1125,
+       0.05
+      ],
+      "minus": [
+       0.0875,
+       0.06875,
+       0.1,
+       0.0875,
+       0.05625
+      ],
+      "alt": [
+       0.80625,
+       0.79375,
+       0.7625,
+       0.8,
+       0.7
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.06875,
+       0.05625,
+       0.05625,
+       0.05625,
+       0.05
+      ],
+      "minus": [
+       0.05625,
+       0.0625,
+       0.08125,
+       0.0875,
+       0.0375
+      ],
+      "alt": [
+       0.3625,
+       0.425,
+       0.4125,
+       0.34375,
+       0.33125
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 0,
+     "N-2": 0
     }
    },
    "real": {
@@ -11469,7 +12073,8 @@
      "plus": 0.0,
      "alt": null
     }
-   }
+   },
+   "r_star_equal": false
   },
   "gemma3_12b/month": {
    "N": 12,
@@ -11482,6 +12087,8 @@
     "f": 0.239449009619974,
     "g": 0.10892225023348279
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": null,
     "r_star_is_lowest_tested": false,
@@ -11536,6 +12143,58 @@
       "minus": 0.0,
       "alt": 0.4875
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.43125,
+       0.48125,
+       0.48125,
+       0.51875,
+       0.4875
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.11875,
+       0.2,
+       0.2125,
+       0.2125,
+       0.225
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 0,
+     "N-2": 0
     }
    },
    "real": {
@@ -11558,7 +12217,8 @@
      "plus": 0.03125,
      "alt": null
     }
-   }
+   },
+   "r_star_equal": false
   },
   "mistral_small/weekday": {
    "N": 7,
@@ -11571,6 +12231,8 @@
     "f": 0.23030914321509566,
     "g": 0.15422400155323057
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 6,
     "r_star_is_lowest_tested": false,
@@ -11625,6 +12287,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       0.99375,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       0.99375,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.3125,
+       0.2875,
+       0.29375,
+       0.36875,
+       0.2875
+      ],
+      "minus": [
+       0.225,
+       0.21875,
+       0.21875,
+       0.19375,
+       0.21875
+      ],
+      "alt": [
+       0.79375,
+       0.85,
+       0.7875,
+       0.79375,
+       0.84375
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
     }
    },
    "real": {
@@ -11647,7 +12361,8 @@
      "plus": 0.0,
      "alt": null
     }
-   }
+   },
+   "r_star_equal": true
   },
   "mistral_small/month": {
    "N": 12,
@@ -11660,6 +12375,8 @@
     "f": 0.18998048221960592,
     "g": 0.15695365078414825
    },
+   "spectrum": "1/k",
+   "amp": null,
    "sim": {
     "r_star": 9,
     "r_star_is_lowest_tested": true,
@@ -11714,6 +12431,58 @@
       "minus": 1.0,
       "alt": 1.0
      }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.99375,
+       0.9875,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       0.99375,
+       0.98125,
+       1.0,
+       1.0,
+       0.9875
+      ],
+      "alt": [
+       0.91875,
+       0.9375,
+       0.9875,
+       0.9375,
+       0.9
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 5
     }
    },
    "real": {
@@ -11736,7 +12505,4233 @@
      "plus": 0.0,
      "alt": null
     }
-   }
+   },
+   "r_star_equal": false
   }
+ },
+ "calibrated_flat": {
+  "bart/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.06394660683343178,
+    "b": 0.005023331764894113,
+    "c": 0.01282926371372974,
+    "d": 0.019524454161282838,
+    "e": 0.19089389141216923,
+    "f": 0.07700814865719986,
+    "g": 0.05532466038703063
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.5773502691896258,
+    0.5773502691896258,
+    0.5773502691896258
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.2675,
+     "minus": 0.2575,
+     "alt": 1.0
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.00125,
+      "minus": 0.01,
+      "alt": 0.9487500000000001
+     },
+     "5": {
+      "plus": 0.2675,
+      "minus": 0.2575,
+      "alt": 1.0
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.3375,
+       0.2625,
+       0.15,
+       0.3625,
+       0.225
+      ],
+      "minus": [
+       0.3375,
+       0.25,
+       0.15,
+       0.34375,
+       0.20625
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 0.84375
+    }
+   },
+   "r_star_equal": true
+  },
+  "bart/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.09602836020982788,
+    "b": 0.0026060122366412565,
+    "c": 0.01844432971198008,
+    "d": 0.016710942828491795,
+    "e": 0.17319411586499975,
+    "f": 0.07786483151256088,
+    "g": 0.056081238023127915
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631
+   ],
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.32249999999999995,
+     "minus": 0.32249999999999995,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.92875
+     },
+     "10": {
+      "plus": 0.32249999999999995,
+      "minus": 0.32249999999999995,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.375,
+       0.325,
+       0.33125,
+       0.29375,
+       0.2875
+      ],
+      "minus": [
+       0.375,
+       0.325,
+       0.33125,
+       0.29375,
+       0.2875
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": false
+  },
+  "bart/hour": {
+   "N": 12,
+   "levels": {
+    "a": 0.12542377963013587,
+    "b": 0.00422693082239934,
+    "c": 0.015328401090927632,
+    "d": 0.02382550386205403,
+    "e": 0.1507753598382756,
+    "f": 0.09240953026459456,
+    "g": 0.06378969238095548
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631
+   ],
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.31124999999999997,
+     "minus": 0.32249999999999995,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.9037499999999999
+     },
+     "10": {
+      "plus": 0.31124999999999997,
+      "minus": 0.32249999999999995,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.3625,
+       0.3125,
+       0.31875,
+       0.2875,
+       0.275
+      ],
+      "minus": [
+       0.375,
+       0.325,
+       0.33125,
+       0.29375,
+       0.2875
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 0.98125
+    },
+    "at_N_minus_2": {
+     "plus": 0.16875,
+     "alt": 0.98125
+    }
+   },
+   "r_star_equal": false
+  },
+  "bart/compass8": {
+   "N": 8,
+   "levels": {
+    "a": 0.04308688472306828,
+    "b": 0.004287064166383193,
+    "c": 0.02419354720812319,
+    "d": 0.0354683017160297,
+    "e": 0.24936980205993325,
+    "f": 0.11636491856268696,
+    "g": 0.07509054373633932
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "sim": {
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.275,
+     "minus": 0.26749999999999996,
+     "alt": 1.0
+    },
+    "R2N": {
+     "5": {
+      "plus": 0.255,
+      "minus": 0.24874999999999997,
+      "alt": 1.0
+     },
+     "6": {
+      "plus": 0.275,
+      "minus": 0.26749999999999996,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.3125,
+       0.25,
+       0.21875,
+       0.26875,
+       0.325
+      ],
+      "minus": [
+       0.3125,
+       0.275,
+       0.1625,
+       0.2625,
+       0.325
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     16
+    ],
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": true
+  },
+  "t5/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.09839582920335732,
+    "b": 0.004213983182386837,
+    "c": 0.019369914798688267,
+    "d": 0.017146478643865898,
+    "e": 0.19200650294768282,
+    "f": 0.10437960272449034,
+    "g": 0.07017606316482278
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.5773502691896258,
+    0.5773502691896258,
+    0.5773502691896258
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.24375,
+     "minus": 0.22625,
+     "alt": 1.0
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.017499999999999998,
+      "alt": 0.5974999999999999
+     },
+     "5": {
+      "plus": 0.24375,
+      "minus": 0.22625,
+      "alt": 1.0
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.30625,
+       0.2375,
+       0.14375,
+       0.31875,
+       0.2125
+      ],
+      "minus": [
+       0.28125,
+       0.23125,
+       0.14375,
+       0.3125,
+       0.1625
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.1625,
+     "alt": 0.95
+    }
+   },
+   "r_star_equal": true
+  },
+  "t5/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.06363576176431893,
+    "b": 0.002509847490712481,
+    "c": 0.01829609626938018,
+    "d": 0.015941477381341773,
+    "e": 0.17955087303554784,
+    "f": 0.08271022728591877,
+    "g": 0.06404868208783052
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631
+   ],
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.32375,
+     "minus": 0.32375,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.99875
+     },
+     "10": {
+      "plus": 0.32375,
+      "minus": 0.32375,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.375,
+       0.325,
+       0.3375,
+       0.29375,
+       0.2875
+      ],
+      "minus": [
+       0.38125,
+       0.325,
+       0.33125,
+       0.29375,
+       0.2875
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.09375,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": false
+  },
+  "t5/hour": {
+   "N": 12,
+   "levels": {
+    "a": 0.14486573802834266,
+    "b": 0.0031640235443393086,
+    "c": 0.017015255275736964,
+    "d": 0.019335847516629076,
+    "e": 0.1795967900852059,
+    "f": 0.13163153097180547,
+    "g": 0.08410584744516847
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631
+   ],
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.29500000000000004,
+     "minus": 0.31124999999999997,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.99875,
+      "minus": 1.0,
+      "alt": 0.8175000000000001
+     },
+     "10": {
+      "plus": 0.29500000000000004,
+      "minus": 0.31124999999999997,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.35,
+       0.3,
+       0.2875,
+       0.28125,
+       0.25625
+      ],
+      "minus": [
+       0.375,
+       0.31875,
+       0.30625,
+       0.275,
+       0.28125
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     32
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.03125,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": false
+  },
+  "t5/compass8": {
+   "N": 8,
+   "levels": {
+    "a": 0.08078491188860482,
+    "b": 0.0048956903336650264,
+    "c": 0.026440601144440048,
+    "d": 0.01753337686474378,
+    "e": 0.15133564537521085,
+    "f": 0.15664850408642522,
+    "g": 0.09356314293818971
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "sim": {
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.29625,
+     "minus": 0.28874999999999995,
+     "alt": 1.0
+    },
+    "R2N": {
+     "5": {
+      "plus": 0.16749999999999998,
+      "minus": 0.18,
+      "alt": 0.9337500000000001
+     },
+     "6": {
+      "plus": 0.29625,
+      "minus": 0.28874999999999995,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.3125,
+       0.30625,
+       0.26875,
+       0.26875,
+       0.325
+      ],
+      "minus": [
+       0.3125,
+       0.2875,
+       0.25,
+       0.26875,
+       0.325
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     16
+    ],
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 0.99375
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": true
+  },
+  "gemma/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.12571441894084773,
+    "b": 0.0032908336162553843,
+    "c": 0.015153787548531708,
+    "d": 0.02923451251298544,
+    "e": 0.28054670253955083,
+    "f": 0.13489208019933258,
+    "g": 0.09706329485956645
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.5773502691896258,
+    0.5773502691896258,
+    0.5773502691896258
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.21625,
+     "minus": 0.20875,
+     "alt": 1.0
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.013749999999999998,
+      "alt": 0.585
+     },
+     "5": {
+      "plus": 0.21625,
+      "minus": 0.20875,
+      "alt": 1.0
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.26875,
+       0.21875,
+       0.1375,
+       0.275,
+       0.18125
+      ],
+      "minus": [
+       0.25,
+       0.2125,
+       0.15,
+       0.2875,
+       0.14375
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v8/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.1375,
+     "alt": null
+    }
+   },
+   "r_star_equal": true
+  },
+  "gemma/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.05880326309669689,
+    "b": 0.0024236796348174965,
+    "c": 0.007787772288099336,
+    "d": 0.029648502293895797,
+    "e": 0.32843214716118796,
+    "f": 0.12888743100918337,
+    "g": 0.1003604986074339
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631
+   ],
+   "sim": {
+    "r_star": 9,
+    "r_star_is_lowest_tested": true,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.305,
+     "minus": 0.31999999999999995,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 1.0,
+      "minus": 0.99875,
+      "alt": 0.99875
+     },
+     "10": {
+      "plus": 0.305,
+      "minus": 0.31999999999999995,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.35625,
+       0.3,
+       0.325,
+       0.2875,
+       0.25625
+      ],
+      "minus": [
+       0.3875,
+       0.325,
+       0.31875,
+       0.275,
+       0.29375
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.075,
+     "alt": null
+    }
+   },
+   "r_star_equal": false
+  },
+  "gemma3_12b/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.22384495671289806,
+    "b": 0.07741644867408422,
+    "c": 0.08572522763336003,
+    "d": 0.26357014854962146,
+    "e": 0.37024843508660676,
+    "f": 0.2522840384661063,
+    "g": 0.13322800119674735
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.5773502691896258,
+    0.5773502691896258,
+    0.5773502691896258
+   ],
+   "sim": {
+    "r_star": null,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.36624999999999996
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.27
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.27875
+     },
+     "5": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.27
+     },
+     "6": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.36624999999999996
+     },
+     "7": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.36375
+     },
+     "8": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.37374999999999997
+     },
+     "9": {
+      "plus": 0.0,
+      "minus": 0.00125,
+      "alt": 0.38
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.37625
+     },
+     "16": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.38375
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.40625,
+       0.35625,
+       0.3875,
+       0.3875,
+       0.29375
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.29375,
+       0.25625,
+       0.28125,
+       0.30625,
+       0.2125
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 0,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   },
+   "r_star_equal": false
+  },
+  "gemma3_12b/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.19589278615047678,
+    "b": 0.09566129498955667,
+    "c": 0.0629874436717344,
+    "d": 0.4430023660499999,
+    "e": 0.24419841127789096,
+    "f": 0.239449009619974,
+    "g": 0.10892225023348279
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631
+   ],
+   "sim": {
+    "r_star": null,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.012499999999999999
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.015
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.07125000000000001
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.015
+     },
+     "11": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.012499999999999999
+     },
+     "12": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.01125
+     },
+     "13": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.015000000000000003
+     },
+     "14": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.01125
+     },
+     "15": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.01125
+     },
+     "16": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.0075
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.0125,
+       0.01875,
+       0.0125,
+       0.0125,
+       0.00625
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.00625,
+       0.01875,
+       0.03125,
+       0.00625,
+       0.0125
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 0,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.03125,
+     "alt": null
+    }
+   },
+   "r_star_equal": false
+  },
+  "mistral_small/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.23890584659226943,
+    "b": 0.012837550538363484,
+    "c": 0.06257886035844938,
+    "d": 0.07054662148340671,
+    "e": 0.5738068349906629,
+    "f": 0.23030914321509566,
+    "g": 0.15422400155323057
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.5773502691896258,
+    0.5773502691896258,
+    0.5773502691896258
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.99875
+    },
+    "at_N_minus_2": {
+     "plus": 0.12250000000000001,
+     "minus": 0.032499999999999994,
+     "alt": 0.9275
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0075000000000000015,
+      "alt": 0.43125
+     },
+     "5": {
+      "plus": 0.12250000000000001,
+      "minus": 0.032499999999999994,
+      "alt": 0.9275
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.99875
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.99875
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.99875
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.99875
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       0.99375,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.1125,
+       0.1625,
+       0.09375,
+       0.1625,
+       0.08125
+      ],
+      "minus": [
+       0.025,
+       0.025,
+       0.0125,
+       0.05625,
+       0.04375
+      ],
+      "alt": [
+       0.9625,
+       0.90625,
+       0.9375,
+       0.90625,
+       0.925
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   },
+   "r_star_equal": true
+  },
+  "mistral_small/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.11249646368799904,
+    "b": 0.008174347453566513,
+    "c": 0.03906044918694483,
+    "d": 0.062243825528551754,
+    "e": 0.593978722549673,
+    "f": 0.18998048221960592,
+    "g": 0.15695365078414825
+   },
+   "spectrum": "flat",
+   "amp": [
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631,
+    0.4082482904638631
+   ],
+   "sim": {
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.9974999999999999
+    },
+    "at_N_minus_2": {
+     "plus": 0.18125,
+     "minus": 0.19,
+     "alt": 0.99
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.51375,
+      "minus": 0.50625,
+      "alt": 0.83375
+     },
+     "10": {
+      "plus": 0.18125,
+      "minus": 0.19,
+      "alt": 0.99
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.9974999999999999
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       0.9875,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.2125,
+       0.20625,
+       0.18125,
+       0.13125,
+       0.175
+      ],
+      "minus": [
+       0.2125,
+       0.2125,
+       0.19375,
+       0.1625,
+       0.16875
+      ],
+      "alt": [
+       0.9875,
+       0.99375,
+       0.975,
+       1.0,
+       0.99375
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   },
+   "r_star_equal": true
+  }
+ },
+ "calibrated_measured": {
+  "bart/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.06394660683343178,
+    "b": 0.005023331764894113,
+    "c": 0.01282926371372974,
+    "d": 0.019524454161282838,
+    "e": 0.19089389141216923,
+    "f": 0.07700814865719986,
+    "g": 0.05532466038703063
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.7510683116816718,
+    0.5041742793146107,
+    0.4262683277763385
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.11500000000000002,
+     "minus": 0.0037500000000000007,
+     "alt": 1.0
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.58375
+     },
+     "5": {
+      "plus": 0.11500000000000002,
+      "minus": 0.0037500000000000007,
+      "alt": 1.0
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.1125,
+       0.1625,
+       0.025,
+       0.19375,
+       0.08125
+      ],
+      "minus": [
+       0.00625,
+       0.00625,
+       0.0,
+       0.00625,
+       0.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 0.84375
+    }
+   },
+   "r_star_equal": true
+  },
+  "bart/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.09602836020982788,
+    "b": 0.0026060122366412565,
+    "c": 0.01844432971198008,
+    "d": 0.016710942828491795,
+    "e": 0.17319411586499975,
+    "f": 0.07786483151256088,
+    "g": 0.056081238023127915
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.6576648856561765,
+    0.44377670321895696,
+    0.30290250188435947,
+    0.3726873972940968,
+    0.297412661452565,
+    0.22680172599213555
+   ],
+   "sim": {
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.00125,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.765
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.00125,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.00625,
+       0.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": true
+  },
+  "bart/hour": {
+   "N": 12,
+   "levels": {
+    "a": 0.12542377963013587,
+    "b": 0.00422693082239934,
+    "c": 0.015328401090927632,
+    "d": 0.02382550386205403,
+    "e": 0.1507753598382756,
+    "f": 0.09240953026459456,
+    "g": 0.06378969238095548
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.5902979042668626,
+    0.43809051450648423,
+    0.3770106836217371,
+    0.340136878359016,
+    0.3631369090419013,
+    0.26443622865322786
+   ],
+   "sim": {
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.027500000000000004,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.67125
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.027500000000000004,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.01875,
+       0.05,
+       0.03125,
+       0.025,
+       0.0125
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 0.98125
+    },
+    "at_N_minus_2": {
+     "plus": 0.16875,
+     "alt": 0.98125
+    }
+   },
+   "r_star_equal": true
+  },
+  "bart/compass8": {
+   "N": 8,
+   "levels": {
+    "a": 0.04308688472306828,
+    "b": 0.004287064166383193,
+    "c": 0.02419354720812319,
+    "d": 0.0354683017160297,
+    "e": 0.24936980205993325,
+    "f": 0.11636491856268696,
+    "g": 0.07509054373633932
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.5623979688375639,
+    0.5035027462349583,
+    0.418474129350628,
+    0.5050474356389423
+   ],
+   "sim": {
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.15999999999999998,
+     "minus": 0.1475,
+     "alt": 1.0
+    },
+    "R2N": {
+     "5": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 1.0
+     },
+     "6": {
+      "plus": 0.15999999999999998,
+      "minus": 0.1475,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.30625,
+       0.00625,
+       0.06875,
+       0.1,
+       0.31875
+      ],
+      "minus": [
+       0.26875,
+       0.01875,
+       0.00625,
+       0.19375,
+       0.25
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     16
+    ],
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": true
+  },
+  "t5/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.09839582920335732,
+    "b": 0.004213983182386837,
+    "c": 0.019369914798688267,
+    "d": 0.017146478643865898,
+    "e": 0.19200650294768282,
+    "f": 0.10437960272449034,
+    "g": 0.07017606316482278
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.7051172904690399,
+    0.5211189306498704,
+    0.48087905631243194
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.15375,
+     "minus": 0.0625,
+     "alt": 1.0
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.58375
+     },
+     "5": {
+      "plus": 0.15375,
+      "minus": 0.0625,
+      "alt": 1.0
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.15625,
+       0.1875,
+       0.1125,
+       0.2125,
+       0.1
+      ],
+      "minus": [
+       0.06875,
+       0.06875,
+       0.00625,
+       0.11875,
+       0.05
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.1625,
+     "alt": 0.95
+    }
+   },
+   "r_star_equal": true
+  },
+  "t5/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.06363576176431893,
+    "b": 0.002509847490712481,
+    "c": 0.01829609626938018,
+    "d": 0.015941477381341773,
+    "e": 0.17955087303554784,
+    "f": 0.08271022728591877,
+    "g": 0.06404868208783052
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.6045979429810447,
+    0.45044314165503585,
+    0.34962813704531387,
+    0.3674217637917184,
+    0.32937140580436364,
+    0.25658954342664436
+   ],
+   "sim": {
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.00625,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.8512500000000001
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.00625,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.01875,
+       0.0125,
+       0.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.09375,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": true
+  },
+  "t5/hour": {
+   "N": 12,
+   "levels": {
+    "a": 0.14486573802834266,
+    "b": 0.0031640235443393086,
+    "c": 0.017015255275736964,
+    "d": 0.019335847516629076,
+    "e": 0.1795967900852059,
+    "f": 0.13163153097180547,
+    "g": 0.08410584744516847
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.6117039512782783,
+    0.4292870136638378,
+    0.3745942351207339,
+    0.34778690777751753,
+    0.32290887160937765,
+    0.27565235772426994
+   ],
+   "sim": {
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.027499999999999997,
+     "alt": 0.99875
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.5850000000000001
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.027499999999999997,
+      "alt": 0.99875
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.01875,
+       0.0375,
+       0.0375,
+       0.025,
+       0.01875
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       0.99375,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     32
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.03125,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": true
+  },
+  "t5/compass8": {
+   "N": 8,
+   "levels": {
+    "a": 0.08078491188860482,
+    "b": 0.0048956903336650264,
+    "c": 0.026440601144440048,
+    "d": 0.01753337686474378,
+    "e": 0.15133564537521085,
+    "f": 0.15664850408642522,
+    "g": 0.09356314293818971
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.50847429787483,
+    0.4905991840521265,
+    0.269272315294374,
+    0.6544148143372776
+   ],
+   "sim": {
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.01625,
+     "minus": 0.01,
+     "alt": 1.0
+    },
+    "R2N": {
+     "5": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.9887499999999999
+     },
+     "6": {
+      "plus": 0.01625,
+      "minus": 0.01,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.025,
+       0.0125,
+       0.0,
+       0.00625,
+       0.0375
+      ],
+      "minus": [
+       0.01875,
+       0.01875,
+       0.0,
+       0.0125,
+       0.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v9/results/predictions.json",
+    "ranks": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     16
+    ],
+    "r_star": 7,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": 0.99375
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": 1.0
+    }
+   },
+   "r_star_equal": true
+  },
+  "gemma/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.12571441894084773,
+    "b": 0.0032908336162553843,
+    "c": 0.015153787548531708,
+    "d": 0.02923451251298544,
+    "e": 0.28054670253955083,
+    "f": 0.13489208019933258,
+    "g": 0.09706329485956645
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.7186524468233347,
+    0.5285439628300722,
+    0.45186274468107795
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0225,
+     "minus": 0.0037500000000000007,
+     "alt": 0.97625
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.5775
+     },
+     "5": {
+      "plus": 0.0225,
+      "minus": 0.0037500000000000007,
+      "alt": 0.97625
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.03125,
+       0.04375,
+       0.0,
+       0.025,
+       0.0125
+      ],
+      "minus": [
+       0.00625,
+       0.00625,
+       0.0,
+       0.00625,
+       0.0
+      ],
+      "alt": [
+       0.9875,
+       0.96875,
+       0.975,
+       0.99375,
+       0.95625
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v8/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.1375,
+     "alt": null
+    }
+   },
+   "r_star_equal": true
+  },
+  "gemma/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.05880326309669689,
+    "b": 0.0024236796348174965,
+    "c": 0.007787772288099336,
+    "d": 0.029648502293895797,
+    "e": 0.32843214716118796,
+    "f": 0.12888743100918337,
+    "g": 0.1003604986074339
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.6206450018427212,
+    0.4441116085660708,
+    0.3392395259149855,
+    0.3513239031523114,
+    0.3229168972102039,
+    0.2734545619503202
+   ],
+   "sim": {
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.00125,
+     "minus": 0.0075000000000000015,
+     "alt": 1.0
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.85
+     },
+     "10": {
+      "plus": 0.00125,
+      "minus": 0.0075000000000000015,
+      "alt": 1.0
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.00625,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.025,
+       0.0125,
+       0.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.075,
+     "alt": null
+    }
+   },
+   "r_star_equal": true
+  },
+  "gemma3_12b/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.22384495671289806,
+    "b": 0.07741644867408422,
+    "c": 0.08572522763336003,
+    "d": 0.26357014854962146,
+    "e": 0.37024843508660676,
+    "f": 0.2522840384661063,
+    "g": 0.13322800119674735
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.7012333215948063,
+    0.5224292053057442,
+    0.48511808266516226
+   ],
+   "sim": {
+    "r_star": null,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 0.0,
+     "minus": 0.00125,
+     "alt": 0.485
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.3475
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.24625
+     },
+     "5": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.3475
+     },
+     "6": {
+      "plus": 0.0,
+      "minus": 0.00125,
+      "alt": 0.485
+     },
+     "7": {
+      "plus": 0.00125,
+      "minus": 0.00125,
+      "alt": 0.49124999999999996
+     },
+     "8": {
+      "plus": 0.00125,
+      "minus": 0.00125,
+      "alt": 0.49624999999999997
+     },
+     "9": {
+      "plus": 0.00125,
+      "minus": 0.0,
+      "alt": 0.49499999999999994
+     },
+     "10": {
+      "plus": 0.0025,
+      "minus": 0.0,
+      "alt": 0.49000000000000005
+     },
+     "16": {
+      "plus": 0.00125,
+      "minus": 0.0,
+      "alt": 0.51125
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.00625,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.5375,
+       0.51875,
+       0.5125,
+       0.46875,
+       0.3875
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.38125,
+       0.35,
+       0.34375,
+       0.38125,
+       0.28125
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 0,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   },
+   "r_star_equal": false
+  },
+  "gemma3_12b/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.19589278615047678,
+    "b": 0.09566129498955667,
+    "c": 0.0629874436717344,
+    "d": 0.4430023660499999,
+    "e": 0.24419841127789096,
+    "f": 0.239449009619974,
+    "g": 0.10892225023348279
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.5267970074518644,
+    0.5258809383414642,
+    0.5096263871661529,
+    0.27869900282480187,
+    0.2773519371737699,
+    0.1778141330244991
+   ],
+   "sim": {
+    "r_star": null,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.11750000000000002
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.095
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.12250000000000001
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.095
+     },
+     "11": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.11750000000000002
+     },
+     "12": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.12125
+     },
+     "13": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.12
+     },
+     "14": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.12250000000000001
+     },
+     "15": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.11624999999999999
+     },
+     "16": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.11875
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.1,
+       0.125,
+       0.1375,
+       0.0875,
+       0.1375
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.1,
+       0.0875,
+       0.06875,
+       0.13125,
+       0.0875
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 0,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.03125,
+     "alt": null
+    }
+   },
+   "r_star_equal": false
+  },
+  "mistral_small/weekday": {
+   "N": 7,
+   "levels": {
+    "a": 0.23890584659226943,
+    "b": 0.012837550538363484,
+    "c": 0.06257886035844938,
+    "d": 0.07054662148340671,
+    "e": 0.5738068349906629,
+    "f": 0.23030914321509566,
+    "g": 0.15422400155323057
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.7639254158353577,
+    0.5108002780548797,
+    0.3943361953712003
+   ],
+   "sim": {
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 0.99875
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.7487499999999999
+    },
+    "R2N": {
+     "4": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.57
+     },
+     "5": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.7487499999999999
+     },
+     "6": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 0.99875
+     },
+     "7": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "8": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "9": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "10": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       0.99375,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       0.775,
+       0.7125,
+       0.78125,
+       0.74375,
+       0.73125
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     16
+    ],
+    "r_star": 6,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   },
+   "r_star_equal": true
+  },
+  "mistral_small/month": {
+   "N": 12,
+   "levels": {
+    "a": 0.11249646368799904,
+    "b": 0.008174347453566513,
+    "c": 0.03906044918694483,
+    "d": 0.062243825528551754,
+    "e": 0.593978722549673,
+    "f": 0.18998048221960592,
+    "g": 0.15695365078414825
+   },
+   "spectrum": "measured",
+   "amp": [
+    0.6888174627816459,
+    0.4547775663640449,
+    0.3056822702963773,
+    0.30305581817276306,
+    0.26362592653837136,
+    0.25283346229074877
+   ],
+   "sim": {
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "minus": 1.0,
+     "alt": 1.0
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "minus": 0.0,
+     "alt": 0.9974999999999999
+    },
+    "R2N": {
+     "9": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.71875
+     },
+     "10": {
+      "plus": 0.0,
+      "minus": 0.0,
+      "alt": 0.9974999999999999
+     },
+     "11": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "12": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "13": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "14": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "15": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     },
+     "16": {
+      "plus": 1.0,
+      "minus": 1.0,
+      "alt": 1.0
+     }
+    },
+    "per_seed": {
+     "N-1": {
+      "plus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "minus": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "N-2": {
+      "plus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "minus": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "alt": [
+       1.0,
+       1.0,
+       0.9875,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "seeds_plus_ge_090": {
+     "N-1": 5,
+     "N-2": 0
+    }
+   },
+   "real": {
+    "source": "experiments/composability_mechanisms_v14/results/predictions.json",
+    "ranks": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     16
+    ],
+    "r_star": 11,
+    "r_star_is_lowest_tested": false,
+    "at_N_minus_1": {
+     "plus": 1.0,
+     "alt": null
+    },
+    "at_N_minus_2": {
+     "plus": 0.0,
+     "alt": null
+    }
+   },
+   "r_star_equal": true
+  }
+ },
+ "r_star_match": {
+  "1/k": 4,
+  "flat": 7,
+  "measured": 12
  }
 }

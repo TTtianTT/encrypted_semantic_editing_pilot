@@ -20,7 +20,10 @@ Chains: 2N steps from a start state drawn uniformly per test world, paths plus, 
 is the nearest of the test world's own N codes; R_2N = share of test worlds read correctly at every step.
 Reported per (N, factor, level): R_2N per path and rank (mean over the 5 simulation seeds), r* = the smallest rank whose two one-way R_2N
 (seed means) are both >= 0.90 (None if no rank), and R_2N at r = N - 1. Writes generated/theory_sim.json, generated/tables/theory_sim.tex,
-generated/figs/theory_sim.pdf; records the script in generated/tables/manifest.json."""
+generated/figs/theory_sim.pdf; records the script in generated/tables/manifest.json.
+Round 22 B70: the calibrated panel is run with three amplitude spectra a_k: 1/k (the original setting, unchanged: same code path and random
+numbers), flat (all a_k equal) and measured (generated/amp_profile.json, written by amp_profile.py); json keys calibrated, calibrated_flat,
+calibrated_measured, and r_star_match (cells whose simulated r* equals the real r*); table panel (c) and the third figure panel."""
 import numpy as np
 from common import *
 
@@ -47,8 +50,8 @@ def geometry(N, cos, rng):
     return mu, B, np.array(plane), Sq, Qp[:, :D - m]
 
 
-def codes(N, mu, B, plane, Sq, Qp, f, chord, rng, n):
-    """n worlds x N states x D codes under factor levels f (dict factor -> level)."""
+def codes(N, mu, B, plane, Sq, Qp, f, chord, rng, n, amp=None):
+    """n worlds x N states x D codes under factor levels f (dict factor -> level); amp: amplitude a_k per plane (index k - 1), default 1/k."""
     H = harmonics(N); x = np.arange(N); out = np.empty((n, N, D))
     for w in range(n):
         Bw = B.copy()
@@ -58,7 +61,7 @@ def codes(N, mu, B, plane, Sq, Qp, f, chord, rng, n):
                 Bw[:, j] = np.cos(th) * B[:, j] + np.sin(th) * np.linalg.norm(B[:, j]) * nv
         c = np.tile(mu, (N, 1)); col = 0
         for k, has_sin in H:
-            a = (1 / k) * (1 + rng.normal(0, f['c']) if f.get('c', 0) else 1.0); ph = rng.normal(0, f['b']) if f.get('b', 0) else 0.0
+            a = (1 / k if amp is None else amp[k - 1]) * (1 + rng.normal(0, f['c']) if f.get('c', 0) else 1.0); ph = rng.normal(0, f['b']) if f.get('b', 0) else 0.0
             c += a * np.cos(2 * np.pi * k * x / N + ph)[:, None] * Bw[:, col][None]; col += 1
             if has_sin: c += a * np.sin(2 * np.pi * k * x / N + ph)[:, None] * Bw[:, col][None]; col += 1
         if f.get('d', 0): z = rng.standard_normal(Sq.shape[1]); c += (f['d'] * chord * z / np.sqrt(len(z))) @ Sq.T
@@ -92,13 +95,13 @@ def chains(C, ops, rng):
     return res
 
 
-def run_level(N, f, ranks):
+def run_level(N, f, ranks, amp=None):
     per = {r: {p: [] for p in ('plus', 'minus', 'alt')} for r in ranks}
     for s in SEEDS:
         rng = np.random.default_rng(1000 * N + s)
         mu, B, plane, Sq, Qp = geometry(N, f.get('a', 0.0), rng)
-        ideal = codes(N, mu, B, plane, Sq, Qp, {}, 1.0, rng, 1)[0]; chord = float(np.mean(np.linalg.norm(np.roll(ideal, -1, 0) - ideal, axis=1)))
-        Ctr = codes(N, mu, B, plane, Sq, Qp, f, chord, rng, NTR); Cte = codes(N, mu, B, plane, Sq, Qp, f, chord, rng, NTE)
+        ideal = codes(N, mu, B, plane, Sq, Qp, {}, 1.0, rng, 1, amp)[0]; chord = float(np.mean(np.linalg.norm(np.roll(ideal, -1, 0) - ideal, axis=1)))
+        Ctr = codes(N, mu, B, plane, Sq, Qp, f, chord, rng, NTR, amp); Cte = codes(N, mu, B, plane, Sq, Qp, f, chord, rng, NTE, amp)
         Fp, Fm = fit(Ctr, 1, ranks), fit(Ctr, -1, ranks)
         for r in ranks:
             for p, v in chains(Cte, {'plus': Fp[r], 'minus': Fm[r]}, np.random.default_rng(7 * s + N)).items(): per[r][p].append(v)
@@ -130,18 +133,36 @@ def real_cell(key):
     return {int(k[4:].split('/')[0]): dict(plus=v['R2N'], alt=None) for k, v in c.items() if k.startswith('SRRR')}, src
 
 
-def calibrated():
+AP = 'paper/generated/amp_profile.json'
+SPECTRA = ('1/k', 'flat', 'measured')       # round 22 B70: the amplitude spectrum a_k of the calibrated simulation (1/k: the original setting)
+CALKEY = {'1/k': 'calibrated', 'flat': 'calibrated_flat', 'measured': 'calibrated_measured'}
+
+
+def spectrum(spec, key, N):
+    """a_k per plane k = 1..floor(N/2): None (1/k, the original code path), flat (all equal), or measured (amp_profile.py, sum a_k^2 = 1)."""
+    if spec == '1/k': return None
+    K = N // 2
+    if spec == 'flat': return np.full(K, 1 / np.sqrt(K))
+    a = np.array(read(AP)['cells'][key]['a']); assert len(a) == K, (key, len(a), K); return a
+
+
+def calibrated(spec='1/k'):
     cs = read(CS)['cells']; out = {}
     for key, c in cs.items():
         N = c['N']; f = {fac: c[fac]['level'] for fac in 'abcdefg'}
         ranks = sorted(set(list(range(max(1, N - 3), N + 4)) + [16]))
-        sim = run_level(N, f, ranks); real, src = real_cell(key)
+        amp = spectrum(spec, key, N)
+        sim = run_level(N, f, ranks, amp); real, src = real_cell(key)
         ok = sorted(r for r, v in real.items() if v['plus'] >= COMPOSE)
-        out[key] = dict(N=N, levels=f, sim=dict(r_star=sim['r_star'], r_star_is_lowest_tested=sim['r_star_is_lowest_tested'], at_N_minus_1=sim['R2N'][N - 1],
-                                                at_N_minus_2=sim['R2N'][N - 2], R2N=sim['R2N']),
+        out[key] = dict(N=N, levels=f, spectrum=spec, amp=None if amp is None else amp.tolist(),
+                        sim=dict(r_star=sim['r_star'], r_star_is_lowest_tested=sim['r_star_is_lowest_tested'], at_N_minus_1=sim['R2N'][N - 1],
+                                 at_N_minus_2=sim['R2N'][N - 2], R2N=sim['R2N'],
+                                 per_seed={f'N-{j}': sim['R2N_per_seed'][N - j] for j in (1, 2)},
+                                 seeds_plus_ge_090={f'N-{j}': int(sum(v >= COMPOSE for v in sim['R2N_per_seed'][N - j]['plus'])) for j in (1, 2)}),
                         real=dict(source=src, ranks=sorted(real), r_star=ok[0] if ok else None, r_star_is_lowest_tested=bool(ok) and ok[0] == min(real),
                                   at_N_minus_1=real.get(N - 1), at_N_minus_2=real.get(N - 2)))
-        print('calibrated', key, 'N', N, 'sim r*', sim['r_star'], 'real r*', out[key]['real']['r_star'], 'sim N-1', sim['R2N'][N - 1], 'real N-1', real.get(N - 1),
+        out[key]['r_star_equal'] = out[key]['sim']['r_star'] == out[key]['real']['r_star']
+        print('calibrated', spec, key, 'N', N, 'sim r*', sim['r_star'], 'real r*', out[key]['real']['r_star'], 'sim N-1', sim['R2N'][N - 1], 'real N-1', real.get(N - 1),
               'sim N-2', sim['R2N'][N - 2], 'real N-2', real.get(N - 2), flush=True)
     return out
 
@@ -155,7 +176,8 @@ def main():
         res['combo'] = run_level(N, dict(COMBO), ranks)
         out['results'][f'N={N}'] = dict(ranks=ranks, levels=res)
         print('N', N, {k: (v['r_star'], round(min(v['at_N_minus_1']['plus'], v['at_N_minus_1']['minus']), 3), round(v['at_N_minus_1']['alt'], 3)) for k, v in res.items()}, flush=True)
-    out['calibrated'] = calibrated()
+    out['calibrated'] = calibrated(); out['calibrated_flat'] = calibrated('flat'); out['calibrated_measured'] = calibrated('measured')
+    out['r_star_match'] = {sp: sum(c['r_star_equal'] for c in out[CALKEY[sp]].values()) for sp in SPECTRA}; print('r* equal to the real r*', out['r_star_match'], flush=True)
     (PAPER / 'generated/theory_sim.json').write_text(json.dumps(out, indent=1) + '\n')
     # table
     L = ['% generated by paper/scripts/theory_sim.py; do not edit', '\\begin{table}[H]', '\\centering',
@@ -186,6 +208,20 @@ def main():
         L.append(' & '.join([MN[m], d, str(c['N']), rs(s['r_star'], s['r_star_is_lowest_tested']), tri(s['at_N_minus_1']), tri(s['at_N_minus_2']),
                              rs(r['r_star'], r['r_star_is_lowest_tested']), duo(r['at_N_minus_1']), duo(r['at_N_minus_2'])]) + ' \\\\')
         if key == 't5/compass8': L.append('\\midrule')
+    # (c) round 22 B70: the calibrated simulation with three amplitude spectra (1/k: panel (b); flat; measured, Table amp-profile)
+    L += ['\\bottomrule', '\\end{tabular}', '\\\\[6pt]', '\\textbf{(c) Calibrated, with three amplitude spectra $a_k$: $1/k$ (as in (b)), flat, and measured on the clean training codes; one-way plus $\\Rk{2N}$}\\\\[2pt]',
+          '\\begin{tabular}{llr@{\\hspace{8pt}}rl@{\\hspace{8pt}}rl@{\\hspace{8pt}}rl@{\\hspace{8pt}}rl}', '\\toprule',
+          '& & & \\multicolumn{2}{c}{real} & \\multicolumn{2}{c}{simulated, $1/k$} & \\multicolumn{2}{c}{simulated, flat} & \\multicolumn{2}{c}{simulated, measured} \\\\',
+          'model & domain & $N$' + ' & $r^*$ & at $N-1$ / $N-2$' * 4 + ' \\\\', '\\midrule']
+    pl = lambda a: '--' if a is None else pnum(a['plus'])
+    for key in out['calibrated']:
+        m, d = key.split('/'); r = out['calibrated'][key]['real']; row = [MN[m], d, str(out['calibrated'][key]['N']), rs(r['r_star'], r['r_star_is_lowest_tested']), pl(r['at_N_minus_1']) + ' / ' + pl(r['at_N_minus_2'])]
+        for sp in SPECTRA:
+            s = out[CALKEY[sp]][key]['sim']; row += [rs(s['r_star'], s['r_star_is_lowest_tested']), pl(s['at_N_minus_1']) + ' / ' + pl(s['at_N_minus_2'])]
+        L.append(' & '.join(row) + ' \\\\')
+        if key == 't5/compass8': L.append('\\midrule')
+    n = len(out['calibrated'])
+    L += ['\\midrule', '\\multicolumn{5}{l}{cells whose simulated $r^*$ equals the real $r^*$} & ' + ' & '.join(f"\\multicolumn{{2}}{{l}}{{{out['r_star_match'][sp]} of {n}}}" for sp in SPECTRA) + ' \\\\']
     L += ['\\bottomrule', '\\end{tabular}}', '\\end{table}']
     (PAPER / 'generated/tables/theory_sim.tex').write_text('\n'.join(L) + '\n')
     # figure: per N, R_2N at rank N-1 (smaller one-way path) and r* - (N-1) against the level index, one line per factor
@@ -193,8 +229,8 @@ def main():
     plt.rcParams.update({'font.size': 9, 'pdf.fonttype': 42})
     COL = dict(zip('abcdefg', ('#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00')))
     MK = dict(zip('abcdefg', 'osD^v<>'))
-    fig = plt.figure(figsize=(6.75, 8.4), layout='constrained')         # drawn at the text width (6.75 in): fonts stay at >= 8 pt
-    top, bot = fig.subfigures(2, 1, height_ratios=[5.6, 2.8])
+    fig = plt.figure(figsize=(6.75, 9.0), layout='constrained')         # drawn at the text width (6.75 in): fonts stay at >= 8 pt
+    top, bot, b3 = fig.subfigures(3, 1, height_ratios=[4.5, 2.5, 2.0])
     axs = top.subplots(2, 2, sharex=True)
     for i, N in enumerate((7, 12)):
         lv = out['results'][f'N={N}']['levels']
@@ -221,13 +257,24 @@ def main():
     ax.axvline(7.5, color='grey', lw=.6); ax.set_xticks(xs); ax.set_xticklabels([f"{SH[k.split('/')[0]]} {DA[k.split('/')[1]]}" for k in keys], fontsize=8, rotation=40, ha='right', rotation_mode='anchor')
     ax.set_ylim(-.05, 1.05); ax.set_ylabel('one-way plus $R_{2N}$'); ax.set_title('calibrated to each measured code (G2/G3: Gemma 2/3; Mis.*: Mistral, prompts without control tokens;\nwd weekday, mo month, hr hour, c8 compass8)', fontsize=8)
     ax.legend(fontsize=8, ncol=4, loc='upper center', bbox_to_anchor=(0.5, -0.38), frameon=False)
+    # round 22 B70: r* of the calibrated simulation under the three amplitude spectra against the real r*, as r* - (N-1)
+    ax3 = b3.subplots(); SPC = {'1/k': ('#0072B2', 'o'), 'flat': ('#E69F00', 's'), 'measured': ('#009E73', 'D')}
+    rr = [cal[k]['real']['r_star'] for k in keys]
+    ax3.plot(xs, [np.nan if r is None else r - (cal[k]['N'] - 1) for r, k in zip(rr, keys)], ls='none', marker='x', color='black', ms=7, mew=1.5, label='real S-RRR')
+    for j, sp in enumerate(SPECTRA):
+        v = [out[CALKEY[sp]][k]['sim']['r_star'] for k in keys]
+        ax3.plot(xs + (j - 1) * .22, [np.nan if r is None else r - (cal[k]['N'] - 1) for r, k in zip(v, keys)], ls='none', marker=SPC[sp][1], mfc='white', mec=SPC[sp][0], ms=5, mew=1.2,
+                 label=f"simulated, {sp} spectrum ({out['r_star_match'][sp]} of {len(keys)} equal)")
+    ax3.axvline(7.5, color='grey', lw=.6); ax3.axhline(0, color='grey', lw=.6, ls=':'); ax3.set_xticks(xs); ax3.set_xticklabels([])
+    ax3.set_ylabel('$r^* - (N-1)$'); ax3.set_title('smallest composing rank, calibrated, three amplitude spectra (cells as above)', fontsize=8)
+    ax3.legend(fontsize=8, ncol=2, loc='upper center', bbox_to_anchor=(0.5, -0.08), frameon=False)
     (PAPER / 'generated/figs').mkdir(parents=True, exist_ok=True)
     fig.savefig(PAPER / 'generated/figs/theory_sim.pdf', bbox_inches='tight')
     if os.environ.get('PREVIEW_DIR'): fig.savefig(Path(os.environ['PREVIEW_DIR']) / 'theory_sim.png', bbox_inches='tight', dpi=100)   # review copy outside paper/
     plt.close(fig)
     for mf, key in ((PAPER / 'generated/tables/manifest.json', 'theory_sim'),):   # tables manifest only (figs/manifest.json lists figs/make_*.py)
         man = json.loads(mf.read_text()) if mf.exists() else {}
-        man[key] = dict(script='paper/scripts/theory_sim.py', outputs=['paper/generated/tables/theory_sim.tex', 'paper/generated/figs/theory_sim.pdf', 'paper/generated/theory_sim.json'], inputs={f: sha(f) for f in (CS, RK10, P15, P9)})
+        man[key] = dict(script='paper/scripts/theory_sim.py', outputs=['paper/generated/tables/theory_sim.tex', 'paper/generated/figs/theory_sim.pdf', 'paper/generated/theory_sim.json'], inputs={f: sha(f) for f in (CS, AP, RK10, P15, P9)})
         mf.write_text(json.dumps(man, indent=1))
 
 
