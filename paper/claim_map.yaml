@@ -1553,7 +1553,7 @@ claims:
   - id: CL55
     zh: 以 D ≤ 0.20 作接受规则（跨轮，描述性）：记录了逐路径 D 的各轮中，被接受的单位里有相当一部分不组合
     en: Used as an acceptance rule across the rounds that recorded D per path, the step-1 check D <= 0.20 accepts many units that do not compose
-    nature: descriptive (all rounds with per-path D; not a locked test); unit = (cell or seed-cell, one-way path); composes = one-way R_2N >= 0.90 (R_6 on the ordinal chain); paper/scripts/d_accept.py
+    nature: descriptive (all rounds with per-path D; not a locked test); unit = (cell or seed-cell, one-way path); composes = one-way R_2N >= 0.90 (R_6 on the ordinal chain); computed by the D-acceptance script of the supplement
     predictions: []
     counter_predictions: []
     figures: []
@@ -1576,7 +1576,7 @@ claims:
   - id: CL56
     zh: 实测的谐波平面（原始 DFT 平面）彼此不正交；读出前按 k 递增正交化后正交（描述性）
     en: The measured harmonic planes (raw DFT planes of the train slot code) are not mutually orthogonal; after orthonormalization in order of k they are
-    nature: descriptive (encoding caches of composability_mechanisms_v4, lib5.planes / lib5.gram_planes; not a locked test); paper/scripts/plane_angles.py
+    nature: descriptive (fifth-round encoding caches, with the stored readout planes and their orthonormalization; not a locked test); computed by the plane-angle script of the supplement
     predictions: []
     counter_predictions: []
     figures: []

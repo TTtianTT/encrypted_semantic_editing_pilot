@@ -916,7 +916,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL34
 
 1. **Statement.** The locked latent readout against six other predictors on five populations.
-2. **Status.** descriptive (v10 PB, preregistered estimate)
+2. **Status.** descriptive (v10 PB, locked estimate)
    - Exploratory or descriptive sources: v10 PB
 3. **Cells and n.** v10 PB: v5 L state cells per backbone, v8 natural text per backbone, v8 9B-9B (five populations).
 4. **Key numbers.**
@@ -994,6 +994,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtysevenRemoved` = 3
    - `\CLthirtysevenMet` = 9
    - `\CLthirtysevenNotMet` = 5
+   - `\CLthirtysevenDemotedAll` = 24 — round 24 (R7): entries removed or demoted before or at their lock, all rounds
    - `\CLthirtysevenNotEval` = 3
    - `\CLthirtysevenRateTable` = 0.693 — round 15 B47: (confirmed + decided) / all locked rows of v1-v9 in predictions_all (G3_0 included)
    - `\CLthirtysevenRateAll` = 0.733 — round 15 B47: as RateTable plus the demoted rows that meet their original threshold
@@ -1456,7 +1457,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL55
 
 1. **Statement.** Used as an acceptance rule across the rounds that recorded D per path, the step-1 check D <= 0.20 accepts many units that do not compose
-2. **Status.** descriptive (all rounds with per-path D; not a locked test); unit = (cell or seed-cell, one-way path); composes = one-way R_2N >= 0.90 (R_6 on the ordinal chain); paper/scripts/d_accept.py
+2. **Status.** descriptive (all rounds with per-path D; not a locked test); unit = (cell or seed-cell, one-way path); composes = one-way R_2N >= 0.90 (R_6 on the ordinal chain); computed by the D-acceptance script of the supplement
 3. **Cells and n.** 
 4. **Key numbers.**
    - `\CLfiftyfiveUnits` = 808
@@ -1481,13 +1482,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL56
 
 1. **Statement.** The measured harmonic planes (raw DFT planes of the train slot code) are not mutually orthogonal; after orthonormalization in order of k they are
-2. **Status.** descriptive (encoding caches of composability_mechanisms_v4, lib5.planes / lib5.gram_planes; not a locked test); paper/scripts/plane_angles.py
+2. **Status.** descriptive (fifth-round encoding caches, with the stored readout planes and their orthonormalization; not a locked test); computed by the plane-angle script of the supplement
 3. **Cells and n.** 
 4. **Key numbers.**
    - `\CLfiftysixCosMax` = 0.45
    - `\CLfiftysixCosMaxBart` = 0.33
    - `\CLfiftysixCosMaxTfive` = 0.45
    - `\CLfiftysixCells` = 10 — backbone-domain combinations
+   - `\CLfiftysixCosMaxDec` = 0.80 — round 24 (R7): largest plane cosine, decoder-only combinations of code_stats
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1848,8 +1850,16 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventyfourAllAgreeHi` = 0.99
    - `\CLseventyfourAllNaiveLo` = 0.47
    - `\CLseventyfourAllNaiveHi` = 0.67
-   - `\CLseventyfourAllCthreeCompose` = 13 — B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.95, seven locked combinations
+   - `\CLseventyfourAllCthreeCompose` = 13 — B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.90 (composes), seven locked combinations
    - `\CLseventyfourAllCthreeN` = 21
+   - `\CLseventyfourRemovedN` = 6 — round 24 (R7): conditions the pre-check removed before the lock, seven combinations
+   - `\CLseventyfourRemovedFail` = 3 — of those, failing when decoded anyway
+   - `\CLseventyfourAllCondHold` = 3 — combinations where every locked test and every removed condition holds
+   - `\CLseventyfourGthreeWdCthree` = 1
+   - `\CLseventyfourGthreeMoCthree` = 0
+   - `\CLseventyfourCthreeSeedsPer` = 3
+   - `\CLseventyfourAllCOneDLo` = 0.84 — ordinary rounding, as in Table 3
+   - `\CLseventyfourAllCOneDHi` = 1.00
    - `\CLseventyfourSRRRMin` = 1.00
    - `\CLseventyfourSRRRBelowMax` = 0.08 — rank N-2
    - `\CLseventyfourCOneRtwoNMax` = 0.00
@@ -1891,6 +1901,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 3. **Cells and n.** 
 4. **Key numbers.**
    - `\CLseventysixCells` = 18
+   - `\CLseventysixCombos` = 16 — round 24 (R7): distinct model-domain combinations (Mistral-Small counted once)
    - `\CLseventysixNtwoLatentMax` = 0.17 — rank N-2, plus, either readout
    - `\CLseventysixNtwoDecodedMax` = 0.17
    - `\CLseventysixNtwoLatentOnly` = 0 — combinations where the latent chain composes at rank N-2 and decoding fails
@@ -1920,6 +1931,9 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventysevenMeasNtwoMax` = 0.16
    - `\CLseventysevenRealNtwoMax` = 0.17
    - `\CLseventysevenInvKNtwoAllSeeds` = 8 — 1/k spectrum: cells whose 5 seeds all reach 0.90 at rank N-2
+   - `\CLseventysevenFundLeast` = 14 — round 24: measured spectrum, cells where the fundamental has the smallest one-step change per dimension
+   - `\CLseventysevenFundLeastInvK` = 0
+   - `\CLseventysevenFundLargest` = 13 — measured spectrum, cells where the fundamental has the largest amplitude
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
