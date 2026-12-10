@@ -1102,7 +1102,7 @@ claims:
     numbers:
       - {macro: CLthirtyfiveStateMax, derived: v10_hp_state_max, fmt: '{:.2f}', round: up, note: 'RRR-16 and C3-U4, max over backbones, domains, planes and steps of the median d_k'}
       - {macro: CLthirtyfiveLoReFTBartLow, derived: v10_hp_lbart_low, fmt: '{:.2f}', round: up}
-      - {macro: CLthirtyfiveLoReFTBartHigh, derived: v10_hp_lbart_high, fmt: '{:.2f}'}
+      - {macro: CLthirtyfiveLoReFTBartHigh, derived: v10_hp_lbart_high, fmt: '{:.2f}', round: up}
       - {macro: CLthirtyfiveLoReFTTfiveFund, derived: v10_hp_lt5_fund, fmt: '{:.2f}'}
       - {macro: CLthirtyfiveCOneMed, derived: v10_hp_c1_med, fmt: '{:.2f}', note: 'median d_k pooled over backbones, domains, planes and t >= 2'}
       - {macro: CLthirtyfiveCOneEnd, derived: v10_hp_c1_end, fmt: '{:.2f}', note: 't = 2N'}
@@ -1580,7 +1580,7 @@ claims:
     counter_predictions: []
     figures: []
     numbers:
-      - {macro: CLfiftysixCosMax, file: paper/generated/plane_angles.json, path: global_raw_max, fmt: '{:.2f}'}
+      - {macro: CLfiftysixCosMax, file: paper/generated/plane_angles.json, path: global_raw_max, fmt: '{:.2f}', round: up}
       - {macro: CLfiftysixCosMaxBart, file: paper/generated/plane_angles.json, path: raw_max_by_backbone/bart, fmt: '{:.2f}'}
       - {macro: CLfiftysixCosMaxTfive, file: paper/generated/plane_angles.json, path: raw_max_by_backbone/t5, fmt: '{:.2f}'}
       - {macro: CLfiftysixCells, file: paper/generated/plane_angles.json, path: cells, fmt: '{:d}', note: 'backbone-domain combinations'}
@@ -1664,7 +1664,7 @@ claims:
     numbers:
       - {macro: CLsixtySRRRN, derived: v14_lc2b_srrr_n, fmt: '{:d}'}
       - {macro: CLsixtySRRRMin, derived: v14_lc2b_srrr_min, fmt: '{:.2f}'}
-      - {macro: CLsixtySRRRDistMax, derived: v14_lc2b_srrr_dist_max, fmt: '{:.2f}', note: 'median slot distance to the gold encoding at 10N, in chords'}
+      - {macro: CLsixtySRRRDistMax, derived: v14_lc2b_srrr_dist_max, fmt: '{:.2f}', round: up, note: 'median slot distance to the gold encoding at 10N, in chords'}
       - {macro: CLsixtyBaseCombos, derived: v14_lc2b_base_combos, fmt: '{:d}'}
       - {macro: CLsixtyBaseFail, derived: v14_lc2b_base_combos_fail, fmt: '{:d}', note: 'a combination fails if either one-way path has R_10N below 0.90'}
       - {macro: CLsixtyCThreeN, derived: v14_lc2b_c3_n, fmt: '{:d}'}

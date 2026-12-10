@@ -6509,6 +6509,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirtyfiveLoReFTTfiveFund
     value: 1.4037530024569573
     text: '1.40'
@@ -9260,6 +9262,8 @@ claims:
     path: global_raw_max
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLfiftysixCosMaxBart
     value: 0.3275096574252846
     text: '0.33'
@@ -9719,6 +9723,8 @@ claims:
     path: null
     note: median slot distance to the gold encoding at 10N, in chords
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLsixtyBaseCombos
     value: 8
     text: '8'
@@ -10881,6 +10887,21 @@ claims:
     path: null
     note: null
     pending: false
+  - macro: CLseventyfourAllCthreeCompose
+    value: 13
+    text: '13'
+    source: derived:do_all_c3_compose
+    path: null
+    note: 'B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.95, seven locked
+      combinations'
+    pending: false
+  - macro: CLseventyfourAllCthreeN
+    value: 21
+    text: '21'
+    source: derived:do_all_c3_n
+    path: null
+    note: null
+    pending: false
   - macro: CLseventyfourSRRRMin
     value: 1.0
     text: '1.00'
@@ -11110,6 +11131,122 @@ claims:
     source: derived:b66_g3_n1_latent_hi
     path: null
     note: null
+    pending: false
+- id: CL77
+  zh: 实测谐波幅度谱（B70，描述性，事后）：14 个格子的拟合指数 α 为 0.04–0.60（1/k 为 1），远比 1/k 平坦；用实测谱的模拟在 12/14
+    格精确重现真实阈值 N−1（平坦谱 7/14，1/k 4/14），N−2 处每个模拟 seed 都失败（单 seed 至多 0.32，真实至多 0.17），例外是
+    Gemma 3 两格（三种谱下都不组合）
+  en: The measured harmonic amplitudes decay far more slowly than 1/k, and with them
+    the simulation of non-ideal codes puts the smallest composing rank exactly at
+    N-1 in all combinations but Gemma 3, so the threshold sits at the bound of Proposition
+    1 because no direction of the code is weak enough to leave unmoved.
+  nature: descriptive, post hoc (round 22 B70; measured after the 1/k simulation of
+    B63 missed the threshold; existing caches, CPU only)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits: {}
+  evidence:
+    paper/generated/amp_profile.json: e2a69198eb44f71303e75ffb9172d1c13affec57feb704b15a07b76f01b4e315
+    paper/generated/theory_sim.json: 5118694dd6040ad8815ecf9d86dda3278f84396e943ff911135eb06e95dbc46b
+  numbers:
+  - macro: CLseventysevenCells
+    value: 14
+    text: '14'
+    source: derived:b70_cells
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysevenAlphaLo
+    value: 0.03722835870246901
+    text: '0.04'
+    source: derived:b70_alpha_lo
+    path: null
+    note: range end of the fitted exponents, printed as in Table amp-profile
+    pending: false
+  - macro: CLseventysevenAlphaHi
+    value: 0.5996235922721516
+    text: '0.60'
+    source: derived:b70_alpha_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysevenMeasMatch
+    value: 12
+    text: '12'
+    source: derived:b70_match_measured
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysevenFlatMatch
+    value: 7
+    text: '7'
+    source: derived:b70_match_flat
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysevenFlatBelow
+    value: 5
+    text: '5'
+    source: derived:b70_below_flat
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysevenMeasNoRank
+    value: 2
+    text: '2'
+    source: derived:b70_none_measured
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysevenMeasNoneAllSeeds
+    value: 12
+    text: '12'
+    source: derived:b70_meas_n1_all_seeds
+    path: null
+    note: cells whose 5 simulation seeds all reach 0.90 on the plus path at rank N-1
+    pending: false
+  - macro: CLseventysevenMeasNtwoAnySeed
+    value: 0
+    text: '0'
+    source: derived:b70_meas_n2_any_seed
+    path: null
+    note: cells with any simulation seed at 0.90 or more at rank N-2
+    pending: false
+  - macro: CLseventysevenMeasNtwoSeedMax
+    value: 0.31875
+    text: '0.32'
+    source: derived:b70_meas_n2_seed_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLseventysevenMeasNtwoMax
+    value: 0.15999999999999998
+    text: '0.16'
+    source: derived:b70_meas_n2_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLseventysevenRealNtwoMax
+    value: 0.16875
+    text: '0.17'
+    source: derived:b70_real_n2_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLseventysevenInvKNtwoAllSeeds
+    value: 8
+    text: '8'
+    source: derived:b70_invk_n2_all_seeds
+    path: null
+    note: '1/k spectrum: cells whose 5 seeds all reach 0.90 at rank N-2'
     pending: false
 - id: THEORY
   zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
