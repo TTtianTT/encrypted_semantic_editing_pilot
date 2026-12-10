@@ -11355,6 +11355,158 @@ claims:
     path: null
     note: measured spectrum, cells where the fundamental has the largest amplitude
     pending: false
+- id: CL78
+  zh: 不依赖平面投票模型的 D（B80 第 1 项，描述性）：用最近干净码读出重算第五轮锁定检验的 D，66 个解码器训练格子 D 全为 1，82 个 state-supervised
+    格子全为 0，148 格中与 vote model 判定不同的为 0
+  en: The step-1 check does not rest on the harmonic readout - with the nearest clean
+    code instead of the plane vote model, D is unchanged in every cell of the fifth
+    round's locked test (1.00 for every decoder-trained cell, 0.00 for every state-supervised
+    one).
+  nature: descriptive (round 24 B80; step-1 vectors recomputed on the CPU from cached
+    clean encodings and stored editors, checked against the recorded step-1 readouts)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits: {}
+  evidence:
+    paper/generated/readout_nearest.json: 9768d0e8c0bd4cdd4fb525b67c63076f10040c006aa9a83948086212efd33089
+  numbers:
+  - macro: CLseventyeightCells
+    value: 148
+    text: '148'
+    source: derived:rn_cells
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyeightCE
+    value: 66
+    text: '66'
+    source: derived:rn_ce
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyeightState
+    value: 82
+    text: '82'
+    source: derived:rn_state
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyeightCEDMin
+    value: 1.0
+    text: '1.00'
+    source: derived:rn_ce_dmin
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLseventyeightStateDMax
+    value: 0.0
+    text: '0.00'
+    source: derived:rn_state_dmax
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLseventyeightDiffer
+    value: 0
+    text: '0'
+    source: derived:rn_cells_differ
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyeightRecomputeMin
+    value: 1.0
+    text: '1.00'
+    source: derived:rn_recompute_min
+    path: null
+    note: agreement of the recomputed step-1 vote readout with the recorded one, minimum
+      over cells
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+- id: CL79
+  zh: C1-slot 写入投影到张成 S（B80 第 2 项，描述性，只在潜空间）：12 个编辑器，投影后范数只剩 0.04–0.10，相当于一步距离的 0.24–0.37（原写入为
+    3.2–7.1 倍），最近码读出全部为源状态
+  en: The decoder-target slot editor's write has almost nothing in the span of the
+    clean codes - projected onto it, the first write keeps 4 to 10% of its norm, a
+    quarter to a third of one step, and every world still reads as the source state.
+  nature: descriptive (round 24 B80; latent only, nearest clean code; projector of
+    the sixteenth round's SS-P)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits: {}
+  evidence:
+    paper/generated/c1_proj.json: 8a6c6b61cc72d954e48c0bbf58cc2740cfed352f3ca06526815b70481940b829
+  numbers:
+  - macro: CLseventynineEditors
+    value: 12
+    text: '12'
+    source: derived:cp_editors
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineSource
+    value: 1.0
+    text: '1.00'
+    source: derived:cp_source
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineTarget
+    value: 0.0
+    text: '0.00'
+    source: derived:cp_target
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineNormLo
+    value: 0.03952504993575968
+    text: '0.04'
+    source: derived:cp_norm_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineNormHi
+    value: 0.09579458891938311
+    text: '0.10'
+    source: derived:cp_norm_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineStepLo
+    value: 0.24325424715371594
+    text: '0.24'
+    source: derived:cp_step_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineStepHi
+    value: 0.3656431366963683
+    text: '0.37'
+    source: derived:cp_step_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineWriteLo
+    value: 3.2237234252102343
+    text: '3.2'
+    source: derived:cp_write_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventynineWriteHi
+    value: 7.113764848769149
+    text: '7.1'
+    source: derived:cp_write_hi
+    path: null
+    note: null
+    pending: false
 - id: THEORY
   zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
   en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).

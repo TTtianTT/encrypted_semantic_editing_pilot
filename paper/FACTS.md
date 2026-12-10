@@ -1938,6 +1938,42 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL78
+
+1. **Statement.** The step-1 check does not rest on the harmonic readout - with the nearest clean code instead of the plane vote model, D is unchanged in every cell of the fifth round's locked test (1.00 for every decoder-trained cell, 0.00 for every state-supervised one).
+2. **Status.** descriptive (round 24 B80; step-1 vectors recomputed on the CPU from cached clean encodings and stored editors, checked against the recorded step-1 readouts)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventyeightCells` = 148
+   - `\CLseventyeightCE` = 66
+   - `\CLseventyeightState` = 82
+   - `\CLseventyeightCEDMin` = 1.00
+   - `\CLseventyeightStateDMax` = 0.00
+   - `\CLseventyeightDiffer` = 0
+   - `\CLseventyeightRecomputeMin` = 1.00 — agreement of the recomputed step-1 vote readout with the recorded one, minimum over cells
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL79
+
+1. **Statement.** The decoder-target slot editor's write has almost nothing in the span of the clean codes - projected onto it, the first write keeps 4 to 10% of its norm, a quarter to a third of one step, and every world still reads as the source state.
+2. **Status.** descriptive (round 24 B80; latent only, nearest clean code; projector of the sixteenth round's SS-P)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventynineEditors` = 12
+   - `\CLseventynineSource` = 1.00
+   - `\CLseventynineTarget` = 0.00
+   - `\CLseventynineNormLo` = 0.04
+   - `\CLseventynineNormHi` = 0.10
+   - `\CLseventynineStepLo` = 0.24
+   - `\CLseventynineStepHi` = 0.37
+   - `\CLseventynineWriteLo` = 3.2
+   - `\CLseventynineWriteHi` = 7.1
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
