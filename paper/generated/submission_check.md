@@ -21,7 +21,7 @@ Self-test of the hashed matcher on the absolute path of the local repository (a 
 
 ## (3) Fonts and file size
 
-PDF size: 880,116 bytes (0.84 MiB). 60 fonts; not embedded: 0.
+PDF size: 880,114 bytes (0.84 MiB). 60 fonts; not embedded: 0.
 
 | font | type | embedded |
 | --- | --- | --- |
@@ -94,5 +94,5 @@ PDF size: 880,116 bytes (0.84 MiB). 60 fonts; not embedded: 0.
 
 ## (5) Anonymous supplement (`supplement_anon.py --write`, default variant without lock_commit)
 
-- 534 files, 8,680,396 bytes (8.28 MiB); as a zip archive 2,128,523 bytes (2.03 MiB).
+- 535 files, 8,687,797 bytes (8.29 MiB); as a zip archive 2,131,508 bytes (2.03 MiB).
 - Anonymity check (2) on every file: no hits.
