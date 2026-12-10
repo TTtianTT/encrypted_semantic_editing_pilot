@@ -1,0 +1,3456 @@
+{
+ "note": "Round 25 B85 (LEAD_ROUND25 section 4; descriptive, CPU, cached clean codes only, nothing decoded): the ridge of the real slot fits\n(S-RRR) at ranks N-1 and N-2, for the sixteen combinations run in the model's own prompt format (the combinations of Figure 3 and of\nlatent_replay.py, without the fifteenth round's Mistral-Small units, whose prompts lack the control tokens).\n\nFits: the very operators that were decoded - encoder-decoder: the tenth round's RK-slot fits (composability_mechanisms_v9/local/\nrk_<bb>_<d>.pt, lib10.fit_srrr_X on the slot codes of the train worlds); decoder-only: do_prep's fits (local/do_<m>_<d>_srrr.pt,\nfit_srrr_X on the train latents local/do_<m>_<d>_train.pt). fit_srrr_X is the same function in every library used (checked here by\nsource text): per rank and direction it picks a relative ridge rel from {1e-4, 1e-3, 1e-2, 1e-1} on an inner split of the train worlds and\nrefits on all of them with fit.solve, whose absolute ridge is lambda = rel * tr(C) / dim, C the covariance of the centred train slot\ncodes (all worlds and states pooled; the same C for plus and minus).\nChosen lambda: rel is read from the stored fit when it is stored; otherwise it is re-selected by fit_srrr_X on the same train codes\n(original rule, inner seed and split). Either way the fit is recomputed with fit.solve at that rel on the same train codes and its linear\npart compared with the stored one (relative Frobenius difference, reported).\nPlanes: each train world's DFT of its world-centred codes (as rk_fit.plane_changes), k = 1..floor(N/2), d_k = 2 (1 for the Nyquist\nplane of an even N). v_k = input variance of plane k per dimension = mean over worlds and states of ||component_k||^2 / d_k (on an ideal\ncode a_k^2 / d_k); e_k = one-step change energy per dimension = mean ||(component_k at x+1) - (component_k at x)||^2 / d_k\n(= 4 sin^2(pi k / N) v_k on an ideal code, the e_k of Proposition 2).\nReported per combination, rank r in {N-1, N-2} and direction:\n- rel, lambda, lambda / v_1, and lambda / v_1^C, where v_1^C is the variance of C itself in the plane of the fundamental (mean over worlds\n  of the plane's two directions; it adds the spread between worlds);\n- the ridge ordering of Appendix D (implementation): plane k is ranked by g_k = e_k v_k / (v_k + lambda); 'fundamental first' if g_1 is the\n  smallest (the plane given up first); the same with e_k alone (lambda -> 0); lambda_crit / v_1, the smallest lambda at which some other\n  plane would drop below the fundamental;\n- the shrinkage s_k = v_k / (v_k + lambda) of the planes the ordering retains at rank r (at least one dimension kept: the lowest\n  N - 1 - r entries of the list with plane k entered d_k times are dropped), and its minimum;\n- for comparison, the plane the real fit gives up: rho_k = ||P_U Y_k||^2 / ||Y_k||^2 (rk_fit.rho), U the row space of the fit's linear part,\n  Y_k the one-step change of plane k on the train codes; 'fit drops' is the plane with the smallest rho_k.\nParts (separate processes: the libraries share module names): --part encdec | do | table. Outputs generated/srrr_ridge_encdec.json,\ngenerated/srrr_ridge_do.json (intermediate), generated/srrr_ridge.json and generated/tables/srrr_ridge.tex (tab:srrr-ridge): one row per\ncombination (the chosen rel is the same at ranks N-1 and N-2 in every combination, asserted), footnotesize, 230.1 pt of the 234.88 pt column\n(measured with the paper preamble); not \\input in the sections (the lead places it).",
+ "summary": {
+  "cells": 16,
+  "fits": 64,
+  "fundamental_first_ridge": 64,
+  "fundamental_first_e": 64,
+  "first_changes": 0,
+  "stored": 64,
+  "reselected": 0,
+  "lam_over_v1_max": 0.0002771855357374153,
+  "lam_over_v1_min": 9.009717380625103e-08,
+  "lam_over_v1_C_max": 0.000284310362807226,
+  "lam_crit_over_v1_min": 0.18328780258400065,
+  "shrink_min": 0.9988711718188502,
+  "refit_rel_frob_diff_max": 0.0,
+  "fit_drops_fundamental_at_N_minus_2": 32,
+  "fits_at_N_minus_2": 32,
+  "relative_ridges": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1
+  ]
+ },
+ "cells": {
+  "bart/weekday": {
+   "kind": "encoder-decoder",
+   "model": "bart",
+   "domain": "weekday",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_weekday.pt",
+   "codes": "lib10.slot_matrix('bart', 'weekday', 'train')",
+   "N": 7,
+   "worlds": 96,
+   "dim": 768,
+   "tr_C_per_dim": 0.008241104188304822,
+   "v": {
+    "1": 1.6762541195316003,
+    "2": 0.7553397712660725,
+    "3": 0.5399419996759304
+   },
+   "e": {
+    "1": 1.262253541359914,
+    "2": 1.846837365245096,
+    "3": 2.052825863713843
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "v1_C": 1.6721142478031112,
+   "ranks": {
+    "plus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 8.241104188304822e-06,
+     "lam_over_v1": 4.916381169346598e-06,
+     "lam_over_v1_C": 4.928553296601775e-06,
+     "lam_crit_over_v1": 0.4237062514556254,
+     "g": {
+      "1": 1.2622473356708819,
+      "2": 1.8468172156201597,
+      "3": 2.0527945320270584
+     },
+     "shrink": {
+      "1": 0.9999950836430013,
+      "2": 0.9999890896592653,
+      "3": 0.9999847372895392
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999847372895392,
+     "rho": {
+      "1": 0.9942509826820628,
+      "2": 0.9930618621220244,
+      "3": 0.9942980266858882
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 8.241104188304822e-06,
+     "lam_over_v1": 4.916381169346598e-06,
+     "lam_over_v1_C": 4.928553296601775e-06,
+     "lam_crit_over_v1": 0.4237062514556254,
+     "g": {
+      "1": 1.2622473356708819,
+      "2": 1.8468172156201597,
+      "3": 2.0527945320270584
+     },
+     "shrink": {
+      "1": 0.9999950836430013,
+      "2": 0.9999890896592653,
+      "3": 0.9999847372895392
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999847372895392,
+     "rho": {
+      "1": 0.9942509810453438,
+      "2": 0.9930618627267817,
+      "3": 0.9942980270871246
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 8.241104188304822e-06,
+     "lam_over_v1": 4.916381169346598e-06,
+     "lam_over_v1_C": 4.928553296601775e-06,
+     "lam_crit_over_v1": 0.4237062514556254,
+     "g": {
+      "1": 1.2622473356708819,
+      "2": 1.8468172156201597,
+      "3": 2.0527945320270584
+     },
+     "shrink": {
+      "1": 0.9999950836430013,
+      "2": 0.9999890896592653,
+      "3": 0.9999847372895392
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999847372895392,
+     "rho": {
+      "1": 0.6068793407403269,
+      "2": 0.9823410362236982,
+      "3": 0.9852267881939301
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 8.241104188304822e-06,
+     "lam_over_v1": 4.916381169346598e-06,
+     "lam_over_v1_C": 4.928553296601775e-06,
+     "lam_crit_over_v1": 0.4237062514556254,
+     "g": {
+      "1": 1.2622473356708819,
+      "2": 1.8468172156201597,
+      "3": 2.0527945320270584
+     },
+     "shrink": {
+      "1": 0.9999950836430013,
+      "2": 0.9999890896592653,
+      "3": 0.9999847372895392
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999847372895392,
+     "rho": {
+      "1": 0.6068779871341157,
+      "2": 0.9823408386490393,
+      "3": 0.9852277982194136
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "bart/month": {
+   "kind": "encoder-decoder",
+   "model": "bart",
+   "domain": "month",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_month.pt",
+   "codes": "lib10.slot_matrix('bart', 'month', 'train')",
+   "N": 12,
+   "worlds": 96,
+   "dim": 768,
+   "tr_C_per_dim": 0.009483682075242405,
+   "v": {
+    "1": 1.5057111954051698,
+    "2": 0.6855850988578372,
+    "3": 0.3194023386092749,
+    "4": 0.4835281742729427,
+    "5": 0.30792948623519517,
+    "6": 0.3581418534824763
+   },
+   "e": {
+    "1": 0.4034540988433157,
+    "2": 0.6855850988578371,
+    "3": 0.6388046772185498,
+    "4": 1.4505845228188283,
+    "5": 1.1492084877783297,
+    "6": 1.4325674139299052
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 1.5069589280453874,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 9.483682075242405e-06,
+     "lam_over_v1": 6.29847350818857e-06,
+     "lam_over_v1_C": 6.293258494804027e-06,
+     "lam_crit_over_v1": 0.1863219510489688,
+     "g": {
+      "1": 0.4034515577143676,
+      "2": 0.6855756153069477,
+      "3": 0.6387857104175608,
+      "4": 1.4505560723306161,
+      "5": 1.149173095285008,
+      "6": 1.4325294802060982
+     },
+     "shrink": {
+      "1": 0.9999937015661624,
+      "2": 0.9999861672155576,
+      "3": 0.9999703089196661,
+      "4": 0.9999803868800718,
+      "5": 0.9999692027219621,
+      "6": 0.9999735204616285
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999692027219621,
+     "rho": {
+      "1": 0.9955435740184849,
+      "2": 0.9951302681951611,
+      "3": 0.9933520302339637,
+      "4": 0.9946878718367902,
+      "5": 0.9937562882273939,
+      "6": 0.9933323337676231
+     },
+     "fit_drops": 6,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 9.483682075242405e-06,
+     "lam_over_v1": 6.29847350818857e-06,
+     "lam_over_v1_C": 6.293258494804027e-06,
+     "lam_crit_over_v1": 0.1863219510489688,
+     "g": {
+      "1": 0.4034515577143676,
+      "2": 0.6855756153069477,
+      "3": 0.6387857104175608,
+      "4": 1.4505560723306161,
+      "5": 1.149173095285008,
+      "6": 1.4325294802060982
+     },
+     "shrink": {
+      "1": 0.9999937015661624,
+      "2": 0.9999861672155576,
+      "3": 0.9999703089196661,
+      "4": 0.9999803868800718,
+      "5": 0.9999692027219621,
+      "6": 0.9999735204616285
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999692027219621,
+     "rho": {
+      "1": 0.9955435643650742,
+      "2": 0.9951302752813616,
+      "3": 0.9933520353373398,
+      "4": 0.9946878764361858,
+      "5": 0.993756286110405,
+      "6": 0.9933323194816855
+     },
+     "fit_drops": 6,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 9.483682075242405e-06,
+     "lam_over_v1": 6.29847350818857e-06,
+     "lam_over_v1_C": 6.293258494804027e-06,
+     "lam_crit_over_v1": 0.1863219510489688,
+     "g": {
+      "1": 0.4034515577143676,
+      "2": 0.6855756153069477,
+      "3": 0.6387857104175608,
+      "4": 1.4505560723306161,
+      "5": 1.149173095285008,
+      "6": 1.4325294802060982
+     },
+     "shrink": {
+      "1": 0.9999937015661624,
+      "2": 0.9999861672155576,
+      "3": 0.9999703089196661,
+      "4": 0.9999803868800718,
+      "5": 0.9999692027219621,
+      "6": 0.9999735204616285
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999692027219621,
+     "rho": {
+      "1": 0.6158570651563539,
+      "2": 0.9940921336550338,
+      "3": 0.970399211086354,
+      "4": 0.9920061829595748,
+      "5": 0.9870700223980574,
+      "6": 0.9929583881081465
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 9.483682075242405e-06,
+     "lam_over_v1": 6.29847350818857e-06,
+     "lam_over_v1_C": 6.293258494804027e-06,
+     "lam_crit_over_v1": 0.1863219510489688,
+     "g": {
+      "1": 0.4034515577143676,
+      "2": 0.6855756153069477,
+      "3": 0.6387857104175608,
+      "4": 1.4505560723306161,
+      "5": 1.149173095285008,
+      "6": 1.4325294802060982
+     },
+     "shrink": {
+      "1": 0.9999937015661624,
+      "2": 0.9999861672155576,
+      "3": 0.9999703089196661,
+      "4": 0.9999803868800718,
+      "5": 0.9999692027219621,
+      "6": 0.9999735204616285
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999692027219621,
+     "rho": {
+      "1": 0.6158123422586143,
+      "2": 0.9940938193258749,
+      "3": 0.9704186195086952,
+      "4": 0.9920077593658444,
+      "5": 0.9870716815508812,
+      "6": 0.9929587996204171
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "bart/hour": {
+   "kind": "encoder-decoder",
+   "model": "bart",
+   "domain": "hour",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_hour.pt",
+   "codes": "lib10.slot_matrix('bart', 'hour', 'train')",
+   "N": 12,
+   "worlds": 96,
+   "dim": 768,
+   "tr_C_per_dim": 0.009391084356838286,
+   "v": {
+    "1": 1.202354231130949,
+    "2": 0.6622434221403116,
+    "3": 0.4904528560601658,
+    "4": 0.39920630931770984,
+    "5": 0.45502026449653676,
+    "6": 0.4825717098686846
+   },
+   "e": {
+    "1": 0.32216984524768116,
+    "2": 0.6622434221403116,
+    "3": 0.9809057121203316,
+    "4": 1.1976189279531293,
+    "5": 1.6981587455745044,
+    "6": 1.9302868394747383
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 1.256018027903375,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 9.391084356838286e-06,
+     "lam_over_v1": 7.810580371148124e-06,
+     "lam_over_v1_C": 7.476870672401478e-06,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.32216732893386557,
+      "2": 0.6622340311891252,
+      "3": 0.980886930311248,
+      "4": 1.1975907553628018,
+      "5": 1.6981236982938814,
+      "6": 1.9302492758683174
+     },
+     "shrink": {
+      "1": 0.9999921894806335,
+      "2": 0.9999858194874083,
+      "3": 0.9999808525846556,
+      "4": 0.9999764761647717,
+      "5": 0.999979361599312,
+      "6": 0.9999805398836832
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999764761647717,
+     "rho": {
+      "1": 0.9902545443577754,
+      "2": 0.991331204394758,
+      "3": 0.9919259936586272,
+      "4": 0.9924782214501326,
+      "5": 0.9919773494801714,
+      "6": 0.9918278799481756
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 9.391084356838286e-07,
+     "lam_over_v1": 7.810580371148125e-07,
+     "lam_over_v1_C": 7.476870672401478e-07,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.3221695936145308,
+      "2": 0.6622424830332077,
+      "3": 0.9809038339070566,
+      "4": 1.1976161106344498,
+      "5": 1.6981552407813423,
+      "6": 1.9302830830483058
+     },
+     "shrink": {
+      "1": 0.9999992189425729,
+      "2": 0.9999985819306427,
+      "3": 0.9999980852254688,
+      "4": 0.9999976475666728,
+      "5": 0.9999979361215956,
+      "6": 0.9999980539542851
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999976475666728,
+     "rho": {
+      "1": 0.9902505371050396,
+      "2": 0.991331429172349,
+      "3": 0.9919261000833908,
+      "4": 0.9924783151522515,
+      "5": 0.9919777745959294,
+      "6": 0.9918282289693511
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 9.391084356838286e-06,
+     "lam_over_v1": 7.810580371148124e-06,
+     "lam_over_v1_C": 7.476870672401478e-06,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.32216732893386557,
+      "2": 0.6622340311891252,
+      "3": 0.980886930311248,
+      "4": 1.1975907553628018,
+      "5": 1.6981236982938814,
+      "6": 1.9302492758683174
+     },
+     "shrink": {
+      "1": 0.9999921894806335,
+      "2": 0.9999858194874083,
+      "3": 0.9999808525846556,
+      "4": 0.9999764761647717,
+      "5": 0.999979361599312,
+      "6": 0.9999805398836832
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999764761647717,
+     "rho": {
+      "1": 0.6216453040840046,
+      "2": 0.9895582242083946,
+      "3": 0.9884013149498498,
+      "4": 0.9910270847224344,
+      "5": 0.9916856443805279,
+      "6": 0.9912098598928594
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 9.391084356838286e-07,
+     "lam_over_v1": 7.810580371148125e-07,
+     "lam_over_v1_C": 7.476870672401478e-07,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.3221695936145308,
+      "2": 0.6622424830332077,
+      "3": 0.9809038339070566,
+      "4": 1.1976161106344498,
+      "5": 1.6981552407813423,
+      "6": 1.9302830830483058
+     },
+     "shrink": {
+      "1": 0.9999992189425729,
+      "2": 0.9999985819306427,
+      "3": 0.9999980852254688,
+      "4": 0.9999976475666728,
+      "5": 0.9999979361215956,
+      "6": 0.9999980539542851
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999976475666728,
+     "rho": {
+      "1": 0.6216641759324434,
+      "2": 0.9895539980793757,
+      "3": 0.988400202656548,
+      "4": 0.9910255827600148,
+      "5": 0.991685904493552,
+      "6": 0.9912090820900953
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "bart/compass8": {
+   "kind": "encoder-decoder",
+   "model": "bart",
+   "domain": "compass8",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_compass8.pt",
+   "codes": "lib10.slot_matrix('bart', 'compass8', 'train')",
+   "N": 8,
+   "worlds": 96,
+   "dim": 768,
+   "tr_C_per_dim": 0.006287876515208191,
+   "v": {
+    "1": 0.6647954609851238,
+    "2": 0.5328491113634174,
+    "3": 0.3680762430859464,
+    "4": 1.0722471359179047
+   },
+   "e": {
+    "1": 0.3894281648410118,
+    "2": 1.0656982227268348,
+    "3": 1.2566909011313745,
+    "4": 4.288988543671619
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 1
+   },
+   "v1_C": 0.6568984818751661,
+   "ranks": {
+    "plus/7": {
+     "rank": 7,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 6.28787651520819e-05,
+     "lam_over_v1": 9.458362585524474e-05,
+     "lam_over_v1_C": 9.572067356981819e-05,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.3893913347966901,
+      "2": 1.0655724800347748,
+      "3": 1.2564762562665643,
+      "4": 4.288737043359504
+     },
+     "shrink": {
+      "1": 0.999905425319361,
+      "2": 0.9998820091003452,
+      "3": 0.9998291983616522,
+      "4": 0.9999413613933554
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998291983616522,
+     "rho": {
+      "1": 0.9875339868614531,
+      "2": 0.9864523547561855,
+      "3": 0.987177278263637,
+      "4": 0.9819812609368023
+     },
+     "fit_drops": 4,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/7": {
+     "rank": 7,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 6.28787651520819e-05,
+     "lam_over_v1": 9.458362585524474e-05,
+     "lam_over_v1_C": 9.572067356981819e-05,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.3893913347966901,
+      "2": 1.0655724800347748,
+      "3": 1.2564762562665643,
+      "4": 4.288737043359504
+     },
+     "shrink": {
+      "1": 0.999905425319361,
+      "2": 0.9998820091003452,
+      "3": 0.9998291983616522,
+      "4": 0.9999413613933554
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998291983616522,
+     "rho": {
+      "1": 0.9875334861811316,
+      "2": 0.9864526392362142,
+      "3": 0.987177224675159,
+      "4": 0.9819812289541068
+     },
+     "fit_drops": 4,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/6": {
+     "rank": 6,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 6.28787651520819e-05,
+     "lam_over_v1": 9.458362585524474e-05,
+     "lam_over_v1_C": 9.572067356981819e-05,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.3893913347966901,
+      "2": 1.0655724800347748,
+      "3": 1.2564762562665643,
+      "4": 4.288737043359504
+     },
+     "shrink": {
+      "1": 0.999905425319361,
+      "2": 0.9998820091003452,
+      "3": 0.9998291983616522,
+      "4": 0.9999413613933554
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998291983616522,
+     "rho": {
+      "1": 0.5474691634152631,
+      "2": 0.985565096608896,
+      "3": 0.9871154092644394,
+      "4": 0.9818948235150293
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 6.28787651520819e-05,
+     "lam_over_v1": 9.458362585524474e-05,
+     "lam_over_v1_C": 9.572067356981819e-05,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 0.3893913347966901,
+      "2": 1.0655724800347748,
+      "3": 1.2564762562665643,
+      "4": 4.288737043359504
+     },
+     "shrink": {
+      "1": 0.999905425319361,
+      "2": 0.9998820091003452,
+      "3": 0.9998291983616522,
+      "4": 0.9999413613933554
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998291983616522,
+     "rho": {
+      "1": 0.5474681610285277,
+      "2": 0.9855656516886726,
+      "3": 0.98711532485615,
+      "4": 0.9818947615874462
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "t5/weekday": {
+   "kind": "encoder-decoder",
+   "model": "t5",
+   "domain": "weekday",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_weekday.pt",
+   "codes": "lib10.slot_matrix('t5', 'weekday', 'train')",
+   "N": 7,
+   "worlds": 96,
+   "dim": 2304,
+   "tr_C_per_dim": 0.5678444609351723,
+   "v": {
+    "1": 302.6982043454004,
+    "2": 165.33348345028102,
+    "3": 140.78579623714597
+   },
+   "e": {
+    "1": 227.93792179018453,
+    "2": 404.24728920377686,
+    "3": 535.2588313793361
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "v1_C": 299.584361719053,
+   "ranks": {
+    "plus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.005678444609351723,
+     "lam_over_v1": 1.875942614734579e-05,
+     "lam_over_v1_C": 1.8954409291486674e-05,
+     "lam_crit_over_v1": 13.490381117137257,
+     "g": {
+      "1": 227.93364588578802,
+      "2": 404.23340564579877,
+      "3": 535.237243157233
+     },
+     "shrink": {
+      "1": 0.999981240925762,
+      "2": 0.9999656557796455,
+      "3": 0.9999596676956316
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999596676956316,
+     "rho": {
+      "1": 0.988670829038604,
+      "2": 0.9889973870628826,
+      "3": 0.9910125828525411
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.005678444609351723,
+     "lam_over_v1": 1.875942614734579e-05,
+     "lam_over_v1_C": 1.8954409291486674e-05,
+     "lam_crit_over_v1": 13.490381117137257,
+     "g": {
+      "1": 227.93364588578802,
+      "2": 404.23340564579877,
+      "3": 535.237243157233
+     },
+     "shrink": {
+      "1": 0.999981240925762,
+      "2": 0.9999656557796455,
+      "3": 0.9999596676956316
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999596676956316,
+     "rho": {
+      "1": 0.9886708203440641,
+      "2": 0.988997388800886,
+      "3": 0.9910125854348477
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.005678444609351723,
+     "lam_over_v1": 1.875942614734579e-05,
+     "lam_over_v1_C": 1.8954409291486674e-05,
+     "lam_crit_over_v1": 13.490381117137257,
+     "g": {
+      "1": 227.93364588578802,
+      "2": 404.23340564579877,
+      "3": 535.237243157233
+     },
+     "shrink": {
+      "1": 0.999981240925762,
+      "2": 0.9999656557796455,
+      "3": 0.9999596676956316
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999596676956316,
+     "rho": {
+      "1": 0.6177527857023118,
+      "2": 0.9759303233300318,
+      "3": 0.9895309597423391
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.005678444609351723,
+     "lam_over_v1": 1.875942614734579e-05,
+     "lam_over_v1_C": 1.8954409291486674e-05,
+     "lam_crit_over_v1": 13.490381117137257,
+     "g": {
+      "1": 227.93364588578802,
+      "2": 404.23340564579877,
+      "3": 535.237243157233
+     },
+     "shrink": {
+      "1": 0.999981240925762,
+      "2": 0.9999656557796455,
+      "3": 0.9999596676956316
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999596676956316,
+     "rho": {
+      "1": 0.6177551833909812,
+      "2": 0.975929289796113,
+      "3": 0.9895307194035614
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "t5/month": {
+   "kind": "encoder-decoder",
+   "model": "t5",
+   "domain": "month",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_month.pt",
+   "codes": "lib10.slot_matrix('t5', 'month', 'train')",
+   "N": 12,
+   "worlds": 96,
+   "dim": 2304,
+   "tr_C_per_dim": 0.7026881457149021,
+   "v": {
+    "1": 280.82460956960637,
+    "2": 155.87691103796902,
+    "3": 93.91059355614887,
+    "4": 103.71261593154173,
+    "5": 83.34386183599298,
+    "6": 101.1602134084098
+   },
+   "e": {
+    "1": 75.24672734896136,
+    "2": 155.87691103796902,
+    "3": 187.82118711229774,
+    "4": 311.1378477946252,
+    "5": 311.04352687092654,
+    "6": 404.6408536336392
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 280.29865216925793,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.007026881457149021,
+     "lam_over_v1": 2.502231363525606e-05,
+     "lam_over_v1_C": 2.506926595175295e-05,
+     "lam_crit_over_v1": 3.0268366699406095,
+     "g": {
+      "1": 75.24484454886162,
+      "2": 155.86988447326718,
+      "3": 187.80713440088076,
+      "4": 311.11676857844213,
+      "5": 311.0173044031764,
+      "6": 404.61274806010516
+     },
+     "shrink": {
+      "1": 0.9999749783124653,
+      "2": 0.999954922350879,
+      "3": 0.9999251803716448,
+      "4": 0.9999322511988417,
+      "5": 0.9999156951825556,
+      "6": 0.9999305419280291
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999156951825556,
+     "rho": {
+      "1": 0.9924161684418557,
+      "2": 0.9934033890832985,
+      "3": 0.9931911528715236,
+      "4": 0.9935261544289311,
+      "5": 0.9933087221495072,
+      "6": 0.9936108638430632
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.007026881457149021,
+     "lam_over_v1": 2.502231363525606e-05,
+     "lam_over_v1_C": 2.506926595175295e-05,
+     "lam_crit_over_v1": 3.0268366699406095,
+     "g": {
+      "1": 75.24484454886162,
+      "2": 155.86988447326718,
+      "3": 187.80713440088076,
+      "4": 311.11676857844213,
+      "5": 311.0173044031764,
+      "6": 404.61274806010516
+     },
+     "shrink": {
+      "1": 0.9999749783124653,
+      "2": 0.999954922350879,
+      "3": 0.9999251803716448,
+      "4": 0.9999322511988417,
+      "5": 0.9999156951825556,
+      "6": 0.9999305419280291
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999156951825556,
+     "rho": {
+      "1": 0.9924161677624238,
+      "2": 0.993403375523483,
+      "3": 0.9931911605656623,
+      "4": 0.9935261564050233,
+      "5": 0.9933087270591948,
+      "6": 0.9936108585121395
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.007026881457149021,
+     "lam_over_v1": 2.502231363525606e-05,
+     "lam_over_v1_C": 2.506926595175295e-05,
+     "lam_crit_over_v1": 3.0268366699406095,
+     "g": {
+      "1": 75.24484454886162,
+      "2": 155.86988447326718,
+      "3": 187.80713440088076,
+      "4": 311.11676857844213,
+      "5": 311.0173044031764,
+      "6": 404.61274806010516
+     },
+     "shrink": {
+      "1": 0.9999749783124653,
+      "2": 0.999954922350879,
+      "3": 0.9999251803716448,
+      "4": 0.9999322511988417,
+      "5": 0.9999156951825556,
+      "6": 0.9999305419280291
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999156951825556,
+     "rho": {
+      "1": 0.5994399132032721,
+      "2": 0.9905009240804407,
+      "3": 0.9930097727540407,
+      "4": 0.993480098718888,
+      "5": 0.9931895107509877,
+      "6": 0.9930856173620157
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.007026881457149021,
+     "lam_over_v1": 2.502231363525606e-05,
+     "lam_over_v1_C": 2.506926595175295e-05,
+     "lam_crit_over_v1": 3.0268366699406095,
+     "g": {
+      "1": 75.24484454886162,
+      "2": 155.86988447326718,
+      "3": 187.80713440088076,
+      "4": 311.11676857844213,
+      "5": 311.0173044031764,
+      "6": 404.61274806010516
+     },
+     "shrink": {
+      "1": 0.9999749783124653,
+      "2": 0.999954922350879,
+      "3": 0.9999251803716448,
+      "4": 0.9999322511988417,
+      "5": 0.9999156951825556,
+      "6": 0.9999305419280291
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999156951825556,
+     "rho": {
+      "1": 0.5994407350124058,
+      "2": 0.9904998768888711,
+      "3": 0.9930097682861855,
+      "4": 0.9934801131193141,
+      "5": 0.9931896074636032,
+      "6": 0.9930859508726241
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "t5/hour": {
+   "kind": "encoder-decoder",
+   "model": "t5",
+   "domain": "hour",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_hour.pt",
+   "codes": "lib10.slot_matrix('t5', 'hour', 'train')",
+   "N": 12,
+   "worlds": 96,
+   "dim": 2304,
+   "tr_C_per_dim": 0.9030611699870921,
+   "v": {
+    "1": 368.6874419581618,
+    "2": 181.58136447406702,
+    "3": 138.26044565213306,
+    "4": 119.17968465627703,
+    "5": 102.73909303431874,
+    "6": 149.73702219216574
+   },
+   "e": {
+    "1": 98.78950233218589,
+    "2": 181.58136447406702,
+    "3": 276.5208913042661,
+    "4": 357.53905396883107,
+    "5": 383.4275151276233,
+    "6": 598.948088768663
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 385.48793090916143,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.00903061169987092,
+     "lam_over_v1": 2.4493949812632087e-05,
+     "lam_over_v1_C": 2.3426444710143065e-05,
+     "lam_crit_over_v1": 4.356694788711167,
+     "g": {
+      "1": 98.7870826463414,
+      "2": 181.5723343114655,
+      "3": 276.5028312604752,
+      "4": 357.5119641864077,
+      "5": 383.3938153880923,
+      "6": 598.9119685002701
+     },
+     "shrink": {
+      "1": 0.9999755066501262,
+      "2": 0.9999502693317254,
+      "3": 0.9999346883206338,
+      "4": 0.9999242326617955,
+      "5": 0.9999121092300334,
+      "6": 0.9999396938247734
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999121092300334,
+     "rho": {
+      "1": 0.9811805758502136,
+      "2": 0.9827371061400554,
+      "3": 0.983752836553787,
+      "4": 0.9829851730975973,
+      "5": 0.9831262426286822,
+      "6": 0.9868437627653502
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.00903061169987092,
+     "lam_over_v1": 2.4493949812632087e-05,
+     "lam_over_v1_C": 2.3426444710143065e-05,
+     "lam_crit_over_v1": 4.356694788711167,
+     "g": {
+      "1": 98.7870826463414,
+      "2": 181.5723343114655,
+      "3": 276.5028312604752,
+      "4": 357.5119641864077,
+      "5": 383.3938153880923,
+      "6": 598.9119685002701
+     },
+     "shrink": {
+      "1": 0.9999755066501262,
+      "2": 0.9999502693317254,
+      "3": 0.9999346883206338,
+      "4": 0.9999242326617955,
+      "5": 0.9999121092300334,
+      "6": 0.9999396938247734
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999121092300334,
+     "rho": {
+      "1": 0.9811861131823368,
+      "2": 0.9827367801656199,
+      "3": 0.9837524975782019,
+      "4": 0.9829847055771913,
+      "5": 0.9831257151404538,
+      "6": 0.9868434223471846
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.00903061169987092,
+     "lam_over_v1": 2.4493949812632087e-05,
+     "lam_over_v1_C": 2.3426444710143065e-05,
+     "lam_crit_over_v1": 4.356694788711167,
+     "g": {
+      "1": 98.7870826463414,
+      "2": 181.5723343114655,
+      "3": 276.5028312604752,
+      "4": 357.5119641864077,
+      "5": 383.3938153880923,
+      "6": 598.9119685002701
+     },
+     "shrink": {
+      "1": 0.9999755066501262,
+      "2": 0.9999502693317254,
+      "3": 0.9999346883206338,
+      "4": 0.9999242326617955,
+      "5": 0.9999121092300334,
+      "6": 0.9999396938247734
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999121092300334,
+     "rho": {
+      "1": 0.7024928708374003,
+      "2": 0.9492363490598789,
+      "3": 0.9834023171250552,
+      "4": 0.9828248060899061,
+      "5": 0.9829179458875344,
+      "6": 0.9867968809758544
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.00903061169987092,
+     "lam_over_v1": 2.4493949812632087e-05,
+     "lam_over_v1_C": 2.3426444710143065e-05,
+     "lam_crit_over_v1": 4.356694788711167,
+     "g": {
+      "1": 98.7870826463414,
+      "2": 181.5723343114655,
+      "3": 276.5028312604752,
+      "4": 357.5119641864077,
+      "5": 383.3938153880923,
+      "6": 598.9119685002701
+     },
+     "shrink": {
+      "1": 0.9999755066501262,
+      "2": 0.9999502693317254,
+      "3": 0.9999346883206338,
+      "4": 0.9999242326617955,
+      "5": 0.9999121092300334,
+      "6": 0.9999396938247734
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999121092300334,
+     "rho": {
+      "1": 0.7024918234732443,
+      "2": 0.9492393318375045,
+      "3": 0.983401919782428,
+      "4": 0.9828244127043635,
+      "5": 0.9829174933042233,
+      "6": 0.986796679890749
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "t5/compass8": {
+   "kind": "encoder-decoder",
+   "model": "t5",
+   "domain": "compass8",
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_compass8.pt",
+   "codes": "lib10.slot_matrix('t5', 'compass8', 'train')",
+   "N": 8,
+   "worlds": 96,
+   "dim": 2304,
+   "tr_C_per_dim": 0.9884986923545096,
+   "v": {
+    "1": 277.0650175547659,
+    "2": 257.92730919766836,
+    "3": 77.70108682524015,
+    "4": 917.8673555582196
+   },
+   "e": {
+    "1": 162.3009296244422,
+    "2": 515.8546183953367,
+    "3": 265.2881044498643,
+    "4": 3671.4694222328785
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 1
+   },
+   "v1_C": 270.41373408623394,
+   "ranks": {
+    "plus/7": {
+     "rank": 7,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.009884986923545096,
+     "lam_over_v1": 3.567749913282064e-05,
+     "lam_over_v1_C": 3.655504760861299e-05,
+     "lam_crit_over_v1": 0.32856917246343736,
+     "g": {
+      "1": 162.29513933974914,
+      "2": 515.8348491791389,
+      "3": 265.25435928644265,
+      "4": 3671.429882711006
+     },
+     "shrink": {
+      "1": 0.9999643237737056,
+      "2": 0.999961676768041,
+      "3": 0.9998727980529257,
+      "4": 0.9999892306002514
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998727980529257,
+     "rho": {
+      "1": 0.9794540592168549,
+      "2": 0.9787694746993153,
+      "3": 0.9575129998542772,
+      "4": 0.9748561060614275
+     },
+     "fit_drops": 3,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/7": {
+     "rank": 7,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.009884986923545096,
+     "lam_over_v1": 3.567749913282064e-05,
+     "lam_over_v1_C": 3.655504760861299e-05,
+     "lam_crit_over_v1": 0.32856917246343736,
+     "g": {
+      "1": 162.29513933974914,
+      "2": 515.8348491791389,
+      "3": 265.25435928644265,
+      "4": 3671.429882711006
+     },
+     "shrink": {
+      "1": 0.9999643237737056,
+      "2": 0.999961676768041,
+      "3": 0.9998727980529257,
+      "4": 0.9999892306002514
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998727980529257,
+     "rho": {
+      "1": 0.9794538912549723,
+      "2": 0.9787694388596964,
+      "3": 0.9575129564539642,
+      "4": 0.974856138904926
+     },
+     "fit_drops": 3,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/6": {
+     "rank": 6,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.009884986923545096,
+     "lam_over_v1": 3.567749913282064e-05,
+     "lam_over_v1_C": 3.655504760861299e-05,
+     "lam_crit_over_v1": 0.32856917246343736,
+     "g": {
+      "1": 162.29513933974914,
+      "2": 515.8348491791389,
+      "3": 265.25435928644265,
+      "4": 3671.429882711006
+     },
+     "shrink": {
+      "1": 0.9999643237737056,
+      "2": 0.999961676768041,
+      "3": 0.9998727980529257,
+      "4": 0.9999892306002514
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998727980529257,
+     "rho": {
+      "1": 0.6280652948054763,
+      "2": 0.9768489101608867,
+      "3": 0.9137012059381937,
+      "4": 0.9747977007023505
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.009884986923545096,
+     "lam_over_v1": 3.567749913282064e-05,
+     "lam_over_v1_C": 3.655504760861299e-05,
+     "lam_crit_over_v1": 0.32856917246343736,
+     "g": {
+      "1": 162.29513933974914,
+      "2": 515.8348491791389,
+      "3": 265.25435928644265,
+      "4": 3671.429882711006
+     },
+     "shrink": {
+      "1": 0.9999643237737056,
+      "2": 0.999961676768041,
+      "3": 0.9998727980529257,
+      "4": 0.9999892306002514
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "shrink_min_kept": 0.9998727980529257,
+     "rho": {
+      "1": 0.6280165581880623,
+      "2": 0.9768520351693659,
+      "3": 0.9137249338929325,
+      "4": 0.9747977063117613
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v9/gemma/weekday": {
+   "kind": "decoder-only",
+   "round": "v9",
+   "model": "gemma",
+   "domain": "weekday",
+   "fit_file": "experiments/composability_mechanisms_v8/local/do_gemma_weekday_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v8/local/do_gemma_weekday_train.pt",
+   "N": 7,
+   "worlds": 96,
+   "dim": 2304,
+   "tr_C_per_dim": 0.8753824689116234,
+   "v": {
+    "1": 408.7805775338447,
+    "2": 221.1131995150553,
+    "3": 161.6089868713921
+   },
+   "e": {
+    "1": 307.8201124871385,
+    "2": 540.6310303624285,
+    "3": 614.4273056315343
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "v1_C": 401.02150286917004,
+   "ranks": {
+    "plus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 0.0008753824689116235,
+     "lam_over_v1": 2.141448290407454e-06,
+     "lam_over_v1_C": 2.1828816226774997e-06,
+     "lam_crit_over_v1": 1.8674398058200166,
+     "g": {
+      "1": 307.81945330769645,
+      "2": 540.6288900241152,
+      "3": 614.4239774999198
+     },
+     "shrink": {
+      "1": 0.9999978585562954,
+      "2": 0.9999960410368751,
+      "3": 0.9999945833598476
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999945833598476,
+     "rho": {
+      "1": 0.9751756317209921,
+      "2": 0.9820562047078045,
+      "3": 0.9844814784736003
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 0.0008753824689116235,
+     "lam_over_v1": 2.141448290407454e-06,
+     "lam_over_v1_C": 2.1828816226774997e-06,
+     "lam_crit_over_v1": 1.8674398058200166,
+     "g": {
+      "1": 307.81945330769645,
+      "2": 540.6288900241152,
+      "3": 614.4239774999198
+     },
+     "shrink": {
+      "1": 0.9999978585562954,
+      "2": 0.9999960410368751,
+      "3": 0.9999945833598476
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999945833598476,
+     "rho": {
+      "1": 0.9751756326729942,
+      "2": 0.9820562041214044,
+      "3": 0.9844814785114334
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 0.0008753824689116235,
+     "lam_over_v1": 2.141448290407454e-06,
+     "lam_over_v1_C": 2.1828816226774997e-06,
+     "lam_crit_over_v1": 1.8674398058200166,
+     "g": {
+      "1": 307.81945330769645,
+      "2": 540.6288900241152,
+      "3": 614.4239774999198
+     },
+     "shrink": {
+      "1": 0.9999978585562954,
+      "2": 0.9999960410368751,
+      "3": 0.9999945833598476
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999945833598476,
+     "rho": {
+      "1": 0.6119867607078847,
+      "2": 0.9756733203204326,
+      "3": 0.9838921292987939
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 0.0008753824689116235,
+     "lam_over_v1": 2.141448290407454e-06,
+     "lam_over_v1_C": 2.1828816226774997e-06,
+     "lam_crit_over_v1": 1.8674398058200166,
+     "g": {
+      "1": 307.81945330769645,
+      "2": 540.6288900241152,
+      "3": 614.4239774999198
+     },
+     "shrink": {
+      "1": 0.9999978585562954,
+      "2": 0.9999960410368751,
+      "3": 0.9999945833598476
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999945833598476,
+     "rho": {
+      "1": 0.6119866495879157,
+      "2": 0.9756733810898031,
+      "3": 0.9838921314997227
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v15/gemma/month": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "gemma",
+   "domain": "month",
+   "fit_file": "experiments/composability_mechanisms_v14/local/do_gemma_month_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v14/local/do_gemma_month_train.pt",
+   "N": 12,
+   "worlds": 96,
+   "dim": 2304,
+   "tr_C_per_dim": 0.8448921682115286,
+   "v": {
+    "1": 304.81105948180345,
+    "2": 156.07324009501585,
+    "3": 91.06617407567506,
+    "4": 97.66964158383173,
+    "5": 82.51363841241829,
+    "6": 118.34353491452804
+   },
+   "e": {
+    "1": 81.67387723222416,
+    "2": 156.07324009501585,
+    "3": 182.13234815135013,
+    "4": 293.0089247514952,
+    "5": 307.94509087251197,
+    "6": 473.37413965811214
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 297.1724842771207,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.008448921682115286,
+     "lam_over_v1": 2.771855357374153e-05,
+     "lam_over_v1_C": 2.8431036280722603e-05,
+     "lam_crit_over_v1": 1.1010185548850242,
+     "g": {
+      "1": 81.67161341323232,
+      "2": 156.06479163068576,
+      "3": 182.11545187558565,
+      "4": 292.9835801788835,
+      "5": 307.91356229586995,
+      "6": 473.3403463839931
+     },
+     "shrink": {
+      "1": 0.9999722822147232,
+      "2": 0.9999458685914066,
+      "3": 0.9999072307806055,
+      "4": 0.9999135023868875,
+      "5": 0.9998976162388148,
+      "6": 0.9999286119133093
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9998976162388148,
+     "rho": {
+      "1": 0.9781395534195925,
+      "2": 0.9811722181937701,
+      "3": 0.9815175718369807,
+      "4": 0.9859637533368112,
+      "5": 0.9863000397402011,
+      "6": 0.9858698175811086
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 0.08448921682115286,
+     "lam_over_v1": 0.0002771855357374153,
+     "lam_over_v1_C": 0.000284310362807226,
+     "lam_crit_over_v1": 1.1010185548850242,
+     "g": {
+      "1": 81.65124468822162,
+      "2": 155.9887965911273,
+      "3": 181.96352634690834,
+      "4": 292.75567617395586,
+      "5": 307.63009535991966,
+      "6": 473.0364238968601
+     },
+     "shrink": {
+      "1": 0.999722891274793,
+      "2": 0.9994589495044948,
+      "3": 0.9990730817114294,
+      "4": 0.9991356967104188,
+      "5": 0.9989771049387415,
+      "6": 0.9992865775018973
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9989771049387415,
+     "rho": {
+      "1": 0.9781430023564779,
+      "2": 0.9811723272148372,
+      "3": 0.9815172383234019,
+      "4": 0.9859634390185787,
+      "5": 0.9862995957181855,
+      "6": 0.9858693266460812
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.008448921682115286,
+     "lam_over_v1": 2.771855357374153e-05,
+     "lam_over_v1_C": 2.8431036280722603e-05,
+     "lam_crit_over_v1": 1.1010185548850242,
+     "g": {
+      "1": 81.67161341323232,
+      "2": 156.06479163068576,
+      "3": 182.11545187558565,
+      "4": 292.9835801788835,
+      "5": 307.91356229586995,
+      "6": 473.3403463839931
+     },
+     "shrink": {
+      "1": 0.9999722822147232,
+      "2": 0.9999458685914066,
+      "3": 0.9999072307806055,
+      "4": 0.9999135023868875,
+      "5": 0.9998976162388148,
+      "6": 0.9999286119133093
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9998976162388148,
+     "rho": {
+      "1": 0.5606254987242532,
+      "2": 0.9771515178681063,
+      "3": 0.9764573922565816,
+      "4": 0.9859075972917645,
+      "5": 0.9862608270389482,
+      "6": 0.9858342582560358
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 0.08448921682115286,
+     "lam_over_v1": 0.0002771855357374153,
+     "lam_over_v1_C": 0.000284310362807226,
+     "lam_crit_over_v1": 1.1010185548850242,
+     "g": {
+      "1": 81.65124468822162,
+      "2": 155.9887965911273,
+      "3": 181.96352634690834,
+      "4": 292.75567617395586,
+      "5": 307.63009535991966,
+      "6": 473.0364238968601
+     },
+     "shrink": {
+      "1": 0.999722891274793,
+      "2": 0.9994589495044948,
+      "3": 0.9990730817114294,
+      "4": 0.9991356967104188,
+      "5": 0.9989771049387415,
+      "6": 0.9992865775018973
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9989771049387415,
+     "rho": {
+      "1": 0.5606393311849726,
+      "2": 0.9771530055292027,
+      "3": 0.9764509797617513,
+      "4": 0.9859076351953189,
+      "5": 0.9862602926324259,
+      "6": 0.9858337452809833
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v15/gemma3_12b/weekday": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "gemma3_12b",
+   "domain": "weekday",
+   "fit_file": "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_train.pt",
+   "N": 7,
+   "worlds": 96,
+   "dim": 3840,
+   "tr_C_per_dim": 287.00174263866126,
+   "v": {
+    "1": 132163.26181358716,
+    "2": 73356.82957337672,
+    "3": 63252.920865276006
+   },
+   "e": {
+    "1": 99521.63178485955,
+    "2": 179360.51960423737,
+    "3": 240483.66673757008
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "v1_C": 168366.1019866459,
+   "ranks": {
+    "plus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.028700174263866125,
+     "lam_over_v1": 2.1715697592532918e-07,
+     "lam_over_v1_C": 1.7046290152956385e-07,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 99521.61017304765,
+      "2": 179360.44943113712,
+      "3": 240483.55762134405
+     },
+     "shrink": {
+      "1": 0.9999997828430712,
+      "2": 0.9999996087594951,
+      "3": 0.9999995462634634
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999995462634634,
+     "rho": {
+      "1": 0.9509652368670329,
+      "2": 0.9590843445461756,
+      "3": 0.9751918924422068
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.028700174263866125,
+     "lam_over_v1": 2.1715697592532918e-07,
+     "lam_over_v1_C": 1.7046290152956385e-07,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 99521.61017304765,
+      "2": 179360.44943113712,
+      "3": 240483.55762134405
+     },
+     "shrink": {
+      "1": 0.9999997828430712,
+      "2": 0.9999996087594951,
+      "3": 0.9999995462634634
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999995462634634,
+     "rho": {
+      "1": 0.9509651881350363,
+      "2": 0.9590843593418672,
+      "3": 0.9751919015498876
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.028700174263866125,
+     "lam_over_v1": 2.1715697592532918e-07,
+     "lam_over_v1_C": 1.7046290152956385e-07,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 99521.61017304765,
+      "2": 179360.44943113712,
+      "3": 240483.55762134405
+     },
+     "shrink": {
+      "1": 0.9999997828430712,
+      "2": 0.9999996087594951,
+      "3": 0.9999995462634634
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999995462634634,
+     "rho": {
+      "1": 0.8028488676653323,
+      "2": 0.9119092006999231,
+      "3": 0.9538410095888377
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.028700174263866125,
+     "lam_over_v1": 2.1715697592532918e-07,
+     "lam_over_v1_C": 1.7046290152956385e-07,
+     "lam_crit_over_v1": Infinity,
+     "g": {
+      "1": 99521.61017304765,
+      "2": 179360.44943113712,
+      "3": 240483.55762134405
+     },
+     "shrink": {
+      "1": 0.9999997828430712,
+      "2": 0.9999996087594951,
+      "3": 0.9999995462634634
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999995462634634,
+     "rho": {
+      "1": 0.80284875632883,
+      "2": 0.911909165100548,
+      "3": 0.9538410821923702
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v15/gemma3_12b/month": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "gemma3_12b",
+   "domain": "month",
+   "fit_file": "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_train.pt",
+   "N": 12,
+   "worlds": 96,
+   "dim": 3840,
+   "tr_C_per_dim": 290.80341682733365,
+   "v": {
+    "1": 112928.92416800393,
+    "2": 112536.51209926145,
+    "3": 105687.20324672229,
+    "4": 31607.44726392699,
+    "5": 31302.642371376744,
+    "6": 25732.450215707813
+   },
+   "e": {
+    "1": 30259.214032932152,
+    "2": 112536.51209926145,
+    "3": 211374.40649344467,
+    "4": 94822.34179178097,
+    "5": 116823.05174113634,
+    "6": 102929.80086283125
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 160375.02005811676,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 29.080341682733366,
+     "lam_over_v1": 0.0002575101276929784,
+     "lam_over_v1_C": 0.000181327127330648,
+     "lam_crit_over_v1": 2.433287290073749,
+     "g": {
+      "1": 30251.42398487891,
+      "2": 112507.43927023205,
+      "3": 211316.26180886847,
+      "4": 94735.1809588085,
+      "5": 116714.62315927494,
+      "6": 102813.61080293717
+     },
+     "shrink": {
+      "1": 0.9997425561667014,
+      "2": 0.9997416586982564,
+      "3": 0.9997249208854526,
+      "4": 0.9990807985615471,
+      "5": 0.9990718562796864,
+      "6": 0.9988711718188502
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9988711718188502,
+     "rho": {
+      "1": 0.9735894016974164,
+      "2": 0.9848097025251416,
+      "3": 0.9911814609732369,
+      "4": 0.9752481273363443,
+      "5": 0.9750925890391327,
+      "6": 0.9760980019547083
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 29.080341682733366,
+     "lam_over_v1": 0.0002575101276929784,
+     "lam_over_v1_C": 0.000181327127330648,
+     "lam_crit_over_v1": 2.433287290073749,
+     "g": {
+      "1": 30251.42398487891,
+      "2": 112507.43927023205,
+      "3": 211316.26180886847,
+      "4": 94735.1809588085,
+      "5": 116714.62315927494,
+      "6": 102813.61080293717
+     },
+     "shrink": {
+      "1": 0.9997425561667014,
+      "2": 0.9997416586982564,
+      "3": 0.9997249208854526,
+      "4": 0.9990807985615471,
+      "5": 0.9990718562796864,
+      "6": 0.9988711718188502
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9988711718188502,
+     "rho": {
+      "1": 0.9735984972457835,
+      "2": 0.9848067071379937,
+      "3": 0.991189754474364,
+      "4": 0.9752377568020141,
+      "5": 0.9750823529180394,
+      "6": 0.9760963462058916
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 29.080341682733366,
+     "lam_over_v1": 0.0002575101276929784,
+     "lam_over_v1_C": 0.000181327127330648,
+     "lam_crit_over_v1": 2.433287290073749,
+     "g": {
+      "1": 30251.42398487891,
+      "2": 112507.43927023205,
+      "3": 211316.26180886847,
+      "4": 94735.1809588085,
+      "5": 116714.62315927494,
+      "6": 102813.61080293717
+     },
+     "shrink": {
+      "1": 0.9997425561667014,
+      "2": 0.9997416586982564,
+      "3": 0.9997249208854526,
+      "4": 0.9990807985615471,
+      "5": 0.9990718562796864,
+      "6": 0.9988711718188502
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9988711718188502,
+     "rho": {
+      "1": 0.6427301076150409,
+      "2": 0.9826373880356969,
+      "3": 0.9885105662228922,
+      "4": 0.9748921878988984,
+      "5": 0.9747090070921304,
+      "6": 0.9759458451883408
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 29.080341682733366,
+     "lam_over_v1": 0.0002575101276929784,
+     "lam_over_v1_C": 0.000181327127330648,
+     "lam_crit_over_v1": 2.433287290073749,
+     "g": {
+      "1": 30251.42398487891,
+      "2": 112507.43927023205,
+      "3": 211316.26180886847,
+      "4": 94735.1809588085,
+      "5": 116714.62315927494,
+      "6": 102813.61080293717
+     },
+     "shrink": {
+      "1": 0.9997425561667014,
+      "2": 0.9997416586982564,
+      "3": 0.9997249208854526,
+      "4": 0.9990807985615471,
+      "5": 0.9990718562796864,
+      "6": 0.9988711718188502
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9988711718188502,
+     "rho": {
+      "1": 0.642756926321491,
+      "2": 0.9826283216653436,
+      "3": 0.9885176718654868,
+      "4": 0.9748839076021021,
+      "5": 0.9747010031005492,
+      "6": 0.975944854738651
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v16/mistral_small/weekday": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "mistral_small",
+   "domain": "weekday",
+   "fit_file": "experiments/composability_mechanisms_v15/local/do_mistral_small_weekday_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v15/local/do_mistral_small_weekday_train.pt",
+   "N": 7,
+   "worlds": 96,
+   "dim": 5120,
+   "tr_C_per_dim": 0.0012553776099018092,
+   "v": {
+    "1": 1.393359588172465,
+    "2": 0.6195966311778024,
+    "3": 0.38709474744168
+   },
+   "e": {
+    "1": 1.0492281892496966,
+    "2": 1.5149397044473463,
+    "3": 1.4717101276303668
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "v1_C": 1.4149124351396596,
+   "ranks": {
+    "plus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 1.2553776099018093e-07,
+     "lam_over_v1": 9.009717380625103e-08,
+     "lam_over_v1_C": 8.872475629757941e-08,
+     "lam_crit_over_v1": 0.18328780258400065,
+     "g": {
+      "1": 1.0492280947172106,
+      "2": 1.5149393975023269,
+      "3": 1.4717096503437708
+     },
+     "shrink": {
+      "1": 0.9999999099028343,
+      "2": 0.9999997973879631,
+      "3": 0.9999996756925247
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999996756925247,
+     "rho": {
+      "1": 0.9675059366889159,
+      "2": 0.9670849689544327,
+      "3": 0.972980134021214
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 1.2553776099018092e-06,
+     "lam_over_v1": 9.009717380625102e-07,
+     "lam_over_v1_C": 8.87247562975794e-07,
+     "lam_crit_over_v1": 0.18328780258400065,
+     "g": {
+      "1": 1.049227243925603,
+      "2": 1.514936635002749,
+      "3": 1.4717053547783376
+     },
+     "shrink": {
+      "1": 0.9999990990290737,
+      "2": 0.9999979738833248,
+      "3": 0.9999967569347119
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999967569347119,
+     "rho": {
+      "1": 0.9675059758425619,
+      "2": 0.9670849499515967,
+      "3": 0.972980125653447
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 1.2553776099018093e-07,
+     "lam_over_v1": 9.009717380625103e-08,
+     "lam_over_v1_C": 8.872475629757941e-08,
+     "lam_crit_over_v1": 0.18328780258400065,
+     "g": {
+      "1": 1.0492280947172106,
+      "2": 1.5149393975023269,
+      "3": 1.4717096503437708
+     },
+     "shrink": {
+      "1": 0.9999999099028343,
+      "2": 0.9999997973879631,
+      "3": 0.9999996756925247
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999996756925247,
+     "rho": {
+      "1": 0.7792354455494273,
+      "2": 0.9308061272391618,
+      "3": 0.9687682646952285
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.001,
+     "rel_source": "stored",
+     "lam": 1.2553776099018092e-06,
+     "lam_over_v1": 9.009717380625102e-07,
+     "lam_over_v1_C": 8.87247562975794e-07,
+     "lam_crit_over_v1": 0.18328780258400065,
+     "g": {
+      "1": 1.049227243925603,
+      "2": 1.514936635002749,
+      "3": 1.4717053547783376
+     },
+     "shrink": {
+      "1": 0.9999990990290737,
+      "2": 0.9999979738833248,
+      "3": 0.9999967569347119
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999967569347119,
+     "rho": {
+      "1": 0.7792360137180901,
+      "2": 0.9308058374569049,
+      "3": 0.9687681579125392
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v16/mistral_small/month": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "mistral_small",
+   "domain": "month",
+   "fit_file": "experiments/composability_mechanisms_v15/local/do_mistral_small_month_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v15/local/do_mistral_small_month_train.pt",
+   "N": 12,
+   "worlds": 96,
+   "dim": 5120,
+   "tr_C_per_dim": 0.0015297254458878765,
+   "v": {
+    "1": 1.43202894785561,
+    "2": 0.6988708664384288,
+    "3": 0.3145595095133554,
+    "4": 0.3154803166553441,
+    "5": 0.23438786295544073,
+    "6": 0.4315369558486624
+   },
+   "e": {
+    "1": 0.3837110001159011,
+    "2": 0.6988708664384288,
+    "3": 0.6291190190267107,
+    "4": 0.946440949966032,
+    "5": 0.8747474132271958,
+    "6": 1.7261478233946497
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 1.420811188334708,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 1.5297254458878765e-05,
+     "lam_over_v1": 1.0682224323597382e-05,
+     "lam_over_v1_C": 1.0766563906924351e-05,
+     "lam_crit_over_v1": 0.2195609951110402,
+     "g": {
+      "1": 0.3837069012727071,
+      "2": 0.6988555695187969,
+      "3": 0.6290884260055536,
+      "4": 0.946395060427783,
+      "5": 0.8746903268220664,
+      "6": 1.7260866365457843
+     },
+     "shrink": {
+      "1": 0.9999893178897851,
+      "2": 0.9999781119511966,
+      "3": 0.9999513716479205,
+      "4": 0.9999515135748821,
+      "5": 0.9999347395553662,
+      "6": 0.9999645529496165
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999347395553662,
+     "rho": {
+      "1": 0.9812319865490028,
+      "2": 0.9776146377126466,
+      "3": 0.9778536779671911,
+      "4": 0.9814977930544337,
+      "5": 0.979496502730551,
+      "6": 0.9836105640683788
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 1.5297254458878765e-05,
+     "lam_over_v1": 1.0682224323597382e-05,
+     "lam_over_v1_C": 1.0766563906924351e-05,
+     "lam_crit_over_v1": 0.2195609951110402,
+     "g": {
+      "1": 0.3837069012727071,
+      "2": 0.6988555695187969,
+      "3": 0.6290884260055536,
+      "4": 0.946395060427783,
+      "5": 0.8746903268220664,
+      "6": 1.7260866365457843
+     },
+     "shrink": {
+      "1": 0.9999893178897851,
+      "2": 0.9999781119511966,
+      "3": 0.9999513716479205,
+      "4": 0.9999515135748821,
+      "5": 0.9999347395553662,
+      "6": 0.9999645529496165
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999347395553662,
+     "rho": {
+      "1": 0.9812319661359518,
+      "2": 0.9776146034003138,
+      "3": 0.9778536484629209,
+      "4": 0.9814978071738673,
+      "5": 0.9794965238173944,
+      "6": 0.9836105870097115
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 1.5297254458878765e-05,
+     "lam_over_v1": 1.0682224323597382e-05,
+     "lam_over_v1_C": 1.0766563906924351e-05,
+     "lam_crit_over_v1": 0.2195609951110402,
+     "g": {
+      "1": 0.3837069012727071,
+      "2": 0.6988555695187969,
+      "3": 0.6290884260055536,
+      "4": 0.946395060427783,
+      "5": 0.8746903268220664,
+      "6": 1.7260866365457843
+     },
+     "shrink": {
+      "1": 0.9999893178897851,
+      "2": 0.9999781119511966,
+      "3": 0.9999513716479205,
+      "4": 0.9999515135748821,
+      "5": 0.9999347395553662,
+      "6": 0.9999645529496165
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999347395553662,
+     "rho": {
+      "1": 0.657246777258777,
+      "2": 0.9667103849427994,
+      "3": 0.9628082486941296,
+      "4": 0.9808025197724904,
+      "5": 0.9736438008078347,
+      "6": 0.9831379296047165
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 1.5297254458878765e-05,
+     "lam_over_v1": 1.0682224323597382e-05,
+     "lam_over_v1_C": 1.0766563906924351e-05,
+     "lam_crit_over_v1": 0.2195609951110402,
+     "g": {
+      "1": 0.3837069012727071,
+      "2": 0.6988555695187969,
+      "3": 0.6290884260055536,
+      "4": 0.946395060427783,
+      "5": 0.8746903268220664,
+      "6": 1.7260866365457843
+     },
+     "shrink": {
+      "1": 0.9999893178897851,
+      "2": 0.9999781119511966,
+      "3": 0.9999513716479205,
+      "4": 0.9999515135748821,
+      "5": 0.9999347395553662,
+      "6": 0.9999645529496165
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999347395553662,
+     "rho": {
+      "1": 0.6572379777992482,
+      "2": 0.9667106056691368,
+      "3": 0.9628098514145351,
+      "4": 0.980802625353368,
+      "5": 0.9736460107238231,
+      "6": 0.9831381406629022
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v16/qwen3_32b/weekday": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "qwen3_32b",
+   "domain": "weekday",
+   "fit_file": "experiments/composability_mechanisms_v15/local/do_qwen3_32b_weekday_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v15/local/do_qwen3_32b_weekday_train.pt",
+   "N": 7,
+   "worlds": 96,
+   "dim": 5120,
+   "tr_C_per_dim": 1.159930144537542,
+   "v": {
+    "1": 1149.787455159707,
+    "2": 612.4117919858338,
+    "3": 537.3816241957595
+   },
+   "e": {
+    "1": 865.8134051250474,
+    "2": 1497.3724718087633,
+    "3": 2043.0914755579524
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   },
+   "v1_C": 1134.3191635643332,
+   "ranks": {
+    "plus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.0001159930144537542,
+     "lam_over_v1": 1.0088213602716914e-07,
+     "lam_over_v1_C": 1.0225782846626097e-07,
+     "lam_crit_over_v1": 4.927510003568177,
+     "g": {
+      "1": 865.8133177799505,
+      "2": 1497.3721882010402,
+      "3": 2043.091034559829
+     },
+     "shrink": {
+      "1": 0.999999899117874,
+      "2": 0.9999998105964092,
+      "3": 0.9999997841515523
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999997841515523,
+     "rho": {
+      "1": 0.9615947437386122,
+      "2": 0.9589988796592339,
+      "3": 0.9661726194615728
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/6": {
+     "rank": 6,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.0001159930144537542,
+     "lam_over_v1": 1.0088213602716914e-07,
+     "lam_over_v1_C": 1.0225782846626097e-07,
+     "lam_crit_over_v1": 4.927510003568177,
+     "g": {
+      "1": 865.8133177799505,
+      "2": 1497.3721882010402,
+      "3": 2043.091034559829
+     },
+     "shrink": {
+      "1": 0.999999899117874,
+      "2": 0.9999998105964092,
+      "3": 0.9999997841515523
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999997841515523,
+     "rho": {
+      "1": 0.9615947438030794,
+      "2": 0.9589988796505432,
+      "3": 0.9661726194406192
+     },
+     "fit_drops": 2,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.0001159930144537542,
+     "lam_over_v1": 1.0088213602716914e-07,
+     "lam_over_v1_C": 1.0225782846626097e-07,
+     "lam_crit_over_v1": 4.927510003568177,
+     "g": {
+      "1": 865.8133177799505,
+      "2": 1497.3721882010402,
+      "3": 2043.091034559829
+     },
+     "shrink": {
+      "1": 0.999999899117874,
+      "2": 0.9999998105964092,
+      "3": 0.9999997841515523
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999997841515523,
+     "rho": {
+      "1": 0.6868356397308856,
+      "2": 0.9376735257095207,
+      "3": 0.9658352296115678
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/5": {
+     "rank": 5,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.0001,
+     "rel_source": "stored",
+     "lam": 0.0001159930144537542,
+     "lam_over_v1": 1.0088213602716914e-07,
+     "lam_over_v1_C": 1.0225782846626097e-07,
+     "lam_crit_over_v1": 4.927510003568177,
+     "g": {
+      "1": 865.8133177799505,
+      "2": 1497.3721882010402,
+      "3": 2043.091034559829
+     },
+     "shrink": {
+      "1": 0.999999899117874,
+      "2": 0.9999998105964092,
+      "3": 0.9999997841515523
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3
+     ],
+     "shrink_min_kept": 0.9999997841515523,
+     "rho": {
+      "1": 0.6868356350004562,
+      "2": 0.9376735279459599,
+      "3": 0.9658352299771329
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  },
+  "v16/qwen3_32b/month": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "qwen3_32b",
+   "domain": "month",
+   "fit_file": "experiments/composability_mechanisms_v15/local/do_qwen3_32b_month_srrr.pt",
+   "codes": "experiments/composability_mechanisms_v15/local/do_qwen3_32b_month_train.pt",
+   "N": 12,
+   "worlds": 96,
+   "dim": 5120,
+   "tr_C_per_dim": 1.2507744597579125,
+   "v": {
+    "1": 978.2112924071221,
+    "2": 570.62454412891,
+    "3": 293.2494917405045,
+    "4": 327.33544491736416,
+    "5": 263.10018038175724,
+    "6": 383.16345523247037
+   },
+   "e": {
+    "1": 262.1109258274932,
+    "2": 570.62454412891,
+    "3": 586.498983481009,
+    "4": 982.0063347520926,
+    "5": 981.9032406652544,
+    "6": 1532.6538209298815
+   },
+   "d": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 1
+   },
+   "v1_C": 944.3337794016962,
+   "ranks": {
+    "plus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.012507744597579125,
+     "lam_over_v1": 1.2786342474948165e-05,
+     "lam_over_v1_C": 1.3245046264789643e-05,
+     "lam_crit_over_v1": 1.1269681116282602,
+     "g": {
+      "1": 262.10757443028126,
+      "2": 570.6120366584686,
+      "3": 586.4739690587346,
+      "4": 981.9688129520372,
+      "5": 981.8565633459611,
+      "6": 1532.6037915846173
+     },
+     "shrink": {
+      "1": 0.9999872138210135,
+      "2": 0.9999780810857681,
+      "3": 0.9999573495897199,
+      "4": 0.9999617906741255,
+      "5": 0.9999524624042776,
+      "6": 0.9999673577003619
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999524624042776,
+     "rho": {
+      "1": 0.9765227625946625,
+      "2": 0.9772084752878911,
+      "3": 0.9755351155614238,
+      "4": 0.9744485455520827,
+      "5": 0.9762964070156376,
+      "6": 0.9765502324350632
+     },
+     "fit_drops": 4,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/11": {
+     "rank": 11,
+     "offset": 0,
+     "op": "minus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 0.12507744597579126,
+     "lam_over_v1": 0.00012786342474948166,
+     "lam_over_v1_C": 0.00013245046264789647,
+     "lam_crit_over_v1": 1.1269681116282602,
+     "g": {
+      "1": 262.07741571157084,
+      "2": 570.4994940931451,
+      "3": 586.2489352402066,
+      "4": 981.6312457386249,
+      "5": 981.4366670903958,
+      "6": 1532.153674410633
+     },
+     "shrink": {
+      "1": 0.9998721529222158,
+      "2": 0.9997808540886446,
+      "3": 0.9995736595495559,
+      "4": 0.999618038091819,
+      "5": 0.9995248273398685,
+      "6": 0.9996736728722309
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9995248273398685,
+     "rho": {
+      "1": 0.9765262538713788,
+      "2": 0.977208822263528,
+      "3": 0.9755351467148736,
+      "4": 0.9744482231718917,
+      "5": 0.9762959283958067,
+      "6": 0.9765496457046938
+     },
+     "fit_drops": 4,
+     "refit_rel_frob_diff": 0.0
+    },
+    "plus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "plus",
+     "relative_ridge": 0.01,
+     "rel_source": "stored",
+     "lam": 0.012507744597579125,
+     "lam_over_v1": 1.2786342474948165e-05,
+     "lam_over_v1_C": 1.3245046264789643e-05,
+     "lam_crit_over_v1": 1.1269681116282602,
+     "g": {
+      "1": 262.10757443028126,
+      "2": 570.6120366584686,
+      "3": 586.4739690587346,
+      "4": 981.9688129520372,
+      "5": 981.8565633459611,
+      "6": 1532.6037915846173
+     },
+     "shrink": {
+      "1": 0.9999872138210135,
+      "2": 0.9999780810857681,
+      "3": 0.9999573495897199,
+      "4": 0.9999617906741255,
+      "5": 0.9999524624042776,
+      "6": 0.9999673577003619
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9999524624042776,
+     "rho": {
+      "1": 0.5904366930809151,
+      "2": 0.9737806936030161,
+      "3": 0.9752073325458054,
+      "4": 0.9743778089954156,
+      "5": 0.9759279311840079,
+      "6": 0.9763984687025027
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    },
+    "minus/10": {
+     "rank": 10,
+     "offset": -1,
+     "op": "minus",
+     "relative_ridge": 0.1,
+     "rel_source": "stored",
+     "lam": 0.12507744597579126,
+     "lam_over_v1": 0.00012786342474948166,
+     "lam_over_v1_C": 0.00013245046264789647,
+     "lam_crit_over_v1": 1.1269681116282602,
+     "g": {
+      "1": 262.07741571157084,
+      "2": 570.4994940931451,
+      "3": 586.2489352402066,
+      "4": 981.6312457386249,
+      "5": 981.4366670903958,
+      "6": 1532.153674410633
+     },
+     "shrink": {
+      "1": 0.9998721529222158,
+      "2": 0.9997808540886446,
+      "3": 0.9995736595495559,
+      "4": 0.999618038091819,
+      "5": 0.9995248273398685,
+      "6": 0.9996736728722309
+     },
+     "fundamental_first_ridge": true,
+     "fundamental_first_e": true,
+     "first_ridge": 1,
+     "first_e": 1,
+     "kept": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "shrink_min_kept": 0.9995248273398685,
+     "rho": {
+      "1": 0.5904393848236765,
+      "2": 0.9737801538853114,
+      "3": 0.9752074957896181,
+      "4": 0.9743775824020916,
+      "5": 0.9759279443311428,
+      "6": 0.9763980008602394
+     },
+     "fit_drops": 1,
+     "refit_rel_frob_diff": 0.0
+    }
+   }
+  }
+ },
+ "inputs": {
+  "experiments/composability_mechanisms_v9/lib10.py": "e3874f7e27ede4b42c6c8093c8878b0917b82a7a1ae69d92c7e1e75fa84e8fc7",
+  "experiments/composability_mechanisms_v8/lib9.py": "758b405b37aa8fd6741531f4056af08afb9152780d2a9a4dee916c2b02637326",
+  "experiments/composability_mechanisms_v14/lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+  "experiments/composability_mechanisms_v15/lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+  "experiments/composability_mechanisms_v9/local/rk_bart_weekday.pt": "46656918ab4181d5b5169139d065764ba47876df660b3b0a9741754a99414714",
+  "experiments/composability_mechanisms_v9/local/rk_bart_month.pt": "edd15fdbf5184aa2f387b785ffd0f6cae0777af29f67fbae7a0c0a294a9c867d",
+  "experiments/composability_mechanisms_v9/local/rk_bart_hour.pt": "d97f119e3bf4989d611d0a92c53a90e0ab88a77d66ef2bfd7e624d3fbb1b7d94",
+  "experiments/composability_mechanisms_v9/local/rk_bart_compass8.pt": "fe869845eba274e01fd0302de2f6537e527073c2245ae6d27825c8a310d189cf",
+  "experiments/composability_mechanisms_v9/local/rk_t5_weekday.pt": "54cdb8bc745ceb466b7de4d97100d70780217e98eac204a92ca952199e4eee86",
+  "experiments/composability_mechanisms_v9/local/rk_t5_month.pt": "d518397e97af731a755347b2396a7f9b2dd6c084cd4c7bd6866c0c0658a9c58a",
+  "experiments/composability_mechanisms_v9/local/rk_t5_hour.pt": "736f32b946ce881473b06ea62bc6555ca1421d713d41e35cb82d0b3415aa3559",
+  "experiments/composability_mechanisms_v9/local/rk_t5_compass8.pt": "d594a29bf9a6d3b8651458674c5875e6c0225af149239b72aa96fc80bda7fe16",
+  "experiments/composability_mechanisms_v8/local/do_gemma_weekday_train.pt": "e0c99bf90b749331496811d4c16f4e14d78c31f33c225ce4442380aca9d7730c",
+  "experiments/composability_mechanisms_v8/local/do_gemma_weekday_srrr.pt": "98dee333a64e5d70468a4679b148e50fb1fd62897450ee0ab41948e2b1f3c4b8",
+  "experiments/composability_mechanisms_v14/local/do_gemma_month_train.pt": "3037450a8e7c00fa1d0e90ab795a71a3d165e5693bc43ccb47ac1ffdec8a7479",
+  "experiments/composability_mechanisms_v14/local/do_gemma_month_srrr.pt": "fabc165d51dfaa81ecc00227a6d5502e6bc13dbe2e72243dc1fb929f5ffde58a",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_train.pt": "4dc3fd2d7ee2362e483e9760fb82fd1681aa71f3f31a643386301634135499c4",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_srrr.pt": "f73596859d20660ba3aa40ecaaeec6152bca2758654ea50aaf43222eac00ea4e",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_train.pt": "aa23220d77829ad54131bcd27989ff96fb9ccdf2ec44cb77ce3859373634f49d",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_srrr.pt": "633003cf038b450e15f39d0ca843977d8a0b4a61a56cbb80113d08caaccedd7b",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_weekday_train.pt": "6cbf1f8614d2934cbff825d9183bc59b28b5f61f41c91741b331bac7ce65d918",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_weekday_srrr.pt": "a564968e07292809fe898ee71efc439ddeb592cc6e0ebce1576835e673d0af3c",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_month_train.pt": "98058646277150d8dd98ce558579926d107ec467c789a2b194ac1816a81fe7f2",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_month_srrr.pt": "40c78f469b83c37ae98e6e2de86381a3ea403c30eb25a0c32791dce0a662654c",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_weekday_train.pt": "ca309451c45223a0e1bfa8a359df6eb2e3c378590869ac76274b287e41b34294",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_weekday_srrr.pt": "759ef5ef1a2eae1d3839ec41e161f8aeb8b514640bb3672197a712093cc8ff9c",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_month_train.pt": "1bc50e24f913ee99b1499db840e9e4eb7ec33eca5986178a862f985f3b488cd4",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_month_srrr.pt": "bd13debc982bf3d728e6f92b53c8fa5fbca416216fe8f38b3fab350ab0064658"
+ }
+}
