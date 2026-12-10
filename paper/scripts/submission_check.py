@@ -2,6 +2,8 @@
 Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job_cpu.slurm   (defq; no GPU). Output: generated/submission_check.md.
 (1) Page limit: the page holding '(limits: Section 7).' must be <= 8; the lines left on page 8 below that sentence (to the lowest body line
     of the page, in baselines of its column). Round 23: the sentence may break with a hyphen, and margin line numbers are ignored.
+    Round 26 B88: located by the line that holds '(limits:', whatever glyph runs '7).' is split into; also the page and column where the
+    paragraph 'What this means for latent pipelines.' starts.
 (2) Anonymity: the author strings of anon_words.py, case-insensitive, in the PDF text (and its metadata) and in main.tex and every file it
     \\input's (recursively). Hits are reported as file, line and word only; no text is changed. B72: the words are stored only as SHA-256
     hashes (anon_words.py, n-gram matching), so no file of the package holds them in a reversible form; distinctive words match as
@@ -57,22 +59,40 @@ def page_items(page):
 def squash(s): return re.sub(r'\s+', '', s)
 
 
+def col_lines(items, W):
+    """Round 26 B88: the body text of a page as lines: {(column, baseline): text in reading order}; a line is every glyph run with the same
+    baseline (to 0.5 pt) in the same column, so a phrase split into several runs ('7', ').') is still one line."""
+    out = {}
+    for x, y, t, fs in sorted(items, key=lambda i: (i[1], i[0])):
+        key = ('right' if x >= W / 2 else 'left', round(y * 2) / 2); out[key] = (out.get(key, '') + ' ' + t).strip()
+    return out
+
+
 def check_pages(R):
     out = dict(pages=len(R.pages)); texts = [p.extract_text() or '' for p in R.pages]
     hit = [i for i, t in enumerate(texts) if "(limits:Section7)." in squash(re.sub(r"-\n", "", t))]      # round 23: the sentence may break with a hyphen
     out['limits_page'] = hit[0] + 1 if hit else None; out['limits_ok'] = bool(hit) and hit[0] + 1 <= 8
+    for p in range(min(9, len(R.pages))):                 # round 26 B88: where the paragraph 'What this means for latent pipelines.' starts
+        items, H, W = page_items(R.pages[p]); L = col_lines(items, W)
+        at = [k for k, t in L.items() if 'Whatthismeansforlatentpipelines' in squash(t)]
+        if at: out['latent_para'] = dict(page=p + 1, column=at[0][0], y=at[0][1]); break
     if len(R.pages) >= 8:
         items, H, W = page_items(R.pages[7])
         lineno = lambda i: i[2].isdigit() and (i[0] < 50 or W / 2 - 18 < i[0] < W / 2 - 3)        # round 23: margin line numbers (review mode)
-        items = [i for i in items if not lineno(i)]; h = [i for i in items if "Section 7)." in i[2] or "limits:" in i[2]]
-        if h:
-            h = h[-1]; right = h[0] >= W / 2; col = [i for i in items if (i[0] >= W / 2) == right and i[3] > 6.5 and 30 < i[1] < H - 40]
-            if "Section 7)." not in h[2]:                     # round 23: the sentence wraps; measure from the line where it ends
-                nxt = sorted((i for i in col if i[1] > h[1] + 1), key=lambda i: i[1])
-                if nxt: h = nxt[0]
-            ys = sorted({round(i[1], 1) for i in col}); gaps = sorted(b - a for a, b in zip(ys, ys[1:]) if b - a > 3); skip = gaps[len(gaps) // 2]
-            bottom = max(i[1] for i in items if i[3] > 6.5 and i[1] < H - 40)
-            out.update(p8_y=round(h[1], 1), p8_skip=round(skip, 2), p8_space_pt=round(bottom - h[1], 1), p8_lines=round((bottom - h[1]) / skip, 1))
+        items = [i for i in items if not lineno(i) and i[3] > 6.5 and 30 < i[1] < H - 40]
+        L = col_lines(items, W)
+        start = [k for k, t in L.items() if '(limits:' in t]
+        if start:
+            # round 26 B88: located by the line that holds '(limits:'; the sentence ends on the first line from there (same column) whose
+            # squashed text, joined to the lines before it, contains 'Section7).' - independent of how the glyphs of '7).' are split
+            colname = start[-1][0]; ys = sorted(y for c, y in L if c == colname); i0 = ys.index(start[-1][1]); acc = ''; end = None
+            for y in ys[i0:]:
+                acc = (acc[:-1] if acc.endswith('-') else acc) + squash(L[colname, y])       # a word hyphenated across lines
+                if 'Section7).' in acc[acc.find('(limits:'):]: end = y; break
+            gaps = sorted(b - a for a, b in zip(ys, ys[1:]) if b - a > 3); skip = gaps[len(gaps) // 2]
+            bottom = max(y for _, y in L)
+            if end is not None:
+                out.update(p8_column=colname, p8_y=end, p8_skip=round(skip, 2), p8_space_pt=round(bottom - end, 1), p8_lines=round((bottom - end) / skip, 1))
     return out, texts
 
 
@@ -146,8 +166,10 @@ def main():
          '## (1) Page limit', '',
          f'- "(limits: Section 7)." is on page {pg["limits_page"]}: {"PASS" if pg["limits_ok"] else "FAIL"} (limit: page 8).']
     if 'p8_lines' in pg:
-        L.append(f'- Page 8: the sentence sits {pg["p8_y"]} pt from the page top; {pg["p8_space_pt"]} pt to the lowest body line of the page, '
+        L.append(f'- Page 8, {pg["p8_column"]} column: the sentence ends on the line at {pg["p8_y"]} pt from the page top; {pg["p8_space_pt"]} pt to the lowest body line of the page, '
                  f'i.e. {pg["p8_lines"]} lines at a baseline skip of {pg["p8_skip"]} pt.')
+    lp = pg.get('latent_para')
+    L.append(f'- "What this means for latent pipelines." starts on page {lp["page"]}, {lp["column"]} column, baseline {lp["y"]} pt from the page top.' if lp else '- "What this means for latent pipelines." not found on pages 1-9.')
     L += ['', '## (2) Anonymity (PDF text, PDF metadata, main.tex and its \\input files)', '',
           f'{len(tex)} tex files scanned; {len(R.pages)} PDF pages; metadata fields: {", ".join(sorted(meta)) or "none"}.', '',
           'Self-test of the hashed matcher on the absolute path of the local repository (a runtime value, held in no file): '

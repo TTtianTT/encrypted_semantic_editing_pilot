@@ -1,6 +1,6 @@
 """Figure HP (candidate figure 5; v10 HP, descriptive): along one-way plus chains (2N steps, month), the median over worlds of the per-plane
 deviation from the gold code d_k(t) = ||P_k (h_t - c(gold_t))|| / a_k (rows 1-2: RRR-16, C3-U4, C1 and LoReFT-C3U4 on BART and T5Gemma
-month), and the distance to the source code s_k(t) = ||P_k (h_t - c(x0))|| / a_k (rows 3-4; added after the lock: C1, TFcyc / TFcycU,
+month), and the distance to the source code q_k(t) (s_k(t) before round 26) = ||P_k (h_t - c(x0))|| / a_k (rows 3-4; added after the lock: C1, TFcyc / TFcycU,
 TFinv, CV-best), with the chord 2|sin(pi k t / N)| of a slot that stays at the source (grey, per plane). Colour: harmonic k."""
 import numpy as np
 from _style import *
@@ -34,7 +34,7 @@ def main():
                 for o in os_[1:]:
                     for k, L in o['s_median'].items(): ax.plot(range(1, len(L) + 1), L, c=plt.get_cmap('viridis')((int(k) - 1) / 5), lw=1, ls='--')
             else: ax.text(.5, .5, 'not available', ha='center', transform=ax.transAxes)
-            ax.set_title(f'$s_k(t)$: {lab}, {BB_NAME[bb]} month', fontsize=7)
+            ax.set_title(f'$q_k(t)$: {lab}, {BB_NAME[bb]} month', fontsize=7)
     for ax in axs[3]: ax.set_xlabel('step $t$')
     for ax in axs[:, 0]: ax.set_ylabel('median over worlds')
     axs[0, 0].legend(fontsize=5, ncol=2); axs[2, 1].text(.03, .95, 'dashed: TFcycU\ndotted: chord $2|\\sin(\\pi k t/N)|$', transform=axs[2, 1].transAxes, va='top', fontsize=5.5)
