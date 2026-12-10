@@ -19,7 +19,7 @@ V5 = 'experiments/composability_mechanisms_v4/results/chains.csv'
 INK, SLOT, ACC = "#333333", OKABE["blue"], OKABE["vermillion"]
 FA = 8          # panel (a) text size, printed (round 23 B75: drawn at the printed width)
 FS = 8          # panel (b) text size, printed
-H = 2.3         # round 23 B75: largest height
+H = 2.0         # round 25 B84 (LEAD_ROUND25 section 4): 2.3 -> 2.0 in (round 23 B75: largest height)
 
 
 def latent(ax, x, y, label, slot_txt, n=5, slot=2, w=.12, ws=.36, h=.2):
@@ -57,7 +57,7 @@ def row(ax, y, title, slots, decodes, instruction):
 
 def main():
     require_slurm(); main_style(); ch = chains(V5)
-    fig, axs = plt.subplots(1, 2, figsize=(TEXT_W, H), gridspec_kw=dict(width_ratios=[1.55, 1])); fig.subplots_adjust(left=.005, right=.99, bottom=.165, top=.905, wspace=.17)
+    fig, axs = plt.subplots(1, 2, figsize=(TEXT_W, H), gridspec_kw=dict(width_ratios=[1.55, 1])); fig.subplots_adjust(left=.005, right=.99, bottom=.19, top=.89, wspace=.17)
     ax = axs[0]; ax.set_xlim(-.1, 3.55); ax.set_ylim(-1.0, 1.1); ax.axis('off')
     row(ax, .55, 'instruction write (C1)', ['Mar', 'Mar', 'Mar'], [('April', True), ('', False)], True)
     row(ax, -.45, 'state write (RRR-16 / C3-U4)', ['Mar', 'Apr', 'May'], [('April', True), ('May', True)], False)

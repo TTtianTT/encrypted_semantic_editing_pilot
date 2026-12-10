@@ -17,6 +17,7 @@ FILE = {'sl': E15 + '/sl_{bb}.json', 'ss': E15 + '/ss_{bb}.json', 'ssp': E16 + '
 BBS = (('bart', 'BART-base'), ('t5', 'T5Gemma'))
 PARTS = (('slot_in_plane', 'slot, in the span', OKABE['blue']), ('slot_off_plane', 'slot, off the span', OKABE['vermillion']),
          ('context', 'context tokens', OKABE['orange']))
+H = 2.6         # round 25 B84 (LEAD_ROUND25 section 4): 2.9 -> 2.6 in, the legend in one row
 
 
 def main():
@@ -38,8 +39,8 @@ def main():
     for r in rows:
         print(r['label'], {k: round(v, 3) for k, v in r['wl'].items()}, 'one-way', round(r['oneway'], 3), 'alt', round(r['alt'], 3),
               'units one-way>=.9', r['units_oneway_both_ge_090'], 'alt>=.9', r['units_alt_ge_090'], flush=True)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(COL_W, 2.9), sharey=True, gridspec_kw=dict(width_ratios=[1.3, 1], wspace=.24))   # round 23 B75: wider gap, so the left '1' and the right '0' stay apart
-    fig.subplots_adjust(left=.335, right=.975, top=.80, bottom=.135)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(COL_W, H), sharey=True, gridspec_kw=dict(width_ratios=[1.3, 1], wspace=.24))   # round 23 B75: wider gap, so the left '1' and the right '0' stay apart
+    fig.subplots_adjust(left=.335, right=.975, top=.835, bottom=.15)   # round 25 B84: 2.6 in high, legend in one row
     y = -np.array([i + .6 * (i // 2) for i in range(len(rows))])                          # a gap between editors
     left = np.zeros(len(rows))
     for k, lab, col in PARTS:
@@ -55,8 +56,13 @@ def main():
     b.set_xlim(-.06, 1.06); b.set_xticks([0, .5, 1]); b.set_xticklabels(['0', '0.5', '1']); b.set_xlabel('$R_{2N}$'); b.grid(axis='x', lw=.4, color='#cccccc')
     b.set_title('chains of $2N$ steps', pad=3); b.tick_params(axis='y', length=0)
     h1, l1 = a.get_legend_handles_labels(); h2, l2 = b.get_legend_handles_labels()
-    fig.legend(h1 + h2[::-1], l1 + l2[::-1], loc='upper left', ncol=2, frameon=False, bbox_to_anchor=(.01, 1.0), handlelength=1.2, columnspacing=1.0, handletextpad=.4, labelspacing=.25)
-    save_main(fig, 'fig_write', sorted(inputs))
+    # round 25 B84: the five entries do not fit one row at 8 pt (4.37 in of 3.3); the write shares in one row above, the two chain markers
+    # inside the right panel, upper right (empty: the top six rows have R_2N = 0)
+    lg = fig.legend(h1, l1, loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(.5, 1.0), handlelength=1.0, columnspacing=.8, handletextpad=.3)
+    b.legend(h2[::-1], l2[::-1], loc='upper right', frameon=False, handlelength=.8, handletextpad=.3, labelspacing=.25, borderaxespad=.2)
+    fig.canvas.draw(); bb = lg.get_window_extent().transformed(fig.dpi_scale_trans.inverted()); print('legend width in', round(bb.width, 3), 'of', COL_W, flush=True)
+    assert bb.x0 >= -1e-3 and bb.x1 <= COL_W + 1e-3, (bb.x0, bb.x1)
+    save_main(fig, 'fig_write', sorted(inputs), max_h=H)
 
 
 if __name__ == '__main__':

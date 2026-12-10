@@ -12,6 +12,8 @@ Clopper-Pearson interval is over the distinct worlds (rule 11), n stays the numb
 Round 24 B79 (LEAD_ROUND24 section 4): no hypothesis column (the caption names the status only); the Latent prediction row is the
 fifth round's locked L1 statistic (main cells, as locked) with its world-cluster interval, from generated/latent_l1_v5.json (latent_l1_v5.py),
 instead of the later pooled ST value.
+Round 25 B84 (LEAD_ROUND25 section 4): the one-step gate row of RRR-16 (R_1) moves to table1_more; the Naive step-1 prediction row of
+table1_more is the naive agreement of the same locked L1 records (generated/latent_l1_v5.json), with its interval and n.
 Writes generated/tables/table1.tex, table1_more.tex and records the inputs (SHA256) in generated/tables/manifest.json."""
 import csv
 from collections import defaultdict
@@ -35,7 +37,7 @@ def main():
     st = read(ST)
     OW = 'one-way plus $\\Rk{2N}$'
     rows = [  # (label, ST key, status, hypothesis; status of the locked verdict behind the row, codes as in the hypothesis table of Appendix A)
-        ('Closed-form RRR-16, one-step $R_1$', 'RRR16_R1', 'gate', '--'),
+        # round 25 B84: the one-step gate row of RRR-16 moved to table1_more
         ('Closed-form RRR-16, ' + OW, 'RRR16_R2N', 'gate', '--'),
         ('CE editor C1, one-step $R_1$', 'C1_R1', 'decided', 'H-instr'),
         ('CE editor C1, ' + OW, 'C1_R2N', 'decided', 'H-instr'),
@@ -50,6 +52,7 @@ def main():
         ('LoReFT, one-step CE, $\\Rk{2}$', 'LoReFTC1_R2', 'confirmed', 'H-objective'),
     ]
     more = [  # B26: the further rows (Appendix D, tab:table1-more); binding R_100 before R_30
+        ('Closed-form RRR-16, one-step $R_1$', 'RRR16_R1', 'gate', '--'),       # round 25 B84: moved here from Table 1
         ('Naive step-1 prediction, agreement', 'naive_agreement', 'reference', '--'),
         ('Unseen templates, slot-only S-RRR-16, ' + OW, 'unseen_SRRR16_R2N', 'decided', 'H-general'),
         ('Natural text (WikiText), slot-only S-RRR-16, ' + OW, 'nat_SRRR_R2N', 'decided', 'H-natural'),
@@ -83,10 +86,12 @@ def main():
     SEEDCELLS = []
     L1 = read('paper/generated/latent_l1_v5.json')['per_backbone']       # round 24 B79: the locked v5 L1 statistic (latent_l1_v5.py)
     for bb in ('bart', 't5'):
-        assert L1[bb]['latent'] == p5[bb]['L1']['latent'] and L1[bb]['records'] == p5[bb]['L1']['records'], bb
+        assert L1[bb]['latent'] == p5[bb]['L1']['latent'] and L1[bb]['records'] == p5[bb]['L1']['records'] and L1[bb]['naive'] == p5[bb]['L1']['naive'], bb
     def cell(bb, k):
         if k == 'latent_agreement':
             x = L1[bb]; return f"{x['latent']:.3f} {fmt_ci(x['latent_ci95'][0], x['latent_ci95'][1], nd=3)} ({x['records']:,})"
+        if k == 'naive_agreement':                               # round 25 B84: the same locked L1 records as the latent row
+            x = L1[bb]; return f"{x['naive']:.3f} {fmt_ci(x['naive_ci95'][0], x['naive_ci95'][1], nd=3)} ({x['records']:,})"
         x = st.get(bb, {}).get(k)
         if not x: return '--'
         if x['value'] in (0.0, 1.0):                                   # B27 (rule 11): boundary proportion -> Clopper-Pearson over the distinct worlds

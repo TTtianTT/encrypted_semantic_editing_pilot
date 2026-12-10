@@ -11,7 +11,7 @@ import numpy as np
 from _style import *
 import make_lc2_survival as LC
 
-H = 3.0
+H = 2.7         # round 25 B84 (LEAD_ROUND25 section 4): 3.0 -> 2.7 in
 SR = 'closed-form S-RRR (N-1)'
 
 
@@ -43,7 +43,7 @@ def main():
     for f in LC.LC2A: A.update(read(f)['units'])
     for f in LC.LC2B: B.update(read(f)['units'])
     files = LC.lc2a_curves(A)
-    fig, axs = plt.subplots(2, 1, figsize=(COL_W, H)); fig.subplots_adjust(left=.13, right=.97, top=.855, bottom=.135, hspace=.36)
+    fig, axs = plt.subplots(2, 1, figsize=(COL_W, H)); fig.subplots_adjust(left=.13, right=.97, top=.84, bottom=.15, hspace=.36)
     cb = panel(axs[0], B, (SR, 'closed-form RRR-16', 'Table-1 C3-U4'), 10, 'one-way, to $10N$')
     ca = panel(axs[1], A, (SR, 'closed-form RRR-16', 'state-supervised'), 4, 'alternating, to $4N$')
     axs[0].set_xticks(range(0, 11, 2)); axs[1].set_xticks(range(0, 5)); axs[1].set_xlabel('step / $N$')
