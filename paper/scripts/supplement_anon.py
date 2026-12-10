@@ -6,7 +6,9 @@
     variants are hashed. The variant without lock_commit is json.dumps(indent=2, ensure_ascii=False) + newline of the remaining fields.
 Package files: the code of the twelve rounds (v11 added in round 8, B22; v12 in round 11, B35) and of the paper (*.py, *.slurm, *.sh) and each round's protocol.json / protocol_lock.json.
 Writes generated/supplement/anonymisation.md (every changed file with both SHA-256) and is called by appendix_tables.supplement_hashes for
-the per-round table; --write DIR materialises the anonymised files under DIR (package build, January)."""
+the per-round table; --write DIR materialises the anonymised files under DIR (package build, January).
+Round 22 B72: the author strings are checked with anon_words.has_author (SHA-256 of the words only, n-gram matching), so this file holds
+no author string in any reversible form and is no longer exempt from the check."""
 import re
 import subprocess
 from common import *
@@ -14,7 +16,7 @@ from common import *
 ROOT_TOKEN = '<ROOT>'
 MAIN = Path(subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()).parent
 LOCAL = [(str(MAIN), ROOT_TOKEN)] + [(str(MAIN.parents[1] / x), f'{ROOT_TOKEN}/{x}') for x in ('models', 'envs')]   # the main checkout's root (as written in the files)
-AUTHOR = re.compile(r'/dataset1/|/export/home|zailong')
+from anon_words import has_author                                               # round 22 B72: the author strings, stored only as hashes
 
 
 def package_files():
@@ -46,7 +48,7 @@ def sha_bytes(b):
 def variants(f):
     """{'original': sha, 'root': sha after (i), 'root_no_lock_commit': sha after (i) and (ii) (lock files only)} and the anonymised texts."""
     raw = (REPO / f).read_bytes(); t = raw.decode(); a = anon_text(t); assert a == t or deanon_text(a).encode() == raw, f
-    assert not AUTHOR.search(a) or f == 'paper/scripts/supplement_anon.py', f'author string left in {f}'
+    assert not has_author(a), f'author string left in {f}'
     out = dict(original=sha_bytes(raw), root=sha_bytes(a.encode())); texts = dict(root=a)
     if f.endswith('protocol_lock.json'):
         j = json.loads(a); j.pop('lock_commit', None); b = json.dumps(j, indent=2, ensure_ascii=False) + '\n'; out['root_no_lock_commit'] = sha_bytes(b.encode()); texts['root_no_lock_commit'] = b
