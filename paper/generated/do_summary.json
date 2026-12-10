@@ -1,6 +1,6 @@
 {
- "note": "Round 22 B73 (CPU): generated/tables/do_summary.tex, Table 3 of the main text: the decoder-only combinations run in the model's own\nprompt format, one row each (8 rows): Gemma 2 2B weekday (ninth round), Gemma 3 12B weekday and month (fifteenth), Mistral-Small 24B weekday\nand month (sixteenth), Qwen3 32B weekday and month (sixteenth), and Gemma 2 2B month (fifteenth, descriptive: marked). The fifteenth round's\nMistral-Small units (prompts without the model's control tokens) are not rows.\nEvery number is read from the round's results/predictions.json (ninth round: ['DO'][model][domain]; fifteenth: ['tests'] or\n['descriptive']['DO/<model>/<domain>']; sixteenth: ['tests']['DO-M|DO-Q/<model>/<domain>']), except the layer, which no predictions.json\nrecords: it is read from the round's locked protocol.json (ninth round: do_sim/<model>/layer; later rounds: do/<model>/layer).\nColumns: layer; S-RRR one-way plus R_2N at ranks N-1 and N-2 (cells SRRR<r>/plus); the decoder-target slot editor C1: largest R_2N over its\n3 seeds and the seed median of D (cells C1_s<seed>/plus); the state-supervised slot editor C3-U4: seeds whose R_2N >= 0.95 (cells\nC3U4_s<seed>/plus), k of 3; readout agreement and the naive baseline (DO6); and whether every locked test (DO1a, DO1b, DO2-DO6; tests marked\nexploratory are not counted) holds: a check mark, else the names of the failed tests; a test the pre-check removed (holds = null) is\nmarked with a dagger. The per-seed values are written to generated/do_summary.json.",
- "ss_threshold": 0.95,
+ "note": "Round 22 B73 / round 24 B79 (CPU): generated/tables/do_summary.tex, the decoder-only table of the main text (Table 2 since round 24):\nthe decoder-only combinations run in the model's own prompt format, one row each (8 rows): Gemma 2 2B weekday (ninth round), Gemma 3\n12B weekday and month (fifteenth), Mistral-Small 24B weekday and month (sixteenth), Qwen3 32B weekday and month (sixteenth), and Gemma 2\n2B month (fifteenth, descriptive: marked). The fifteenth round's Mistral-Small units (prompts without the model's control tokens) are\nnot rows.\nEvery number is read from the round's results/predictions.json (ninth round: ['DO'][model][domain]; fifteenth: ['tests'] or\n['descriptive']['DO/<model>/<domain>']; sixteenth: ['tests']['DO-M|DO-Q/<model>/<domain>']); the layer, which no predictions.json\nrecords, from the round's locked protocol.json (ninth round: do_sim/<model>/layer; later rounds: do/<model>/layer); the conditions the\nlatent pre-check removed, with their decoded values, from the ledger (generated/predictions_all.json, field 'removed', as\nderived_r24._removed reads it).\nRound 24 B79 (LEAD_ROUND24 section 4): columns model, domain, S-RRR one-way plus R_2N at rank N-2 (cell SRRR<N-2>/plus), the\ndecoder-target slot editor C1: seed median of D (cells C1_s<seed>/plus), the state-supervised slot editor C3-U4: seeds whose\nR_2N >= 0.90 (the main text's 'composes'; cells C3U4_s<seed>/plus), k of 3, readout agreement / naive baseline (DO6), the locked tests\n(a check mark if every locked, non-exploratory test held, else the failed ones) and the removed conditions (DO2a: the alternating half\nof DO2; a cross if the condition fails when decoded). The two constant columns of round 22 (S-RRR at N-1, 1.00 in every row; C1 R_2N,\n0.00 in every row) are asserted and stated in the caption. Width (icml2027: footnotesize 9 pt, column 234.88 pt): with the full model\nnames, or with the layer column, the table does not fit at any usable column separation (measured with the paper's own preamble), so\nthe layer and the model sizes are in the caption, the names are short, and a cell with two removed conditions is set on two lines.\nLeading zeros are kept. The per-seed values are written to generated/do_summary.json.",
+ "ss_threshold": 0.9,
  "rows": [
   {
    "round": "v9",
@@ -27,7 +27,6 @@
      "D": 0.8375
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 0.8375,
    "ss_per_seed": {
     "45": 1.0,
@@ -67,7 +66,6 @@
      "D": 1.0
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 1.0,
    "ss_per_seed": {
     "68": 0.48125,
@@ -79,7 +77,16 @@
    "naive": 0.6142361111111111,
    "failed": [],
    "removed": [
-    "DO5"
+    {
+     "condition": "DO2a",
+     "meets": true,
+     "decoded": 0.9875
+    },
+    {
+     "condition": "DO5",
+     "meets": false,
+     "decoded": 0.875
+    }
    ],
    "exploratory": [],
    "cls": "as expected"
@@ -109,7 +116,6 @@
      "D": 1.0
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 1.0,
    "ss_per_seed": {
     "68": 0.0,
@@ -123,7 +129,16 @@
     "DO3"
    ],
    "removed": [
-    "DO5"
+    {
+     "condition": "DO1a",
+     "meets": true,
+     "decoded": 1.0
+    },
+    {
+     "condition": "DO5",
+     "meets": false,
+     "decoded": 0.0
+    }
    ],
    "exploratory": [
     "DO1a"
@@ -155,7 +170,6 @@
      "D": 1.0
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 1.0,
    "ss_per_seed": {
     "71": 1.0,
@@ -166,7 +180,13 @@
    "agreement": 0.9899305555555555,
    "naive": 0.6697916666666667,
    "failed": [],
-   "removed": [],
+   "removed": [
+    {
+     "condition": "DO2a",
+     "meets": false,
+     "decoded": 0.8875
+    }
+   ],
    "exploratory": [],
    "cls": "as expected"
   },
@@ -195,7 +215,6 @@
      "D": 1.0
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 1.0,
    "ss_per_seed": {
     "71": 1.0,
@@ -209,7 +228,11 @@
     "DO2"
    ],
    "removed": [
-    "DO5"
+    {
+     "condition": "DO5",
+     "meets": true,
+     "decoded": 1.0
+    }
    ],
    "exploratory": [],
    "cls": "against"
@@ -239,7 +262,6 @@
      "D": 0.90625
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 0.90625,
    "ss_per_seed": {
     "71": 1.0,
@@ -279,7 +301,6 @@
      "D": 1.0
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 1.0,
    "ss_per_seed": {
     "71": 1.0,
@@ -319,7 +340,6 @@
      "D": 1.0
     }
    },
-   "c1_max_R2N": 0.0,
    "c1_median_D": 1.0,
    "ss_per_seed": {
     "68": 1.0,
