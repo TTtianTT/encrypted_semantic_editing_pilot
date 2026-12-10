@@ -97,7 +97,7 @@ claims:
     numbers:
       - {macro: CLtwobRelWeekday, file: experiments/composability_mechanisms_v3/results/patch/p5_transplant_bart.json, path: weekday~1median/classes/relative, fmt: '{:.2f}', note: 'v4 P5 transplant, BART, fraction relative'}
       - {macro: CLtwobRelMonth, file: experiments/composability_mechanisms_v3/results/patch/p5_transplant_bart.json, path: month~1median/classes/relative, fmt: '{:.2f}'}
-      - {macro: CLtwobRelOtherMax, derived: v4_p5_bart_other_rel_max, fmt: '{:.2f}', note: 'BART compass, egoside, daysago: largest relative fraction'}
+      - {macro: CLtwobRelOtherMax, derived: v4_p5_bart_other_rel_max, fmt: '{:.2f}', round: up, note: 'BART compass, egoside, daysago: largest relative fraction'}
       - {macro: CLtwobRelTfiveMin, derived: v4_p5_t5_rel_min, fmt: '{:.2f}'}
   - id: CL3
     zh: 只用解码器监督，展开训练只学到计步捷径
@@ -285,10 +285,10 @@ claims:
     notes: ['The four Q16 cells were locked because FF-r had reached 1.0 there in the exploratory v4 R1 run (v5 PLAN, unit F). At the other T5Gemma cells of that run with r >= N - 1 where RRR-r fails (hour r11 and r12, compass8 r7 and r8), FF-r reached at most {CLtenOtherFFMax}.']
     numbers:
       - {macro: CLtenCells, file: experiments/composability_mechanisms_v4/results/predictions.json, path: F/Q16/n, fmt: '{:d}'}
-      - {macro: CLtenRRRMax, derived: v5_f_rrr_max, fmt: '{:.3f}'}
+      - {macro: CLtenRRRMax, derived: v5_f_rrr_max, fmt: '{:.2f}', round: up}
       - {macro: CLtenFFMin, derived: v5_f_ff_min, fmt: '{:.2f}'}
       - {macro: CLtenOtherN, derived: v4_r1_t5_other_n, fmt: '{:d}', note: 'v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells'}
-      - {macro: CLtenOtherFFMax, derived: v4_r1_t5_other_ffmax, fmt: '{:.2f}', note: 'largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)'}
+      - {macro: CLtenOtherFFMax, derived: v4_r1_t5_other_ffmax, fmt: '{:.2f}', round: up, note: 'largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)'}
       - {macro: CLtenBartFFMax, derived: v5_f_bart_ff_max, fmt: '{:.2f}', note: 'v5 F exploratory BART grid: largest FF-r one-way R_2N (all below N - 1 on BART; FF helps only partly there)'}
   - id: CL11
     zh: 对称不是必要条件
@@ -327,12 +327,12 @@ claims:
     figures: [figS2, figS3]
     exploratory_sources: [v8 E2 (e2_run.json) and E2b (e2b.json, AMENDMENT_02)]
     numbers:
-      - {macro: CLthirteenEtwoRthirtyMax, derived: v8_e2_r30_max, fmt: '{:.2f}'}
+      - {macro: CLthirteenEtwoRthirtyMax, derived: v8_e2_r30_max, fmt: '{:.2f}', round: up}
       - {macro: CLthirteenEtwoDistLo, derived: v8_e2_d100_r32_lo, fmt: '{:.0f}'}
       - {macro: CLthirteenEtwoDistHi, derived: v8_e2_d100_r32_hi, fmt: '{:.0f}'}
       - {macro: CLthirteenEtwoDistFullLo, derived: v8_e2_d100_full_lo, fmt: '{:.0f}'}
       - {macro: CLthirteenEtwoDistFullHi, derived: v8_e2_d100_full_hi, fmt: '{:.0f}'}
-      - {macro: CLthirteenEtwoDirMin, derived: v8_e2b_dir_min, fmt: '{:.2f}'}
+      - {macro: CLthirteenEtwoDirMin, derived: v8_e2b_dir_min, fmt: '{:.2f}', round: down}
       - {macro: CLthirteenBtwo, file: experiments/composability_mechanisms_v4/results/predictions.json, path: B/B2/max, fmt: '{:.2f}'}
       - {macro: CLthirteenTokU, file: experiments/composability_mechanisms_v4/results/predictions.json, path: B/B3/TokU, fmt: '{:.2f}'}
       - {macro: CLthirteenAttTwoLEightThirty, file: experiments/composability_mechanisms_v5/results/predictions.json, path: K/K2/max_R30, fmt: '{:.2f}'}
@@ -348,7 +348,7 @@ claims:
       - {macro: CLthirteenSeedB, file: experiments/composability_mechanisms_v5/results/report_ci.json, path: bart~1bind3~1Att2LU8_s43~1plus~1R30/rate, fmt: '{:.2f}'}
       - {macro: CLthirteenSeedC, file: experiments/composability_mechanisms_v5/results/report_ci.json, path: bart~1bind3~1Att2LU8_s44~1plus~1R30/rate, fmt: '{:.2f}'}
       - {macro: CLthirteenNameSeedB, file: experiments/composability_mechanisms_v5/results/report_ci.json, path: bart~1name3~1Att2LU8_s43~1plus~1R30/rate, fmt: '{:.2f}', note: 'name3 Att2L-U8 seed 43'}
-      - {macro: CLthirteenHundredMax, derived: v7_k5_r100_max, fmt: '{:.3f}', note: 'v7 K5: max R_100 of Att2L-U8 over the 8 seeds'}
+      - {macro: CLthirteenHundredMax, derived: v7_k5_r100_max, fmt: '{:.2f}', round: up, note: 'v7 K5: max R_100 of Att2L-U8 over the 8 seeds'}
       - {macro: CLthirteenSurvivors, derived: v7_k_survivors, fmt: '{:d}', note: 'Att2L-U8 seeds with R_30 >= 0.90 (v7, of 8)'}
       - {macro: CLthirteenOrEightThirty, file: experiments/composability_mechanisms_v6/results/predictions.json, path: K/K7/median, fmt: '{:.2f}', note: 'v7 K7 horizon-matched OR-U8 median R_30'}
       - {macro: CLthirteenDistTen, derived: v7_k_dist10_med, fmt: '{:.1f}', note: 'exploratory: median over 8 seeds of the slot distance to the clean gold encoding over R_w at step 10'}
@@ -560,7 +560,7 @@ claims:
       - {macro: CLseventeenSynTfive, derived: v8_n2_t5, fmt: '{:.2f}'}
       - {macro: CLseventeenCOneRoneMin, derived: v8_n3_r1_min, fmt: '{:.2f}'}
       - {macro: CLseventeenCOneRtwoMax, derived: v8_n3_r2_max, fmt: '{:.2f}'}
-      - {macro: CLseventeenDMin, derived: v8_n3_d_min, fmt: '{:.3f}'}
+      - {macro: CLseventeenDMin, derived: v8_n3_d_min, fmt: '{:.2f}', round: down}
       - {macro: CLseventeenFoneBart, derived: v8_n4_f1p_bart, fmt: '{:.2f}'}
       - {macro: CLseventeenFoneTfive, derived: v8_n4_f1p_t5, fmt: '{:.2f}'}
       - {macro: CLseventeenFoneAltMin, derived: v8_n4_f1a_min, fmt: '{:.2f}'}
@@ -799,9 +799,9 @@ claims:
     numbers:
       - {macro: CLtwentythreeRotTzero, derived: v9_b5_t0_min, fmt: '{:.2f}'}
       - {macro: CLtwentythreeRotNat, derived: v9_b5_nat_min, fmt: '{:.3f}'}
-      - {macro: CLtwentythreeEllLo, derived: v9_p9b_ell_lo, fmt: '{:.3f}'}
-      - {macro: CLtwentythreeAngHi, derived: v9_p9b_ang_hi, fmt: '{:.3f}'}
-      - {macro: CLtwentythreeScrAngLo, derived: v9_p9b_scr_ang_lo, fmt: '{:.2f}'}
+      - {macro: CLtwentythreeEllLo, derived: v9_p9b_ell_lo, fmt: '{:.2f}', round: down}
+      - {macro: CLtwentythreeAngHi, derived: v9_p9b_ang_hi, fmt: '{:.2f}', round: up}
+      - {macro: CLtwentythreeScrAngLo, derived: v9_p9b_scr_ang_lo, fmt: '{:.2f}', round: down}
       - {macro: CLtwentythreeFundLo, derived: v9_p9b_f1share_lo, fmt: '{:.2f}'}
       - {macro: CLtwentythreeFundHi, derived: v9_p9b_f1share_hi, fmt: '{:.2f}'}
       - {macro: CLtwentythreeRotTzeroN, derived: v9_b5_n_t0, fmt: '{:d}', note: 'round 9 (B30): worlds per cell (backbone x domain x path) of the ninth-round rotation edits on templates (weekday, month), from the tracked shard archives'}
@@ -815,7 +815,7 @@ claims:
     numbers:
       - {macro: CLtwentyfourCells, derived: v9_s_cells, fmt: '{:d}'}
       - {macro: CLtwentyfourCOneRtwoMax, derived: v9_s_c1_r2_max, fmt: '{:.2f}'}
-      - {macro: CLtwentyfourCThreeMin, derived: v9_s_c3_min, fmt: '{:.2f}'}
+      - {macro: CLtwentyfourCThreeMin, derived: v9_s_c3_min, fmt: '{:.2f}', round: down}
       - {macro: CLtwentyfourSBartWeekdayCOneRtwoVal, file: experiments/composability_mechanisms_v9/results/st2.json, path: S~1bart~1weekday~1C1_R2/value, fmt: '{:.2f}', note: 'ST: v9 S, new seeds 45-49 pooled'}
       - {macro: CLtwentyfourSBartWeekdayCOneRtwoN, file: experiments/composability_mechanisms_v9/results/st2.json, path: S~1bart~1weekday~1C1_R2/n, fmt: '{:,d}'}
       - {macro: CLtwentyfourSBartWeekdayCOneRtwoLo, file: experiments/composability_mechanisms_v9/results/st2.json, path: S~1bart~1weekday~1C1_R2/ci95/0, fmt: '{:.2f}'}
@@ -922,7 +922,7 @@ claims:
     numbers:
       - {macro: CLtwentysevenVfiveBart, derived: v9_p9c_v5_bart, fmt: '{:.3f}'}
       - {macro: CLtwentysevenVfiveTfive, derived: v9_p9c_v5_t5, fmt: '{:.3f}'}
-      - {macro: CLtwentysevenVfiveLo, derived: v9_p9c_v5_lo, fmt: '{:.3f}'}
+      - {macro: CLtwentysevenVfiveLo, derived: v9_p9c_v5_lo, fmt: '{:.2f}', round: down}
       - {macro: CLtwentysevenNatTfive, derived: v9_p9c_nat_t5, fmt: '{:.3f}'}
       - {macro: CLtwentysevenNatTfiveLo, derived: v9_p9c_nat_t5_lo, fmt: '{:.3f}'}
       - {macro: CLtwentysevenLbLo, derived: v9_p9c_lb_lo, fmt: '{:.2f}'}
@@ -968,16 +968,16 @@ claims:
     notes: ['CV-best and CV differ only in the learning rate and the number of updates (DEVIATIONS 13 of v10).']
     figures: []
     numbers:
-      - {macro: CLtwentynineBestROneMin, derived: v10_best_r1_min, fmt: '{:.3f}', note: 'CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1'}
+      - {macro: CLtwentynineBestROneMin, derived: v10_best_r1_min, fmt: '{:.2f}', round: down, note: 'CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1'}
       - {macro: CLtwentynineBestRTwoMax, derived: v10_best_r2_max, fmt: '{:.2f}'}
       - {macro: CLtwentynineBestDMin, derived: v10_best_d_min, fmt: '{:.2f}'}
       - {macro: CLtwentynineBestSeeds, derived: v10_best_seeds, fmt: '{:d}'}
       - {macro: CLtwentynineBestCells, derived: v10_best_cells, fmt: '{:d}'}
       - {macro: CLtwentynineBestLr, derived: v10_best_lr, fmt: '{:g}', note: 'selected learning rate, identical in all 4 cells'}
       - {macro: CLtwentynineCOneLr, derived: v10_c1_lr, fmt: '{:g}', note: 'C1 learning rate = smallest grid learning rate / 10 (the grid is 10x and 100x the C1 rate, DEVIATIONS 13)'}
-      - {macro: CLtwentynineDefPlusMax, derived: v10_def_plus_max, fmt: '{:.2f}', note: 'BART, C1 setting (CVc1, CVslot), plus path R_1, max over seeds'}
+      - {macro: CLtwentynineDefPlusMax, derived: v10_def_plus_max, fmt: '{:.2f}', round: up, note: 'BART, C1 setting (CVc1, CVslot), plus path R_1, max over seeds'}
       - {macro: CLtwentynineDefMinusMin, derived: v10_def_minus_min, fmt: '{:.2f}'}
-      - {macro: CLtwentynineDefTfiveMax, derived: v10_def_t5_max, fmt: '{:.2f}', note: 'T5Gemma, C1 setting, R_1 max over seeds and both paths'}
+      - {macro: CLtwentynineDefTfiveMax, derived: v10_def_t5_max, fmt: '{:.2f}', round: up, note: 'T5Gemma, C1 setting, R_1 max over seeds and both paths'}
       - {macro: CLtwentynineStMax, derived: v10_st_max, fmt: '{:.2f}', note: 'CVst R_1 max'}
       - {macro: CLtwentynineCVDBartMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/bart~1CV/D/unit_min, fmt: '{:.2f}', note: 'Table 2 (st3): range of D over the CV (seed, cell, path) units'}
       - {macro: CLtwentynineCVDTfiveMin, file: experiments/composability_mechanisms_v9/results/st3.json, path: rows/t5~1CV/D/unit_min, fmt: '{:.2f}', note: 'Table 2 (st3): range of D over the CV (seed, cell, path) units'}
@@ -1012,8 +1012,8 @@ claims:
       - {macro: CLthirtyRtwoNMax, derived: v10_tf_r2n_max, fmt: '{:.2f}', note: 'admitted seeds, one-way R_2N'}
       - {macro: CLthirtyROneMin, derived: v10_tf_r1_min, fmt: '{:.2f}', note: 'TFcyc and TFinv admitted seeds, plus path'}
       - {macro: CLthirtyRTwoMax, derived: v10_tf_r2_max, fmt: '{:.2f}'}
-      - {macro: CLthirtyDMin, derived: v10_tf_d_min, fmt: '{:.2f}'}
-      - {macro: CLthirtyResidMax, derived: v10_tf_resid_max, fmt: '{:.3f}', note: 'dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors'}
+      - {macro: CLthirtyDMin, derived: v10_tf_d_min, fmt: '{:.2f}', round: down}
+      - {macro: CLthirtyResidMax, derived: v10_tf_resid_max, fmt: '{:.2f}', round: up, note: 'dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors'}
       - {macro: CLthirtyInvAltBartLo, derived: v10_inv_alt_bart_lo, fmt: '{:.2f}', note: 'TFinv alternating-path R_2N over admitted seeds'}
       - {macro: CLthirtyInvAltBartHi, derived: v10_inv_alt_bart_hi, fmt: '{:.2f}'}
       - {macro: CLthirtyInvAltTfiveLo, derived: v10_inv_alt_t5_lo, fmt: '{:.2f}'}
@@ -1034,7 +1034,7 @@ claims:
     numbers:
       - {macro: CLthirtyoneSlotCells, derived: v10_slot_cells, fmt: '{:d}'}
       - {macro: CLthirtyoneSlotBelowMax, derived: v10_slot_below_max, fmt: '{:.2f}', note: 'RK-slot one-way R_2N, max over grid ranks r <= N - 2'}
-      - {macro: CLthirtyoneSlotNminusTwoMax, derived: v10_slot_nm2_max, fmt: '{:.2f}', note: 'RK-slot one-way R_2N at r = N - 2, max over combinations'}
+      - {macro: CLthirtyoneSlotNminusTwoMax, derived: v10_slot_nm2_max, fmt: '{:.2f}', round: up, note: 'RK-slot one-way R_2N at r = N - 2, max over combinations'}
       - {macro: CLthirtyoneJudged, derived: v10_rk_judged, fmt: '{:d}'}
       - {macro: CLthirtyoneTokens, derived: v10_rk_tokens, fmt: '{:d}'}
       - {macro: CLthirtyoneTfiveMonthFull, derived: v10_rk_t5_month_full, fmt: '{:.2f}', note: 'T5Gemma month RK-full r = N - 1 one-way R_2N'}
@@ -1044,7 +1044,7 @@ claims:
       - {macro: CLthirtyoneRstarTfiveHour, file: experiments/composability_mechanisms_v9/results/predictions.json, path: RK/t5~1hour/rstar_full, fmt: '{:d}', note: 'r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)'}
       - {macro: CLthirtyoneRstarTfiveCompass, file: experiments/composability_mechanisms_v9/results/predictions.json, path: RK/t5~1compass8/rstar_full, fmt: '{:d}', note: 'r* of the full-sequence RRR-r (smallest grid rank with one-way R_2N >= 0.95)'}
       - {macro: CLthirtyoneRstarLLMonth, derived: v8_ll_month_rstar, fmt: '{}', note: 'v8 ladder (exploratory), T5Gemma L-L month: r* of RRR-r on the grid up to 16 (as Table 10)'}
-      - {macro: CLthirtyoneRuleBound, derived: v10_rk_rule_bound, fmt: '{:.2f}', note: 'the bound of the locked RK rule: RK-full one-way R_2N <= 0.50 at r = N - 1'}
+      - {macro: CLthirtyoneRuleBound, derived: v10_rk_rule_bound, fmt: '{:.2f}', round: up, note: 'the bound of the locked RK rule: RK-full one-way R_2N <= 0.50 at r = N - 1'}
   - id: CL32
     zh: 全序列算子牺牲的是基频（v10 RK_fund）
     en: A full-sequence operator at rank N - 1 sacrifices the fundamental plane.
@@ -1056,7 +1056,7 @@ claims:
       - {macro: CLthirtytwoFund, derived: v10_fund_n, fmt: '{:d}'}
       - {macro: CLthirtytwoRhoOneLo, derived: v10_rho1_lo, fmt: '{:.2f}'}
       - {macro: CLthirtytwoRhoOneHi, derived: v10_rho1_hi, fmt: '{:.2f}'}
-      - {macro: CLthirtytwoRhoOtherMin, derived: v10_rho_other_min, fmt: '{:.3f}'}
+      - {macro: CLthirtytwoRhoOtherMin, derived: v10_rho_other_min, fmt: '{:.2f}', round: down}
   - id: CL33
     zh: 非循环的序数属性（v10 ORD）
     en: On a non-cyclic ordinal attribute the CE editor again writes an instruction, and state-supervised editors compose.
@@ -1068,7 +1068,7 @@ claims:
       - {macro: CLthirtythreeCOneROne, derived: v10_ord_c1_r1, fmt: '{:.2f}'}
       - {macro: CLthirtythreeCOneRTwo, derived: v10_ord_c1_r2, fmt: '{:.2f}'}
       - {macro: CLthirtythreeCOneD, derived: v10_ord_c1_d, fmt: '{:.2f}'}
-      - {macro: CLthirtythreeRRRBart, derived: v10_ord_rrr_bart, fmt: '{:.3f}', note: 'min of the plus and minus R_6'}
+      - {macro: CLthirtythreeRRRBart, derived: v10_ord_rrr_bart, fmt: '{:.2f}', round: down, note: 'min of the plus and minus R_6'}
       - {macro: CLthirtythreeRRRTfive, derived: v10_ord_rrr_t5, fmt: '{:.2f}'}
       - {macro: CLthirtythreeRRRTfiveROne, derived: v10_ord_rrr_t5_r1, fmt: '{:.2f}'}
       - {macro: CLthirtythreeRRRTfiveD, derived: v10_ord_rrr_t5_d, fmt: '{:.2f}'}
@@ -1100,8 +1100,8 @@ claims:
     exploratory_sources: [v10 HP (hp_<bb>.json), v10 hp_src (post-lock, DEVIATIONS 16)]
     figures: [figHP]
     numbers:
-      - {macro: CLthirtyfiveStateMax, derived: v10_hp_state_max, fmt: '{:.2f}', note: 'RRR-16 and C3-U4, max over backbones, domains, planes and steps of the median d_k'}
-      - {macro: CLthirtyfiveLoReFTBartLow, derived: v10_hp_lbart_low, fmt: '{:.2f}'}
+      - {macro: CLthirtyfiveStateMax, derived: v10_hp_state_max, fmt: '{:.2f}', round: up, note: 'RRR-16 and C3-U4, max over backbones, domains, planes and steps of the median d_k'}
+      - {macro: CLthirtyfiveLoReFTBartLow, derived: v10_hp_lbart_low, fmt: '{:.2f}', round: up}
       - {macro: CLthirtyfiveLoReFTBartHigh, derived: v10_hp_lbart_high, fmt: '{:.2f}'}
       - {macro: CLthirtyfiveLoReFTTfiveFund, derived: v10_hp_lt5_fund, fmt: '{:.2f}'}
       - {macro: CLthirtyfiveCOneMed, derived: v10_hp_c1_med, fmt: '{:.2f}', note: 'median d_k pooled over backbones, domains, planes and t >= 2'}
@@ -1130,7 +1130,7 @@ claims:
       - {macro: CLthirtysixFalseAlarmN, file: experiments/composability_mechanisms_v9/results/da.json, path: false_alarm_P_main/cells, fmt: '{:d}'}
       - {macro: CLthirtysixFalseAccept, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_P_main/accepted_not_composable, fmt: '{:d}'}
       - {macro: CLthirtysixFalseAcceptN, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_P_main/accepted, fmt: '{:d}'}
-      - {macro: CLthirtysixInstrDMin, derived: v10_instr_d_min, fmt: '{:.2f}', note: 'CV-best and admitted TF on 3 paths, ORD-C1 on 2 paths'}
+      - {macro: CLthirtysixInstrDMin, derived: v10_instr_d_min, fmt: '{:.2f}', round: down, note: 'CV-best and admitted TF on 3 paths, ORD-C1 on 2 paths'}
       - {macro: CLthirtysixInstrPaths, derived: v10_instr_paths, fmt: '{:d}'}
       - {macro: CLthirtysixTrainedN, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_trained_state/cells, fmt: '{:d}', note: 'cells of editors trained with the state target'}
       - {macro: CLthirtysixTrainedAccepted, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_trained_state/accepted, fmt: '{:d}', note: 'of those, cells with D <= 0.20'}
@@ -1218,7 +1218,7 @@ claims:
       - {macro: CLthirtynineROneMin, derived: v11_pc_r1_min, fmt: '{:.2f}'}
       - {macro: CLthirtynineUfourRfourMin, derived: v11_pcu4_r4_min, fmt: '{:.2f}', note: 'PC-U4, min over cells, seeds and the two one-way paths of R_4'}
       - {macro: CLthirtynineUfourRsevenMax, derived: v11_pcu4_r7_max, fmt: '{:.2f}'}
-      - {macro: CLthirtynineDTenMax, derived: v11_pc_d10_max, fmt: '{:.3f}', note: 'PC1 and PC-U4 at beta 10, max D over combinations and seeds'}
+      - {macro: CLthirtynineDTenMax, derived: v11_pc_d10_max, fmt: '{:.2f}', round: up, note: 'PC1 and PC-U4 at beta 10, max D over combinations and seeds'}
       - {macro: CLthirtyninePConlyROneLo, derived: v11_pconly_r1_min, fmt: '{:.2f}', note: 'PC-only-U4 (descriptive)'}
       - {macro: CLthirtyninePConlyROneHi, derived: v11_pconly_r1_max, fmt: '{:.2f}'}
   - id: CL40
@@ -1235,7 +1235,8 @@ claims:
       - {macro: CLfortyCOneTwoTfiveLo, derived: v11_cons_c1_r2_t5_lo, fmt: '{:.2f}'}
       - {macro: CLfortyCOneTwoTfiveHi, derived: v11_cons_c1_r2_t5_hi, fmt: '{:.2f}'}
       - {macro: CLfortyWorlds, derived: v11_cons_worlds, fmt: '{:d}'}
-      - {macro: CLfortyReaderRRRMin, derived: v11_cons_reader_rrr_min, fmt: '{:.3f}', note: 'frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)'}
+      - {macro: CLfortyReaderRRRMin, derived: v11_cons_reader_rrr_min, fmt: '{:.2f}', note: 'frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)'}
+      - {macro: CLfortyReaderRRRMinBd, derived: v11_cons_reader_rrr_min, fmt: '{:.2f}', round: down, note: 'frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)'}
       - {macro: CLfortyReaderCThreeBartLo, derived: v11_cons_reader_c3_bart_wd_lo, fmt: '{:.2f}', note: 'frozen reader after step 24, BART C3-U4, weekday, range over seeds'}
       - {macro: CLfortyReaderCThreeBartHi, derived: v11_cons_reader_c3_bart_wd_hi, fmt: '{:.2f}'}
       - {macro: CLfortyReaderOtherWdMin, derived: v11_cons_reader_other_wd_min, fmt: '{:.2f}', note: 'frozen reader after step 24, S-RRR and C3-U4, weekday, min over backbones and seeds (descriptive)'}
@@ -1250,7 +1251,7 @@ claims:
     numbers:
       - {macro: CLfortyoneCombos, derived: v11_fa_combos, fmt: '{:d}'}
       - {macro: CLfortyoneHfit, derived: v11_fa_hfit, fmt: '{:d}'}
-      - {macro: CLfortyoneAsMax, derived: v11_fa_as_max_hfit, fmt: '{:.2f}', note: 'FA-as one-way R_2N at r = N - 1, max over the H-fit combinations and both paths'}
+      - {macro: CLfortyoneAsMax, derived: v11_fa_as_max_hfit, fmt: '{:.2f}', round: up, note: 'FA-as one-way R_2N at r = N - 1, max over the H-fit combinations and both paths'}
       - {macro: CLfortyoneSsMin, derived: v11_fa_ss_min, fmt: '{:.2f}'}
       - {macro: CLfortyoneWMin, derived: v11_fa_w_min, fmt: '{:.2f}', note: 'FA-w (slot weighted like the context), every rank tested, min'}
       - {macro: CLfortyoneTfiveMonthPlus, derived: v11_fa_t5_month_as_plus, fmt: '{:.2f}'}
@@ -1268,10 +1269,10 @@ claims:
     figures: []
     numbers:
       - {macro: CLfortytwoTradeoff, derived: v11_tfb_tradeoff, fmt: '{:d}'}
-      - {macro: CLfortytwoROneMin, derived: v11_tfb_r1_min, fmt: '{:.2f}', note: 'admitted seeds at the judged betas'}
+      - {macro: CLfortytwoROneMin, derived: v11_tfb_r1_min, fmt: '{:.2f}', round: down, note: 'admitted seeds at the judged betas'}
       - {macro: CLfortytwoRtwoMax, derived: v11_tfb_r2_max, fmt: '{:.2f}'}
-      - {macro: CLfortytwoDMin, derived: v11_tfb_d_min, fmt: '{:.2f}'}
-      - {macro: CLfortytwoUnadmittedROneMax, derived: v11_tfb_unadmitted_r1_max, fmt: '{:.3f}', note: 'editors that failed admission (descriptive)'}
+      - {macro: CLfortytwoDMin, derived: v11_tfb_d_min, fmt: '{:.2f}', round: down}
+      - {macro: CLfortytwoUnadmittedROneMax, derived: v11_tfb_unadmitted_r1_max, fmt: '{:.2f}', round: up, note: 'editors that failed admission (descriptive)'}
       - {macro: CLfortytwoResidLo, derived: v11_tfb_resid_lo, fmt: '{:.2f}', note: 'relative closure or inverse residual, cell median, confirmation worlds (descriptive)'}
       - {macro: CLfortytwoResidHi, derived: v11_tfb_resid_hi, fmt: '{:.2f}'}
   - id: CL43
@@ -1285,7 +1286,7 @@ claims:
       - {macro: CLfortythreeBeam, derived: v11_ds_beam, fmt: '{:.3f}'}
       - {macro: CLfortythreeWorlds, derived: v11_ds_worlds, fmt: '{:d}'}
       - {macro: CLfortythreeN, derived: v11_ds_n, fmt: '{:d}'}
-      - {macro: CLfortythreeCOneBeamMax, derived: v11_ds_c1_beam_max, fmt: '{:.3f}'}
+      - {macro: CLfortythreeCOneBeamMax, derived: v11_ds_c1_beam_max, fmt: '{:.2f}', round: up}
       - {macro: CLfortythreeSeeds, derived: v11_ds_c3_seeds, fmt: '{:d}'}
       - {macro: CLfortythreeMinusBartWeekday, derived: v11_ds_c3_minus_bart_weekday, fmt: '{:d}', note: 'greedy, one-way minus R_2N >= 0.90'}
       - {macro: CLfortythreeMinusBartMonth, derived: v11_ds_c3_minus_bart_month, fmt: '{:d}'}
@@ -1342,7 +1343,7 @@ claims:
       - {macro: CLfortysixBartAdmitted, derived: v11_dr_bart_admitted, fmt: '{:d}'}
       - {macro: CLfortysixBartUpdates, derived: v11_dr_bart_updates, fmt: '{:,d}'}
       - {macro: CLfortysixBartRtwoPlus, derived: v11_dr_bart_r2_plus_max, fmt: '{:.2f}'}
-      - {macro: CLfortysixBartDevROne, derived: v11_dr_bart_dev_r1_max, fmt: '{:.2f}', note: 'dev step-1 success of the plus editor after retraining, max over seeds'}
+      - {macro: CLfortysixBartDevROne, derived: v11_dr_bart_dev_r1_max, fmt: '{:.2f}', round: up, note: 'dev step-1 success of the plus editor after retraining, max over seeds'}
       - {macro: CLfortysixTfiveAdmitted, derived: v11_dr_t5_admitted, fmt: '{:d}'}
       - {macro: CLfortysixTfivePlusMin, derived: v11_dr_t5_plus_min, fmt: '{:.2f}'}
       - {macro: CLfortysixTfiveMinusOK, derived: v11_dr_t5_minus_ok, fmt: '{:d}'}
@@ -1369,7 +1370,7 @@ claims:
       - {macro: CLfortysevenTFinvAltTfiveLo, derived: v12_ws_tfinv_alt_t5_lo, fmt: '{:.2f}'}
       - {macro: CLfortysevenTFinvAltTfiveHi, derived: v12_ws_tfinv_alt_t5_hi, fmt: '{:.2f}'}
       - {macro: CLfortysevenTFinvAltBartMax, derived: v12_ws_tfinv_alt_bart_max, fmt: '{:.2f}'}
-      - {macro: CLfortysevenCOneInplaneMax, derived: v12_ws_c1_inplane_max, fmt: '{:.2f}', note: 'share of the step-1 write in the slot planes, WS-C1, max (descriptive)'}
+      - {macro: CLfortysevenCOneInplaneMax, derived: v12_ws_c1_inplane_max, fmt: '{:.2f}', round: up, note: 'share of the step-1 write in the slot planes, WS-C1, max (descriptive)'}
       - {macro: CLfortysevenRefInplaneLo, derived: v12_ws_ref_inplane_lo, fmt: '{:.2f}', note: 'the same share for the untrained RRR-16 start'}
       - {macro: CLfortysevenRefInplaneHi, derived: v12_ws_ref_inplane_hi, fmt: '{:.2f}'}
       - {macro: CLfortysevenHalfMax, derived: v12_ws_alpha_half_max, fmt: '{:.2f}', note: 'WS-C1 started from half the write (descriptive), R_2N max'}
@@ -1428,7 +1429,7 @@ claims:
       - {macro: CLfiftyReadSRRRTfiveLo, derived: v12_c2_read_srrr_t5_lo, fmt: '{:.2f}', note: 'reader, weekday head, step 48, S-RRR T5Gemma (expected drift)'}
       - {macro: CLfiftyReadSRRRTfiveHi, derived: v12_c2_read_srrr_t5_hi, fmt: '{:.2f}'}
       - {macro: CLfiftyReadRRRTfiveMin, derived: v12_c2_read_rrr_t5_min, fmt: '{:.2f}'}
-      - {macro: CLfiftyReadMonthStateMin, derived: v12_c2_read_month_state_min, fmt: '{:.2f}'}
+      - {macro: CLfiftyReadMonthStateMin, derived: v12_c2_read_month_state_min, fmt: '{:.2f}', round: down}
       - {macro: CLfiftyAgainst, derived: v12_c2_against, fmt: '{:d}'}
       - {macro: CLfiftyReadRRRBartStepOne, derived: v12_c2_read_rrr_bart_step1, fmt: '{:.2f}', note: 'reader, weekday, after the first step, RRR-16 BART, min over direction pairs (control)'}
       - {macro: CLfiftyReadCThreeWdMin, derived: v12_c2_read_c3_wd_min, fmt: '{:.2f}', note: 'reader, weekday, step 48, C3-U4, min over backbones, seeds and direction pairs'}
@@ -1547,7 +1548,7 @@ claims:
       - {macro: CLfiftyfourOneStepN, derived: v13_alt_onestep_n, fmt: '{:d}'}
       - {macro: CLfiftyfourOneStepFail, derived: v13_alt_onestep_fail, fmt: '{:d}'}
       - {macro: CLfiftyfourTfiveMonthN, derived: v13_alt_t5_month_n, fmt: '{:d}'}
-      - {macro: CLfiftyfourTfiveMonthMax, derived: v13_alt_t5_month_max, fmt: '{:.2f}'}
+      - {macro: CLfiftyfourTfiveMonthMax, derived: v13_alt_t5_month_max, fmt: '{:.2f}', round: up}
   - id: CL55
     zh: 以 D ≤ 0.20 作接受规则（跨轮，描述性）：记录了逐路径 D 的各轮中，被接受的单位里有相当一部分不组合
     en: Used as an acceptance rule across the rounds that recorded D per path, the step-1 check D <= 0.20 accepts many units that do not compose
@@ -1592,7 +1593,7 @@ claims:
     figures: []
     numbers:
       - {macro: CLfiftysevenAltLo, derived: v14_au_alt_lo, fmt: '{:.2f}'}
-      - {macro: CLfiftysevenAltHi, derived: v14_au_alt_hi, fmt: '{:.2f}'}
+      - {macro: CLfiftysevenAltHi, derived: v14_au_alt_hi, fmt: '{:.2f}', round: up}
       - {macro: CLfiftysevenAltBartLo, derived: v14_au_alt_bart_lo, fmt: '{:.3f}'}
       - {macro: CLfiftysevenAltBartHi, derived: v14_au_alt_bart_hi, fmt: '{:.3f}'}
       - {macro: CLfiftysevenAltTfiveLo, derived: v14_au_alt_t5_lo, fmt: '{:.3f}'}
@@ -1621,7 +1622,7 @@ claims:
       - {macro: CLfiftyeightOneWayMin, derived: v14_wl2_oneway_min, fmt: '{:.2f}', note: 'plus and minus R_2N, every admitted WL2 editor'}
       - {macro: CLfiftyeightWsAltLo, derived: v14_wl2_ws_alt_lo, fmt: '{:.2f}'}
       - {macro: CLfiftyeightWsAltHi, derived: v14_wl2_ws_alt_hi, fmt: '{:.2f}'}
-      - {macro: CLfiftyeightWsAltBartHi, derived: v14_wl2_ws_alt_bart_hi, fmt: '{:.3f}'}
+      - {macro: CLfiftyeightWsAltBartHi, derived: v14_wl2_ws_alt_bart_hi, fmt: '{:.2f}', round: up}
       - {macro: CLfiftyeightWsStayTfive, derived: v14_wl2_ws_stay_t5, fmt: '{:d}', note: 'T5Gemma seeds with all three paths >= 0.90'}
       - {macro: CLfiftyeightIdAltBartLo, derived: v14_wl2_id_alt_bart_lo, fmt: '{:.2f}'}
       - {macro: CLfiftyeightIdAltBartHi, derived: v14_wl2_id_alt_bart_hi, fmt: '{:.2f}'}
@@ -1714,7 +1715,7 @@ claims:
     counter_predictions: []
     figures: []
     numbers:
-      - {macro: CLsixtythreeAuAltAgree, derived: v14_svd_au_alt_lo, fmt: '{:.2f}'}
+      - {macro: CLsixtythreeAuAltAgree, derived: v14_svd_au_alt_lo, fmt: '{:.2f}', round: down}
       - {macro: CLsixtythreeWlAltAgree, derived: v14_svd_wl2_alt_lo, fmt: '{:.2f}'}
       - {macro: CLsixtythreeSimOkMax, derived: v14_svd_simok_decfail_max, fmt: '{:d}', note: 'largest count of worlds simulated to succeed but decoded to fail, any editor and path'}
   - id: CL64
@@ -1740,7 +1741,7 @@ claims:
     figures: []
     numbers:
       - {macro: CLsixtyfiveUnits, derived: v6_m5_sc_units, fmt: '{:d}', note: 'v6 M5 (D side locked), alternating exploratory: SC3U4, BART, three multi-template domains, seeds 42-44, plus and minus'}
-      - {macro: CLsixtyfiveOneWayMin, derived: v6_m5_sc_oneway_min, fmt: '{:.2f}'}
+      - {macro: CLsixtyfiveOneWayMin, derived: v6_m5_sc_oneway_min, fmt: '{:.2f}', round: down}
       - {macro: CLsixtyfiveDMax, derived: v6_m5_sc_d_max, fmt: '{:.2f}'}
       - {macro: CLsixtyfiveAltWeekdayLo, derived: v6_m5_sc_alt_weekday_min, fmt: '{:.2f}', note: 'M/exploratory/SC3U4'}
       - {macro: CLsixtyfiveAltWeekdayHi, derived: v6_m5_sc_alt_weekday_max, fmt: '{:.2f}'}
@@ -1758,11 +1759,11 @@ claims:
     numbers:
       - {macro: CLsixtysixSlotRtwoMax, derived: v15_sl_slot_r2_max, fmt: '{:.2f}', note: 'C1-slot, both one-way paths, every admitted seed (65-67), confirm5, 160 worlds'}
       - {macro: CLsixtysixSlotDMin, derived: v15_sl_slot_d_min, fmt: '{:.2f}'}
-      - {macro: CLsixtysixSlotOffMin, derived: v15_sl_slot_off_min, fmt: '{:.2f}', note: 'share of the step-1 write at the slot outside the span of the clean codes (WL definition)'}
+      - {macro: CLsixtysixSlotOffMin, derived: v15_sl_slot_off_min, fmt: '{:.2f}', round: down, note: 'share of the step-1 write at the slot outside the span of the clean codes (WL definition)'}
       - {macro: CLsixtysixSlotDistLo, derived: v15_sl_slot_dist_lo, fmt: '{:.1f}', note: 'median distance of the edited slot from c(x+1), in chords, per editor'}
       - {macro: CLsixtysixSlotDistHi, derived: v15_sl_slot_dist_hi, fmt: '{:.1f}'}
       - {macro: CLsixtysixCtxROneMin, derived: v15_sl_ctx_r1_min, fmt: '{:.2f}', note: 'C1-ctx (descriptive)'}
-      - {macro: CLsixtysixCtxRtwoMax, derived: v15_sl_ctx_r2_max, fmt: '{:.3f}'}
+      - {macro: CLsixtysixCtxRtwoMax, derived: v15_sl_ctx_r2_max, fmt: '{:.2f}', round: up}
       - {macro: CLsixtysixRtwoNMax, derived: v15_sl_r2n_max, fmt: '{:.2f}', note: 'every SL editor (slot, context, all tokens), one-way and alternating'}
       - {macro: CLsixtysixAllCtxLo, derived: v15_sl_all_ctx_lo, fmt: '{:.2f}', note: 'C1-all: share of the step-1 write on the other tokens'}
       - {macro: CLsixtysixAllCtxHi, derived: v15_sl_all_ctx_hi, fmt: '{:.2f}'}
@@ -1780,7 +1781,7 @@ claims:
       - {macro: CLsixtysevenAltBartHi, derived: v15_ss_alt_bart_hi, fmt: '{:.2f}'}
       - {macro: CLsixtysevenAltTfiveLo, derived: v15_ss_alt_t5_lo, fmt: '{:.2f}'}
       - {macro: CLsixtysevenAltTfiveHi, derived: v15_ss_alt_t5_hi, fmt: '{:.2f}'}
-      - {macro: CLsixtysevenOffBartMax, derived: v15_ss_off_bart_max, fmt: '{:.2f}', note: 'share of the step-1 write at the slot outside the span of the clean codes'}
+      - {macro: CLsixtysevenOffBartMax, derived: v15_ss_off_bart_max, fmt: '{:.2f}', round: up, note: 'share of the step-1 write at the slot outside the span of the clean codes'}
       - {macro: CLsixtysevenOffTfiveLo, derived: v15_ss_off_t5_lo, fmt: '{:.2f}'}
       - {macro: CLsixtysevenOffTfiveHi, derived: v15_ss_off_t5_hi, fmt: '{:.2f}'}
   - id: CL68
@@ -1794,7 +1795,7 @@ claims:
       - {macro: CLsixtyeightLocked, derived: v15_do_locked, fmt: '{:d}', note: 'confirm7; the ninth round rules (DO1a, DO2-DO6)'}
       - {macro: CLsixtyeightReplicates, derived: v15_do_replicates, fmt: '{:d}'}
       - {macro: CLsixtyeightSRRRMin, derived: v15_do_srrr_n1_min, fmt: '{:.2f}', note: 'S-RRR at rank N-1, plus path, one-way R_2N'}
-      - {macro: CLsixtyeightSRRRBelowMax, derived: v15_do_srrr_n2_max, fmt: '{:.3f}', note: 'S-RRR at rank N-2'}
+      - {macro: CLsixtyeightSRRRBelowMax, derived: v15_do_srrr_n2_max, fmt: '{:.2f}', note: 'S-RRR at rank N-2'}
       - {macro: CLsixtyeightCOneRtwoNMax, derived: v15_do_c1_r2n_max, fmt: '{:.2f}', note: 'decoder-trained slot editor, seeds 68-70'}
       - {macro: CLsixtyeightCOneDMin, derived: v15_do_c1_d_min, fmt: '{:.2f}', note: 'seed median per combination (DO4)'}
       - {macro: CLsixtyeightAgreeLo, derived: v15_do_agree_lo, fmt: '{:.2f}', note: 'DO6 latent readout against decoding'}
@@ -1816,9 +1817,9 @@ claims:
     counter_predictions: []
     figures: []
     numbers:
-      - {macro: CLsixtynineRtwoMax, derived: v15_ctrl_r2_max, fmt: '{:.3f}'}
+      - {macro: CLsixtynineRtwoMax, derived: v15_ctrl_r2_max, fmt: '{:.2f}', round: up}
       - {macro: CLsixtynineRtwoNMax, derived: v15_ctrl_r2n_max, fmt: '{:.2f}'}
-      - {macro: CLsixtynineDMin, derived: v15_ctrl_d_min, fmt: '{:.2f}'}
+      - {macro: CLsixtynineDMin, derived: v15_ctrl_d_min, fmt: '{:.2f}', round: down}
       - {macro: CLsixtynineNormDistLo, derived: v15_ctrl_norm_dist_lo, fmt: '{:.1f}'}
       - {macro: CLsixtynineNormDistHi, derived: v15_ctrl_norm_dist_hi, fmt: '{:.1f}'}
   - id: CL70
@@ -1877,10 +1878,10 @@ claims:
       - {macro: CLseventythreeAltTfiveHi, derived: v16_ssp_alt_t5_hi, fmt: '{:.2f}'}
       - {macro: CLseventythreeTfivePairs, derived: v16_ssp_t5_pairs, fmt: '{:d}', note: 'T5Gemma seed-domain pairs shared with the fifteenth round SS'}
       - {macro: CLseventythreeTfiveRaised, derived: v16_ssp_t5_raised, fmt: '{:d}'}
-      - {macro: CLseventythreeOffMax, derived: v16_ssp_off_max, fmt: '{:.3f}', note: 'share of the step-1 write at the slot outside the span of the clean codes'}
+      - {macro: CLseventythreeOffMax, derived: v16_ssp_off_max, fmt: '{:.2f}', round: up, note: 'share of the step-1 write at the slot outside the span of the clean codes'}
       - {macro: CLseventythreeRfourNLo, derived: v16_ssp_t5_r4n_alt_lo, fmt: '{:.2f}', note: 'T5Gemma alternating R_4N per seed'}
       - {macro: CLseventythreeRfourNHi, derived: v16_ssp_t5_r4n_alt_hi, fmt: '{:.2f}'}
-      - {macro: CLseventythreeShareMin, derived: v16_ssp_s_share_min, fmt: '{:.3f}', note: 'share of the world-centred variance of the training codes in S'}
+      - {macro: CLseventythreeShareMin, derived: v16_ssp_s_share_min, fmt: '{:.2f}', round: down, note: 'share of the world-centred variance of the training codes in S'}
   - id: CL74
     zh: decoder-only（v16 DO-M、DO-Q，以及全部按模型自身提示格式运行的锁定组合）：Mistral（正确提示）weekday 复现、month 在冻结检验上失败（F{1} plus 0.31 > 0.20）；Qwen3 32B 两个领域都复现；七个组合中五个复现；秩 N−1 都组合、N−2 都不组合，解码器目标的槽位编辑器都写指令
     en: With every model in its own prompt format, the decoder-only picture holds in five of seven locked combinations across four models of three families; the rank threshold, the instruction write and the readout's agreement hold in all seven.
@@ -1892,17 +1893,17 @@ claims:
       - {macro: CLseventyfourAllLocked, derived: do_all_locked, fmt: '{:d}', note: 'Gemma 2 2B weekday (ninth round), Gemma 3 12B (fifteenth), Mistral-Small 24B and Qwen3 32B (sixteenth), each in its own prompt format'}
       - {macro: CLseventyfourAllReplicate, derived: do_all_replicates, fmt: '{:d}'}
       - {macro: CLseventyfourAllNoneMin, derived: do_all_n1_min, fmt: '{:.2f}', note: 'S-RRR at rank N-1, plus, all seven combinations'}
-      - {macro: CLseventyfourAllNtwoMax, derived: do_all_n2_max, fmt: '{:.2f}', note: 'S-RRR at rank N-2, all seven combinations'}
+      - {macro: CLseventyfourAllNtwoMax, derived: do_all_n2_max, fmt: '{:.2f}', round: up, note: 'S-RRR at rank N-2, all seven combinations'}
       - {macro: CLseventyfourAllCOneRtwoNMax, derived: do_all_c1_r2n_max, fmt: '{:.2f}', note: 'decoder-trained slot editor, every seed, all seven combinations'}
-      - {macro: CLseventyfourAllCOneDMin, derived: do_all_c1_d_min, fmt: '{:.3f}', note: 'seed median per combination (DO4)'}
+      - {macro: CLseventyfourAllCOneDMin, derived: do_all_c1_d_min, fmt: '{:.2f}', round: down, note: 'seed median per combination (DO4)'}
       - {macro: CLseventyfourAllAgreeLo, derived: do_all_agree_lo, fmt: '{:.2f}'}
       - {macro: CLseventyfourAllAgreeHi, derived: do_all_agree_hi, fmt: '{:.2f}'}
       - {macro: CLseventyfourAllNaiveLo, derived: do_all_naive_lo, fmt: '{:.2f}'}
       - {macro: CLseventyfourAllNaiveHi, derived: do_all_naive_hi, fmt: '{:.2f}'}
       - {macro: CLseventyfourSRRRMin, derived: v16_do_srrr_n1_min, fmt: '{:.2f}'}
-      - {macro: CLseventyfourSRRRBelowMax, derived: v16_do_srrr_n2_max, fmt: '{:.3f}', note: 'rank N-2'}
+      - {macro: CLseventyfourSRRRBelowMax, derived: v16_do_srrr_n2_max, fmt: '{:.2f}', round: up, note: 'rank N-2'}
       - {macro: CLseventyfourCOneRtwoNMax, derived: v16_do_c1_r2n_max, fmt: '{:.2f}'}
-      - {macro: CLseventyfourCOneDMin, derived: v16_do_c1_d_min, fmt: '{:.3f}', note: 'seed median per combination (DO4)'}
+      - {macro: CLseventyfourCOneDMin, derived: v16_do_c1_d_min, fmt: '{:.2f}', round: down, note: 'seed median per combination (DO4)'}
       - {macro: CLseventyfourAgreeLo, derived: v16_do_agree_lo, fmt: '{:.2f}'}
       - {macro: CLseventyfourAgreeHi, derived: v16_do_agree_hi, fmt: '{:.2f}'}
       - {macro: CLseventyfourNaiveLo, derived: v16_do_naive_lo, fmt: '{:.2f}'}
@@ -1924,7 +1925,7 @@ claims:
       - {macro: CLseventyfiveMatch, derived: b63_match, fmt: '{:d}'}
       - {macro: CLseventyfiveBelow, derived: b63_below, fmt: '{:d}'}
       - {macro: CLseventyfiveFailNone, derived: b63_fail_n1, fmt: '{:d}', note: 'simulated chains fail at rank N-1'}
-      - {macro: CLseventyfiveOffsetOtherMax, derived: b63_ins_offset_max_other, fmt: '{:.3f}', note: 'world-varying offsets inside S, in chords, every cell but Gemma 3'}
+      - {macro: CLseventyfiveOffsetOtherMax, derived: b63_ins_offset_max_other, fmt: '{:.2f}', round: up, note: 'world-varying offsets inside S, in chords, every cell but Gemma 3'}
       - {macro: CLseventyfiveOffsetGthreeLo, derived: b63_ins_offset_gemma3_lo, fmt: '{:.2f}'}
       - {macro: CLseventyfiveOffsetGthreeHi, derived: b63_ins_offset_gemma3_hi, fmt: '{:.2f}'}
   - id: CL76
@@ -1936,8 +1937,8 @@ claims:
     figures: []
     numbers:
       - {macro: CLseventysixCells, derived: b66_cells, fmt: '{:d}'}
-      - {macro: CLseventysixNtwoLatentMax, derived: b66_n2_latent_max, fmt: '{:.2f}', note: 'rank N-2, plus, either readout'}
-      - {macro: CLseventysixNtwoDecodedMax, derived: b66_n2_decoded_max, fmt: '{:.2f}'}
+      - {macro: CLseventysixNtwoLatentMax, derived: b66_n2_latent_max, fmt: '{:.2f}', round: up, note: 'rank N-2, plus, either readout'}
+      - {macro: CLseventysixNtwoDecodedMax, derived: b66_n2_decoded_max, fmt: '{:.2f}', round: up}
       - {macro: CLseventysixNtwoLatentOnly, derived: b66_n2_latent_ok_decoded_fail, fmt: '{:d}', note: 'combinations where the latent chain composes at rank N-2 and decoding fails'}
       - {macro: CLseventysixNoneAgree, derived: b66_n1_agree, fmt: '{:d}', note: 'rank N-1: both readouts and decoding at least 0.90'}
       - {macro: CLseventysixGthreeLo, derived: b66_g3_n1_latent_lo, fmt: '{:.2f}'}

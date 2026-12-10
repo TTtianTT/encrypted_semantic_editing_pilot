@@ -244,7 +244,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 3. **Cells and n.** v5 F / Q16 (T5Gemma rank-deficient cells).
 4. **Key numbers.**
    - `\CLtenCells` = 4
-   - `\CLtenRRRMax` = 0.613
+   - `\CLtenRRRMax` = 0.62
    - `\CLtenFFMin` = 1.00
    - `\CLtenOtherN` = 4 — v4 R1 (exploratory) T5Gemma cells with r >= N - 1 where RRR fails, other than the four v5 Q16 cells
    - `\CLtenOtherFFMax` = 0.45 — largest FF-r one-way R_2N on those cells (hour r11, r12; compass8 r7, r8)
@@ -318,7 +318,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirteenSeedB` = 0.97
    - `\CLthirteenSeedC` = 0.99
    - `\CLthirteenNameSeedB` = 0.49 — name3 Att2L-U8 seed 43
-   - `\CLthirteenHundredMax` = 0.062 — v7 K5: max R_100 of Att2L-U8 over the 8 seeds
+   - `\CLthirteenHundredMax` = 0.07 — v7 K5: max R_100 of Att2L-U8 over the 8 seeds
    - `\CLthirteenSurvivors` = 5 — Att2L-U8 seeds with R_30 >= 0.90 (v7, of 8)
    - `\CLthirteenOrEightThirty` = 0.04 — v7 K7 horizon-matched OR-U8 median R_30
    - `\CLthirteenDistTen` = 0.3 — exploratory: median over 8 seeds of the slot distance to the clean gold encoding over R_w at step 10
@@ -462,7 +462,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventeenSynTfive` = 1.00
    - `\CLseventeenCOneRoneMin` = 0.95
    - `\CLseventeenCOneRtwoMax` = 0.00
-   - `\CLseventeenDMin` = 0.967
+   - `\CLseventeenDMin` = 0.96
    - `\CLseventeenFoneBart` = 0.00
    - `\CLseventeenFoneTfive` = 0.31
    - `\CLseventeenFoneAltMin` = 1.00
@@ -661,8 +661,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 4. **Key numbers.**
    - `\CLtwentythreeRotTzero` = 1.00
    - `\CLtwentythreeRotNat` = 0.996
-   - `\CLtwentythreeEllLo` = 0.849
-   - `\CLtwentythreeAngHi` = 0.143
+   - `\CLtwentythreeEllLo` = 0.84
+   - `\CLtwentythreeAngHi` = 0.15
    - `\CLtwentythreeScrAngLo` = 0.25
    - `\CLtwentythreeFundLo` = 0.30
    - `\CLtwentythreeFundHi` = 0.57
@@ -756,7 +756,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 4. **Key numbers.**
    - `\CLtwentysevenVfiveBart` = 0.033
    - `\CLtwentysevenVfiveTfive` = 0.050
-   - `\CLtwentysevenVfiveLo` = 0.029
+   - `\CLtwentysevenVfiveLo` = 0.02
    - `\CLtwentysevenNatTfive` = 0.005
    - `\CLtwentysevenNatTfiveLo` = -0.003
    - `\CLtwentysevenLbLo` = 0.87
@@ -801,16 +801,16 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - Exploratory or descriptive sources: v10 CVst (descriptive control)
 3. **Cells and n.** v10 CV-best: both backbones x weekday, month (4 cells x 3 seeds, both one-way paths); CV with the C1 setting: same cells x placements CVc1, CVslot; CVst descriptive. n per ST cell: `\CLtwentynineCVROneBartN` = 3,840; `\CLtwentynineCVROneTfiveN` = 3,840; `\CLtwentynineCVPooledDBartN` = 3,840; `\CLtwentynineCVPooledDTfiveN` = 3,840
 4. **Key numbers.**
-   - `\CLtwentynineBestROneMin` = 0.988 — CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1
+   - `\CLtwentynineBestROneMin` = 0.98 — CV-best, min over 4 cells x 3 seeds x (plus, minus) of R_1
    - `\CLtwentynineBestRTwoMax` = 0.00
    - `\CLtwentynineBestDMin` = 1.00
    - `\CLtwentynineBestSeeds` = 12
    - `\CLtwentynineBestCells` = 4
    - `\CLtwentynineBestLr` = 0.01 — selected learning rate, identical in all 4 cells
    - `\CLtwentynineCOneLr` = 0.001 — C1 learning rate = smallest grid learning rate / 10 (the grid is 10x and 100x the C1 rate, DEVIATIONS 13)
-   - `\CLtwentynineDefPlusMax` = 0.19 — BART, C1 setting (CVc1, CVslot), plus path R_1, max over seeds
+   - `\CLtwentynineDefPlusMax` = 0.20 — BART, C1 setting (CVc1, CVslot), plus path R_1, max over seeds
    - `\CLtwentynineDefMinusMin` = 1.00
-   - `\CLtwentynineDefTfiveMax` = 0.38 — T5Gemma, C1 setting, R_1 max over seeds and both paths
+   - `\CLtwentynineDefTfiveMax` = 0.39 — T5Gemma, C1 setting, R_1 max over seeds and both paths
    - `\CLtwentynineStMax` = 0.00 — CVst R_1 max
    - `\CLtwentynineCVDBartMin` = 0.00 — Table 2 (st3): range of D over the CV (seed, cell, path) units
    - `\CLtwentynineCVDTfiveMin` = 0.00 — Table 2 (st3): range of D over the CV (seed, cell, path) units
@@ -838,7 +838,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtyROneMin` = 0.97 — TFcyc and TFinv admitted seeds, plus path
    - `\CLthirtyRTwoMax` = 0.00
    - `\CLthirtyDMin` = 0.97
-   - `\CLthirtyResidMax` = 0.471 — dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors
+   - `\CLthirtyResidMax` = 0.48 — dev, relative closure (TFcyc, TFcycU) or inverse (TFinv) residual, editor median, max over admitted editors
    - `\CLthirtyInvAltBartLo` = 0.36 — TFinv alternating-path R_2N over admitted seeds
    - `\CLthirtyInvAltBartHi` = 0.98
    - `\CLthirtyInvAltTfiveLo` = 0.94
@@ -888,7 +888,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtytwoFund` = 5
    - `\CLthirtytwoRhoOneLo` = 0.12
    - `\CLthirtytwoRhoOneHi` = 0.89
-   - `\CLthirtytwoRhoOtherMin` = 0.526
+   - `\CLthirtytwoRhoOtherMin` = 0.52
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** Confirmatory counterpart of CL10 and CL7 for full-sequence fits.
@@ -903,7 +903,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtythreeCOneROne` = 1.00
    - `\CLthirtythreeCOneRTwo` = 0.00
    - `\CLthirtythreeCOneD` = 1.00
-   - `\CLthirtythreeRRRBart` = 0.989 — min of the plus and minus R_6
+   - `\CLthirtythreeRRRBart` = 0.98 — min of the plus and minus R_6
    - `\CLthirtythreeRRRTfive` = 0.00
    - `\CLthirtythreeRRRTfiveROne` = 1.00
    - `\CLthirtythreeRRRTfiveD` = 0.00
@@ -941,7 +941,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - Exploratory or descriptive sources: v10 HP (hp_<bb>.json); v10 hp_src (post-lock; DEVIATIONS 16)
 3. **Cells and n.** v10 HP: one-way plus chains, confirm7, weekday and month, both backbones; s_k and CV-best added after the lock.
 4. **Key numbers.**
-   - `\CLthirtyfiveStateMax` = 0.53 — RRR-16 and C3-U4, max over backbones, domains, planes and steps of the median d_k
+   - `\CLthirtyfiveStateMax` = 0.54 — RRR-16 and C3-U4, max over backbones, domains, planes and steps of the median d_k
    - `\CLthirtyfiveLoReFTBartLow` = 0.26
    - `\CLthirtyfiveLoReFTBartHigh` = 1.03
    - `\CLthirtyfiveLoReFTTfiveFund` = 1.40
@@ -1072,7 +1072,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLthirtynineROneMin` = 1.00
    - `\CLthirtynineUfourRfourMin` = 0.95 — PC-U4, min over cells, seeds and the two one-way paths of R_4
    - `\CLthirtynineUfourRsevenMax` = 0.00
-   - `\CLthirtynineDTenMax` = 0.022 — PC1 and PC-U4 at beta 10, max D over combinations and seeds
+   - `\CLthirtynineDTenMax` = 0.03 — PC1 and PC-U4 at beta 10, max D over combinations and seeds
    - `\CLthirtyninePConlyROneLo` = 0.71 — PC-only-U4 (descriptive)
    - `\CLthirtyninePConlyROneHi` = 0.99
 5. **Counter-predictions and failed predictions.** none listed
@@ -1094,7 +1094,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortyCOneTwoTfiveLo` = 0.88
    - `\CLfortyCOneTwoTfiveHi` = 1.00
    - `\CLfortyWorlds` = 160
-   - `\CLfortyReaderRRRMin` = 0.975 — frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
+   - `\CLfortyReaderRRRMin` = 0.98 — frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
+   - `\CLfortyReaderRRRMinBd` = 0.97 — frozen reader after step 24, RRR-16, both attributes and backbones (descriptive)
    - `\CLfortyReaderCThreeBartLo` = 0.30 — frozen reader after step 24, BART C3-U4, weekday, range over seeds
    - `\CLfortyReaderCThreeBartHi` = 0.62
    - `\CLfortyReaderOtherWdMin` = 0.30 — frozen reader after step 24, S-RRR and C3-U4, weekday, min over backbones and seeds (descriptive)
@@ -1137,7 +1138,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortytwoROneMin` = 0.97 — admitted seeds at the judged betas
    - `\CLfortytwoRtwoMax` = 0.00
    - `\CLfortytwoDMin` = 0.97
-   - `\CLfortytwoUnadmittedROneMax` = 0.553 — editors that failed admission (descriptive)
+   - `\CLfortytwoUnadmittedROneMax` = 0.56 — editors that failed admission (descriptive)
    - `\CLfortytwoResidLo` = 0.02 — relative closure or inverse residual, cell median, confirmation worlds (descriptive)
    - `\CLfortytwoResidHi` = 0.21
 5. **Counter-predictions and failed predictions.** none listed
@@ -1155,7 +1156,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfortythreeBeam` = 0.887
    - `\CLfortythreeWorlds` = 3
    - `\CLfortythreeN` = 160
-   - `\CLfortythreeCOneBeamMax` = 0.006
+   - `\CLfortythreeCOneBeamMax` = 0.01
    - `\CLfortythreeSeeds` = 5
    - `\CLfortythreeMinusBartWeekday` = 5 — greedy, one-way minus R_2N >= 0.90
    - `\CLfortythreeMinusBartMonth` = 2
@@ -1447,7 +1448,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiftyfourOneStepN` = 47
    - `\CLfiftyfourOneStepFail` = 1
    - `\CLfiftyfourTfiveMonthN` = 7
-   - `\CLfiftyfourTfiveMonthMax` = 0.34
+   - `\CLfiftyfourTfiveMonthMax` = 0.35
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1530,7 +1531,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLfiftyeightOneWayMin` = 1.00 — plus and minus R_2N, every admitted WL2 editor
    - `\CLfiftyeightWsAltLo` = 0.62
    - `\CLfiftyeightWsAltHi` = 1.00
-   - `\CLfiftyeightWsAltBartHi` = 0.825
+   - `\CLfiftyeightWsAltBartHi` = 0.83
    - `\CLfiftyeightWsStayTfive` = 1 — T5Gemma seeds with all three paths >= 0.90
    - `\CLfiftyeightIdAltBartLo` = 0.89
    - `\CLfiftyeightIdAltBartHi` = 0.98
@@ -1690,7 +1691,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLsixtysixSlotDistLo` = 3.0 — median distance of the edited slot from c(x+1), in chords, per editor
    - `\CLsixtysixSlotDistHi` = 8.0
    - `\CLsixtysixCtxROneMin` = 1.00 — C1-ctx (descriptive)
-   - `\CLsixtysixCtxRtwoMax` = 0.031
+   - `\CLsixtysixCtxRtwoMax` = 0.04
    - `\CLsixtysixRtwoNMax` = 0.00 — every SL editor (slot, context, all tokens), one-way and alternating
    - `\CLsixtysixAllCtxLo` = 0.54 — C1-all: share of the step-1 write on the other tokens
    - `\CLsixtysixAllCtxHi` = 0.93
@@ -1728,7 +1729,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLsixtyeightLocked` = 4 — confirm7; the ninth round rules (DO1a, DO2-DO6)
    - `\CLsixtyeightReplicates` = 3
    - `\CLsixtyeightSRRRMin` = 1.00 — S-RRR at rank N-1, plus path, one-way R_2N
-   - `\CLsixtyeightSRRRBelowMax` = 0.031 — S-RRR at rank N-2
+   - `\CLsixtyeightSRRRBelowMax` = 0.03 — S-RRR at rank N-2
    - `\CLsixtyeightCOneRtwoNMax` = 0.00 — decoder-trained slot editor, seeds 68-70
    - `\CLsixtyeightCOneDMin` = 1.00 — seed median per combination (DO4)
    - `\CLsixtyeightAgreeLo` = 0.88 — DO6 latent readout against decoding
@@ -1752,7 +1753,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (fifteenth round, C1-all-norm and C1-all-noise, month, seeds 65-67)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLsixtynineRtwoMax` = 0.013
+   - `\CLsixtynineRtwoMax` = 0.02
    - `\CLsixtynineRtwoNMax` = 0.00
    - `\CLsixtynineDMin` = 0.96
    - `\CLsixtynineNormDistLo` = 1.0
@@ -1822,10 +1823,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventythreeAltTfiveHi` = 0.89
    - `\CLseventythreeTfivePairs` = 6 — T5Gemma seed-domain pairs shared with the fifteenth round SS
    - `\CLseventythreeTfiveRaised` = 6
-   - `\CLseventythreeOffMax` = 0.011 — share of the step-1 write at the slot outside the span of the clean codes
+   - `\CLseventythreeOffMax` = 0.02 — share of the step-1 write at the slot outside the span of the clean codes
    - `\CLseventythreeRfourNLo` = 0.19 — T5Gemma alternating R_4N per seed
    - `\CLseventythreeRfourNHi` = 0.90
-   - `\CLseventythreeShareMin` = 0.989 — share of the world-centred variance of the training codes in S
+   - `\CLseventythreeShareMin` = 0.98 — share of the world-centred variance of the training codes in S
 5. **Counter-predictions and failed predictions.** v16/SS-P-alt/t5/weekday (mixed, mixed)
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1842,15 +1843,15 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventyfourAllNoneMin` = 1.00 — S-RRR at rank N-1, plus, all seven combinations
    - `\CLseventyfourAllNtwoMax` = 0.14 — S-RRR at rank N-2, all seven combinations
    - `\CLseventyfourAllCOneRtwoNMax` = 0.00 — decoder-trained slot editor, every seed, all seven combinations
-   - `\CLseventyfourAllCOneDMin` = 0.838 — seed median per combination (DO4)
+   - `\CLseventyfourAllCOneDMin` = 0.83 — seed median per combination (DO4)
    - `\CLseventyfourAllAgreeLo` = 0.88
    - `\CLseventyfourAllAgreeHi` = 0.99
    - `\CLseventyfourAllNaiveLo` = 0.47
    - `\CLseventyfourAllNaiveHi` = 0.67
    - `\CLseventyfourSRRRMin` = 1.00
-   - `\CLseventyfourSRRRBelowMax` = 0.075 — rank N-2
+   - `\CLseventyfourSRRRBelowMax` = 0.08 — rank N-2
    - `\CLseventyfourCOneRtwoNMax` = 0.00
-   - `\CLseventyfourCOneDMin` = 0.906 — seed median per combination (DO4)
+   - `\CLseventyfourCOneDMin` = 0.90 — seed median per combination (DO4)
    - `\CLseventyfourAgreeLo` = 0.95
    - `\CLseventyfourAgreeHi` = 0.99
    - `\CLseventyfourNaiveLo` = 0.57
@@ -1874,9 +1875,26 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventyfiveMatch` = 4
    - `\CLseventyfiveBelow` = 8
    - `\CLseventyfiveFailNone` = 2 — simulated chains fail at rank N-1
-   - `\CLseventyfiveOffsetOtherMax` = 0.071 — world-varying offsets inside S, in chords, every cell but Gemma 3
+   - `\CLseventyfiveOffsetOtherMax` = 0.08 — world-varying offsets inside S, in chords, every cell but Gemma 3
    - `\CLseventyfiveOffsetGthreeLo` = 0.26
    - `\CLseventyfiveOffsetGthreeHi` = 0.44
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL76
+
+1. **Statement.** Replayed in latent space without the decoder, the fitted slot operators show the same rank threshold in every combination, so the threshold is a property of the operator on these codes rather than of the decoder.
+2. **Status.** descriptive (round 21 B66; existing caches, CPU only)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventysixCells` = 18
+   - `\CLseventysixNtwoLatentMax` = 0.17 — rank N-2, plus, either readout
+   - `\CLseventysixNtwoDecodedMax` = 0.17
+   - `\CLseventysixNtwoLatentOnly` = 0 — combinations where the latent chain composes at rank N-2 and decoding fails
+   - `\CLseventysixNoneAgree` = 16 — rank N-1: both readouts and decoding at least 0.90
+   - `\CLseventysixGthreeLo` = 0.84
+   - `\CLseventysixGthreeHi` = 0.95
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 

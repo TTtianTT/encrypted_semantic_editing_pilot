@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -38,6 +39,17 @@ def macro_name(s):
     """LaTeX macro names: letters only."""
     assert s.isalpha(), s
     return s
+
+
+def fmt_num(fmt, v, rnd=None):
+    """Round 22 B69: the printed text of a claim_map number. rnd None: fmt as is (round half to even on the binary value). rnd 'up' / 'down'
+    (a bound printed after <=, 'at most', ... / >=, 'at least', ...): directed rounding to the decimals of a fixed-point fmt '{:.Nf}', with a
+    1e-9 tolerance so that an exact value such as 0.20 is not pushed to the next step (up: ceil(v - 1e-9); down: floor(v + 1e-9))."""
+    if rnd is None: return fmt.format(v)
+    import math
+    m = re.fullmatch(r'\{:\.(\d+)f\}', fmt); assert m and rnd in ('up', 'down'), (fmt, rnd)
+    q = 10 ** int(m[1]); x = math.ceil((v - 1e-9) * q) if rnd == 'up' else math.floor((v + 1e-9) * q)
+    return fmt.format(x / q)
 
 
 def pnum(v, nd=2):

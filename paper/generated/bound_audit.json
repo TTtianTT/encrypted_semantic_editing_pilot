@@ -29,11 +29,13 @@
    "direction": "lower",
    "macro": "CLsixtysixSlotOffMin",
    "fmt": "{:.2f}",
+   "round": "down",
    "context": "=\\CLsixtysixSlotDMin$ (locked, as expected), with at least \\CLsixtysixSlotOffMin{} of the",
    "exact": 0.9843103036068342,
    "printed": "0.98",
    "claim": "CL66",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/04_instructions.tex",
@@ -41,12 +43,14 @@
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLsixtynineRtwoMax",
-   "fmt": "{:.3f}",
-   "context": "templates (sixth round), leave $\\Rk{2}\\le\\CLsixtynineRtwoMax$.",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "on several templates (sixth round), leave $\\Rk{2}\\le\\CLsixtynineRtwoMax$. \\parag",
    "exact": 0.0125,
-   "printed": "0.013",
+   "printed": "0.02",
    "claim": "CL69",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/04_instructions.tex",
@@ -54,12 +58,14 @@
    "bound": "\\ge",
    "direction": "lower",
    "macro": "CLtwentynineBestROneMin",
-   "fmt": "{:.3f}",
-   "context": "\\CLtwentynineBestSeeds{} seeds: $R_1\\ge\\CLtwentynineBestROneMin$, $\\Rk{2}",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "estSeeds{} of \\CLtwentynineBestSeeds{} seeds: $R_1\\ge\\CLtwentynineBestROneMin$, $\\Rk{2}",
    "exact": 0.9875,
-   "printed": "0.988",
+   "printed": "0.98",
    "claim": "CL29",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/04_instructions.tex",
@@ -67,12 +73,14 @@
    "bound": "at most",
    "direction": "upper",
    "macro": "CLthirtyResidMax",
-   "fmt": "{:.3f}",
-   "context": "to relative residuals of at most \\CLthirtyResidMax, yet no c",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "ained pair (TFinv), fall to relative residuals of at most \\CLthirtyResidMax, yet no c",
    "exact": 0.4708990454673767,
-   "printed": "0.471",
+   "printed": "0.48",
    "claim": "CL30",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/04_instructions.tex",
@@ -81,11 +89,13 @@
    "direction": "lower",
    "macro": "CLthirtyDMin",
    "fmt": "{:.2f}",
-   "context": "($\\Rk{2N}=\\CLthirtyRtwoNMax$; $D\\ge\\CLthirtyDMin$ for TFcy",
+   "round": "down",
+   "context": "n admitted editor ($\\Rk{2N}=\\CLthirtyRtwoNMax$; $D\\ge\\CLthirtyDMin$ for TFcy",
    "exact": 0.975,
    "printed": "0.97",
    "claim": "CL30",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/04_instructions.tex",
@@ -93,12 +103,14 @@
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLthirtynineDTenMax",
-   "fmt": "{:.3f}",
-   "context": "$D\\le\\CLthirtynineDTenMax$: these e",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "tate after one step (\\CLthirtyninePevalMin) and $D\\le\\CLthirtynineDTenMax$: these e",
    "exact": 0.021875,
-   "printed": "0.022",
+   "printed": "0.03",
    "claim": "CL39",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/04_instructions.tex",
@@ -107,11 +119,28 @@
    "direction": "lower",
    "macro": "CLtwentyfourCThreeMin",
    "fmt": "{:.2f}",
+   "round": "down",
    "context": "rCThreeUfourBartN$ and \\CLfourCThreeUfourTfiveN), at least \\CLtwentyfourCThreeMin{} per see",
    "exact": 0.98125,
    "printed": "0.98",
    "claim": "CL24",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/04_instructions.tex",
+   "line": 84,
+   "bound": "below",
+   "direction": "upper",
+   "macro": "CLfiftyfourTfiveMonthMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "\\CLfiftyfourTfiveMonthN{} on T5Gemma month at or below \\CLfiftyfourTfiveMonthMax, against",
+   "exact": 0.34375,
+   "printed": "0.35",
+   "claim": "CL54",
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/04_instructions.tex",
@@ -120,11 +149,13 @@
    "direction": "upper",
    "macro": "CLfiftysevenAltHi",
    "fmt": "{:.2f}",
-   "context": "($\\Rk{2N}\\le\\CLfiftysevenAltHi$; locked,",
+   "round": "up",
+   "context": "), they still fail on alternating chains ($\\Rk{2N}\\le\\CLfiftysevenAltHi$; locked,",
    "exact": 0.11875,
    "printed": "0.12",
    "claim": "CL57",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/05_state_code.tex",
@@ -133,11 +164,13 @@
    "direction": "upper",
    "macro": "CLthirtyoneSlotNminusTwoMax",
    "fmt": "{:.2f}",
-   "context": "at most \\CLthirtyoneSlotNminusTwoMax; Figure~\\",
+   "round": "up",
+   "context": "binations tested (one-way $\\Rk{2N}$ at rank $N-2$ at most \\CLthirtyoneSlotNminusTwoMax; Figure~\\",
    "exact": 0.16875,
    "printed": "0.17",
    "claim": "CL31",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/05_state_code.tex",
@@ -146,11 +179,13 @@
    "direction": "upper",
    "macro": "CLthirtyoneRuleBound",
    "fmt": "{:.2f}",
-   "context": "the full-sequence one does not (one-way $\\Rk{2N}\\le\\CLthirtyoneRuleBound$, the loc",
+   "round": "up",
+   "context": "e the full-sequence one does not (one-way $\\Rk{2N}\\le\\CLthirtyoneRuleBound$, the loc",
    "exact": 0.5,
    "printed": "0.50",
    "claim": "CL31",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/05_state_code.tex",
@@ -159,11 +194,13 @@
    "direction": "upper",
    "macro": "CLfortyoneAsMax",
    "fmt": "{:.2f}",
-   "context": "$\\Rk{2N}\\le\\CLfortyoneAsMax$), while",
+   "round": "up",
+   "context": "d to the slot alone, still fails (one-way $\\Rk{2N}\\le\\CLfortyoneAsMax$), while",
    "exact": 0.1,
    "printed": "0.10",
    "claim": "CL41",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/05_state_code.tex",
@@ -171,12 +208,14 @@
    "bound": "at least",
    "direction": "lower",
    "macro": "CLthirtytwoRhoOtherMin",
-   "fmt": "{:.3f}",
-   "context": "any other plane (at least \\CLthirtytwoRhoOtherMin). Reservi",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "in each combination less than of any other plane (at least \\CLthirtytwoRhoOtherMin). Reservi",
    "exact": 0.5260129036479497,
-   "printed": "0.526",
+   "printed": "0.52",
    "claim": "CL32",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/06_detection.tex",
@@ -184,12 +223,14 @@
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLthirtynineDTenMax",
-   "fmt": "{:.3f}",
-   "context": "Section~\\ref{sec:instructions} ($D\\le\\CLthirtynineDTenMax$ at $\\bet",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "target cells of Section~\\ref{sec:instructions} ($D\\le\\CLthirtynineDTenMax$ at $\\bet",
    "exact": 0.021875,
-   "printed": "0.022",
+   "printed": "0.03",
    "claim": "CL39",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/07_scope.tex",
@@ -197,12 +238,14 @@
    "bound": "\\ge",
    "direction": "lower",
    "macro": "CLseventeenDMin",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "down",
    "context": "l$, $n=\\CLseventeenCOneRtwoBartN$ per backbone, $D\\ge\\CLseventeenDMin$), and th",
    "exact": 0.9665271966527197,
-   "printed": "0.967",
+   "printed": "0.96",
    "claim": "CL17",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/07_scope.tex",
@@ -211,11 +254,13 @@
    "direction": "upper",
    "macro": "CLseventyfourAllNtwoMax",
    "fmt": "{:.2f}",
+   "round": "up",
    "context": "ourAllNoneMin$) and that of rank $N-2$ does not ($\\le\\CLseventyfourAllNtwoMax$), the de",
    "exact": 0.1375,
    "printed": "0.14",
    "claim": "CL74",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/07_scope.tex",
@@ -223,12 +268,14 @@
    "bound": "\\ge",
    "direction": "lower",
    "macro": "CLseventyfourAllCOneDMin",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "down",
    "context": "ction ($\\Rk{2N}=\\CLseventyfourAllCOneRtwoNMax$, $D\\ge\\CLseventyfourAllCOneDMin$), and th",
    "exact": 0.8375,
-   "printed": "0.838",
+   "printed": "0.83",
    "claim": "CL74",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/07_scope.tex",
@@ -236,12 +283,29 @@
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLfortythreeCOneBeamMax",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "up",
    "context": "idth 4) C1 still fails at the second step ($\\Rk{2}\\le\\CLfortythreeCOneBeamMax$) and RRR",
    "exact": 0.00625,
-   "printed": "0.006",
+   "printed": "0.01",
    "claim": "CL43",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/D_implementation.tex",
+   "line": 70,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLseventythreeShareMin",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "ean slot codes of the training worlds, which hold at least \\CLseventythreeShareMin{} of that",
+   "exact": 0.9893014238842909,
+   "printed": "0.98",
+   "claim": "CL73",
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/E_data.tex",
@@ -250,6 +314,7 @@
    "direction": "upper",
    "macro": "CLfourteenTmplSparseMax",
    "fmt": "{:d}",
+   "round": null,
    "context": "ch, while \\CLfourteenTmplSparse{} templates carry at most \\CLfourteenTmplSparseMax{} worlds.",
    "exact": 2,
    "printed": "2",
@@ -258,16 +323,48 @@
   },
   {
    "file": "sections/G_analyses.tex",
+   "line": 25,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLtwentynineDefPlusMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "the minus direction on BART-base (plus-path $R_1$ at most \\CLtwentynineDefPlusMax, minus-pa",
+   "exact": 0.19375,
+   "printed": "0.20",
+   "claim": "CL29",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 26,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLtwentynineDefTfiveMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "sMin$ in every cell) and little on T5Gemma ($R_1$ at most \\CLtwentynineDefTfiveMax); the two",
+   "exact": 0.38125,
+   "printed": "0.39",
+   "claim": "CL29",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
    "line": 41,
    "bound": "\\ge",
    "direction": "lower",
    "macro": "CLfortytwoROneMin",
    "fmt": "{:.2f}",
-   "context": "fails at the second ($R_1\\ge\\CLfortytwoROneMin$, $\\Rk{2}",
+   "round": "down",
+   "context": "kes the decoded step and fails at the second ($R_1\\ge\\CLfortytwoROneMin$, $\\Rk{2}",
    "exact": 0.971875,
    "printed": "0.97",
    "claim": "CL42",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -276,11 +373,13 @@
    "direction": "lower",
    "macro": "CLfortytwoDMin",
    "fmt": "{:.2f}",
+   "round": "down",
    "context": "LfortytwoROneMin$, $\\Rk{2}=\\CLfortytwoRtwoMax$, $D\\ge\\CLfortytwoDMin$), the ot",
    "exact": 0.971875,
    "printed": "0.97",
    "claim": "CL42",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -288,12 +387,14 @@
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLfortytwoUnadmittedROneMax",
-   "fmt": "{:.3f}",
-   "context": "($R_1\\le\\CLfortytwoUnadmittedROneMax$), and fo",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "ytwoDMin$), the others do not learn the step ($R_1\\le\\CLfortytwoUnadmittedROneMax$), and fo",
    "exact": 0.553125,
-   "printed": "0.553",
+   "printed": "0.56",
    "claim": "CL42",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -301,12 +402,14 @@
    "bound": "\\ge",
    "direction": "lower",
    "macro": "CLthirtythreeRRRBart",
-   "fmt": "{:.3f}",
-   "context": "RRR-16 composes on BART-base ($R_6\\ge\\CLthirtythreeRRRBart$) but not",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "33}\\claim{CL41} RRR-16 composes on BART-base ($R_6\\ge\\CLthirtythreeRRRBart$) but not",
    "exact": 0.9888888888888889,
-   "printed": "0.989",
+   "printed": "0.98",
    "claim": "CL33",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -314,12 +417,14 @@
    "bound": "at most",
    "direction": "upper",
    "macro": "CLtenRRRMax",
-   "fmt": "{:.3f}",
-   "context": "operator: one-way $\\Rk{2N}$ rises from at most \\CLtenRRRMax{} to \\CLt",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "l-sequence operator: one-way $\\Rk{2N}$ rises from at most \\CLtenRRRMax{} to \\CLt",
    "exact": 0.6125,
-   "printed": "0.613",
+   "printed": "0.62",
    "claim": "CL10",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -328,11 +433,28 @@
    "direction": "upper",
    "macro": "CLtenOtherFFMax",
    "fmt": "{:.2f}",
+   "round": "up",
    "context": "s 11 and 12, compass8 at 7 and 8), FF-$r$ reached at most \\CLtenOtherFFMax. All thes",
    "exact": 0.45,
    "printed": "0.45",
    "claim": "CL10",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 76,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLthirtyfiveStateMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "to the gold code on every plane (median deviation at most \\CLthirtyfiveStateMax{} of the",
+   "exact": 0.532370665784249,
+   "printed": "0.54",
+   "claim": "CL35",
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -341,11 +463,13 @@
    "direction": "upper",
    "macro": "CLthirtyfiveLoReFTBartLow",
    "fmt": "{:.2f}",
+   "round": "up",
    "context": "eping the fundamental and the second plane close (at most \\CLthirtyfiveLoReFTBartLow) and lett",
    "exact": 0.2580918464129389,
    "printed": "0.26",
    "claim": "CL35",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -353,12 +477,14 @@
    "bound": "at least",
    "direction": "lower",
    "macro": "CLfortyReaderRRRMin",
-   "fmt": "{:.3f}",
-   "context": "alternating steps for RRR-16 (at least \\CLfortyReaderRRRMin), but rea",
+   "fmt": "{:.2f}",
+   "round": null,
+   "context": "attributes after 24 alternating steps for RRR-16 (at least \\CLfortyReaderRRRMin), but rea",
    "exact": 0.9750000238418579,
-   "printed": "0.975",
+   "printed": "0.98",
    "claim": "CL40",
-   "verdict": "ok"
+   "verdict": "violates",
+   "round_matches": false
   },
   {
    "file": "sections/G_analyses.tex",
@@ -367,11 +493,13 @@
    "direction": "lower",
    "macro": "CLthirtysixInstrDMin",
    "fmt": "{:.2f}",
-   "context": "target-free editors and C1 on number words have $D\\ge\\CLthirtysixInstrDMin$ on all",
+   "round": "down",
+   "context": "target-free editors and C1 on number words have $D\\ge\\CLthirtysixInstrDMin$ on all \\",
    "exact": 0.95,
    "printed": "0.95",
    "claim": "CL36",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -380,11 +508,13 @@
    "direction": "upper",
    "macro": "CLfortysixBartDevROne",
    "fmt": "{:.2f}",
-   "context": "the plus editor does not learn the step (dev $R_1\\le\\CLfortysixBartDevROne$,",
+   "round": "up",
+   "context": "the plus editor does not learn the step (dev $R_1\\le\\CLfortysixBartDevROne$, $\\Rk{2}",
    "exact": 0.15625,
    "printed": "0.16",
    "claim": "CL46",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -393,7 +523,8 @@
    "direction": "lower",
    "macro": "CLfortysevenCEOrders",
    "fmt": "{:d}",
-   "context": "rom its start, its training cross-entropy fell by at least \\CLfortysevenCEOrders{}",
+   "round": null,
+   "context": "rom its start, its training cross-entropy fell by at least \\CLfortysevenCEOrders{} orders",
    "exact": 3,
    "printed": "3",
    "claim": "CL47",
@@ -406,11 +537,13 @@
    "direction": "upper",
    "macro": "CLfortysevenCOneInplaneMax",
    "fmt": "{:.2f}",
-   "context": "share falls to at most \\CLfortysevenCOneInplaneMax{} from \\C",
+   "round": "up",
+   "context": "n the slot's planes than C1, whose share falls to at most \\CLfortysevenCOneInplaneMax{} from \\C",
    "exact": 0.06796628816498343,
    "printed": "0.07",
    "claim": "CL47",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -419,11 +552,13 @@
    "direction": "lower",
    "macro": "CLfiftyReadMonthStateMin",
    "fmt": "{:.2f}",
-   "context": "chain, while its month accuracy stays at least \\CLfiftyReadMonthStateMin{} and eve",
+   "round": "down",
+   "context": "ly over the chain, while its month accuracy stays at least \\CLfiftyReadMonthStateMin{} and eve",
    "exact": 1.0,
    "printed": "1.00",
    "claim": "CL50",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -431,12 +566,29 @@
    "bound": "at most",
    "direction": "upper",
    "macro": "CLfiftyeightWsAltBartHi",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "up",
    "context": "Rk{2N}$ falls from \\CLfiftyeightStartAltBart{} to at most \\CLfiftyeightWsAltBartHi{} on BART",
    "exact": 0.825,
-   "printed": "0.825",
+   "printed": "0.83",
    "claim": "CL58",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 306,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLsixtythreeAuAltAgree",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "decoding agree on the alternating chains of AU in at least \\CLsixtythreeAuAltAgree{} of worl",
+   "exact": 0.94375,
+   "printed": "0.94",
+   "claim": "CL63",
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -445,6 +597,7 @@
    "direction": "upper",
    "macro": "CLsixtythreeSimOkMax",
    "fmt": "{:d}",
+   "round": null,
    "context": "ds simulated to succeed that decode to a failure (at most \\CLsixtythreeSimOkMax{} worlds",
    "exact": 64,
    "printed": "64",
@@ -453,16 +606,33 @@
   },
   {
    "file": "sections/G_analyses.tex",
+   "line": 324,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLsixtysixSlotOffMin",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "$ and $D=\\CLsixtysixSlotDMin$ in every seed, with at least \\CLsixtysixSlotOffMin{} of its",
+   "exact": 0.9843103036068342,
+   "printed": "0.98",
+   "claim": "CL66",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
    "line": 326,
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLsixtysixCtxRtwoMax",
-   "fmt": "{:.3f}",
-   "context": "first step ($R_1=\\CLsixtysixCtxROneMin$, $\\Rk{2}\\le\\CLsixtysixCtxRtwoMax$), an ins",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "e first step ($R_1=\\CLsixtysixCtxROneMin$, $\\Rk{2}\\le\\CLsixtysixCtxRtwoMax$), an ins",
    "exact": 0.03125,
-   "printed": "0.031",
+   "printed": "0.04",
    "claim": "CL66",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -470,12 +640,14 @@
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLsixtynineRtwoMax",
-   "fmt": "{:.3f}",
-   "context": "$\\Rk{2}\\le\\CLsixtynineRtwoMax$, $D\\ge\\C",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "composes ($\\Rk{2N}=\\CLsixtynineRtwoNMax$, $\\Rk{2}\\le\\CLsixtynineRtwoMax$, $D\\ge\\C",
    "exact": 0.0125,
-   "printed": "0.013",
+   "printed": "0.02",
    "claim": "CL69",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -484,11 +656,13 @@
    "direction": "lower",
    "macro": "CLsixtynineDMin",
    "fmt": "{:.2f}",
-   "context": "$\\Rk{2}\\le\\CLsixtynineRtwoMax$, $D\\ge\\CLsixtynineDMin$); the pe",
+   "round": "down",
+   "context": "ynineRtwoNMax$, $\\Rk{2}\\le\\CLsixtynineRtwoMax$, $D\\ge\\CLsixtynineDMin$); the pe",
    "exact": 0.9625,
    "printed": "0.96",
    "claim": "CL69",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -497,11 +671,13 @@
    "direction": "lower",
    "macro": "CLsixtyfiveOneWayMin",
    "fmt": "{:.2f}",
-   "context": "(\\CLsixtyfiveUnits{} units, at least \\CLsixtyfiveOneWayMin; alternat",
+   "round": "down",
+   "context": "ns in the sixth round (\\CLsixtyfiveUnits{} units, at least \\CLsixtyfiveOneWayMin; alternat",
    "exact": 0.99375,
    "printed": "0.99",
    "claim": "CL65",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -510,11 +686,43 @@
    "direction": "upper",
    "macro": "CLsixtysevenOffBartMax",
    "fmt": "{:.2f}",
-   "context": "span of the clean codes (at most \\CLsixtysevenOffBartMax{} on BART",
+   "round": "up",
+   "context": "e at the slot leaves the span of the clean codes (at most \\CLsixtysevenOffBartMax{} on BART",
    "exact": 0.006500652361721787,
    "printed": "0.01",
    "claim": "CL67",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 373,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLseventythreeShareMin",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "-centred clean slot codes of the training worlds (at least \\CLseventythreeShareMin{} of thei",
+   "exact": 0.9893014238842909,
+   "printed": "0.98",
+   "claim": "CL73",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 374,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLseventythreeOffMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "e same seeds. The write outside the span falls to at most \\CLseventythreeOffMax. Every se",
+   "exact": 0.010665729235269782,
+   "printed": "0.02",
+   "claim": "CL73",
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -522,12 +730,14 @@
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLseventyfourSRRRBelowMax",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "up",
    "context": "eventyfourSRRRMin), that of rank $N-2$ does not ($\\le\\CLseventyfourSRRRBelowMax$), the de",
    "exact": 0.075,
-   "printed": "0.075",
+   "printed": "0.08",
    "claim": "CL74",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -535,12 +745,14 @@
    "bound": "\\ge",
    "direction": "lower",
    "macro": "CLseventyfourCOneDMin",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "down",
    "context": "Rk{2N}=\\CLseventyfourCOneRtwoNMax$, seed-median $D\\ge\\CLseventyfourCOneDMin$), and th",
    "exact": 0.90625,
-   "printed": "0.906",
+   "printed": "0.90",
    "claim": "CL74",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
@@ -548,134 +760,247 @@
    "bound": "at most",
    "direction": "upper",
    "macro": "CLseventyfiveOffsetOtherMax",
-   "fmt": "{:.3f}",
-   "context": "at most \\CLseventyfiveOffsetOtherMax{} elsewhe",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "eeLo{} and \\CLseventyfiveOffsetGthreeHi{} chords; at most \\CLseventyfiveOffsetOtherMax{} elsewhe",
    "exact": 0.07054662148340671,
-   "printed": "0.071",
+   "printed": "0.08",
    "claim": "CL75",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 469,
+   "line": 432,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLseventysixNtwoLatentMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "ns fail in all \\CLseventysixCells{} combinations (at most \\CLseventysixNtwoLatentMax) as the d",
+   "exact": 0.1625,
+   "printed": "0.17",
+   "claim": "CL76",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 432,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLseventysixNtwoDecodedMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "LseventysixNtwoLatentMax) as the decoded ones do (at most \\CLseventysixNtwoDecodedMax; \\CLseven",
+   "exact": 0.16875,
+   "printed": "0.17",
+   "claim": "CL76",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 478,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLtwentysevenVfiveLo",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "down",
    "context": "rld, cell) pairs in the fifth round (lower bounds at least \\CLtwentysevenVfiveLo{}), but o",
    "exact": 0.028583499527608806,
-   "printed": "0.029",
+   "printed": "0.02",
    "claim": "CL27",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 477,
+   "line": 486,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLtwobRelOtherMax",
    "fmt": "{:.2f}",
+   "round": "up",
    "context": ") and \\CLtwobRelMonth{} (month) of the cases, but at most \\CLtwobRelOtherMax{} on comp",
    "exact": 0.16979166666666667,
    "printed": "0.17",
    "claim": "CL2b",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 549,
+   "line": 558,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLtwentythreeEllLo",
-   "fmt": "{:.3f}",
-   "context": "ion. Each plane is close to a circle (ellipticity at least \\CLtwentythreeEllLo{}; the",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "ion. Each plane is close to a circle (ellipticity at least \\CLtwentythreeEllLo{}; the an",
    "exact": 0.8487512688996072,
-   "printed": "0.849",
+   "printed": "0.84",
    "claim": "CL23",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 550,
+   "line": 559,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLtwentythreeAngHi",
-   "fmt": "{:.3f}",
+   "fmt": "{:.2f}",
+   "round": "up",
    "context": "ween successive states departs from $2\\pi k/N$ by at most \\CLtwentythreeAngHi{} rad in",
    "exact": 0.14337477218822006,
-   "printed": "0.143",
+   "printed": "0.15",
    "claim": "CL23",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 551,
+   "line": 560,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLtwentythreeScrAngLo",
    "fmt": "{:.2f}",
+   "round": "down",
    "context": "scrambled order the angular steps are irregular (at least \\CLtwentythreeScrAngLo{} rad); t",
    "exact": 0.2529875344640006,
    "printed": "0.25",
    "claim": "CL23",
-   "verdict": "ok"
-  },
-  {
-   "file": "sections/G_analyses.tex",
-   "line": 573,
-   "bound": "\\le",
-   "direction": "upper",
-   "macro": "CLthirteenHundredMax",
-   "fmt": "{:.3f}",
-   "context": "($\\Rk{100} \\le \\CLthirteenHundredMax{}$; Figur",
-   "exact": 0.0625,
-   "printed": "0.062",
-   "claim": "CL13",
-   "verdict": "violates"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
    "line": 582,
+   "bound": "\\le",
+   "direction": "upper",
+   "macro": "CLthirteenHundredMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "teps decays on every seed by 100 steps ($\\Rk{100} \\le \\CLthirteenHundredMax{}$; Figur",
+   "exact": 0.0625,
+   "printed": "0.07",
+   "claim": "CL13",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 591,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLthirteenEtwoRthirtyMax",
    "fmt": "{:.2f}",
+   "round": "up",
    "context": "ighth round, exploratory): median $\\Rk{30}$ stays at most \\CLthirteenEtwoRthirtyMax{}, and af",
    "exact": 0.0375,
    "printed": "0.04",
    "claim": "CL13",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 585,
+   "line": 594,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLthirteenEtwoDirMin",
    "fmt": "{:.2f}",
-   "context": "last step's direction from the slot with accuracy at least \\CLthirteenEtwoDirMin{}",
+   "round": "down",
+   "context": "last step's direction from the slot with accuracy at least \\CLthirteenEtwoDirMin{} within",
    "exact": 0.99375,
    "printed": "0.99",
    "claim": "CL13",
-   "verdict": "ok"
+   "verdict": "ok",
+   "round_matches": true
   }
  ],
- "violations": [
-  "CLfortythreeCOneBeamMax",
-  "CLfortytwoUnadmittedROneMax",
-  "CLseventeenDMin",
-  "CLseventyfourAllCOneDMin",
-  "CLsixtysixCtxRtwoMax",
-  "CLthirteenHundredMax",
-  "CLthirtythreeRRRBart",
-  "CLtwentynineBestROneMin",
-  "CLtwentysevenVfiveLo",
-  "CLtwentythreeAngHi",
-  "CLtwentythreeEllLo"
+ "multi_use": {
+  "CLfortyReaderRRRMin": {
+   "bd": "CLfortyReaderRRRMinBd",
+   "exact": 0.9750000238418579,
+   "bound_positions": [
+    {
+     "file": "sections/G_analyses.tex",
+     "line": 114,
+     "direction": "lower",
+     "context": "attributes after 24 alternating steps for RRR-16 (at least \\CLfortyReaderRRRMin), but rea"
+    }
+   ],
+   "plain_positions": [
+    {
+     "file": "sections/G_analyses.tex",
+     "line": 116,
+     "context": "ose decoded chains are all correct, and less than \\CLfortyReaderRRRMin{} for the"
+    }
+   ]
+  }
+ },
+ "other_comparisons": [
+  {
+   "file": "sections/05_state_code.tex",
+   "line": 7,
+   "words": "up to",
+   "macro": "CLfiftysixCosMax",
+   "context": "ulant) code but not in general (measured, cosines up to \\CLfiftysixCosMax), so we o"
+  },
+  {
+   "file": "sections/05_state_code.tex",
+   "line": 23,
+   "words": "up to",
+   "macro": "CLthirtyoneRstarTfiveHour",
+   "context": "tokens, the operators often need more ($r^\\star$ up to \\CLthirtyoneRstarTfiveHour{} for hou"
+  },
+  {
+   "file": "sections/06_detection.tex",
+   "line": 35,
+   "words": "within",
+   "macro": "CLthirtyfourProbeAbsMax",
+   "context": "inear probe on clean slot encodings does as well (within \\CLthirtyfourProbeAbsMax{} on the"
+  },
+  {
+   "file": "sections/06_detection.tex",
+   "line": 37,
+   "words": "within",
+   "macro": "CLthirtyfourDevGainLo",
+   "context": "success rate of the same cell's dev chains comes within \\CLthirtyfourDevGainLo--\\CLthirt"
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 78,
+   "words": "up to",
+   "macro": "CLthirtyfiveLoReFTBartHigh",
+   "context": "TBartLow) and letting the higher harmonics drift (up to \\CLthirtyfiveLoReFTBartHigh); on T5Ge"
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 116,
+   "words": "less than",
+   "macro": "CLfortyReaderRRRMin",
+   "context": "C3-U4, whose decoded chains are all correct, and less than \\CLfortyReaderRRRMin{} for the"
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 278,
+   "words": "within",
+   "macro": "CLsixtySRRRDistMax",
+   "context": "stance to the gold state's clean encoding staying within \\CLsixtySRRRDistMax{} chords"
+  }
  ],
+ "both_directions": [],
+ "violations": [
+  "CLfortyReaderRRRMin"
+ ],
+ "violations_outside_multi_use": [],
+ "round_mismatch": [],
  "counts": {
-  "ok": 35,
-  "violates": 11,
+  "ok": 56,
+  "violates": 1,
   "integer": 3,
   "not numeric": 0,
   "macro not in claims.yaml": 0
