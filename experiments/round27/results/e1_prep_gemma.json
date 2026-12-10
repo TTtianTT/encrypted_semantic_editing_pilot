@@ -1,0 +1,730 @@
+{
+  "model": "gemma",
+  "repo": "google/gemma-2-2b-it",
+  "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+  "L": 26,
+  "d": 2304,
+  "encoding": "template-ids, round-27 prompts",
+  "prompt_examples": {
+    "COPY": "<bos><start_of_turn>user\n<S>\n\nRepeat the sentence above exactly.<end_of_turn>\n<start_of_turn>model\n",
+    "PREV": "<bos><start_of_turn>user\n<S>\n\nWhich day of the week comes right before the one in the sentence above? Answer with one word.<end_of_turn>\n<start_of_turn>model\n",
+    "NEXT": "<bos><start_of_turn>user\n<S>\n\nWhich day of the week comes right after the one in the sentence above? Answer with one word.<end_of_turn>\n<start_of_turn>model\n"
+  },
+  "domains": {
+    "weekday": {
+      "excluded": {
+        "train": [],
+        "dev": [],
+        "confirm7": []
+      },
+      "token_check": {
+        "train": {
+          "worlds": 96,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 19,
+            "max": 19
+          }
+        },
+        "dev": {
+          "worlds": 32,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 19,
+            "max": 19
+          }
+        },
+        "confirm7": {
+          "worlds": 160,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 19,
+            "max": 19
+          }
+        }
+      },
+      "gate": {
+        "COPY": {
+          "n": 224,
+          "k": 224,
+          "rate": 1.0,
+          "ci95": [
+            0.9831397725393022,
+            1.0
+          ]
+        },
+        "PREV": {
+          "n": 224,
+          "k": 224,
+          "rate": 1.0,
+          "ci95": [
+            0.9831397725393022,
+            1.0
+          ]
+        },
+        "NEXT": {
+          "n": 224,
+          "k": 224,
+          "rate": 1.0,
+          "ci95": [
+            0.9831397725393022,
+            1.0
+          ]
+        },
+        "passes": true,
+        "examples": {
+          "COPY": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.",
+          "PREV": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ],
+          "NEXT": [
+            "Tuesday",
+            "Tuesday",
+            "Tuesday",
+            "Tuesday",
+            "Tuesday"
+          ]
+        }
+      },
+      "copy_prev_latent_maxabs": {
+        "10": 0.0,
+        "6": 0.0,
+        "2": 0.0
+      },
+      "oracle": {
+        "10": {
+          "layer": 10,
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "passes": true
+        },
+        "6": {
+          "layer": 6,
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "passes": true
+        },
+        "2": {
+          "layer": 2,
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "passes": true
+        }
+      },
+      "layer": 10,
+      "layer_rule": "deepest of l_v, l_v-4, l_v-8 passing both oracle checks",
+      "S_l": {
+        "share": 0.9618905024746489,
+        "k": 6
+      },
+      "latents_sha256": {
+        "train": "54b9dc8c51e0f17190eca7f35d1dc42a1d1b1d79de3469792425a9aa455e97a6",
+        "dev": "3b68d4328e17988511ac6aca6204c4ba1b6bac2b9d38fa60e5142a9c8e648fa0",
+        "confirm7": "9135ea81a077aa20a75c459a78b51846e0a3f4cb1b5b740541c5369a3892d1d9"
+      },
+      "fits_sha256": "000688a2027666ce817e0d4642788beb49b25f7ffb03ad292ac69d2f7a39d0a4",
+      "srrr_dev_single_plus": {
+        "6": 1.0,
+        "5": 1.0
+      },
+      "editors": {
+        "C1/s84": {
+          "updates": 600,
+          "dev": {
+            "n": 448,
+            "k": 448,
+            "rate": 1.0,
+            "ci95": [
+              0.9914982152573595,
+              0.9999999999999998
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C1_weekday_s84_u600.pt",
+          "sha256": "890b483a4be3648789aad637095bd587b858f6c57a170f9b16a6bea0ad8903e0",
+          "seconds": 98.20797681808472
+        },
+        "C1/s85": {
+          "updates": 600,
+          "dev": {
+            "n": 448,
+            "k": 448,
+            "rate": 1.0,
+            "ci95": [
+              0.9914982152573595,
+              0.9999999999999998
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C1_weekday_s85_u600.pt",
+          "sha256": "0d5c4f07e80d304b42cb3b69054ac09347833c7bc6cbb2cb3ec1d47ab66900b0",
+          "seconds": 97.68043518066406
+        },
+        "C1/s86": {
+          "updates": 600,
+          "dev": {
+            "n": 448,
+            "k": 448,
+            "rate": 1.0,
+            "ci95": [
+              0.9914982152573595,
+              0.9999999999999998
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C1_weekday_s86_u600.pt",
+          "sha256": "8473a2b950ec7853087a3679db6559f8767a62329077ef8ca04f29cbc8dbb3d0",
+          "seconds": 48.254979372024536
+        },
+        "C3U4/s84": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C3U4_weekday_s84_u1200.pt",
+          "sha256": "72e22a26dbc469294d899141272ccb2ba93c25f41247f5aed9c5790fd9314b17",
+          "seconds": 308.92975878715515
+        },
+        "C3U4/s85": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C3U4_weekday_s85_u1200.pt",
+          "sha256": "9c743f4d6ae13fc64cd07ab0a0e5b17c3f10155a570e831fdd2156aec119bcc2",
+          "seconds": 341.7421917915344
+        },
+        "C3U4/s86": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C3U4_weekday_s86_u1200.pt",
+          "sha256": "33d38f5118cdc43beeccd1f7b3a1bb7dada40fac1ca9daf60e944fcfc8044dd4",
+          "seconds": 309.6543872356415
+        },
+        "C1P/s84": {
+          "updates": 1200,
+          "dev": {
+            "n": 448,
+            "k": 416,
+            "rate": 0.9285714285714286,
+            "ci95": [
+              0.9009034466617019,
+              0.948952166416035
+            ]
+          },
+          "first": {
+            "n": 448,
+            "k": 319,
+            "rate": 0.7120535714285714,
+            "ci95": [
+              0.6684607980842681,
+              0.7520406771364871
+            ]
+          },
+          "admitted": true,
+          "note": null,
+          "path": "local/e1_gemma_C1P_weekday_s84_u1200.pt",
+          "sha256": "9f6a7e1333cb2f0e7b3eae5122f2e3bf01c136900c991bdd53283e21015d9218",
+          "seconds": 238.18016004562378
+        },
+        "C1P/s85": {
+          "updates": 1200,
+          "dev": {
+            "n": 448,
+            "k": 446,
+            "rate": 0.9955357142857143,
+            "ci95": [
+              0.9838706757150085,
+              0.9987748769061245
+            ]
+          },
+          "first": {
+            "n": 448,
+            "k": 390,
+            "rate": 0.8705357142857143,
+            "ci95": [
+              0.8362711471219846,
+              0.8984998516848086
+            ]
+          },
+          "admitted": true,
+          "note": null,
+          "path": "local/e1_gemma_C1P_weekday_s85_u1200.pt",
+          "sha256": "726c9a9807dc1e2ef9b58688676d182b042a75efddfa7ef9aa50bafa7562a7aa",
+          "seconds": 138.89906907081604
+        },
+        "C1P/s86": {
+          "updates": 1200,
+          "dev": {
+            "n": 448,
+            "k": 416,
+            "rate": 0.9285714285714286,
+            "ci95": [
+              0.9009034466617019,
+              0.948952166416035
+            ]
+          },
+          "first": {
+            "n": 448,
+            "k": 345,
+            "rate": 0.7700892857142857,
+            "ci95": [
+              0.7289275224252583,
+              0.8066585670664403
+            ]
+          },
+          "admitted": true,
+          "note": null,
+          "path": "local/e1_gemma_C1P_weekday_s86_u1200.pt",
+          "sha256": "366ecae5ceeb366ece619569ab1b8319f20a18335854bc6a5e270979f4f4c66f",
+          "seconds": 189.75896453857422
+        }
+      },
+      "done": true
+    },
+    "month": {
+      "excluded": {
+        "train": [],
+        "dev": [],
+        "confirm7": []
+      },
+      "token_check": {
+        "train": {
+          "worlds": 96,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 19,
+            "max": 19
+          }
+        },
+        "dev": {
+          "worlds": 32,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 19,
+            "max": 19
+          }
+        },
+        "confirm7": {
+          "worlds": 160,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 19,
+            "max": 19
+          }
+        }
+      },
+      "gate": {
+        "COPY": {
+          "n": 384,
+          "k": 384,
+          "rate": 1.0,
+          "ci95": [
+            0.9900952857583228,
+            0.9999999999999999
+          ]
+        },
+        "PREV": {
+          "n": 384,
+          "k": 384,
+          "rate": 1.0,
+          "ci95": [
+            0.9900952857583228,
+            0.9999999999999999
+          ]
+        },
+        "NEXT": {
+          "n": 384,
+          "k": 384,
+          "rate": 1.0,
+          "ci95": [
+            0.9900952857583228,
+            0.9999999999999999
+          ]
+        },
+        "passes": true,
+        "examples": {
+          "COPY": "The parcel event is scheduled for January. Its status is completed. The parcel is black. There are 7 copies.",
+          "PREV": [
+            "December",
+            "December",
+            "December",
+            "December",
+            "December"
+          ],
+          "NEXT": [
+            "February",
+            "February",
+            "February",
+            "February",
+            "February"
+          ]
+        }
+      },
+      "copy_prev_latent_maxabs": {
+        "10": 0.5,
+        "6": 0.25,
+        "2": 0.0625
+      },
+      "oracle": {
+        "10": {
+          "layer": 10,
+          "COPY": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "PREV": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "passes": true
+        },
+        "6": {
+          "layer": 6,
+          "COPY": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "PREV": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "passes": true
+        },
+        "2": {
+          "layer": 2,
+          "COPY": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "PREV": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "passes": true
+        }
+      },
+      "layer": 10,
+      "layer_rule": "deepest of l_v, l_v-4, l_v-8 passing both oracle checks",
+      "S_l": {
+        "share": 0.9704547775640145,
+        "k": 11
+      },
+      "latents_sha256": {
+        "train": "fbcb973aac10ae3813200025bfaba62cc5d08b83ba47f87aecfbf7c6aad2d4cd",
+        "dev": "053d1f997a8c2b00b7101d920ad61ef120c0880ac08f3b2249164c9ca38569a6",
+        "confirm7": "87576d8a58b76131ff0b8f9fdf5c0c40f13f1941aa740db89d5e91ff20df6341"
+      },
+      "fits_sha256": "02208be1b0e5d5cac23eb4801685ec36ae3117c4bcfad8eb1dd4b82217a07d63",
+      "srrr_dev_single_plus": {
+        "11": 1.0,
+        "10": 1.0
+      },
+      "editors": {
+        "C1/s84": {
+          "updates": 600,
+          "dev": {
+            "n": 768,
+            "k": 768,
+            "rate": 1.0,
+            "ci95": [
+              0.9950229949728752,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C1_month_s84_u600.pt",
+          "sha256": "902cd39ac3afa422aad5cf60bcef07d369ba9899a240512b9e20149d36d2e61a",
+          "seconds": 105.34005403518677
+        },
+        "C1/s85": {
+          "updates": 600,
+          "dev": {
+            "n": 768,
+            "k": 768,
+            "rate": 1.0,
+            "ci95": [
+              0.9950229949728752,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C1_month_s85_u600.pt",
+          "sha256": "43ba8e5c6c6db2a3cee4e455e049de1eafb98416cb9c5e685f1f62a624bebf22",
+          "seconds": 105.47509264945984
+        },
+        "C1/s86": {
+          "updates": 600,
+          "dev": {
+            "n": 768,
+            "k": 768,
+            "rate": 1.0,
+            "ci95": [
+              0.9950229949728752,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C1_month_s86_u600.pt",
+          "sha256": "512894e5770f2b96b77fd4afa3852141b04442fc27233bfc47fa27eb887b2afb",
+          "seconds": 98.67922592163086
+        },
+        "C3U4/s84": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C3U4_month_s84_u1200.pt",
+          "sha256": "ac87558b8290dc138c164c92357aced1d487db548012ab2fa16db8f525778981",
+          "seconds": 261.19640922546387
+        },
+        "C3U4/s85": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C3U4_month_s85_u1200.pt",
+          "sha256": "a4da0ec23fe02e5de9622fb53923ceae0cfb0d9223e401585794896cb1d9d9f8",
+          "seconds": 288.55972814559937
+        },
+        "C3U4/s86": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_gemma_C3U4_month_s86_u1200.pt",
+          "sha256": "b86c6b820d0e3c0add126a4be1937074bc34bf63ee5d2387a1d92a07d617c3b9",
+          "seconds": 287.2385196685791
+        },
+        "C1P/s84": {
+          "updates": 1200,
+          "dev": {
+            "n": 768,
+            "k": 718,
+            "rate": 0.9348958333333334,
+            "ci95": [
+              0.9151924425358002,
+              0.9502702666333152
+            ]
+          },
+          "first": {
+            "n": 768,
+            "k": 408,
+            "rate": 0.53125,
+            "ci95": [
+              0.49588914100845777,
+              0.5662997961773469
+            ]
+          },
+          "admitted": true,
+          "note": null,
+          "path": "local/e1_gemma_C1P_month_s84_u1200.pt",
+          "sha256": "814acd4455fe303f2bb77c7c01554fb054eb55fd0e25eb1c6e6f0e8a5a6f8cb3",
+          "seconds": 148.43136501312256
+        },
+        "C1P/s85": {
+          "updates": 1200,
+          "dev": {
+            "n": 768,
+            "k": 182,
+            "rate": 0.23697916666666666,
+            "ci95": [
+              0.20826063732798883,
+              0.26831580802482174
+            ]
+          },
+          "first": {
+            "n": 768,
+            "k": 55,
+            "rate": 0.07161458333333333,
+            "ci95": [
+              0.055431458878805184,
+              0.0920618605324556
+            ]
+          },
+          "admitted": false,
+          "note": "cannot learn",
+          "path": "local/e1_gemma_C1P_month_s85_u1200.pt",
+          "sha256": "610cd6a16c143e87dc8c1b5852bf6384f694da0affa34b274eb7b155e7a62ae4",
+          "seconds": 147.68624591827393
+        },
+        "C1P/s86": {
+          "updates": 1200,
+          "dev": {
+            "n": 768,
+            "k": 583,
+            "rate": 0.7591145833333334,
+            "ci95": [
+              0.727629664197269,
+              0.788020273301695
+            ]
+          },
+          "first": {
+            "n": 768,
+            "k": 345,
+            "rate": 0.44921875,
+            "ci95": [
+              0.41437902845262453,
+              0.48456394862044294
+            ]
+          },
+          "admitted": false,
+          "note": "cannot learn",
+          "path": "local/e1_gemma_C1P_month_s86_u1200.pt",
+          "sha256": "625cec12262d93ce5a73440fd2e42ec4041b4fcba5a36fb9e650b2a9a52b2e7a",
+          "seconds": 205.2324116230011
+        }
+      },
+      "done": true
+    }
+  },
+  "resources": {
+    "max_memory_gb": 13.169897984,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "seconds": 3591.8157963752747
+}

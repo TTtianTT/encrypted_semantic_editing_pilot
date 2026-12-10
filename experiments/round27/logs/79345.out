@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 51/288 [00:00<00:00, 509.62it/s]Loading weights:  35%|███▌      | 102/288 [00:00<00:00, 508.13it/s]Loading weights:  53%|█████▎    | 153/288 [00:00<00:00, 467.37it/s]Loading weights:  70%|██████▉   | 201/288 [00:00<00:00, 408.28it/s]Loading weights:  87%|████████▋ | 251/288 [00:00<00:00, 424.21it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 441.31it/s]
+E1 token check gemma weekday {"train": {"worlds": 96, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 19, "max": 19}}, "dev": {"worlds": 32, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 19, "max": 19}}, "confirm7": {"worlds": 160, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 19, "max": 19}}}
+E1 gate gemma weekday 1.0 1.0 1.0 {"COPY": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.", "PREV": ["Sunday", "Sunday", "Sunday", "Sunday", "Sunday"], "NEXT": ["Tuesday", "Tuesday", "Tuesday", "Tuesday", "Tuesday"]}
+E1 oracle gemma weekday 10 1.0 1.0
+E1 oracle gemma weekday 6 1.0 1.0
+E1 oracle gemma weekday 2 1.0 1.0
+/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/experiments/round27/do_prep.py:87: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if k % 25 == 0 or k == updates - 1: hist.append(dict(step=k + 1, loss=float(loss), grad=float(gn), S=len(seq)))
+E1 editor gemma weekday C1 84 600 1.0 True 98
+E1 editor gemma weekday C1 85 600 1.0 True 98
+E1 editor gemma weekday C1 86 600 1.0 True 48
+E1 editor gemma weekday C3U4 84 1200 1.0 True 309
+E1 editor gemma weekday C3U4 85 1200 1.0 True 342
+E1 editor gemma weekday C3U4 86 1200 1.0 True 310
+E1 editor gemma weekday C1P 84 1200 0.929 True 238
+E1 editor gemma weekday C1P 85 1200 0.996 True 139
+E1 editor gemma weekday C1P 86 1200 0.929 True 190
+E1 token check gemma month {"train": {"worlds": 96, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 19, "max": 19}}, "dev": {"worlds": 32, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 19, "max": 19}}, "confirm7": {"worlds": 160, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 19, "max": 19}}}
+E1 gate gemma month 1.0 1.0 1.0 {"COPY": "The parcel event is scheduled for January. Its status is completed. The parcel is black. There are 7 copies.", "PREV": ["December", "December", "December", "December", "December"], "NEXT": ["February", "February", "February", "February", "February"]}
+E1 oracle gemma month 10 1.0 1.0
+E1 oracle gemma month 6 1.0 1.0
+E1 oracle gemma month 2 1.0 1.0
+E1 editor gemma month C1 84 600 1.0 True 105
+E1 editor gemma month C1 85 600 1.0 True 105
+E1 editor gemma month C1 86 600 1.0 True 99
+E1 editor gemma month C3U4 84 1200 1.0 True 261
+E1 editor gemma month C3U4 85 1200 1.0 True 289
+E1 editor gemma month C3U4 86 1200 1.0 True 287
+E1 editor gemma month C1P 84 1200 0.935 True 148
+E1 editor gemma month C1P 85 1200 0.237 False 148
+E1 editor gemma month C1P 86 1200 0.759 False 205

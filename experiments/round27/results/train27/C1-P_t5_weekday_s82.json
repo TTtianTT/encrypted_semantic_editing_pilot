@@ -1,0 +1,80 @@
+{
+  "name": "C1-P_t5_weekday_s82",
+  "kind": "C1-P",
+  "backbone": "t5",
+  "domain": "weekday",
+  "seed": 82,
+  "updates": 1200,
+  "path": "local/C1-P_t5_weekday_s82_u1200.pt",
+  "sha256": "c0ba07bd9452e16c84367f2b43435c8aefb408f380d98935d63df7b74e627a5e",
+  "Q_sha256": "7d9db36a03230d4d65414c4d2d6a799d838972c44da055f15d7ff1ada75a854e",
+  "admitted": false,
+  "dev_step1": {
+    "plus": {
+      "n": 224,
+      "k": 43,
+      "rate": 0.19196428571428573,
+      "ci95": [
+        0.14575520875519363,
+        0.2485604670911292
+      ]
+    },
+    "minus": {
+      "n": 224,
+      "k": 195,
+      "rate": 0.8705357142857143,
+      "ci95": [
+        0.8202516862017293,
+        0.9083251095193607
+      ]
+    }
+  },
+  "train_seconds": 982.2562253475189,
+  "decode_seconds": 16.769306421279907,
+  "update_outside_Q": {
+    "plus": 1.6094564614377305e-07,
+    "minus": 1.8584333361104655e-07
+  },
+  "train_terms": {
+    "ce": {
+      "first_k": 1.020029663145542,
+      "last_k": 0.66482372418046,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.0,
+      "last_k": 0.0,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 1.020029663145542,
+      "last_k": 0.66482372418046,
+      "k": 50
+    }
+  },
+  "first_attempt": {
+    "updates": 600,
+    "dev_step1": {
+      "plus": {
+        "n": 224,
+        "k": 36,
+        "rate": 0.16071428571428573,
+        "ci95": [
+          0.11840432766694849,
+          0.21446511239566796
+        ]
+      },
+      "minus": {
+        "n": 224,
+        "k": 150,
+        "rate": 0.6696428571428571,
+        "ci95": [
+          0.605643272171541,
+          0.7279220077971507
+        ]
+      }
+    },
+    "sha256": "6036ae924c89d013f26efb14ecd5b956948d5fbec0e15adaa713e6af234cdf7e"
+  },
+  "note": "not admitted after the retrain with twice the updates"
+}

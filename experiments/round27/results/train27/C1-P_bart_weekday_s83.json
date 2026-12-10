@@ -1,0 +1,56 @@
+{
+  "name": "C1-P_bart_weekday_s83",
+  "kind": "C1-P",
+  "backbone": "bart",
+  "domain": "weekday",
+  "seed": 83,
+  "updates": 600,
+  "path": "local/C1-P_bart_weekday_s83_u600.pt",
+  "sha256": "8bc8d4891397ef5fbe180af66bdaaa66d2e86abe11a954219098d858dd130864",
+  "Q_sha256": "3880ccfed5365255b97a0b2c9d1ca0286e23940e9e7c6dfa1650fb9912ec5289",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 224,
+      "k": 224,
+      "rate": 1.0,
+      "ci95": [
+        0.9831397725393022,
+        1.0
+      ]
+    },
+    "minus": {
+      "n": 224,
+      "k": 224,
+      "rate": 1.0,
+      "ci95": [
+        0.9831397725393022,
+        1.0
+      ]
+    }
+  },
+  "train_seconds": 52.111892223358154,
+  "decode_seconds": 1.758944034576416,
+  "update_outside_Q": {
+    "plus": 4.1371362158315605e-07,
+    "minus": 4.1190637034560496e-07
+  },
+  "train_terms": {
+    "ce": {
+      "first_k": 0.4998577778763138,
+      "last_k": 0.0005438316662912257,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.0,
+      "last_k": 0.0,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.4998577778763138,
+      "last_k": 0.0005438316662912257,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}
