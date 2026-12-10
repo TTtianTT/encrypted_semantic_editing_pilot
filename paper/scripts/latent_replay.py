@@ -163,7 +163,7 @@ def part_table():
          '\\begin{longtable}{l' + 'c' * 5 + '}',
          '\\caption{The real slot fits (S-RRR) replayed in latent space on the confirmation worlds of the decoded runs: one-way plus $\\Rk{2N}$ at '
          'ranks $N-3$ to $N+1$, read by (i) the nearest clean code of the same world and (ii) the paper\'s vote readout, against the decoded '
-         '$\\Rk{2N}$ (nearest / vote / decoded; -- not decoded). Minus and alternating chains are in \\texttt{generated/latent\\_replay.json}.}\\label{tab:latent-replay} \\\\',
+         '$\\Rk{2N}$ (nearest / vote / decoded; -- not decoded). Minus and alternating chains are in the result files of the supplement.}\\label{tab:latent-replay} \\\\',
          '\\toprule combination & $N-3$ & $N-2$ & $N-1$ & $N$ & $N+1$ \\\\ \\midrule \\endfirsthead', '\\toprule combination & $N-3$ & $N-2$ & $N-1$ & $N$ & $N+1$ \\\\ \\midrule \\endhead']
     for k, c in cells.items():
         vals = []

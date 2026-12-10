@@ -6379,7 +6379,7 @@ claims:
 - id: CL34
   zh: 读出与各基线（v10 PB）
   en: The locked latent readout against six other predictors on five populations.
-  nature: descriptive (v10 PB, preregistered estimate)
+  nature: descriptive (v10 PB, locked estimate)
   predictions: []
   counter_predictions: []
   exploratory_sources:
@@ -6748,6 +6748,14 @@ claims:
     source: experiments/composability_mechanisms_v9/results/dr.json
     path: counts/misses
     note: null
+    pending: false
+  - macro: CLthirtysevenDemotedAll
+    value: 24
+    text: '24'
+    source: derived:pa_demoted
+    path: null
+    note: 'round 24 (R7): entries removed or demoted before or at their lock, all
+      rounds'
     pending: false
   - macro: CLthirtysevenNotEval
     value: 3
@@ -9127,7 +9135,7 @@ claims:
     check D <= 0.20 accepts many units that do not compose
   nature: descriptive (all rounds with per-path D; not a locked test); unit = (cell
     or seed-cell, one-way path); composes = one-way R_2N >= 0.90 (R_6 on the ordinal
-    chain); paper/scripts/d_accept.py
+    chain); computed by the D-acceptance script of the supplement
   predictions: []
   counter_predictions: []
   exploratory_sources: []
@@ -9245,14 +9253,16 @@ claims:
   zh: 实测的谐波平面（原始 DFT 平面）彼此不正交；读出前按 k 递增正交化后正交（描述性）
   en: The measured harmonic planes (raw DFT planes of the train slot code) are not
     mutually orthogonal; after orthonormalization in order of k they are
-  nature: descriptive (encoding caches of composability_mechanisms_v4, lib5.planes
-    / lib5.gram_planes; not a locked test); paper/scripts/plane_angles.py
+  nature: descriptive (fifth-round encoding caches, with the stored readout planes
+    and their orthonormalization; not a locked test); computed by the plane-angle
+    script of the supplement
   predictions: []
   counter_predictions: []
   exploratory_sources: []
   figures: []
   lock_commits: {}
   evidence:
+    paper/generated/code_stats.json: dc6f7bdb8f42407bb81d57a10fb396038d4fe61fb9e88c3ccc8731c959e1f772
     paper/generated/plane_angles.json: a722bb5238cbf804de693d56e9067a8ddc07388f6072beb6dcf4c8599cb234e3
   numbers:
   - macro: CLfiftysixCosMax
@@ -9285,6 +9295,15 @@ claims:
     path: cells
     note: backbone-domain combinations
     pending: false
+  - macro: CLfiftysixCosMaxDec
+    value: 0.7962155969310113
+    text: '0.80'
+    source: derived:do_dec_cos_max
+    path: null
+    note: 'round 24 (R7): largest plane cosine, decoder-only combinations of code_stats'
+    pending: false
+    fmt: '{:.2f}'
+    round: up
 - id: CL57
   zh: 更长的展开（v14 AU）：在与测试一样长的链上训练（BART hour 到 2N，T5Gemma month 到 N，含交替路径），状态目标编辑器在交替链上仍不组合，在训练过的
     world 上也一样；部分 seed 的 minus 路径也失败
@@ -10811,6 +10830,7 @@ claims:
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
     experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
     experiments/composability_mechanisms_v8/results/predictions.json: 526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09
+    paper/generated/predictions_all.json: b19e4a9e80241b815b16ae8475e9afc7138869c56a4ee478248df1ff895e8bea
   numbers:
   - macro: CLseventyfourAllLocked
     value: 7
@@ -10892,13 +10912,70 @@ claims:
     text: '13'
     source: derived:do_all_c3_compose
     path: null
-    note: 'B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.95, seven locked
-      combinations'
+    note: 'B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.90 (composes),
+      seven locked combinations'
     pending: false
   - macro: CLseventyfourAllCthreeN
     value: 21
     text: '21'
     source: derived:do_all_c3_n
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourRemovedN
+    value: 6
+    text: '6'
+    source: derived:do_removed_n
+    path: null
+    note: 'round 24 (R7): conditions the pre-check removed before the lock, seven
+      combinations'
+    pending: false
+  - macro: CLseventyfourRemovedFail
+    value: 3
+    text: '3'
+    source: derived:do_removed_fail
+    path: null
+    note: of those, failing when decoded anyway
+    pending: false
+  - macro: CLseventyfourAllCondHold
+    value: 3
+    text: '3'
+    source: derived:do_allcond_hold
+    path: null
+    note: combinations where every locked test and every removed condition holds
+    pending: false
+  - macro: CLseventyfourGthreeWdCthree
+    value: 1
+    text: '1'
+    source: derived:do_g3_wd_c3
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourGthreeMoCthree
+    value: 0
+    text: '0'
+    source: derived:do_g3_mo_c3
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourCthreeSeedsPer
+    value: 3
+    text: '3'
+    source: derived:do_c3_seeds_per
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventyfourAllCOneDLo
+    value: 0.8375
+    text: '0.84'
+    source: derived:do_c1_d_lo
+    path: null
+    note: ordinary rounding, as in Table 3
+    pending: false
+  - macro: CLseventyfourAllCOneDHi
+    value: 1.0
+    text: '1.00'
+    source: derived:do_c1_d_hi
     path: null
     note: null
     pending: false
@@ -11086,6 +11163,14 @@ claims:
     path: null
     note: null
     pending: false
+  - macro: CLseventysixCombos
+    value: 16
+    text: '16'
+    source: derived:b66_combos
+    path: null
+    note: 'round 24 (R7): distinct model-domain combinations (Mistral-Small counted
+      once)'
+    pending: false
   - macro: CLseventysixNtwoLatentMax
     value: 0.1625
     text: '0.17'
@@ -11247,6 +11332,28 @@ claims:
     source: derived:b70_invk_n2_all_seeds
     path: null
     note: '1/k spectrum: cells whose 5 seeds all reach 0.90 at rank N-2'
+    pending: false
+  - macro: CLseventysevenFundLeast
+    value: 14
+    text: '14'
+    source: derived:b70_fund_least_meas
+    path: null
+    note: 'round 24: measured spectrum, cells where the fundamental has the smallest
+      one-step change per dimension'
+    pending: false
+  - macro: CLseventysevenFundLeastInvK
+    value: 0
+    text: '0'
+    source: derived:b70_fund_least_invk
+    path: null
+    note: null
+    pending: false
+  - macro: CLseventysevenFundLargest
+    value: 13
+    text: '13'
+    source: derived:b70_fund_largest
+    path: null
+    note: measured spectrum, cells where the fundamental has the largest amplitude
     pending: false
 - id: THEORY
   zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）

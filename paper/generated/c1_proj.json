@@ -1,0 +1,623 @@
+{
+ "note": "Round 24 B80 item 2 (LEAD_ROUND24 section 4; descriptive, CPU only, latent only): the fifteenth round's decoder-target slot editors\nC1-slot (unit SL; composability_mechanisms_v14, results/train15/C1-slot_<bb>_<d>_s<seed>.json, seeds 65-67, BART-base and T5Gemma x\nweekday and month) with their step-1 write projected onto S, the subspace of the sixteenth round's SS-P editor.\n\nWrite: C1-slot is lib11.SlotEditor, h_slot <- h_slot + w with w = b + U V h_slot. Projected: h_slot + P_S w, P_S = Q Q^T, Q the stored\nS of the sixteenth round (composability_mechanisms_v15/local/ssp_S_<bb>_<d>.pt: top N-1 principal directions of the world-centred clean\nslot codes of the training worlds), checked here against the same computation (lib16.subspace_S, reproduced inline on the identical\nlib11.slot_matrix) by the largest entry of the projector difference.\nWorlds: the confirm5 worlds of the round (lib15.SPLIT), each from its start state; one step, plus and minus. Readout in latent space\nonly (no decoding): the nearest clean code, i.e. the state whose clean slot code of the same world is nearest (Euclidean). A world\nreads as the target (the gold next state), the source (the start state) or another state. Reported per (backbone, domain, seed, path)\nand pooled, for the projected write and, as a reference, the unprojected write; with ||P_S w|| / ||w|| per world (median, and the\npooled ratio of norms), and ||P_S w|| and ||w|| over the distance between the clean codes of target and source (median). Writes generated/c1_proj.json and generated/tables/c1_proj.tex (\\label{tab:c1-proj}).",
+ "summary": {
+  "projected": {
+   "target": 0.0,
+   "source": 1.0,
+   "other": 0.0
+  },
+  "unprojected": {
+   "target": 0.0,
+   "source": 1.0,
+   "other": 0.0
+  },
+  "by_cell": {
+   "bart/weekday": {
+    "projected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "unprojected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "norm_ratio_median": 0.09074615808872981,
+    "norm_ratio_min": 0.0433536283835723,
+    "norm_ratio_max": 0.11906853571449394,
+    "proj_over_step_median": 0.32456893161924527,
+    "write_over_step_median": 3.4756291876380274
+   },
+   "bart/month": {
+    "projected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "unprojected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "norm_ratio_median": 0.09579458891938311,
+    "norm_ratio_min": 0.06537399829230395,
+    "norm_ratio_max": 0.15591243729866483,
+    "proj_over_step_median": 0.27944008728206543,
+    "write_over_step_median": 3.2237234252102343
+   },
+   "t5/weekday": {
+    "projected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "unprojected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "norm_ratio_median": 0.03952504993575968,
+    "norm_ratio_min": 0.02507355170976284,
+    "norm_ratio_max": 0.05392682021071683,
+    "proj_over_step_median": 0.24325424715371594,
+    "write_over_step_median": 5.970072722539424
+   },
+   "t5/month": {
+    "projected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "unprojected": {
+     "target": 0.0,
+     "source": 1.0,
+     "other": 0.0
+    },
+    "norm_ratio_median": 0.053653930009100854,
+    "norm_ratio_min": 0.04221027485128659,
+    "norm_ratio_max": 0.05878996093769915,
+    "proj_over_step_median": 0.3656431366963683,
+    "write_over_step_median": 7.113764848769149
+   }
+  },
+  "S_projector_check": {
+   "bart/weekday": 0.0,
+   "bart/month": 0.0,
+   "t5/weekday": 0.0,
+   "t5/month": 0.0
+  },
+  "editors": 12,
+  "units": 24
+ },
+ "rows": [
+  {
+   "backbone": "bart",
+   "domain": "weekday",
+   "seed": 65,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.11906853571449394,
+   "norm_ratio_pooled": 0.11248376540120854,
+   "proj_over_step_median": 0.3796689107822634,
+   "write_over_step_median": 3.7677754738307625
+  },
+  {
+   "backbone": "bart",
+   "domain": "weekday",
+   "seed": 65,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.0433536283835723,
+   "norm_ratio_pooled": 0.04360400040997746,
+   "proj_over_step_median": 0.13466233920288795,
+   "write_over_step_median": 3.067934589420683
+  },
+  {
+   "backbone": "bart",
+   "domain": "weekday",
+   "seed": 66,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.09549538704968417,
+   "norm_ratio_pooled": 0.09845793705521769,
+   "proj_over_step_median": 0.3723020169113326,
+   "write_over_step_median": 3.8646553525482954
+  },
+  {
+   "backbone": "bart",
+   "domain": "weekday",
+   "seed": 66,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.1002881631402735,
+   "norm_ratio_pooled": 0.10030902523362017,
+   "proj_over_step_median": 0.32003759221410816,
+   "write_over_step_median": 3.183482901445292
+  },
+  {
+   "backbone": "bart",
+   "domain": "weekday",
+   "seed": 67,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.08599692912777544,
+   "norm_ratio_pooled": 0.09667451350080349,
+   "proj_over_step_median": 0.3291002710243824,
+   "write_over_step_median": 3.8364926955608802
+  },
+  {
+   "backbone": "bart",
+   "domain": "weekday",
+   "seed": 67,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.06100571591261724,
+   "norm_ratio_pooled": 0.0610931712476831,
+   "proj_over_step_median": 0.1913216484933524,
+   "write_over_step_median": 3.0820813451373765
+  },
+  {
+   "backbone": "bart",
+   "domain": "month",
+   "seed": 65,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.11894037491457649,
+   "norm_ratio_pooled": 0.12448940548849904,
+   "proj_over_step_median": 0.33329159034067735,
+   "write_over_step_median": 2.4668598830593873
+  },
+  {
+   "backbone": "bart",
+   "domain": "month",
+   "seed": 65,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.07264880292418975,
+   "norm_ratio_pooled": 0.07268597443309259,
+   "proj_over_step_median": 0.22276612671967155,
+   "write_over_step_median": 3.042604948350177
+  },
+  {
+   "backbone": "bart",
+   "domain": "month",
+   "seed": 66,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.12385765225580397,
+   "norm_ratio_pooled": 0.12469354750170586,
+   "proj_over_step_median": 0.3860737187618125,
+   "write_over_step_median": 3.217881153629513
+  },
+  {
+   "backbone": "bart",
+   "domain": "month",
+   "seed": 66,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.06879375730832038,
+   "norm_ratio_pooled": 0.06880018930281545,
+   "proj_over_step_median": 0.22297488058333345,
+   "write_over_step_median": 3.2295656967909556
+  },
+  {
+   "backbone": "bart",
+   "domain": "month",
+   "seed": 67,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.15591243729866483,
+   "norm_ratio_pooled": 0.1587028433457511,
+   "proj_over_step_median": 0.5727526662407466,
+   "write_over_step_median": 3.5838537997041784
+  },
+  {
+   "backbone": "bart",
+   "domain": "month",
+   "seed": 67,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.06537399829230395,
+   "norm_ratio_pooled": 0.06581098252182725,
+   "proj_over_step_median": 0.22558858422345354,
+   "write_over_step_median": 3.3956066102215976
+  },
+  {
+   "backbone": "t5",
+   "domain": "weekday",
+   "seed": 65,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.05392682021071683,
+   "norm_ratio_pooled": 0.05403571510220052,
+   "proj_over_step_median": 0.3660317573821487,
+   "write_over_step_median": 6.787455656152345
+  },
+  {
+   "backbone": "t5",
+   "domain": "weekday",
+   "seed": 65,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.02507355170976284,
+   "norm_ratio_pooled": 0.0250768891487097,
+   "proj_over_step_median": 0.12652359306925434,
+   "write_over_step_median": 5.0515354674528465
+  },
+  {
+   "backbone": "t5",
+   "domain": "weekday",
+   "seed": 66,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.05366320044371686,
+   "norm_ratio_pooled": 0.053657821777499996,
+   "proj_over_step_median": 0.36401485086434243,
+   "write_over_step_median": 6.786693415759552
+  },
+  {
+   "backbone": "t5",
+   "domain": "weekday",
+   "seed": 66,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.03439534841317422,
+   "norm_ratio_pooled": 0.034365701925338304,
+   "proj_over_step_median": 0.17581311660174553,
+   "write_over_step_median": 5.11357252125766
+  },
+  {
+   "backbone": "t5",
+   "domain": "weekday",
+   "seed": 67,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.04465475145834513,
+   "norm_ratio_pooled": 0.04464126702184156,
+   "proj_over_step_median": 0.31069537770568634,
+   "write_over_step_median": 6.964873313338458
+  },
+  {
+   "backbone": "t5",
+   "domain": "weekday",
+   "seed": 67,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.03245206306871011,
+   "norm_ratio_pooled": 0.03244380949953106,
+   "proj_over_step_median": 0.1672309789678183,
+   "write_over_step_median": 5.153452029319295
+  },
+  {
+   "backbone": "t5",
+   "domain": "month",
+   "seed": 65,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.04731528933233522,
+   "norm_ratio_pooled": 0.047321326944667993,
+   "proj_over_step_median": 0.3755793856867156,
+   "write_over_step_median": 7.936778876440403
+  },
+  {
+   "backbone": "t5",
+   "domain": "month",
+   "seed": 65,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.05536013068983741,
+   "norm_ratio_pooled": 0.05536194336440985,
+   "proj_over_step_median": 0.355706887706021,
+   "write_over_step_median": 6.42540000675348
+  },
+  {
+   "backbone": "t5",
+   "domain": "month",
+   "seed": 66,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.05847071761924236,
+   "norm_ratio_pooled": 0.05847028881167481,
+   "proj_over_step_median": 0.4496267046338357,
+   "write_over_step_median": 7.692090387680142
+  },
+  {
+   "backbone": "t5",
+   "domain": "month",
+   "seed": 66,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.0519477293283643,
+   "norm_ratio_pooled": 0.051948974670804594,
+   "proj_over_step_median": 0.33963809543116524,
+   "write_over_step_median": 6.535439309858157
+  },
+  {
+   "backbone": "t5",
+   "domain": "month",
+   "seed": 67,
+   "path": "plus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.04221027485128659,
+   "norm_ratio_pooled": 0.04220895346365929,
+   "proj_over_step_median": 0.32671379842867215,
+   "write_over_step_median": 7.739517649894253
+  },
+  {
+   "backbone": "t5",
+   "domain": "month",
+   "seed": 67,
+   "path": "minus",
+   "admitted": true,
+   "worlds": 160,
+   "projected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "unprojected": {
+    "target": 0.0,
+    "source": 1.0,
+    "other": 0.0
+   },
+   "norm_ratio_median": 0.05878996093769915,
+   "norm_ratio_pooled": 0.058785133101265014,
+   "proj_over_step_median": 0.3820368383711757,
+   "write_over_step_median": 6.502046173804629
+  }
+ ]
+}
