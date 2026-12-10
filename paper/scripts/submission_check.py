@@ -1,7 +1,7 @@
 """Round 21 B68 / round 22 B72 (CPU): submission checks on a fresh tectonic build of the paper and on the anonymous supplement.
 Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job_cpu.slurm   (defq; no GPU). Output: generated/submission_check.md.
 (1) Page limit: the page holding '(limits: Section 7).' must be <= 8; the lines left on page 8 below that sentence (to the lowest body line
-    of the page, in baselines of its column).
+    of the page, in baselines of its column). Round 23: the sentence may break with a hyphen, and margin line numbers are ignored.
 (2) Anonymity: the author strings of anon_words.py, case-insensitive, in the PDF text (and its metadata) and in main.tex and every file it
     \\input's (recursively). Hits are reported as file, line and word only; no text is changed. B72: the words are stored only as SHA-256
     hashes (anon_words.py, n-gram matching), so no file of the package holds them in a reversible form; distinctive words match as
@@ -59,12 +59,17 @@ def squash(s): return re.sub(r'\s+', '', s)
 
 def check_pages(R):
     out = dict(pages=len(R.pages)); texts = [p.extract_text() or '' for p in R.pages]
-    hit = [i for i, t in enumerate(texts) if '(limits:Section7).' in squash(t)]
+    hit = [i for i, t in enumerate(texts) if "(limits:Section7)." in squash(re.sub(r"-\n", "", t))]      # round 23: the sentence may break with a hyphen
     out['limits_page'] = hit[0] + 1 if hit else None; out['limits_ok'] = bool(hit) and hit[0] + 1 <= 8
     if len(R.pages) >= 8:
-        items, H, W = page_items(R.pages[7]); h = [i for i in items if 'Section 7).' in i[2] or 'limits:' in i[2]]
+        items, H, W = page_items(R.pages[7])
+        lineno = lambda i: i[2].isdigit() and (i[0] < 50 or W / 2 - 18 < i[0] < W / 2 - 3)        # round 23: margin line numbers (review mode)
+        items = [i for i in items if not lineno(i)]; h = [i for i in items if "Section 7)." in i[2] or "limits:" in i[2]]
         if h:
             h = h[-1]; right = h[0] >= W / 2; col = [i for i in items if (i[0] >= W / 2) == right and i[3] > 6.5 and 30 < i[1] < H - 40]
+            if "Section 7)." not in h[2]:                     # round 23: the sentence wraps; measure from the line where it ends
+                nxt = sorted((i for i in col if i[1] > h[1] + 1), key=lambda i: i[1])
+                if nxt: h = nxt[0]
             ys = sorted({round(i[1], 1) for i in col}); gaps = sorted(b - a for a, b in zip(ys, ys[1:]) if b - a > 3); skip = gaps[len(gaps) // 2]
             bottom = max(i[1] for i in items if i[3] > 6.5 and i[1] < H - 40)
             out.update(p8_y=round(h[1], 1), p8_skip=round(skip, 2), p8_space_pt=round(bottom - h[1], 1), p8_lines=round((bottom - h[1]) / skip, 1))

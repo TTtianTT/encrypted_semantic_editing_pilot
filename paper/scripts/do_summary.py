@@ -19,7 +19,14 @@ R = {'v9': ('experiments/composability_mechanisms_v8/results/predictions.json', 
 ROWS = [('v9', 'gemma', 'weekday', False), ('v15', 'gemma3_12b', 'weekday', False), ('v15', 'gemma3_12b', 'month', False),
         ('v16', 'mistral_small', 'weekday', False), ('v16', 'mistral_small', 'month', False), ('v16', 'qwen3_32b', 'weekday', False),
         ('v16', 'qwen3_32b', 'month', False), ('v15', 'gemma', 'month', True)]
-NAME = {'gemma': 'Gemma 2 2B', 'gemma3_12b': 'Gemma 3 12B', 'mistral_small': 'Mistral 24B', 'qwen3_32b': 'Qwen3 32B'}
+NAME = {'gemma': 'Gemma 2', 'gemma3_12b': 'Gemma 3', 'mistral_small': 'Mistral', 'qwen3_32b': 'Qwen3'}   # round 23 B76: sizes in the caption (icml2027 footnotesize is 9 pt; the column 3.25 in)
+FULL = 'Gemma 2 2B, Gemma 3 12B, Mistral-Small 24B and Qwen3 32B'
+
+
+def tnum(v):
+    """pnum without the leading zero (round 23 B76: column width)."""
+    s = pnum(v); return s[1:] if s.startswith('0.') else s
+
 NS = {'weekday': 7, 'month': 12}
 TESTS = ('DO1a', 'DO1b', 'DO2', 'DO3', 'DO4', 'DO5', 'DO6')
 SS_THR = 0.95
@@ -66,16 +73,16 @@ def main():
          'state-supervised slot editor, seeds with $\\Rk{2N} \\ge ' + f'{SS_THR:.2f}' + '$; readout: agreement of the plane readout with the '
          'decoded state, and the naive baseline. Locked tests: \\checkmark{} if all hold, else the failed ones; $^\\dagger$' + ', '.join(rem) +
          ' removed by the pre-check before decoding; $^\\ast$descriptive (not locked). $\\ell$: layer; wd/mo: weekday ($N = 7$) / month ($N = 12$); '
-         'Mistral: Mistral-Small 24B.}\\label{tab:do-summary}',
-         '{\\footnotesize\\setlength{\\tabcolsep}{1.6pt}', '\\begin{tabular}{@{}llrccccccl@{}}', '\\toprule',
+         'models: ' + FULL + '.}\\label{tab:do-summary}',
+         '{\\footnotesize\\setlength{\\tabcolsep}{1.2pt}', '\\begin{tabular}{@{}llrccccccl@{}}', '\\toprule',
          '& & & \\multicolumn{2}{c}{S-RRR} & \\multicolumn{2}{c}{C1} & C3-U4 & & \\\\',
          '\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}',
          'model & & $\\ell$ & $N{-}1$ & $N{-}2$ & $\\Rk{2N}$ & $D$ & seeds & readout & tests \\\\', '\\midrule']
     for r in out:
         if r['descriptive']: L.append('\\midrule')
         L.append(' & '.join([NAME[r['model']] + ('$^\\ast$' if r['descriptive'] else ''), {'weekday': 'wd', 'month': 'mo'}[r['domain']], str(r['layer']),
-                             pnum(r['srrr']['N-1']), pnum(r['srrr']['N-2']), pnum(r['c1_max_R2N']), pnum(r['c1_median_D']), f"{r['ss_seeds_ge']}/3",
-                             f"{pnum(r['agreement'])}/{pnum(r['naive'])}", tests(r)]) + ' \\\\')
+                             tnum(r['srrr']['N-1']), tnum(r['srrr']['N-2']), tnum(r['c1_max_R2N']), tnum(r['c1_median_D']), f"{r['ss_seeds_ge']}/3",
+                             f"{tnum(r['agreement'])}/{tnum(r['naive'])}", tests(r)]) + ' \\\\')
     L += ['\\bottomrule', '\\end{tabular}}', '\\end{table}']
     (PAPER / 'generated/tables/do_summary.tex').write_text('\n'.join(L) + '\n')
     mf = PAPER / 'generated/tables/manifest.json'; man = json.loads(mf.read_text()) if mf.exists() else {}

@@ -1848,6 +1848,8 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventyfourAllAgreeHi` = 0.99
    - `\CLseventyfourAllNaiveLo` = 0.47
    - `\CLseventyfourAllNaiveHi` = 0.67
+   - `\CLseventyfourAllCthreeCompose` = 13 — B73 Table 3: C3-U4 slot seeds with one-way plus R_2N >= 0.95, seven locked combinations
+   - `\CLseventyfourAllCthreeN` = 21
    - `\CLseventyfourSRRRMin` = 1.00
    - `\CLseventyfourSRRRBelowMax` = 0.08 — rank N-2
    - `\CLseventyfourCOneRtwoNMax` = 0.00
@@ -1895,6 +1897,29 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventysixNoneAgree` = 16 — rank N-1: both readouts and decoding at least 0.90
    - `\CLseventysixGthreeLo` = 0.84
    - `\CLseventysixGthreeHi` = 0.95
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL77
+
+1. **Statement.** The measured harmonic amplitudes decay far more slowly than 1/k, and with them the simulation of non-ideal codes puts the smallest composing rank exactly at N-1 in all combinations but Gemma 3, so the threshold sits at the bound of Proposition 1 because no direction of the code is weak enough to leave unmoved.
+2. **Status.** descriptive, post hoc (round 22 B70; measured after the 1/k simulation of B63 missed the threshold; existing caches, CPU only)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLseventysevenCells` = 14
+   - `\CLseventysevenAlphaLo` = 0.04 — range end of the fitted exponents, printed as in Table amp-profile
+   - `\CLseventysevenAlphaHi` = 0.60
+   - `\CLseventysevenMeasMatch` = 12
+   - `\CLseventysevenFlatMatch` = 7
+   - `\CLseventysevenFlatBelow` = 5
+   - `\CLseventysevenMeasNoRank` = 2
+   - `\CLseventysevenMeasNoneAllSeeds` = 12 — cells whose 5 simulation seeds all reach 0.90 on the plus path at rank N-1
+   - `\CLseventysevenMeasNtwoAnySeed` = 0 — cells with any simulation seed at 0.90 or more at rank N-2
+   - `\CLseventysevenMeasNtwoSeedMax` = 0.32
+   - `\CLseventysevenMeasNtwoMax` = 0.16
+   - `\CLseventysevenRealNtwoMax` = 0.17
+   - `\CLseventysevenInvKNtwoAllSeeds` = 8 — 1/k spectrum: cells whose 5 seeds all reach 0.90 at rank N-2
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 

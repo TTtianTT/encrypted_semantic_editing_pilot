@@ -5,11 +5,11 @@ Fresh tectonic build of `paper/` in a temporary directory: exit 0, 107 pages, un
 ## (1) Page limit
 
 - "(limits: Section 7)." is on page 8: PASS (limit: page 8).
-- Page 8: the sentence sits 615.1 pt from the page top; 124.8 pt to the lowest body line of the page, i.e. 10.4 lines at a baseline skip of 12.0 pt.
+- Page 8: the sentence sits 549.4 pt from the page top; 165.7 pt to the lowest body line of the page, i.e. 13.8 lines at a baseline skip of 12.0 pt.
 
 ## (2) Anonymity (PDF text, PDF metadata, main.tex and its \input files)
 
-49 tex files scanned; 107 PDF pages; metadata fields: /Author, /CreationDate, /Creator, /Keywords, /Producer, /Subject, /Title.
+51 tex files scanned; 107 PDF pages; metadata fields: /Author, /CreationDate, /Creator, /Keywords, /Producer, /Subject, /Title.
 
 Self-test of the hashed matcher on the absolute path of the local repository (a runtime value, held in no file): 2 hits in the path, 2 in its rot13 encoding (both expected > 0 on the machine the package is built on; counts only).
 
@@ -17,82 +17,92 @@ Self-test of the hashed matcher on the absolute path of the local repository (a 
 
 | file | line | word |
 | --- | --- | --- |
-| `main.pdf p.9` | 131 | `Tian` |
+| `main.pdf p.9` | 85 | `Tian` |
 
 ## (3) Fonts and file size
 
-PDF size: 880,114 bytes (0.84 MiB). 60 fonts; not embedded: 0.
+PDF size: 892,853 bytes (0.85 MiB). 70 fonts; not embedded: 0.
 
 | font | type | embedded |
 | --- | --- | --- |
+| `/AIBCOH+CMMI5` | Type1 | yes |
 | `/AKHCZK+NimbusRomNo9L-ReguItal` | Type1 | yes |
+| `/ALHFJP+MSBM5` | Type1 | yes |
 | `/BANAVH+DejaVuSans-Oblique` | Type0 | yes |
 | `/BLGGHX+DejaVuSans-Oblique` | Type0 | yes |
-| `/BVUXUR+DejaVuSans` | Type0 | yes |
+| `/BLGGHX+STIXGeneral-Italic` | Type0 | yes |
 | `/BWKCYV+DejaVuSans` | Type0 | yes |
 | `/BZIVMZ+NimbusRomNo9L-Medi` | Type1 | yes |
 | `/CAFSZL+CMSY7` | Type1 | yes |
-| `/CFHPXR+DejaVuSans` | Type0 | yes |
 | `/CFWNBP+DejaVuSans` | Type0 | yes |
 | `/CIVLLG+DejaVuSans-Oblique` | Type0 | yes |
-| `/CKZAON+DejaVuSans` | Type0 | yes |
+| `/CKZAON+STIXGeneral-Regular` | Type0 | yes |
 | `/CMXOEN+DejaVuSans` | Type0 | yes |
 | `/CPUQYB+DejaVuSans` | Type0 | yes |
+| `/CRPKQT+STIXGeneral-Regular` | Type0 | yes |
 | `/CVINFS+DejaVuSans` | Type0 | yes |
 | `/CVTUST+DejaVuSans` | Type0 | yes |
-| `/CYFXNJ+DejaVuSans-Oblique` | Type0 | yes |
+| `/CYFXNJ+STIXGeneral-Italic` | Type0 | yes |
 | `/DDIEWW+CMMI7` | Type1 | yes |
 | `/DEBYXB+DejaVuSans` | Type0 | yes |
-| `/DHNTIB+DejaVuSans` | Type0 | yes |
+| `/DERKHW+STIXGeneral-Regular` | Type0 | yes |
+| `/DHGVHP+STIXGeneral-Regular` | Type0 | yes |
 | `/DOIFGJ+DejaVuSans` | Type0 | yes |
 | `/DTTECM+DejaVuSans` | Type0 | yes |
-| `/DZGKAF+CMSY5` | Type1 | yes |
+| `/DZGKAF+CMMI12` | Type1 | yes |
 | `/ELLMGN+DejaVuSans` | Type0 | yes |
+| `/EMFONL+STIXGeneral-Regular` | Type0 | yes |
 | `/EMJNAI+DejaVuSans-Oblique` | Type0 | yes |
 | `/ENFLVG+DejaVuSans-Oblique` | Type0 | yes |
 | `/ERALPA+DejaVuSans` | Type0 | yes |
 | `/EWNBQQ+DejaVuSans-Oblique` | Type0 | yes |
-| `/EXEPNR+DejaVuSans-Oblique` | Type0 | yes |
+| `/EXEPNR+STIXGeneral-Italic` | Type0 | yes |
 | `/EYMNFW+DejaVuSans-Oblique` | Type0 | yes |
+| `/FBXEDP+CMEX9` | Type1 | yes |
 | `/FJMAQB+DejaVuSans-Oblique` | Type0 | yes |
-| `/FKHYCW+DejaVuSans` | Type0 | yes |
+| `/FKHYCW+STIXGeneral-Regular` | Type0 | yes |
 | `/FKPJSN+CMMI9` | Type1 | yes |
-| `/FMLADU+DejaVuSans-Bold` | Type0 | yes |
+| `/FMLADU+STIXGeneral-Bold` | Type0 | yes |
+| `/FMZBOJ+STIXGeneral-Regular` | Type0 | yes |
+| `/FOHVCW+STIXGeneral-Regular` | Type0 | yes |
 | `/FUCKIC+DejaVuSans-Oblique` | Type0 | yes |
-| `/FZDNHS+NimbusMonL-Regu` | Type1 | yes |
+| `/FZDNHS+MSAM10` | Type1 | yes |
+| `/GCZYJG+STIXGeneral-Regular` | Type0 | yes |
 | `/GINRNC+DejaVuSans-Oblique` | Type0 | yes |
+| `/GINRNC+STIXGeneral-Italic` | Type0 | yes |
 | `/GIQKQM+DejaVuSans` | Type0 | yes |
 | `/GISKBS+DejaVuSans-Oblique` | Type0 | yes |
-| `/GJMHKB+MSBM7` | Type1 | yes |
-| `/GQYLQL+MSAM10` | Type1 | yes |
+| `/GJMHKB+CMR12` | Type1 | yes |
+| `/GQYLQL+CMR5` | Type1 | yes |
 | `/GXDUII+DejaVuSans` | Type0 | yes |
+| `/HFVBMC+STIXGeneral-Regular` | Type0 | yes |
+| `/HGKHVM+STIXGeneral-Regular` | Type0 | yes |
 | `/IHAIZV+NimbusRomNo9L-Regu` | Type1 | yes |
 | `/IXFAWU+CMMI10` | Type1 | yes |
 | `/JAGKKY+CMSY6` | Type1 | yes |
 | `/KPXLOM+CMSY9` | Type1 | yes |
-| `/LPOGEQ+CMEX10` | Type1 | yes |
-| `/NITCSQ+CMR5` | Type1 | yes |
+| `/LPOGEQ+MSBM7` | Type1 | yes |
+| `/NITCSQ+NimbusMonL-Regu` | Type1 | yes |
 | `/NOMARO+CMMI6` | Type1 | yes |
 | `/PCDVOE+DejaVuSans` | Type0 | yes |
 | `/PVTTLK+CMR6` | Type1 | yes |
-| `/RONHDE+DejaVuSans` | Type0 | yes |
-| `/TQTHRL+CMR10` | Type1 | yes |
-| `/UBBQTN+MSBM10` | Type1 | yes |
-| `/UERBOA+DejaVuSans-Oblique` | Type0 | yes |
+| `/TQTHRL+CMSY10` | Type1 | yes |
+| `/UBBQTN+CMSY5` | Type1 | yes |
+| `/UERBOA+STIXGeneral-Italic` | Type0 | yes |
 | `/UTACNV+CMR9` | Type1 | yes |
 | `/VDVGTR+CMR7` | Type1 | yes |
-| `/WXMALW+CMMI5` | Type1 | yes |
-| `/XKCNTN+MSBM5` | Type1 | yes |
+| `/WXMALW+MSBM10` | Type1 | yes |
+| `/XKCNTN+CMEX10` | Type1 | yes |
 | `/YBGDDV+DejaVuSans` | Type0 | yes |
-| `/YEUUOC+CMSY10` | Type1 | yes |
+| `/YEUUOC+CMR10` | Type1 | yes |
 
 ## (4) Statements
 
 - Impact Statement: present, page 8, before the References.
-- AI Disclosure Statement: present, page 9, before the References.
-- References heading: page 9.
+- AI Disclosure Statement: present, page 8, before the References.
+- References heading: page 8.
 
 ## (5) Anonymous supplement (`supplement_anon.py --write`, default variant without lock_commit)
 
-- 535 files, 8,687,797 bytes (8.29 MiB); as a zip archive 2,131,508 bytes (2.03 MiB).
+- 536 files, 8,698,688 bytes (8.30 MiB); as a zip archive 2,135,880 bytes (2.04 MiB).
 - Anonymity check (2) on every file: no hits.
