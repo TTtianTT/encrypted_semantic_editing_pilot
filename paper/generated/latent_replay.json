@@ -1,0 +1,3939 @@
+{
+ "note": "Round 21 B66 (LEAD_ROUND21 section 4; descriptive, CPU, existing caches only): the real slot fits (S-RRR) replayed in latent space, to",
+ "cells": {
+  "bart/weekday": {
+   "kind": "encoder-decoder",
+   "backbone": "bart",
+   "domain": "weekday",
+   "N": 7,
+   "split": "confirm7",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_weekday.pt",
+   "ranks": {
+    "4": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.7
+       },
+       "vote": {
+        "R2N": 0.63125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.0
+      },
+      "alt": {
+       "R2N": 0.625
+      }
+     }
+    },
+    "5": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.05
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.15625
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.8625
+       },
+       "vote": {
+        "R2N": 0.94375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.1625
+      },
+      "alt": {
+       "R2N": 0.84375
+      }
+     }
+    },
+    "6": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "7": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "8": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    }
+   }
+  },
+  "bart/month": {
+   "kind": "encoder-decoder",
+   "backbone": "bart",
+   "domain": "month",
+   "N": 12,
+   "split": "confirm7",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_month.pt",
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.98125
+       },
+       "vote": {
+        "R2N": 0.93125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.0
+      },
+      "alt": {
+       "R2N": 0.96875
+      }
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.00625
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    }
+   }
+  },
+  "bart/hour": {
+   "kind": "encoder-decoder",
+   "backbone": "bart",
+   "domain": "hour",
+   "N": 12,
+   "split": "confirm5",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_hour.pt",
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.025
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0875
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.6875
+       },
+       "vote": {
+        "R2N": 0.625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.125
+      },
+      "alt": {
+       "R2N": 0.7625
+      }
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.06875
+       },
+       "vote": {
+        "R2N": 0.1625
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.11875
+       },
+       "vote": {
+        "R2N": 0.16875
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.98125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.16875
+      },
+      "minus": {
+       "R2N": 0.125
+      },
+      "alt": {
+       "R2N": 0.98125
+      }
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.98125
+       },
+       "vote": {
+        "R2N": 0.98125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 0.98125
+      }
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.9875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 0.9875
+      }
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.9875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 0.9875
+      }
+     }
+    }
+   }
+  },
+  "bart/compass8": {
+   "kind": "encoder-decoder",
+   "backbone": "bart",
+   "domain": "compass8",
+   "N": 8,
+   "split": "confirm5",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_bart_compass8.pt",
+   "ranks": {
+    "5": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.75625
+       },
+       "vote": {
+        "R2N": 0.66875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.0
+      },
+      "alt": {
+       "R2N": 0.71875
+      }
+     }
+    },
+    "6": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.05625
+       },
+       "vote": {
+        "R2N": 0.01875
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.9875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.125
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "7": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "8": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "9": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    }
+   }
+  },
+  "t5/weekday": {
+   "kind": "encoder-decoder",
+   "backbone": "t5",
+   "domain": "weekday",
+   "N": 7,
+   "split": "confirm7",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_weekday.pt",
+   "ranks": {
+    "4": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.63125
+       },
+       "vote": {
+        "R2N": 0.61875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.0
+      },
+      "alt": {
+       "R2N": 0.68125
+      }
+     }
+    },
+    "5": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.1625
+       },
+       "vote": {
+        "R2N": 0.1625
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.1625
+       },
+       "vote": {
+        "R2N": 0.1625
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.81875
+       },
+       "vote": {
+        "R2N": 0.8875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.1625
+      },
+      "minus": {
+       "R2N": 0.1625
+      },
+      "alt": {
+       "R2N": 0.95
+      }
+     }
+    },
+    "6": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "7": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "8": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    }
+   }
+  },
+  "t5/month": {
+   "kind": "encoder-decoder",
+   "backbone": "t5",
+   "domain": "month",
+   "N": 12,
+   "split": "confirm7",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_month.pt",
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.525
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.58125
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.81875
+       },
+       "vote": {
+        "R2N": 0.66875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.29375
+      },
+      "minus": {
+       "R2N": 0.38125
+      },
+      "alt": {
+       "R2N": 0.725
+      }
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.09375
+       },
+       "vote": {
+        "R2N": 0.09375
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0375
+       },
+       "vote": {
+        "R2N": 0.09375
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.09375
+      },
+      "minus": {
+       "R2N": 0.09375
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    }
+   }
+  },
+  "t5/hour": {
+   "kind": "encoder-decoder",
+   "backbone": "t5",
+   "domain": "hour",
+   "N": 12,
+   "split": "confirm5",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_hour.pt",
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.85625
+       },
+       "vote": {
+        "R2N": 0.80625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.0
+      },
+      "alt": {
+       "R2N": 0.80625
+      }
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0375
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.025
+       },
+       "vote": {
+        "R2N": 0.125
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.03125
+      },
+      "minus": {
+       "R2N": 0.075
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.95
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.95
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    }
+   }
+  },
+  "t5/compass8": {
+   "kind": "encoder-decoder",
+   "backbone": "t5",
+   "domain": "compass8",
+   "N": 8,
+   "split": "confirm5",
+   "worlds": 160,
+   "fit_file": "experiments/composability_mechanisms_v9/local/rk_t5_compass8.pt",
+   "ranks": {
+    "5": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.88125
+       },
+       "vote": {
+        "R2N": 0.9125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.0
+      },
+      "alt": {
+       "R2N": 0.975
+      }
+     }
+    },
+    "6": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 0.99375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": {
+       "R2N": 0.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    },
+    "7": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.99375
+       },
+       "vote": {
+        "R2N": 0.99375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 0.99375
+      }
+     }
+    },
+    "8": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.99375
+       },
+       "vote": {
+        "R2N": 0.99375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 0.99375
+      }
+     }
+    },
+    "9": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": {
+       "R2N": 1.0
+      },
+      "alt": {
+       "R2N": 1.0
+      }
+     }
+    }
+   }
+  },
+  "v9/gemma/weekday": {
+   "kind": "decoder-only",
+   "round": "v9",
+   "model": "gemma",
+   "domain": "weekday",
+   "status": "locked",
+   "N": 7,
+   "layer": 10,
+   "worlds": 160,
+   "ranks": {
+    "4": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.68125
+       },
+       "vote": {
+        "R2N": 0.68125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "5": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.03125
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.1625
+       },
+       "vote": {
+        "R2N": 0.075
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.85625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.1375
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "6": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "7": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "8": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    8
+   ]
+  },
+  "v15/gemma3_12b/weekday": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "gemma3_12b",
+   "domain": "weekday",
+   "status": "locked",
+   "N": 7,
+   "layer": 18,
+   "worlds": 160,
+   "ranks": {
+    "4": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.375
+       },
+       "vote": {
+        "R2N": 0.3375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "5": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.54375
+       },
+       "vote": {
+        "R2N": 0.54375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "6": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.8625
+       },
+       "vote": {
+        "R2N": 0.95
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.89375
+       },
+       "vote": {
+        "R2N": 0.95
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.5875
+       },
+       "vote": {
+        "R2N": 0.63125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "7": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.94375
+       },
+       "vote": {
+        "R2N": 0.975
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.95625
+       },
+       "vote": {
+        "R2N": 0.975
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9375
+       },
+       "vote": {
+        "R2N": 0.9625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "8": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.94375
+       },
+       "vote": {
+        "R2N": 0.975
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.95
+       },
+       "vote": {
+        "R2N": 0.975
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    8
+   ]
+  },
+  "v15/gemma3_12b/month": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "gemma3_12b",
+   "domain": "month",
+   "status": "locked",
+   "N": 12,
+   "layer": 18,
+   "worlds": 160,
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.13125
+       },
+       "vote": {
+        "R2N": 0.2375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.28125
+       },
+       "vote": {
+        "R2N": 0.275
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.03125
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.84375
+       },
+       "vote": {
+        "R2N": 0.91875
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.84375
+       },
+       "vote": {
+        "R2N": 0.90625
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.3625
+       },
+       "vote": {
+        "R2N": 0.40625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.925
+       },
+       "vote": {
+        "R2N": 0.96875
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.95
+       },
+       "vote": {
+        "R2N": 0.99375
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.425
+       },
+       "vote": {
+        "R2N": 0.4875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.925
+       },
+       "vote": {
+        "R2N": 0.96875
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.95625
+       },
+       "vote": {
+        "R2N": 0.99375
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.43125
+       },
+       "vote": {
+        "R2N": 0.45
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    13
+   ]
+  },
+  "v15/gemma/month": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "gemma",
+   "domain": "month",
+   "status": "descriptive",
+   "N": 12,
+   "layer": 10,
+   "worlds": 160,
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.8
+       },
+       "vote": {
+        "R2N": 0.85625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.10625
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.00625
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.075
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 0.95
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.075
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    13
+   ]
+  },
+  "v15/mistral_small/weekday": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "mistral_small",
+   "domain": "weekday",
+   "status": "no control tokens",
+   "N": 7,
+   "layer": 16,
+   "worlds": 160,
+   "ranks": {
+    "4": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.56875
+       },
+       "vote": {
+        "R2N": 0.54375
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "5": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.81875
+       },
+       "vote": {
+        "R2N": 0.60625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "6": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9
+       },
+       "vote": {
+        "R2N": 0.88125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "7": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9
+       },
+       "vote": {
+        "R2N": 0.9
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "8": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    8
+   ]
+  },
+  "v15/mistral_small/month": {
+   "kind": "decoder-only",
+   "round": "v15",
+   "model": "mistral_small",
+   "domain": "month",
+   "status": "no control tokens",
+   "N": 12,
+   "layer": 16,
+   "worlds": 160,
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.66875
+       },
+       "vote": {
+        "R2N": 0.75625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.98125
+       },
+       "vote": {
+        "R2N": 0.95625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.98125
+       },
+       "vote": {
+        "R2N": 0.98125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.975
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.99375
+       },
+       "vote": {
+        "R2N": 0.9875
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    13
+   ]
+  },
+  "v16/mistral_small/weekday": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "mistral_small",
+   "domain": "weekday",
+   "status": "locked",
+   "N": 7,
+   "layer": 16,
+   "worlds": 160,
+   "ranks": {
+    "4": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.5875
+       },
+       "vote": {
+        "R2N": 0.58125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "5": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.75
+       },
+       "vote": {
+        "R2N": 0.73125
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.075
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "6": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 0.96875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "7": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 0.96875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "8": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    8
+   ]
+  },
+  "v16/mistral_small/month": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "mistral_small",
+   "domain": "month",
+   "status": "locked",
+   "N": 12,
+   "layer": 16,
+   "worlds": 160,
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.75625
+       },
+       "vote": {
+        "R2N": 0.7625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.9625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.06875
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.9875
+       },
+       "vote": {
+        "R2N": 0.9875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    13
+   ]
+  },
+  "v16/qwen3_32b/weekday": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "qwen3_32b",
+   "domain": "weekday",
+   "status": "locked",
+   "N": 7,
+   "layer": 28,
+   "worlds": 160,
+   "ranks": {
+    "4": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.51875
+       },
+       "vote": {
+        "R2N": 0.51875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "5": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.7875
+       },
+       "vote": {
+        "R2N": 0.7875
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.03125
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "6": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "7": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "8": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    8
+   ]
+  },
+  "v16/qwen3_32b/month": {
+   "kind": "decoder-only",
+   "round": "v16",
+   "model": "qwen3_32b",
+   "domain": "month",
+   "status": "locked",
+   "N": 12,
+   "layer": 28,
+   "worlds": 160,
+   "ranks": {
+    "9": {
+     "offset": -2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.63125
+       },
+       "vote": {
+        "R2N": 0.70625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "10": {
+     "offset": -1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 0.04375
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 0.0
+       },
+       "vote": {
+        "R2N": 0.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 0.98125
+       },
+       "vote": {
+        "R2N": 0.95625
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 0.04375
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "11": {
+     "offset": 0,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "12": {
+     "offset": 1,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": {
+       "R2N": 1.0
+      },
+      "minus": null,
+      "alt": null
+     }
+    },
+    "13": {
+     "offset": 2,
+     "latent": {
+      "plus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "minus": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      },
+      "alt": {
+       "nearest": {
+        "R2N": 1.0
+       },
+       "vote": {
+        "R2N": 1.0
+       }
+      }
+     },
+     "decoded": {
+      "plus": null,
+      "minus": null,
+      "alt": null
+     }
+    }
+   },
+   "fitted_here": [
+    13
+   ]
+  }
+ },
+ "skipped": [],
+ "summary_n_minus_2": {
+  "rule": "at rank N-2: latent plus R_2N >= 0.9 (per readout) and decoded plus R_2N <= 0.5",
+  "by_readout": {
+   "nearest": {
+    "cells": 18,
+    "latent_composes": 0,
+    "latent_composes_decoded_fails": 0,
+    "latent_fails": 18,
+    "decoded_fails": 18,
+    "rows": [
+     {
+      "cell": "bart/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "bart/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "bart/hour",
+      "latent_plus": 0.06875,
+      "decoded_plus": 0.16875,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "bart/compass8",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/weekday",
+      "latent_plus": 0.1625,
+      "decoded_plus": 0.1625,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/month",
+      "latent_plus": 0.09375,
+      "decoded_plus": 0.09375,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/hour",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.03125,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/compass8",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v9/gemma/weekday",
+      "latent_plus": 0.03125,
+      "decoded_plus": 0.1375,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/gemma3_12b/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/gemma3_12b/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.03125,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/gemma/month",
+      "latent_plus": 0.00625,
+      "decoded_plus": 0.075,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/mistral_small/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/mistral_small/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/mistral_small/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.075,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/mistral_small/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.06875,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/qwen3_32b/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.03125,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/qwen3_32b/month",
+      "latent_plus": 0.04375,
+      "decoded_plus": 0.04375,
+      "latent_composes": false,
+      "decoded_fails": true
+     }
+    ]
+   },
+   "vote": {
+    "cells": 18,
+    "latent_composes": 0,
+    "latent_composes_decoded_fails": 0,
+    "latent_fails": 18,
+    "decoded_fails": 18,
+    "rows": [
+     {
+      "cell": "bart/weekday",
+      "latent_plus": 0.05,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "bart/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "bart/hour",
+      "latent_plus": 0.1625,
+      "decoded_plus": 0.16875,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "bart/compass8",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/weekday",
+      "latent_plus": 0.1625,
+      "decoded_plus": 0.1625,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/month",
+      "latent_plus": 0.09375,
+      "decoded_plus": 0.09375,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/hour",
+      "latent_plus": 0.0375,
+      "decoded_plus": 0.03125,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "t5/compass8",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v9/gemma/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.1375,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/gemma3_12b/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/gemma3_12b/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.03125,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/gemma/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.075,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/mistral_small/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v15/mistral_small/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.0,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/mistral_small/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.075,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/mistral_small/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.06875,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/qwen3_32b/weekday",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.03125,
+      "latent_composes": false,
+      "decoded_fails": true
+     },
+     {
+      "cell": "v16/qwen3_32b/month",
+      "latent_plus": 0.0,
+      "decoded_plus": 0.04375,
+      "latent_composes": false,
+      "decoded_fails": true
+     }
+    ]
+   }
+  }
+ },
+ "inputs": {
+  "experiments/composability_mechanisms_v9/local/rk_bart_weekday.pt": "46656918ab4181d5b5169139d065764ba47876df660b3b0a9741754a99414714",
+  "experiments/composability_mechanisms_v9/local/rk_bart_month.pt": "edd15fdbf5184aa2f387b785ffd0f6cae0777af29f67fbae7a0c0a294a9c867d",
+  "experiments/composability_mechanisms_v9/local/rk_bart_hour.pt": "d97f119e3bf4989d611d0a92c53a90e0ab88a77d66ef2bfd7e624d3fbb1b7d94",
+  "experiments/composability_mechanisms_v9/local/rk_bart_compass8.pt": "fe869845eba274e01fd0302de2f6537e527073c2245ae6d27825c8a310d189cf",
+  "experiments/composability_mechanisms_v9/local/rk_t5_weekday.pt": "54cdb8bc745ceb466b7de4d97100d70780217e98eac204a92ca952199e4eee86",
+  "experiments/composability_mechanisms_v9/local/rk_t5_month.pt": "d518397e97af731a755347b2396a7f9b2dd6c084cd4c7bd6866c0c0658a9c58a",
+  "experiments/composability_mechanisms_v9/local/rk_t5_hour.pt": "736f32b946ce881473b06ea62bc6555ca1421d713d41e35cb82d0b3415aa3559",
+  "experiments/composability_mechanisms_v9/local/rk_t5_compass8.pt": "d594a29bf9a6d3b8651458674c5875e6c0225af149239b72aa96fc80bda7fe16",
+  "experiments/composability_mechanisms_v8/local/do_gemma_weekday_train.pt": "e0c99bf90b749331496811d4c16f4e14d78c31f33c225ce4442380aca9d7730c",
+  "experiments/composability_mechanisms_v8/local/do_gemma_weekday_confirm7.pt": "4c3923ef418baf2963cc5be9346733292e7ccb3f349573c1769ded500c35a9c8",
+  "experiments/composability_mechanisms_v8/local/do_gemma_weekday_srrr.pt": "98dee333a64e5d70468a4679b148e50fb1fd62897450ee0ab41948e2b1f3c4b8",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_train.pt": "4dc3fd2d7ee2362e483e9760fb82fd1681aa71f3f31a643386301634135499c4",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_confirm7.pt": "4654795bccbe5225f8452fc7cf3603f697080e5b5aa1c24d61ccdbb7d1d2c5de",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_weekday_srrr.pt": "f73596859d20660ba3aa40ecaaeec6152bca2758654ea50aaf43222eac00ea4e",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_train.pt": "aa23220d77829ad54131bcd27989ff96fb9ccdf2ec44cb77ce3859373634f49d",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_confirm7.pt": "2d8a2106aab12c68efc3e9c5e444330dbbc0c5388c4f163a985781b913c0e378",
+  "experiments/composability_mechanisms_v14/local/do_gemma3_12b_month_srrr.pt": "633003cf038b450e15f39d0ca843977d8a0b4a61a56cbb80113d08caaccedd7b",
+  "experiments/composability_mechanisms_v14/local/do_gemma_month_train.pt": "3037450a8e7c00fa1d0e90ab795a71a3d165e5693bc43ccb47ac1ffdec8a7479",
+  "experiments/composability_mechanisms_v14/local/do_gemma_month_confirm7.pt": "4b0fd4787a699fbde63a730e80d4bf02b8b6fff1b8da251db11e88bba3fd6656",
+  "experiments/composability_mechanisms_v14/local/do_gemma_month_srrr.pt": "fabc165d51dfaa81ecc00227a6d5502e6bc13dbe2e72243dc1fb929f5ffde58a",
+  "experiments/composability_mechanisms_v14/local/do_mistral_small_weekday_train.pt": "70121d9633f7995a39e97cbe881d8d0b62ea5352f2ef1f4b286dc37e6021e1c5",
+  "experiments/composability_mechanisms_v14/local/do_mistral_small_weekday_confirm7.pt": "6a5e7ee6dc4151da92a5736c9278e7de0bd97ab6d3f2bde77b0e7953c053ccc9",
+  "experiments/composability_mechanisms_v14/local/do_mistral_small_weekday_srrr.pt": "86bf9733f674e28b6b54ce98fab4c67d22e2c9acb952e3687075abdbe034851c",
+  "experiments/composability_mechanisms_v14/local/do_mistral_small_month_train.pt": "61baf30c38070868ebbcb222bfaafcda4bdf641d6af4618347ad5598ca23594e",
+  "experiments/composability_mechanisms_v14/local/do_mistral_small_month_confirm7.pt": "78866592e5939f8fecc171d87b92b920a3d7d3473f61d39b1671d066478c1842",
+  "experiments/composability_mechanisms_v14/local/do_mistral_small_month_srrr.pt": "68a6d31e7f032d6541b92ad10acc237edca755367fee36847a5e297f0833d229",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_weekday_train.pt": "6cbf1f8614d2934cbff825d9183bc59b28b5f61f41c91741b331bac7ce65d918",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_weekday_confirm7.pt": "7ad0c29c5241757e6492f21a1ee36ec161658f05a4bc43b9fd174fe04f44dc8c",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_weekday_srrr.pt": "a564968e07292809fe898ee71efc439ddeb592cc6e0ebce1576835e673d0af3c",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_month_train.pt": "98058646277150d8dd98ce558579926d107ec467c789a2b194ac1816a81fe7f2",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_month_confirm7.pt": "91251c153f519ff23c6044207ccc4f1ea3420bc92192a8722c6561c8aabea29f",
+  "experiments/composability_mechanisms_v15/local/do_mistral_small_month_srrr.pt": "40c78f469b83c37ae98e6e2de86381a3ea403c30eb25a0c32791dce0a662654c",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_weekday_train.pt": "ca309451c45223a0e1bfa8a359df6eb2e3c378590869ac76274b287e41b34294",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_weekday_confirm7.pt": "1d06ec8cac413924eb5a3632e40661f3b26ecc863feb5449ec44e055189ffb7a",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_weekday_srrr.pt": "759ef5ef1a2eae1d3839ec41e161f8aeb8b514640bb3672197a712093cc8ff9c",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_month_train.pt": "1bc50e24f913ee99b1499db840e9e4eb7ec33eca5986178a862f985f3b488cd4",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_month_confirm7.pt": "d6f048e0b59c199e62af198acefa02cb3f259927aaeee9865348115ceaeedae1",
+  "experiments/composability_mechanisms_v15/local/do_qwen3_32b_month_srrr.pt": "bd13debc982bf3d728e6f92b53c8fa5fbca416216fe8f38b3fab350ab0064658"
+ }
+}
