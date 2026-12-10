@@ -111,9 +111,9 @@ to write states, was mixed; the unrolled cells at $\beta\ge1$ were H-label-instr
 
 \paragraph{Two editors in alternation: a downstream reader.}\claim{CL40}
 A frozen two-headed reader, trained on mean-pooled clean encodings of the two-attribute template, reads both attributes after 24
-alternating steps for RRR-16 (at least \CLfortyReaderRRRMin), but reads the weekday in only
+alternating steps for RRR-16 (at least \CLfortyReaderRRRMinBd), but reads the weekday in only
 \CLfortyReaderCThreeBartLo--\CLfortyReaderCThreeBartHi{} of the worlds for BART-base C3-U4, whose decoded chains are all correct, and
-less than \CLfortyReaderRRRMin{} for the other state writers on some backbone and seed (Table~\ref{tab:v11-all}): a learned downstream
+less often than RRR-16 does anywhere for the other state writers on some backbone and seed (Table~\ref{tab:v11-all}): a learned downstream
 component can be less tolerant of drift than the decoder (descriptive). These chains have 12 plus steps per attribute; the twelfth round ran
 24 steps per attribute ($2N$ for month) in both directions (Section~\ref{sec:instructions}).
 
@@ -435,6 +435,23 @@ Gemma~3 the latent readouts reach only \CLseventysixGthreeLo--\CLseventysixGthre
 corrects small latent errors rather than adding them. The threshold is a property of the fitted operators on these codes. The
 simulated codes differ from them in at least one way that bears on it: their harmonic amplitudes decay as $1/k$, so their weakest planes
 can be dropped (Proposition~3(d)).
+
+We therefore measured the amplitudes (Table~\ref{tab:amp-profile}), after the simulation above had missed the threshold; this check is
+post hoc.\claim{CL77} In all \CLseventysevenCells{} combinations they decay far more slowly than $1/k$: the least-squares exponent of
+$a_k\propto k^{-\alpha}$ lies between \CLseventysevenAlphaLo{} and \CLseventysevenAlphaHi, where $1/k$ has $\alpha=1$ and equal
+amplitudes $\alpha=0$. Panel (c) of Table~\ref{tab:theory-sim} reruns the calibrated simulation with three spectra and everything else
+unchanged. With the measured spectrum it reproduces the real smallest composing rank, $N-1$, in \CLseventysevenMeasMatch{} of the
+\CLseventysevenCells{} combinations (with $1/k$ in \CLseventyfiveMatch, with equal amplitudes in \CLseventysevenFlatMatch): in each of
+these \CLseventysevenMeasNoneAllSeeds{} all five simulation seeds compose at rank $N-1$, and at rank $N-2$ no seed of any combination
+does (at most \CLseventysevenMeasNtwoSeedMax{} in a seed, at most \CLseventysevenMeasNtwoMax{} on average, against at most
+\CLseventysevenRealNtwoMax{} for the real fits). Under $1/k$, by contrast, every seed composes at rank $N-2$ in
+\CLseventysevenInvKNtwoAllSeeds{} combinations. The other \CLseventysevenMeasNoRank{} are the Gemma~3 combinations, where the simulation
+composes at no rank under any of the three spectra, so it misses something about those codes beyond their amplitudes. With equal
+amplitudes and $N=12$ the simulated threshold is not monotone in rank: rank $N-3$ composes and $N-2$ does not, in
+\CLseventysevenFlatBelow{} combinations; we have not analysed this. As far as this simulation goes, the real threshold sits at the bound
+of Proposition~1 because the measured codes spread over all of their planes, none weak enough to leave unmoved.
+
+\input{generated/tables/amp_profile.tex}
 
 \input{generated/tables/latent_replay.tex}
 

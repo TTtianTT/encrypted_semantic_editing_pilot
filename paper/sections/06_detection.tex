@@ -19,7 +19,7 @@ completely separated by $D$, but $D$ does not tell which state-supervised editor
 Running a chain on encoder states and reading the slot after every step predicts the decoded outcome for \CLeightLatentBartVal{} of
 (world, cell) pairs on BART-base and \CLeightLatentTfiveVal{} on T5Gemma, against \CLeightNaiveBartVal{} and \CLeightNaiveTfiveVal{} for
 a prediction from the first decoded step (locked; Figure~\ref{fig:fig6}). Most of the gain is at the level of whole cells: a baseline
-that predicts from the same cell's dev chains comes within \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi, and when the readout
+that predicts from the same cell's dev chains falls short of it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi, and when the readout
 predicts that a chain composes it does in \CLthirtyfourPrecLo--\CLthirtyfourPrecHi{} of the worlds, its errors being mostly
 over-estimates (Table~\ref{tab:readout}). As a score, the latent
 chain's $\Rk{2N}$ ranks \CLseventyN{} state-supervised editors by whether their decoded minus chains compose (AUC \CLseventyLatentAUC;
@@ -34,10 +34,11 @@ slot-only operator at rank $N-1$ held everywhere: all \CLfiftythreeSRRRN{} of it
 its \CLfiftynineSRRRN{} alternating ones to $4N$.
 
 \begin{figure}[t]\centering
-\IfFileExists{figs/fig_lc2_main.pdf}{\includegraphics[width=\linewidth]{figs/fig_lc2_main.pdf}}{\includegraphics[width=\linewidth]{generated/figs/lc2_survival.pdf}}
-\caption{Share of worlds whose chain is still correct after each step, for the units that compose over $2N$ steps: one-way chains to $10N$
-(LC2b) and alternating chains to $4N$ (LC2a). Thin lines are units, thick lines family medians. Only the slot-only operator at rank $N-1$
-stays at one.}\label{fig:lc2main}
+\includegraphics[width=\linewidth]{figs/fig_lc2_main.pdf}
+\caption{Long chains separate operators that one-step tests and short chains cannot. Share of worlds whose chain is still correct after
+each step, for the units that compose over $2N$ steps: one-way chains to $10N$ (top) and alternating chains to $4N$ (bottom). Thin lines
+are units, thick lines family medians. Only the slot-only operator at rank $N-1$ stays at one; the C3-U4 editors of
+Table~\ref{tab:table1} fail within a few cycles.}\label{fig:lc2main}
 \end{figure}
 
 \paragraph{What to check.}

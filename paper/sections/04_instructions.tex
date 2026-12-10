@@ -61,12 +61,13 @@ backbones) and C3-U4 composes (seed median $R_6$ \CLthirtythreeCThreeMed), while
 Appendix~\ref{app:analyses}).
 
 \begin{figure}[t]\centering
-\IfFileExists{figs/fig_write.pdf}{\includegraphics[width=\linewidth]{figs/fig_write.pdf}}{\fbox{\parbox[c][1.9in][c]{0.94\linewidth}{\centering
-\emph{fig\_write.pdf}}}}
-\caption{Where a step-one edit writes, and whether it composes (BART-base and T5Gemma, weekday and month, three seeds each). Left: share of
-the first write that lands on the slot inside the span of its clean codes, on the slot outside it, and on the other tokens. Right:
-one-way (filled) and alternating (open) $\Rk{2N}$. The decoder objective writes an instruction wherever it may write; the state target
-writes inside the span, and keeps alternating chains once its write is projected onto it.}\label{fig:write}
+\includegraphics[width=\linewidth]{figs/fig_write.pdf}
+\caption{Where the first step writes decides whether chains compose (BART-base and T5Gemma; means over weekday and month and three
+seeds). Left: share of the first write on the slot inside the span of its clean codes, on the slot outside it, and on the other
+tokens. Right: one-way (filled) and alternating (open) $\Rk{2N}$. C1-slot and C1-ctx: C1 restricted to the slot and to the other
+tokens; C3-U4-slot: the state-supervised editor restricted to the slot; SS-P: the same with its update projected onto the span.
+Decoder-trained editors write off the span or on the context and never compose; state-supervised ones write inside it and keep one-way
+chains, and the projection raises alternating $\Rk{2N}$ on T5Gemma.}\label{fig:write}
 \end{figure}
 
 \paragraph{Decoder-only models.}\claim{CL25}\claim{CL68}\claim{CL74}
@@ -75,13 +76,13 @@ every later layer, and its key--value cache, reads the edited vector. On Gemma~2
 Gemma~3~12B~\citep{gemmateam2025gemma3}, Mistral-Small~24B~\citep{mistral2025small3} and Qwen3~32B~\citep{qwen2025qwen3}, each in its own
 chat format, the decoder-trained slot editor writes an instruction in all \CLseventyfourAllLocked{} model--domain combinations
 ($\Rk{2N}=\CLseventyfourAllCOneRtwoNMax$, $D\ge\CLseventyfourAllCOneDMin$), and the readout agrees with decoding
-(\CLseventyfourAllAgreeLo--\CLseventyfourAllAgreeHi{} against \CLseventyfourAllNaiveLo--\CLseventyfourAllNaiveHi{} naive). Every locked
-test of these units held in \CLseventyfourAllReplicate{} of the combinations (Table~\ref{tab:do-summary}); the two exceptions are finer predictions of
-Section~\ref{sec:fourier}, the order of the plane spectrum on Gemma~3 month and the freeze signature on Mistral month (locked, against
-our expectation; Appendix~\ref{app:v16}).
+(\CLseventyfourAllAgreeLo--\CLseventyfourAllAgreeHi{} against \CLseventyfourAllNaiveLo--\CLseventyfourAllNaiveHi{} naive), while the
+state-supervised slot editor keeps one-way chains in \CLseventyfourAllCthreeCompose{} of its \CLseventyfourAllCthreeN{} seeds
+(Table~\ref{tab:do-summary}). Every locked test of these units held in \CLseventyfourAllReplicate{} of the combinations; the two
+exceptions are finer predictions of Section~\ref{sec:fourier}, the order of the plane spectrum on Gemma~3 month and the freeze signature
+on Mistral month (locked, against our expectation; Appendix~\ref{app:v16}).
 
-\IfFileExists{generated/tables/do_summary.tex}{\input{generated/tables/do_summary.tex}}{\begin{table}[t]\centering\small
-\fbox{\parbox[c][1.3in][c]{0.94\linewidth}{\centering\emph{do\_summary.tex}}}\caption{Decoder-only combinations.}\label{tab:do-summary}\end{table}}
+\input{generated/tables/do_summary.tex}
 
 \paragraph{Started from a state write.}\claim{CL47}\claim{CL51}\claim{CL58}
 Trained from RRR-16 instead of the identity, every objective keeps a readout-consistent first step, but without the state target none
