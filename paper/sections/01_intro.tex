@@ -4,9 +4,9 @@
 \caption{\textbf{Decodable is not composable.} (a) Two rank-16 affine edits of the same encoder states both decode correctly after
 one step. The decoder-trained edit (top) writes an instruction and leaves the slot at the source state, so the second edit fails; the
 state-writing edit (bottom; the closed-form RRR-16 or the unrolled, state-supervised C3-U4) moves the slot and composes (for C3-U4 on
-the minus path not for every seed, Section~\ref{sec:instructions}). Intermediate
-states are decoded here only to score the chain; a pipeline that passes latents on never decodes them. (b) BART-base, month, one-way
-plus chains: C1 fails from the second step; RRR-16 and C3-U4 compose.}\label{fig:fig1}
+the minus path not for every seed, Section~\ref{sec:fourier}). Intermediate states are decoded here only to score the chain; a pipeline
+that passes latents on never decodes them. (b) BART-base, month, one-way plus chains: C1 fails from the second step; RRR-16 and C3-U4
+compose.}\label{fig:fig1}
 \end{figure*}
 
 Methods that edit a model's internal representations are usually judged by one round trip: apply the edit, decode, check the
@@ -14,45 +14,34 @@ output~\citep{turner2023actadd,zou2023repe,li2023iti,wu2024reft}. Some systems p
 that computes on encrypted representations cannot read them~\citep{chen2022thex}, models can exchange key--value caches instead of
 text~\citep{fu2026c2c}, and reasoning can run in a continuous latent space~\citep{hao2024coconut}. An edit made there may be edited
 again, and what matters is whether edits \emph{compose}: applied $k$ times, an edit should move the represented variable by $k$ steps.
-These systems motivate the question; we study it where composition can be measured exactly, on a single-token attribute of a sentence
-that a frozen encoder--decoder model reconstructs, edited in the encoder states and scored by decoding after every step.
+We measure this where it can be measured exactly: a single-token cyclic attribute of a sentence (a weekday, a month) that a frozen
+encoder--decoder model reconstructs, edited in the encoder states and scored by decoding after every step, and the same attribute in the
+residual stream of decoder-only models. We find three things.
 
-\paragraph{Decoder-trained edits write instructions.}\claim{CL1}\claim{CL2}\claim{CL21}\claim{CL29}\claim{CL30}\claim{CL33}
+\paragraph{Decoder-trained edits write instructions (Section~\ref{sec:instructions}).}\claim{CL1}\claim{CL2}\claim{CL21}\claim{CL29}\claim{CL30}\claim{CL66}\claim{CL74}
 An editor trained so that the decoder outputs the target sentence after one step does so in every world, yet fails at the second step in
-every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwoBartN$ each), while a closed-form operator of the same form,
-fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited slot still reads as the source state: the editor writes an
-\emph{instruction} that the decoder carries out, not the next state (Section~\ref{sec:instructions}). Neither the editor's form
-(low-rank, full-rank, MLP, LoReFT, a single optimised vector) nor where it may write (the slot only, the context only, all tokens;
-locked), nor longer training chains, which yield a step counter, nor a closure
-constraint, which is satisfied by cycling an instruction, nor the target state's label read by a frozen probe changes this. Editors trained with the state target compose on one-way chains over two cycles,
-but not on every path or for longer: \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells that compose on the plus path do not compose
-on the minus path, and \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{} trained over unrolled chains not on alternating ones,
-although their training included such paths (both descriptive), also when it included them at the test's length (locked); \CLfiftythreeSSFail{} of
-the \CLfiftythreeSSN{} one-way chains of such editors that compose over two cycles fail within four (locked). Started from a closed-form state write, the objectives without a
-state target keep at most some of its paths, whereas the state target keeps the one-way chains on BART-base (locked). Restricted to
-the slot, the state target keeps every one-way chain in every seed, and the alternating ones on BART-base but not on T5Gemma; projected
-onto the span of the clean codes, it keeps them for $2N$ steps in three of four combinations, but not for $4N$ (locked).
+every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwoBartN$ each), while a closed-form map of the same form,
+fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited token still reads as the source state: the editor writes an
+\emph{instruction} that the decoder carries out, not the next state. No editor form, write location, training horizon, algebraic
+constraint or probe label that we tried changes this, and neither do four decoder-only models.
 
-\paragraph{Composable edits move the slot along its state code.}\claim{CL5}\claim{CL31}\claim{CL32}
-The slot's states lie on harmonic planes, and the slowest, the fundamental, changes least from one state to the next
-(Section~\ref{sec:fourier}). Fitted on the slot alone, closed-form operators compose at rank $N-1$, the bound for an exact step on an
-ideal code, and fail one rank below in all eight backbone--domain combinations tested (descriptive); at rank $N-1$ they held on every
-one-way chain over ten cycles (locked). Fitted on all tokens they often
-need more rank, because the fit spends directions on the context (locked, four of five combinations), and the plane they then retain
-least is the fundamental, as preregistered (five of five). Freezing the
-fundamental breaks one-way chains at large displacements while alternating chains survive, in the main cells of the locked tests
-(Section~\ref{sec:fourier} lists the exceptions, Appendix~\ref{app:theory} the conditions).
+\paragraph{What composes is a write of the state (Section~\ref{sec:fourier}).}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}
+The states of a cyclic attribute lie on harmonic planes. A closed-form step fitted on the attribute's token composes from rank $N-1$,
+the least an exact step on such a code needs, and fails one rank below, in all \CLseventysixCells{} model--domain combinations, whether
+decoded or replayed in latent space (Figure~\ref{fig:rank}); at rank $N-1$ it held on every one-way chain over ten cycles (locked).
+Editors trained towards the next state's encoding learn state writes that keep one-way chains, but \CLfiftythreeSSFail{} of the
+\CLfiftythreeSSN{} that compose over two cycles fail within four (locked), and most lose alternating chains, even when trained on chains
+as long as the test.
 
-\paragraph{One decoded step flags instruction writes, not all failures.}\claim{CL9}\claim{CL36}\claim{CL34}
-Comparing a readout of the edited slot with the decoded output after one step flags every editor trained from the identity with the
-decoder objective alone that takes the decoded step and none of the closed-form, state-supervised and frozen-plane cells, but it
-cannot certify composition: \CLthirtysixFalseAccept{} of the
-\CLthirtysixFalseAcceptN{} cells it accepts in that round do not compose, and most editors trained against a probe of the slot, and every editor
-started from a state write, pass it whether or not they compose (Section~\ref{sec:prediction}). Running chains in latent space predicts decoded outcomes, mostly at
-the level of whole cells, and misses damage outside the slot (locked).
+\paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL9}\claim{CL36}\claim{CL59}
+Comparing a readout of the edited token with the decoded output after one step flags every instruction write we trained from the
+identity, and running chains in latent space predicts most decoded outcomes. Neither certifies composition: editors trained against a
+probe pass the step-one check without writing the state, and decoded chains of two cycles miss failures that come later, more often on
+alternating paths (Figure~\ref{fig:lc2main}).
 
 \paragraph{Protocol and scope.}\claim{CL37}
-All confirmatory tests were preregistered in \CLmetaRounds{} rounds, each planned after the previous round's results. We report every
-locked prediction, including the \CLthirtysevenConditions{} removed or demoted before or at their lock, and how often our own
-expectations failed (Section~\ref{sec:setup}, Appendix~\ref{app:protocol}). The evidence covers single-token attributes, two encoder--decoder families, and four decoder-only models of three
-families, where the instruction write and the exact slot step at rank $N-1$ hold in every combination; binding edits, which must look content up elsewhere in the sentence, did not compose (Section~\ref{sec:scope}).
+Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules to a git tag before decoding any confirmation
+chain. We report every locked verdict: of \CLthirtyeightDecided{} decided tests, \CLthirtyeightAsExpected{} went as we expected,
+\CLthirtyeightAgainst{} against our expectation, and \CLthirtyeightNone{} had none (Appendix~\ref{app:protocol}). The evidence covers
+single-token attributes, two encoder--decoder families and four decoder-only models of three families; edits that must look content up
+elsewhere in the sentence did not compose (Section~\ref{sec:scope}).

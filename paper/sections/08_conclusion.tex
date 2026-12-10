@@ -1,21 +1,14 @@
 \section{Conclusion}\label{sec:conclusion}
 
-An edit of encoder representations that decodes correctly after one step need not compose. Trained from the identity with the decoder
-objective alone, editors of every form we tested that learn the step write an instruction that the decoder carries out, with or
-without closure or inverse constraints, and a probe's label of the target state does not make chains compose. Editors that compose move
-the slot along its code: an exact closed-form step on the slot needed rank $N-1$, as for an ideal harmonic code, and still composed on every
-one-way chain after ten cycles, whereas learned state writes compose on one-way chains over two cycles but not reliably on other paths
-or for longer, even when trained on chains as long as the test, and
-operators fitted on all tokens spend rank on the context and, short of it, retain least the fundamental, the plane that only long chains test.
+An edit of a model's representations that decodes correctly after one step need not compose. Trained with the decoder objective alone,
+editors of every form, write location and constraint we tested write an instruction that the decoder carries out, in encoder--decoder
+and decoder-only models alike. What composes is a write of the state: an exact step on the attribute's token, at the rank its harmonic
+code requires, held over ten cycles, whereas learned state writes held on one-way chains but not reliably on alternating ones or for
+longer.
 
-Four consequences follow for latent edits. First, decoding one step is the wrong acceptance test for an edit that will be applied
-again: compared with a readout of the slot it reveals instruction writes but not every edit that fails, and decoded chains of two cycles
-still miss failures that come later, on alternating paths more often, so chains should be at least as long as the intended use. Second,
-trained from the identity, only editors given targets that encode the next state composed, and not on every path and length; a probe's label and algebraic constraints did not suffice, and from a state write the objectives without a state target kept at
-most some paths. Pipelines that cannot supply such
-targets at inference time can still use them in training. Third, no constant steering vector writes states exactly, so steering a
-variable that will be edited again needs a write that depends on the current state. Fourth, when rank is scarce, check the fundamental:
-its loss shows only at large displacements.
-
-The systems that motivate this work transform representations without decoding them; our results do not transfer to them directly,
-but they name the property such systems need from any edit applied inside them (limits: Section~\ref{sec:scope}).
+Three consequences follow for latent edits. Decoding one step is the wrong acceptance test for an edit that will be applied again: test
+chains as they will be used. Only editors given targets that encode the next state composed, so pipelines that cannot supply such
+targets at inference time should still use them in training. And no constant steering vector writes states exactly, so steering a
+variable that will be edited again needs a write that depends on the current state. The systems that motivate this work transform
+representations without decoding them; our results do not transfer to them directly, but they name the property such systems need from
+any edit applied inside them (limits: Section~\ref{sec:scope}).

@@ -30,32 +30,26 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Edits of a model's internal representations are usually accepted when the edited representation decodes correctly once, but pipelines
-that pass representations on without decoding them need edits that compose, moving a variable by $k$ steps when applied $k$ times.
-Studying single-token attributes (weekdays, months, number words) of sentences that frozen encoder--decoder models reconstruct from their
-encoder states (BART-base; T5Gemma up to 9B--9B), we find that editors trained from the identity with the decoder objective alone pass
-the one-step test yet write an instruction that the decoder carries out rather than the next state, so their chains break. This holds
-for every editor form we tried, wherever on the sentence it may write, in four decoder-only models, and with closure or inverse
-constraints, and a probe's label of the target state does not help; started
-from a state-writing editor, these objectives keep at most some of its paths. Composable edits move the slot along its state code,
-harmonic for the cyclic attributes, but learned ones compose only in part: editors trained with the next state's encoding as the target
-compose on one-way chains over two cycles, yet a fifth of these chains fail within four and editors trained over unrolled chains
-mostly fail on alternating ones, even when trained on chains as long as the test (confined to the slot and the span of its clean codes,
-they keep them for $2N$ steps in three combinations of four, but not for $4N$), whereas the exact closed-form step on the slot, which
-needed rank $N-1$ wherever we fitted it, held on every one-way chain over ten cycles; fitted on all tokens, operators spend rank on the context and retain the fundamental least, as
-preregistered. Comparing a latent readout of the slot with the decoded output after one step flags every editor trained from the
-identity with the decoder objective alone that takes the step, but most editors trained against a probe, and every editor started from a
-state write, pass it whether or not they compose, so the check is a screen, not a certificate. All confirmatory tests were preregistered
-in \CLmetaRounds{} sequential rounds; we report every locked prediction, the conditions removed before locking and the expectations
-that failed.
+Edits of a model's internal representations are usually accepted when the edited representation decodes correctly once. Pipelines that
+pass representations on without decoding them, such as latent reasoning or models that exchange key--value caches, need more: edits that
+compose, moving a variable by $k$ steps when applied $k$ times. We measure composition exactly on single-token cyclic attributes
+(weekdays, months) of sentences that frozen encoder--decoder models reconstruct, and in the residual stream of four decoder-only models.
+Editors trained so that the decoder outputs the edited sentence pass the one-step test, yet they do not write the next state: they write
+an instruction that the decoder carries out, and their chains break at the second step. This holds for every editor form, write
+location, constraint and model we tried. What composes is a write of the state itself: the exact closed-form step on the attribute's
+token composes over ten cycles wherever we fitted it, and needs rank $N-1$ for $N$ states, as an exact step on their harmonic code must;
+learned state writes keep one-way chains but lose alternating ones over longer horizons. Comparing a readout of the edited token with
+the decoded output flags instruction writes after one step, but no short test certifies composition. Every confirmatory test was locked
+before decoding, over \CLmetaRounds{} rounds; we report every verdict, including the \CLthirtyeightAgainst{} that went against our
+expectations.
 \end{abstract}
 
 \input{sections/01_intro}
-\input{sections/02_related}
 \input{sections/03_setup}
 \input{sections/04_instructions}
 \input{sections/05_state_code}
 \input{sections/06_detection}
+\input{sections/02_related}
 \input{sections/07_scope}
 \input{sections/08_conclusion}
 \input{sections/09_statements}

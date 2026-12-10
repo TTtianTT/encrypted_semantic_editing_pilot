@@ -1,53 +1,57 @@
-\section{What composable edits preserve: the slot's state code}\label{sec:fourier}
+\section{What composes, and why rank $N-1$}\label{sec:fourier}
 
-\paragraph{Harmonic planes.}\claim{CL7}
-Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projecting them on the
-discrete Fourier modes of the cycle yields \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which state $x$ sits at angle
-$2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}; they are orthogonal for an
-ideal (circulant) code but not in general (measured, cosines up to \CLfiftysixCosMax), so we orthonormalize them in order of $k$
-(Appendix~\ref{app:implementation}).\claim{CL56} The
+\paragraph{Writing the state composes.}\claim{CL4}\claim{CL60}\claim{CL53}
+Given the state target, editors write the next state: C3-U4 reaches one-way $\Rk{2N}$ of \CLfourCThreeUfourBartVal{} and
+\CLfourCThreeUfourTfiveVal{} on month (Table~\ref{tab:table1}), at least \CLtwentyfourCThreeMin{} per seed on five further seeds, and
+\CLeighteenNineBCThreeMin{} at 9B--9B. The exact step is a closed-form operator fitted on the slot alone: at rank $N-1$ it holds in all
+\CLfiftythreeSRRRN{} of its units over $4N$ steps and still at $10N$ (locked, as expected), where the operator fitted on all tokens fails
+in \CLsixtyBaseFail{} of \CLsixtyBaseCombos{} combinations and every C3-U4 unit of Table~\ref{tab:table1} fails (descriptive;
+Figure~\ref{fig:lc2main}).
+
+\paragraph{The slot's states lie on harmonic planes.}\claim{CL7}\claim{CL56}
+Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projected on the discrete
+Fourier modes of the cycle they form \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which state $x$ sits at angle
+$2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}; measured planes are not
+exactly orthogonal (cosines up to \CLfiftysixCosMax), so we orthonormalize them in order of $k$ (Appendix~\ref{app:implementation}). The
 \emph{fundamental} ($k=1$) fixes the position on the whole cycle; higher harmonics separate neighbouring states. The one-step change of
-plane $k$ is $s_k\propto a_k\sin(\pi k/N)$, with $a_k$ the plane's amplitude, so $s_1$ is the smallest only if no other plane has a much
-smaller amplitude (Proposition~2(c)). Measured, $s_1$ is the smallest in \CLsevenSoneSmallestAll{} of \CLsevenCellsAll{}
-(backbone, domain) cells on the two main backbones (\CLsevenSoneSmallest{} of \CLsevenCells{} in a locked test, \CLsevenSoneSmallestVthree{}
-of \CLsevenCellsVthree{} exploratory) and in both domains of a second locked test at 9B--9B, whereas $a_1$ is the largest in only
-\CLsevenAoneLargestAll{} of \CLsevenACellsAll{} cells, so the locked test failed on its amplitude condition.
+plane $k$ is $s_k\propto a_k\sin(\pi k/N)$ for amplitude $a_k$, and measured $s_1$ is the smallest in \CLsevenSoneSmallestAll{} of
+\CLsevenCellsAll{} cells on the two main backbones.
 
-\paragraph{Rank.}\claim{CL5}\claim{CL31}\claim{CL32}\claim{CL10}\claim{CL41}
-For an ideal code, an affine map that sends every state exactly to the next needs rank at least the dimension of the centred code,
-$N-1$ when all harmonics are present (Proposition~1, Appendix~\ref{app:theory}). Fitted on the slot alone, closed-form operators compose
-at rank $N-1$ and fail one rank below in all \CLthirtyoneSlotCells{} backbone--domain combinations tested (one-way $\Rk{2N}$ at rank $N-2$
-at most \CLthirtyoneSlotNminusTwoMax; Figure~\ref{fig:fig4}; descriptive), and so do those of three decoder-only models (Section~\ref{sec:scope}).
-Replayed in latent space without the decoder, the fitted operators show the same threshold in all \CLseventysixCells{} combinations,
-so it is a property of the operators on these codes; a simulation of non-ideal codes with decaying harmonic amplitudes mostly puts it
-lower (Appendix~\ref{app:theory-sim}).\claim{CL76}\claim{CL75} Fitted on all tokens, the operators often need more ($r^\star$ up to \CLthirtyoneRstarTfiveHour{} for hour on T5Gemma;
-Table~\ref{tab:rank}). In \CLthirtyoneTokens{} of the
-\CLthirtyoneJudged{} combinations where the full-sequence operator needs more than $N-1$, the slot-only operator composes at $N-1$ while
-the full-sequence one does not (one-way $\Rk{2N}\le\CLthirtyoneRuleBound$, the locked rule; decided; mixed on T5Gemma month, where the full-sequence operator
-reaches \CLthirtyoneTfiveMonthFull). The extra rank is spent on fitting the context, not lost by applying the map there (locked; \CLfortyoneHfit{} of
-\CLfortyoneCombos{} combinations): at rank $N-1$ the full-sequence fit, applied to the slot alone, still fails (one-way
-$\Rk{2N}\le\CLfortyoneAsMax$), while the same fit with the slot weighted as much as the context composes in all \CLfortyoneCombos{}
-($\Rk{2N}=\CLfortyoneWMin$; descriptive); on T5Gemma month, mixed again, the fit applied to the slot reaches
-\CLfortyoneTfiveMonthPlus{} and \CLfortyoneTfiveMonthMinus. When rank
-is short, a least-squares fit of an ideal slot code keeps directions in order of their one-step energy and so retains the
-fundamental least (Proposition~2). This motivated a locked test on the full-sequence fits at rank $N-1$, and it held in all \CLthirtytwoCells{} combinations: the
-fit retains \CLthirtytwoRhoOneLo--\CLthirtytwoRhoOneHi{} of the fundamental's one-step change, in each combination less than of
-any other plane (at least \CLthirtytwoRhoOtherMin). Reserving rank for the fundamental helped only in cells chosen after an exploratory
-run (Appendix~\ref{app:analyses}).
+\paragraph{Rank $N-1$.}\claim{CL5}\claim{CL31}\claim{CL76}\claim{CL75}
+Write the clean slot code as $c(x)=\mu+\tilde c(x)$, with centred states spanning a subspace $S$, and let $\Omega$ be the linear map on
+$S$ that sends $\tilde c(x)$ to $\tilde c(x+1)$, a rotation by $2\pi k/N$ in harmonic plane $k$.
 
-\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig4_main.pdf}
-\caption{One-way $\Rk{2N}$ against the rank for closed-form operators fitted on all tokens (RRR-$r$) or on the slot only (S-RRR-$r$), on
-the same worlds; dash-dotted: $N-1$; FF-$r$ (earlier fits) where evaluated on the same worlds. All eight panels: Figure~\ref{fig:fig4full}.}
-\label{fig:fig4}\end{figure*}
+\emph{Proposition~1 (Appendix~\ref{app:theory}).} If an edit $T(h)=h+\Delta h+b$ sends every state exactly to the next, $T(c(x))=c(x+1)$
+for all $x$ with $N-1\mapsto0$, then $\operatorname{rank}\Delta\ge\dim S$, which is $N-1$ when every harmonic is present, and
+$\Delta^\star=(\Omega-I)P_S$, $b^\star=-\Delta^\star\mu$ attains the bound. Averaging the $N$ equations gives $\Delta\mu+b=0$, so $\Delta$
+equals $\Omega-I$ on $S$, which maps $S$ onto itself because a cyclic shift fixes no centred direction.
 
-\paragraph{Freezing the fundamental.}\claim{CL5}\claim{CL12}\claim{CL14}\claim{CL17}\claim{CL18}
-If the fundamental carries the position on the cycle, an operator that keeps the slot's coordinates in that plane at the start state
-while moving the others should break one-way chains as the displacement grows, keep alternating chains and recover at $t=N$; freezing
-every other plane should give the mirror image (Figure~\ref{fig:fig2full}b). Proposition~3 gives the conditions, which depend on the
-readout weights (Appendix~\ref{app:theory}). Locked before the confirmation runs, the frozen-fundamental half held in all \CLfiveVoneN{}
-locked cells (on month, one-way $\Rk{2N}$ \CLfiveFonePlusBartVal{} and \CLfiveFonePlusTfiveVal, alternating \CLfiveFoneAltBartVal{} and
-\CLfiveFoneAltTfiveVal) and failed only where conditions had been removed before the lock and on unseen templates; the mirror half was
-mixed (Appendix~\ref{app:analyses}).
+So an exact step must move every harmonic plane, and $N-1$ is also simply the dimension of the affine span of $N$ points in general
+position. The fitted operators sit at this bound (Figure~\ref{fig:rank}): fitted on the slot alone, they compose at rank
+$N-1$ and fail one rank below in all \CLseventysixCells{} model--domain combinations, decoded and also replayed in latent space without
+the decoder, so the threshold belongs to the operators on these codes, not to the decoder. A simulation of non-ideal codes with decaying
+harmonic amplitudes mostly puts it lower (Appendix~\ref{app:theory-sim}).
+
+\begin{figure}[t]\centering
+\IfFileExists{figs/fig_rank.pdf}{\includegraphics[width=\linewidth]{figs/fig_rank.pdf}}{\fbox{\parbox[c][2.0in][c]{0.94\linewidth}{\centering
+\emph{fig\_rank.pdf}}}}
+\caption{One-way $\Rk{2N}$ (plus path) of the closed-form step fitted on the slot against its rank relative to $N-1$, in every
+model--domain combination run in the model's own format: decoded (solid) and replayed in latent space without the decoder (dashed).
+Every combination composes from rank $N-1$ and fails below it.}\label{fig:rank}
+\end{figure}
+
+\paragraph{Fits on all tokens spend rank on the context.}\claim{CL41}\claim{CL32}\claim{CL10}\claim{CL12}
+Fitted on all tokens, the operators often need more rank ($r^\star$, the smallest rank reaching 95\%, up to \CLthirtyoneRstarTfiveHour{}
+for hour on T5Gemma; Table~\ref{tab:rank}), because the fit spends directions on the context, not because the map is applied there
+(locked, \CLfortyoneHfit{} of \CLfortyoneCombos{} combinations). Short of rank, a least-squares fit keeps directions in order of their
+one-step energy and so retains the fundamental least (Proposition~2); a locked test of this held in all \CLthirtytwoCells{}
+combinations. Freezing the fundamental breaks one-way chains at large displacements while alternating chains survive, as Proposition~3
+predicts, in all \CLfiveVoneN{} locked cells of its first test (Figure~\ref{fig:fig2full}; Appendix~\ref{app:analyses}).
+
+\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig2.pdf}
+\caption{Predictions of the slot-code account. (a) Fitted on all tokens below its threshold ($r^\star=11$, BART-base month), RRR fails on
+one-way chains and recovers at $t=N$, while alternating chains survive. (b) Freezing the fundamental and freezing every other plane
+give mirror-image curves on both backbones (month).}\label{fig:fig2full}\end{figure*}
 
 \paragraph{What the account claims.}\claim{CL11}\claim{CL35}
 Any $N$ centred points decompose into harmonic planes; the content of the account is which planes carry the state and how edits treat
@@ -55,3 +59,15 @@ them. Scrambling the order of the state words still gives composable closed-form
 \CLelevenScrTotal{} cells), at a different rank, and editors that compose keep the slot near the gold code on every plane (descriptive;
 Appendix~\ref{app:analyses}). A composable edit moves the slot along the code of the states; here that code is harmonic, and its slowest
 plane is the one a short chain does not test and a rank-limited fit retains least.
+
+\paragraph{Learned state writes compose only in part.}\claim{CL48}\claim{CL54}\claim{CL57}\claim{CL67}\claim{CL73}\claim{CL70}
+On other paths and over more steps, state-supervised editors compose less, although their training sampled plus, minus and alternating
+paths of up to four steps: \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells that compose on the plus path do not compose on the
+minus path, and \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{} trained over unrolled chains do not compose on alternating
+chains of $2N$ steps (descriptive), also when trained on chains of up to $2N$ steps (locked). Restricted to the slot, they keep every
+one-way chain in every seed (locked, as expected) and the alternating chains on BART-base (\CLsixtysevenAltBartLo{} and
+\CLsixtysevenAltBartHi) but not on T5Gemma (\CLsixtysevenAltTfiveLo{} and \CLsixtysevenAltTfiveHi), where a quarter of the write leaves
+the span of the clean codes; projected onto that span, they keep alternating chains of $2N$ steps in three of four combinations (locked;
+one verdict mixed, against our expectation) but decay again by $4N$ (Figure~\ref{fig:write}). Those that fail on the minus path turn
+some harmonic plane with the wrong gain or angle in a single step (Spearman $\rho=\CLseventyGainRho$ and $\CLseventyAngleRho$ over
+\CLseventyN{} editors; descriptive, Appendix~\ref{app:minus-diag}).
