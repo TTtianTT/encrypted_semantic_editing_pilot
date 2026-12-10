@@ -1,0 +1,144 @@
+{
+ "note": "Round 26 B90 (LEAD_ROUND26 section 4; CPU, theory check, no data): the numerical check of Remark 2 (Appendix C) for the ledger.\n\nSetting: the ideal slot code with every harmonic present and equal amplitudes, c(x) = sum_k a_k [cos(theta_k x) u_k + sin(theta_k x) v_k],\ntheta_k = 2 pi k / N, k = 1..floor(N/2) (for even N the plane k = N/2 is the line cos(pi x) u_{N/2}), a_k = 1, the u_k, v_k orthonormal;\ncoordinates in S (dimension N - 1). Readout: the nearest clean code (Euclidean, i.e. equal weights on every plane); a tie between the two\nnearest codes (gap <= 1e-9) counts as wrong. N = 3..12.\n- Frozen fundamental: the step is Omega on every plane but the fundamental, where it is the identity (the fit of rank N - 3 that drops the\n  whole fundamental).\n- Cut fundamental: on the fundamental the step is I + P_l (Omega_1 - I), P_l the projector on the line l at angle alpha in the plane's\n  (u_1, v_1) coordinates, alpha = j pi / 180, j = 0..179 (180 lines); Omega_k on every other plane (the fit of rank N - 2 that keeps one\n  line of the fundamental).\n- Chains: from every start state x0, the plus direction, 20 N steps; a chain composes if the readout gives x0 + t (mod N) at every step\n  t = 1..20N.\nPer N: the share of starts that compose with the fundamental frozen; the share of (line, start) pairs that compose with it cut; and,\namong the (line, start) pairs whose start lies within a_1 sin(pi / N) of the line (|y_0| <= a_1 sin(pi/N), y_0 = a_1 sin(theta_1 x0 - alpha)\nthe start's coordinate across the line, which the cut step never changes), the share that compose.\nWrites generated/remark2_check.json (read by derived_r26b.py).",
+ "settings": {
+  "N": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lines": 180,
+  "steps_per_N": 20,
+  "tie": 1e-09,
+  "amplitudes": "equal (1)",
+  "readout": "nearest clean code"
+ },
+ "cells": {
+  "3": {
+   "N": 3,
+   "frozen_share": 0.0,
+   "frozen_starts": 0,
+   "cut_share": 0.0,
+   "cut_pairs": 0,
+   "pairs": 540,
+   "inside_pairs": 363,
+   "inside_composing": 0,
+   "inside_share": 0.0,
+   "outside_composing": 0
+  },
+  "4": {
+   "N": 4,
+   "frozen_share": 0.0,
+   "frozen_starts": 0,
+   "cut_share": 0.0,
+   "cut_pairs": 0,
+   "pairs": 720,
+   "inside_pairs": 364,
+   "inside_composing": 0,
+   "inside_share": 0.0,
+   "outside_composing": 0
+  },
+  "5": {
+   "N": 5,
+   "frozen_share": 0.0,
+   "frozen_starts": 0,
+   "cut_share": 0.12777777777777777,
+   "cut_pairs": 115,
+   "pairs": 900,
+   "inside_pairs": 365,
+   "inside_composing": 115,
+   "inside_share": 0.3150684931506849,
+   "outside_composing": 0
+  },
+  "6": {
+   "N": 6,
+   "frozen_share": 0.0,
+   "frozen_starts": 0,
+   "cut_share": 0.3277777777777778,
+   "cut_pairs": 354,
+   "pairs": 1080,
+   "inside_pairs": 366,
+   "inside_composing": 354,
+   "inside_share": 0.9672131147540983,
+   "outside_composing": 0
+  },
+  "7": {
+   "N": 7,
+   "frozen_share": 0.0,
+   "frozen_starts": 0,
+   "cut_share": 0.2261904761904762,
+   "cut_pairs": 285,
+   "pairs": 1260,
+   "inside_pairs": 361,
+   "inside_composing": 285,
+   "inside_share": 0.7894736842105263,
+   "outside_composing": 0
+  },
+  "8": {
+   "N": 8,
+   "frozen_share": 0.0,
+   "frozen_starts": 0,
+   "cut_share": 0.25,
+   "cut_pairs": 360,
+   "pairs": 1440,
+   "inside_pairs": 360,
+   "inside_composing": 360,
+   "inside_share": 1.0,
+   "outside_composing": 0
+  },
+  "9": {
+   "N": 9,
+   "frozen_share": 1.0,
+   "frozen_starts": 9,
+   "cut_share": 0.29444444444444445,
+   "cut_pairs": 477,
+   "pairs": 1620,
+   "inside_pairs": 369,
+   "inside_composing": 369,
+   "inside_share": 1.0,
+   "outside_composing": 108
+  },
+  "10": {
+   "N": 10,
+   "frozen_share": 1.0,
+   "frozen_starts": 10,
+   "cut_share": 0.35,
+   "cut_pairs": 630,
+   "pairs": 1800,
+   "inside_pairs": 370,
+   "inside_composing": 370,
+   "inside_share": 1.0,
+   "outside_composing": 260
+  },
+  "11": {
+   "N": 11,
+   "frozen_share": 1.0,
+   "frozen_starts": 11,
+   "cut_share": 0.3378787878787879,
+   "cut_pairs": 669,
+   "pairs": 1980,
+   "inside_pairs": 361,
+   "inside_composing": 361,
+   "inside_share": 1.0,
+   "outside_composing": 308
+  },
+  "12": {
+   "N": 12,
+   "frozen_share": 1.0,
+   "frozen_starts": 12,
+   "cut_share": 0.3611111111111111,
+   "cut_pairs": 780,
+   "pairs": 2160,
+   "inside_pairs": 372,
+   "inside_composing": 372,
+   "inside_share": 1.0,
+   "outside_composing": 408
+  }
+ }
+}
