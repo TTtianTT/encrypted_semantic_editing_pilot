@@ -38,7 +38,7 @@ def main():
     for r in rows:
         print(r['label'], {k: round(v, 3) for k, v in r['wl'].items()}, 'one-way', round(r['oneway'], 3), 'alt', round(r['alt'], 3),
               'units one-way>=.9', r['units_oneway_both_ge_090'], 'alt>=.9', r['units_alt_ge_090'], flush=True)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(COL_W, 2.9), sharey=True, gridspec_kw=dict(width_ratios=[1.3, 1], wspace=.08))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(COL_W, 2.9), sharey=True, gridspec_kw=dict(width_ratios=[1.3, 1], wspace=.24))   # round 23 B75: wider gap, so the left '1' and the right '0' stay apart
     fig.subplots_adjust(left=.335, right=.975, top=.80, bottom=.135)
     y = -np.array([i + .6 * (i // 2) for i in range(len(rows))])                          # a gap between editors
     left = np.zeros(len(rows))

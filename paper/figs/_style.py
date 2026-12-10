@@ -49,6 +49,7 @@ def finish(fig, name, inputs):
 # Times), every text 8 pt at the printed width, Okabe-Ito colours. The figures are saved without a tight bounding box, so the PDF is
 # exactly COL_W wide and 8 pt in the file is 8 pt in print; check_width() asserts it.
 COL_W = 3.3
+TEXT_W = 6.75            # round 23 B75: the full-width (figure*) figures use the same style at the text width
 OKABE = dict(black='#000000', orange='#E69F00', sky='#56B4E9', green='#009E73', yellow='#F0E442', blue='#0072B2', vermillion='#D55E00', purple='#CC79A7')
 
 
@@ -58,14 +59,16 @@ def main_style():
                          'axes.linewidth': .6, 'xtick.major.width': .6, 'ytick.major.width': .6})
 
 
-def save_main(fig, name, inputs, extra=None):
-    """figs/<name>.pdf at the column width; records the inputs in figs/manifest.json; returns the PDF width in inches."""
+def save_main(fig, name, inputs, extra=None, width=COL_W, max_h=None):
+    """figs/<name>.pdf at the given printed width (the column, or TEXT_W for figure*); asserts the width and, if given, the largest height;
+    records the inputs in figs/manifest.json; returns the PDF width in inches."""
     out = FIG / f'{name}.pdf'; fig.savefig(out)
     if os.environ.get('PREVIEW_DIR'): fig.savefig(Path(os.environ['PREVIEW_DIR']) / f'{name}.png', dpi=200)   # review copy outside paper/
     plt.close(fig)
     from pypdf import PdfReader
-    w = float(PdfReader(str(out)).pages[0].mediabox.width) / 72; assert abs(w - COL_W) < 0.01, (name, w)
+    mb = PdfReader(str(out)).pages[0].mediabox; w, h = float(mb.width) / 72, float(mb.height) / 72
+    assert abs(w - width) < 0.01, (name, w); assert max_h is None or h <= max_h + 1e-6, (name, h, max_h)
     m = FIG / 'manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
     man[name] = dict(script=f'paper/figs/make_{name}.py', inputs={f: sha(f) for f in inputs}, **(extra or {})); m.write_text(json.dumps(man, indent=1))
-    print('wrote', name, 'pdf width in', round(w, 3), '(all text 8 pt at this width)', flush=True)
+    print("wrote", name, "pdf size in", round(w, 3), "x", round(h, 3), "(all text 8 pt at this width)", flush=True)
     return w
