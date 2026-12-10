@@ -97,6 +97,29 @@ def _all_c1_r2n_max():
     return max(v['R2N'] for d, rec in _all_do_records() for k, v in rec['cells'].items() if k.startswith('C1_s'))
 
 
+LR = 'paper/generated/latent_replay.json'
+
+
+def _lr_cells():
+    return read(LR)['cells']
+
+
+def _lr_dec(v):
+    d = v.get('decoded') or {}
+    return (d.get('plus') or {}).get('R2N')
+
+
+def _lr_at(offset):
+    """(cell, nearest, vote, decoded) plus R_2N at rank N-1+offset, ranks with a decoded value only"""
+    out = []
+    for name, c in _lr_cells().items():
+        for v in c['ranks'].values():
+            if v['offset'] == offset and _lr_dec(v) is not None:
+                lat = v['latent']['plus']
+                out.append((name, lat['nearest']['R2N'], lat['vote']['R2N'], _lr_dec(v)))
+    return out
+
+
 def _cal():
     return read(TS)['calibrated']
 
@@ -159,6 +182,15 @@ DERIVED_V16 = {
     'do_all_agree_hi': (lambda: max(rec['DO6']['agreement'] for d, rec in _all_do_records()), [P9, P15, P16]),
     'do_all_naive_lo': (lambda: min(rec['DO6']['naive'] for d, rec in _all_do_records()), [P9, P15, P16]),
     'do_all_naive_hi': (lambda: max(rec['DO6']['naive'] for d, rec in _all_do_records()), [P9, P15, P16]),
+
+    # B66 (CL76)
+    'b66_cells': (lambda: len(_lr_cells()), [LR]),
+    'b66_n2_latent_max': (lambda: max(max(n, v) for _, n, v, d in _lr_at(-1)), [LR]),
+    'b66_n2_decoded_max': (lambda: max(d for _, n, v, d in _lr_at(-1)), [LR]),
+    'b66_n2_latent_ok_decoded_fail': (lambda: sum((n >= 0.90 or v >= 0.90) and d <= 0.50 for _, n, v, d in _lr_at(-1)), [LR]),
+    'b66_n1_agree': (lambda: sum(min(n, v) >= 0.90 and d >= 0.90 for _, n, v, d in _lr_at(0)), [LR]),
+    'b66_g3_n1_latent_lo': (lambda: min(min(n, v) for c, n, v, d in _lr_at(0) if 'gemma3' in c), [LR]),
+    'b66_g3_n1_latent_hi': (lambda: max(max(n, v) for c, n, v, d in _lr_at(0) if 'gemma3' in c), [LR]),
 
     # B63 (CL75)
     'b63_cells': (lambda: len(_cal()), [TS]),

@@ -425,9 +425,18 @@ combination's simulation to them.\claim{CL75} The simulation then reproduces the
 \CLseventyfiveMatch{} of \CLseventyfiveCells{} combinations: in \CLseventyfiveBelow{} it composes at lower ranks than the real fits, and on
 Gemma~3, whose world-varying offsets inside the span are large (\CLseventyfiveOffsetGthreeLo{} and \CLseventyfiveOffsetGthreeHi{} chords;
 at most \CLseventyfiveOffsetOtherMax{} elsewhere), it fails at rank $N-1$, where the real fits compose. So the departures we model do not
-account for the real threshold; one reading, which we have not tested, is that the decoder needs every plane reproduced where the
-simulation's nearest-state readout tolerates the weakest ones, and that the shared offsets of Gemma~3 are absorbed in ways the model
-ignores.
+account for the real threshold.
+
+Nor does the decoder. Table~\ref{tab:latent-replay} replays the real fits in latent space, on the confirmation worlds' clean codes, with
+the nearest-state readout and with the vote readout of Section~\ref{sec:prediction}.\claim{CL76} At rank $N-2$ the latent chains fail in
+all \CLseventysixCells{} combinations (at most \CLseventysixNtwoLatentMax) as the decoded ones do (at most \CLseventysixNtwoDecodedMax;
+\CLseventysixNtwoLatentOnly{} combinations compose in latent space only), and at rank $N-1$ both compose in \CLseventysixNoneAgree; on
+Gemma~3 the latent readouts reach only \CLseventysixGthreeLo--\CLseventysixGthreeHi{} where decoding reaches 1, so there the decoder
+corrects small latent errors rather than adding them. The threshold is a property of the fitted operators on these codes. The
+simulated codes differ from them in at least one way that bears on it: their harmonic amplitudes decay as $1/k$, so their weakest planes
+can be dropped (Proposition~3(d)).
+
+\input{generated/tables/latent_replay.tex}
 
 \input{generated/tables/code_stats.tex}
 
