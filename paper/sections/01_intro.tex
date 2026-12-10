@@ -36,16 +36,16 @@ chain over ten cycles (locked). Editors trained towards the next state's encodin
 our expectation), and of the \CLfiftynineSSN{} that compose on alternating chains over two cycles only \CLfiftynineSSHold{} still do at
 four (locked), even when trained on chains as long as the test.
 
-\paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL9}\claim{CL36}\claim{CL59}
+\paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL9}\claim{CL36}\claim{CL59}\claim{CL8}
 Comparing a readout of the edited token with the decoded output after one step flags the instruction writes of every editor that
 learned the step from the identity on the decoder objective alone, and running chains in latent space predicts most decoded outcomes. Neither certifies composition: editors
 trained against a probe of the slot write instructions that pass the step-one check, and decoded chains of two cycles miss failures that
 come later, more often on alternating paths (Figure~\ref{fig:lc2main}).
 
 \paragraph{Protocol and scope.}\claim{CL37}
-Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules to the repository before decoding any of its
-confirmation chains (two re-analyses of earlier chains aside; Appendix~\ref{app:protocol}). We report every locked verdict: of
-\CLthirtyeightDecided{} decided tests, \CLthirtyeightAsExpected{} went as we expected, \CLthirtyeightAgainst{} against our expectation,
-and \CLthirtyeightNone{} had none (Appendix~\ref{app:protocol}). The evidence covers single-token attributes, two encoder--decoder
-families and four decoder-only models of three families; edits that must look content up elsewhere in the sentence did not compose
-(Section~\ref{sec:scope}).
+Each of \CLmetaRounds{} rounds was planned after the previous one and committed its predictions, thresholds and decision rules to the
+repository before decoding any of its confirmation chains (two re-analyses of earlier chains aside); the lock is ours, and
+Appendix~\ref{app:protocol} lists every verdict, including those against our expectation and the conditions removed before a lock. The
+evidence covers single-token attributes, two encoder--decoder families and four decoder-only models of three families; edits that must
+look content up elsewhere in the sentence did not compose, and every construction that composes uses clean encodings of the candidate
+states (Section~\ref{sec:scope}).

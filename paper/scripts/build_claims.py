@@ -294,6 +294,8 @@ from derived_r25 import DERIVED_R25          # round 25 (lead): the round-24 B-l
 DERIVED.update(DERIVED_R25)
 from derived_r26 import DERIVED_R26          # round 26 (lead): the round-25 B-line B85 (CL80)
 DERIVED.update(DERIVED_R26)
+from derived_r27 import DERIVED_R27          # round 27 (lead): latent replay, vote readout (CL76; R7d F5)
+DERIVED.update(DERIVED_R27)
 from derived_r26b import DERIVED_R26B        # round 26 B90 (Claude Code): the numerical check of Remark 2 (THEORY, CLtheoryRtwo*)
 DERIVED.update(DERIVED_R26B)
 

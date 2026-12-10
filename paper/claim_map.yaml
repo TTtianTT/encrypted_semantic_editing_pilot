@@ -1095,7 +1095,7 @@ claims:
   - id: CL35
     zh: 沿链的平面偏差与到源状态编码的距离（v10 HP）
     en: Along one-way chains, composing editors stay close to the code on every plane; LoReFT-C3U4 keeps the low harmonics where it composes and loses the fundamental where it does not; instruction writers leave the slot at the source (TF closure) or drift away from it.
-    nature: descriptive (v10 HP); the distance to the source code s_k was added after the lock
+    nature: descriptive (v10 HP); the distance to the source code q_k was added after the lock
     predictions: []
     exploratory_sources: [v10 HP (hp_<bb>.json), v10 hp_src (post-lock, DEVIATIONS 16)]
     figures: [figHP]
@@ -1137,7 +1137,7 @@ claims:
       - {macro: CLthirtysixTrainedFail, file: experiments/composability_mechanisms_v9/results/da.json, path: accept_trained_state/accepted_not_composable, fmt: '{:d}', note: 'accepted (D <= 0.20) but not composable'}
   - id: CL37
     zh: 被移除或降级的条件（v10 DR）
-    en: Seventeen locked conditions were removed or demoted before or at the lock; judged by their original thresholds, nine are met, five are not and three cannot be evaluated.
+    en: Every condition that a round removed or demoted before or at its lock is listed with its outcome; of the seventeen of the first nine rounds, nine are met by their original thresholds, five are not and three cannot be evaluated, and of the seven that the decoder-only latent pre-check removed, four fail when decoded (three of the six in the model's own prompt format).
     nature: descriptive (v10 DR)
     predictions: []
     notes: ['CLthirtysevenPredictions counts the locked predictions of v1-v9 only (the tenth round removed or demoted no condition); the rate over all ten rounds with the decided entries split by expectation is in CL38.', 'Reasons for the three removals (dropped before the lock; as in the removed-conditions table): v8 N4 T5Gemma natural text F{1} one-way and v8 G3 9B-9B month F{1} one-way, the dev latent prediction ({CLthirtysevenDevNfour}, {CLthirtysevenDevGthree}) fell on the other side of the threshold; v9 B2 T5Gemma month LoReFT-C3U4, the dev latent simulation gave {CLthirtysevenDevLoReFT}.']
@@ -1158,7 +1158,7 @@ claims:
       - {macro: CLthirtysevenDevLoReFT, derived: v10_dr_dev_loreft, fmt: '{:.3f}', note: 'reason for dropping v9 B2 T5Gemma month LoReFT-C3U4: the dev latent simulation gave this value'}
   - id: CL38
     zh: 决定类预测按锁定时 PLAN 写明的预期拆分（第 7 轮 B5）
-    en: Of the locked entries decided between named hypotheses, the plan at the lock named the winner as its prediction in some, the loser in others, and no favourite in most.
+    en: Of the locked entries decided between named hypotheses, the plan at the lock named the winner as its prediction in about half, the loser in about one in nine, and no favourite in the rest.
     nature: descriptive (expectations extracted from each round's plan at its lock)
     predictions: []
     notes: ['Rule (predictions_table.py EXPECT): an expectation is written if the plan states it or names one hypothesis as the prediction against a rival; side-by-side hypotheses = none. Strict reading (the word expectation itself): CLthirtyeightStrict entries.']
@@ -1942,7 +1942,7 @@ claims:
       - {macro: CLseventyfiveOffsetGthreeHi, derived: b63_ins_offset_gemma3_hi, fmt: '{:.2f}'}
   - id: CL76
     zh: 在潜空间重放真实拟合的 S-RRR（B66，描述性）：18 个组合中秩 N−2 在潜空间与解码都失败（潜空间至多 0.16，解码至多 0.17）；秩 N−1 在 16 个组合中潜空间与解码都组合，Gemma 3 的潜空间读出只有 0.84–0.95 而解码为 1.00；阈值是算子在这些编码上的性质，不来自解码器
-    en: Replayed in latent space without the decoder, the fitted slot operators show the same rank threshold in every combination, so the threshold is a property of the operator on these codes rather than of the decoder.
+    en: Replayed in latent space without the decoder, the fitted slot operators fail below rank N-1 in every combination; at rank N-1 they compose in all but Gemma 3 when read by the nearest clean code and in all when read by the vote readout, so the threshold is a property of the operator on these codes rather than of the decoder.
     nature: descriptive (round 21 B66; existing caches, CPU only)
     predictions: []
     counter_predictions: []
@@ -1956,6 +1956,12 @@ claims:
       - {macro: CLseventysixNoneAgree, derived: b66_n1_agree, fmt: '{:d}', note: 'rank N-1: both readouts and decoding at least 0.90'}
       - {macro: CLseventysixGthreeLo, derived: b66_g3_n1_latent_lo, fmt: '{:.2f}'}
       - {macro: CLseventysixGthreeHi, derived: b66_g3_n1_latent_hi, fmt: '{:.2f}'}
+      - {macro: CLseventysixVoteRuns, derived: lr_vote_n1_runs, fmt: '{:d}', note: 'round 27 (R7d F5): runs read by the vote readout at rank N-1'}
+      - {macro: CLseventysixVoteMin, derived: lr_vote_n1_min, fmt: '{:.2f}', round: down, note: 'smallest one-way R_2N (min of plus, minus) at rank N-1, vote readout'}
+      - {macro: CLseventysixVoteGthreeLo, derived: lr_vote_n1_g3_lo, fmt: '{:.2f}'}
+      - {macro: CLseventysixVoteGthreeHi, derived: lr_vote_n1_g3_hi, fmt: '{:.2f}'}
+      - {macro: CLseventysixVoteBelowMax, derived: lr_vote_below_max, fmt: '{:.2f}', note: 'largest one-way R_2N below rank N-1, vote readout (T5Gemma month, rank N-3)'}
+      - {macro: CLseventysixVoteBelowOtherMax, derived: lr_vote_below_other_max, fmt: '{:.2f}', round: up, note: 'every other run below rank N-1, vote readout'}
   - id: CL77
     zh: 实测谐波幅度谱（B70，描述性，事后）：14 个格子的拟合指数 α 为 0.04–0.60（1/k 为 1），远比 1/k 平坦；用实测谱的模拟在 12/14 格精确重现真实阈值 N−1（平坦谱 7/14，1/k 4/14），N−2 处每个模拟 seed 都失败（单 seed 至多 0.32，真实至多 0.17），例外是 Gemma 3 两格（三种谱下都不组合）
     en: The measured harmonic amplitudes decay far more slowly than 1/k, and with them the simulation of non-ideal codes puts the smallest composing rank exactly at N-1 in all combinations but Gemma 3, so the threshold sits at the bound of Proposition 1 because no direction of the code is weak enough to leave unmoved.
@@ -2033,7 +2039,7 @@ claims:
       - {macro: CLeightyRhoOtherMin, derived: sr_rho_other_min, fmt: '{:.2f}', round: down, note: 'smallest rho_k of a plane other than the fundamental at rank N-2'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
-    en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
+    en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).
     nature: numerical check (T1); exploratory (T2)
     predictions: []
     numbers:

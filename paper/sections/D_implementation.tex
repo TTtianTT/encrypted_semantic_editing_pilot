@@ -34,7 +34,7 @@ visible (Table~\ref{tab:srrr-ridge}; descriptive): over the \CLeightyFits{} S-RR
 \CLeightyGammaPctMax\% on every retained plane, the ordering gives up the fundamental first in \CLeightyFundFirst{} of them, as
 $e_k$ alone does, and another plane would come first only for $\lambda\ge\CLeightyCritMin\,v_1$; at rank $N-2$ the fit's output span
 holds a share \CLeightyRhoOneLo--\CLeightyRhoOneHi{} of the fundamental's squared one-step change and at least \CLeightyRhoOtherMin{}
-of every other plane's, so the real fits give up the fundamental in \CLeightyNtwoDropFund{} of \CLeightyNtwoFits.\claim{CL80} For fits
+of every other plane's, so the real fits cut the fundamental in \CLeightyNtwoDropFund{} of \CLeightyNtwoFits.\claim{CL80} For fits
 on all tokens neither statement applies as such. FF-$r$ (fundamental-first) differs in one respect: its output subspace is
 forced to contain the slot plane of the fundamental, $Q = \mathrm{orth}([Q_1, V_\perp])$, where $V_\perp$ are the top $r-2$ singular
 vectors of the fitted update with plane~1 removed. The slot-centred variants of v6 (S-RRR-$r$, $E_{\mathrm{all}}$) apply the same fits to
@@ -112,7 +112,7 @@ all reported B4 editors.
 their covariance, rotated by $\pm 2\pi k/N$ (the sense set by the world's own orientation) and de-whitened; one-dimensional planes flip
 sign; the off-plane part is unchanged. The centre and the covariance come from the clean codes of the same world in the confirmation
 split, so B5 is a per-instance oracle construction, not a held-out evaluation, and it is reported as a diagnostic.
-\item \emph{Decode and re-encode (B6).} RRR-16 at every step, followed by decoding and re-encoding the decoded sentence (padded to the
+\item \emph{Decode and re-encode (B6).}\claim{CL28} RRR-16 at every step, followed by decoding and re-encoding the decoded sentence (padded to the
 same length). Times are wall-clock seconds per step for one batch of the \CLmetaBsixBatch{} confirmation worlds of a domain on one GPU.
 \end{itemize}
 

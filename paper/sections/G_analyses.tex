@@ -110,7 +110,7 @@ When the states can be decoded, decoding and re-encoding after every step compos
 $\Rk{2N}=\CLtwentyeightReencodeBartVal$ on BART-base), since every step starts again from a clean encoding.
 
 \subsection{The eleventh round in full}\label{app:v11}
-Table~\ref{tab:v11-all} lists every cell of the eleventh round with its locked verdict; the paragraphs after it give details.
+Table~\ref{tab:v11-all} lists every cell of the eleventh round with its locked verdict; the paragraphs after it give details.\claim{CL45}
 \input{generated/tables/v11.tex}
 
 \paragraph{Label-only state targets.}\claim{CL39}
@@ -319,7 +319,7 @@ descriptive).
 
 \subsection{The fifteenth round in full}\label{app:v15}
 
-The fifteenth round took up three requests of two external reviews: whether C1 writes an instruction only because it acts on every
+The fifteenth round took up three open questions: whether C1 writes an instruction only because it acts on every
 token (SL), whether the state target composes when it may write only the slot (SS), and whether the decoder-only results hold beyond one
 model and one domain (DO); two descriptive controls regularized C1. Its gate passed on both backbones, and its
 \CLthirtyeightFifteenTests{} locked verdicts split into \CLthirtyeightFifteenAsExpected{} as expected, \CLthirtyeightFifteenAgainst{}
@@ -450,7 +450,9 @@ all \CLseventysixCells{} runs (at most \CLseventysixNtwoLatentMax) as the decode
 \CLseventysixNtwoLatentOnly{} runs compose in latent space only), and at rank $N-1$ both compose in \CLseventysixNoneAgree{} of
 the \CLseventysixCells{} runs (\CLseventysixCombos{} model--domain combinations, Mistral-Small run with and without its control tokens); on
 Gemma~3 the latent readouts reach only \CLseventysixGthreeLo--\CLseventysixGthreeHi{} where decoding reaches 1, so there the decoder
-corrects small latent errors rather than adding them. The threshold is a property of the fitted operators on these codes. The
+corrects small latent errors rather than adding them. Read by the vote readout alone, every run composes at $N-1$ (one-way at least
+\CLseventysixVoteMin{} in all \CLseventysixVoteRuns; Gemma~3 \CLseventysixVoteGthreeLo--\CLseventysixVoteGthreeHi), and below $N-1$ every
+run stays at most \CLseventysixVoteBelowOtherMax{} except T5Gemma month at $N-3$, which reaches \CLseventysixVoteBelowMax. The threshold is a property of the fitted operators on these codes. The
 simulated codes differ from them in at least one way that bears on it: their harmonic amplitudes decay as $1/k$, so their weakest planes
 can be dropped (Proposition~3(d)).
 
@@ -476,8 +478,8 @@ Nyquist line is larger),
 so the plane that a fit of rank $N-2$ cuts carries much of the code. These orderings are per dimension, from the root mean square over the training
 worlds of each world's own Fourier planes; the locked test of the spectrum, which measures each plane's step on planes shared across
 worlds and orthonormalized in order of $k$, found the Nyquist line changing less than the fundamental on Gemma~3 month
-(Appendix~\ref{app:v15}). The ridge of our fits leaves the order unchanged, and the real fits of rank $N-2$ give up the fundamental in
-\CLeightyNtwoDropFund{} of \CLeightyNtwoFits{} (Appendix~\ref{app:implementation}). As far
+(Appendix~\ref{app:v15}). The ridge of our fits leaves the order unchanged, and the real fits of rank $N-2$ cut the fundamental in
+\CLeightyNtwoDropFund{} of \CLeightyNtwoFits{} (Appendix~\ref{app:implementation}).\claim{CL80} As far
 as this simulation goes, that is why the real threshold sits at the bound of Proposition~1.
 
 \input{generated/tables/amp_profile.tex}
@@ -652,8 +654,8 @@ name3 one sixth-round seed reaches only \CLthirteenNameSeedB{}.
 
 \paragraph{Decoder-only details.}\claim{CL19}
 The eighth round's exploratory month pilot gave the same picture (rank \CLnineteenRstar{}; freeze
-\CLnineteenFonePlus{} one-way, \CLnineteenFoneAlt{} alternating). The second decoder-only family could not be tested: Qwen2.5,
-OLMo-2, Phi-{3.5} and SmolLM2 either split the state words into several tokens or do not repeat the clean sentences exactly (they
-paraphrase digits and words), and Gemma itself does not repeat the natural sentences exactly often enough. Two further candidates could
-not be run: the 1B Llama model is a gated repository, and the 7B Mistral model exceeded our disk quota. The decoder-only evidence
-therefore rests on one model and one domain.
+\CLnineteenFonePlus{} one-way, \CLnineteenFoneAlt{} alternating). In that round no second decoder-only family could be tested:
+Qwen2.5, OLMo-2, Phi-{3.5} and SmolLM2 either split the state words into several tokens or do not repeat the clean sentences exactly
+(they paraphrase digits and words), Gemma itself does not repeat the natural sentences exactly often enough, the 1B Llama model is a
+gated repository, and the 7B Mistral model exceeded our disk quota at the time. The fifteenth and sixteenth rounds added Gemma~3 12B,
+Mistral-Small 24B and Qwen3 32B in both domains (Appendices~\ref{app:v15} and~\ref{app:v16}).

@@ -30,10 +30,11 @@ application adds the instruction to a latent that is no longer a clean encoding,
 \paragraph{Why an instruction?}
 Nothing in C1's objective rewards a write that the decoder would accept again as input. To make the decoder output the next state, a
 write only has to change what the decoder reads, and one nearly constant write does that from every source state, whereas a state write
-must depend on the source: by Proposition~1 (Section~\ref{sec:fourier}) it rotates every harmonic plane of the slot code. We read the
+must depend on the source: it rotates every harmonic plane of the slot code in the coordinates of its Fourier pair
+(Section~\ref{sec:fourier}; Appendix~\ref{app:theory}). We read the
 instruction as the cheaper solution of the one-step objective, which a target encoding the next state rules out (an interpretation; the
 measurements above are locked, except the random-direction null).
-\paragraph{Neither form, location nor constraints change what it writes.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL79}
+\paragraph{Neither form, location nor constraints change what it writes.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL79}\claim{CL42}
 Trained with C1's objective, a LoReFT intervention, a full-rank linear map, an MLP and a single optimised vector all write instructions
 (Table~\ref{tab:instr} in Appendix~\ref{app:analyses}; at C1's own learning rate the vector learns only the minus step on BART-base
 and no step on T5Gemma). Where the editor may write does not matter either (Figure~\ref{fig:write}): restricted to the slot it still

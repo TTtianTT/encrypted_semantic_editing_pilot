@@ -40,7 +40,7 @@ for integers; for $k\notin K$ both sides are zero. $\square$
 This holds for any code $c(x)=\mu+\tilde c(x)$ with $\mu$ the mean of the $N$ codes, so that $\sum_x\tilde c(x)=0$, not only the
 ideal one; $S$ is the span of the $\tilde c(x)$.
 Let $T(h)=h+\Delta h+b$ with $\operatorname{rank}\Delta=r$. If $T(c(x))=c(x+1)$ for every $x$, the successor being cyclic
-($N-1\mapsto0$), then $r\ge\dim S$, which is $N-1$ for $N$ codes in general position and for the ideal code with every harmonic
+($N-1\mapsto0$), then $r\ge\dim S$, which is $N-1$ for $N$ codes in general position (affinely independent) and for the ideal code with every harmonic
 present. A linear map $\Omega:S\to S$ with $\Omega\tilde c(x)=\tilde c(x+1)$ then exists, and the bound is attained by
 $\Delta^\star=(\Omega-I)P_S$ and $b^\star=-\Delta^\star\mu$; such an $\Omega$ exists whenever the $N$ codes are in general position.
 
@@ -55,15 +55,16 @@ rotation of Lemma~1(b). $\square$
 
 \emph{Two consequences.} (i) For any code in general position, $\Omega$ acts on each harmonic plane as the rotation by
 $\theta_k=2\pi k/N$ in the coordinates of its Fourier pair: writing $\tilde c(x)=\sum_k\bigl(A_k\cos(k\theta_1x)+B_k\sin(k\theta_1x)\bigr)$
-with vector coefficients $A_k,B_k$ ($B_k=0$ for a Nyquist line) and comparing the coefficients of $\Omega\tilde c(x)=\tilde c(x+1)$,
+with vector coefficients $A_k,B_k$ ($B_k=0$ for a Nyquist line), which lie in $S$ because they are combinations of the $\tilde c(x)$
+and which in general position form a basis of $S$, and comparing the coefficients of $\Omega\tilde c(x)=\tilde c(x+1)$,
 which are unique because these functions of $x$ form a basis, gives $\Omega A_k=A_k\cos\theta_k+B_k\sin\theta_k$ and
-$\Omega B_k=B_k\cos\theta_k-A_k\sin\theta_k$. (ii) Worlds $w$ with codes $\mu_w+\tilde c(x)$ share one exact map if and only if the
+$\Omega B_k=B_k\cos\theta_k-A_k\sin\theta_k$. (ii) If $\Omega$ exists, worlds $w$ with codes $\mu_w+\tilde c(x)$ share one exact map if and only if the
 differences $\mu_w-\mu_{w'}$ span a space $D$ with $D\cap S=\{0\}$: averaging over $x$ in each world gives $\Delta\mu_w+b=0$, so
 $\Delta$ must vanish on $D$, whereas on $S$ it equals $\Omega-I$, which is injective; conversely, if $D\cap S=\{0\}$, then
 $\Delta=\Omega-I$ on $S$, $\Delta=0$ on a complement of $S$ that contains $D$, and $b=-\Delta\mu_w$, the same for every $w$, give such
 a map, still of rank $\dim S$. Offset differences orthogonal to $S$ are the simplest case.
 
-The bound concerns exact maps on one code. As a check of our implementation, the closed-form fit on ideal codes first becomes exact
+The bound concerns exact maps on one code.\claim{THEORY} As a check of our implementation, the closed-form fit on ideal codes first becomes exact
 at rank $\dim S$ in all \CLtheoryPoneCases{} codes tried (\CLtheoryPoneHolds{} of \CLtheoryPoneCases; $N\in\{4,7,8,12\}$, including a
 decaying amplitude profile and codes with missing harmonics). Under a nearest-state readout a chain can compose at a lower rank: if a gap
 in Proposition~2(b) drops exactly one plane $j$, the chain is correct at every step when $\lambda_j\max_t\delta_j(t)$ stays below the
@@ -152,17 +153,23 @@ initial value $y_0$, and the coordinate along $\ell$ follows $x_{t+1}=x_t\cos\th
 (with ratio $\cos\theta_1$; for $N=4$ in one step) to $-y_0\cot(\theta_1/2)$. With $|y_0|$ up to $a_1$, the chain's projection onto the
 fundamental therefore tends to the point $(-y_0\cot(\theta_1/2),y_0)$, at distance $|y_0|/\sin(\theta_1/2)$ from the centre: outside the
 circle of radius $a_1$ on which the fundamental's codes lie exactly when $|y_0|>a_1\sin(\theta_1/2)$, and up to
-$a_1/\sin(\theta_1/2)\approx a_1N/\pi$ away; a frozen fundamental (rank $\dim S-2$) stays on that circle, at the start state. In the
+$a_1/\sin(\theta_1/2)\approx a_1N/\pi$ away; a frozen fundamental (rank $\dim S-2$) stays on that circle, at the start state. When $\theta_1>\pi/2$, which for the fundamental
+happens only at $N=3$, the ratio is negative and the first step can overshoot, to $a_1\sqrt{1+\sin\theta_1}$ from the centre, at most
+$(1+\sqrt2)/2$ times $a_1/\sin(\theta_1/2)$. In the
 readout of Proposition~3 the fundamental contributes $2\lambda_1\langle P_1(h-\mu_w),P_1(c_w(y)-c_w(y'))\rangle$ to the score
 difference between two candidates $y,y'$ in world $w$, linear in the chain's projection onto it, because the codes of a plane all have
 the same norm there. A cut fundamental can therefore weigh up to $1/\sin(\theta_1/2)$ times as much as a frozen one, and a chain can
 fail at rank $\dim S-1$ where it succeeds at $\dim S-2$. Whether it does depends on $N$, the amplitudes and the weights. With every
-harmonic present, equal amplitudes and equal weights (the nearest clean code), the frozen chain composes from every start for $N\ge9$
-and from none for $N\le8$ (Proposition~3), whereas the cut chain composes only from some lines $\ell$ and starts: in a numerical check
-(180 lines, every start, chains of $20N$ steps), from some for every $N$ from 5 to 12, among them every start with
-$|y_0|\le a_1\sin(\theta_1/2)$ when $N\ge8$, and from none for $N=3$ and~4. For $N\ge9$ a cut fit thus fails as an operator where a
-frozen one composes, as in the simulation of Appendix~\ref{app:theory-sim}, while for $5\le N\le8$ cutting the fundamental costs less
-than freezing it. The same holds for whichever two-dimensional plane changes strictly least, with $\theta_k$ in place of $\theta_1$; a
+harmonic present, equal amplitudes and equal weights (the nearest clean code), the frozen chain composes from every start for
+$N\ge\CLtheoryRtwoFrozenAllMin$ and from none for $N\le\CLtheoryRtwoFrozenNoneMax$ (Proposition~3), whereas the cut chain composes
+only from some lines $\ell$ and starts: in a numerical check (\CLtheoryRtwoLines{} lines, every start, chains of \CLtheoryRtwoSteps$N$
+steps, a tie counted as an error) from none for $N\le\CLtheoryRtwoCutNoneMax$ and from a share of \CLtheoryRtwoCutFive--\CLtheoryRtwoCutTwelve{}
+of the pairs for every larger $N$ up to 12, among them every start with $|y_0|<a_1\sin(\theta_1/2)$ when $N\ge\CLtheoryRtwoInsideAllMin$
+and no start outside that band when $N\le\CLtheoryRtwoOutsideNoneMax$.\claim{THEORY} For $N\ge\CLtheoryRtwoFrozenAllMin$ a cut fit
+thus fails as an operator where a frozen one composes, as in the simulation of Appendix~\ref{app:theory-sim}, whereas for smaller $N$
+cutting the fundamental costs less than freezing it wherever the cut chain composes at all. (For $N=3$ the fundamental is the whole code
+and lies outside the condition of Proposition~2(c), but at rank 1 every line of it gives a minimizer by Proposition~2(a), with the same
+action.) The same holds for whichever two-dimensional plane changes strictly least, with $\theta_k$ in place of $\theta_1$; a
 Nyquist line that changes least is dropped whole instead.
 
 As a check of our implementation on ideal codes, the planes retained by the fitted operator match the per-dimension ranking at \CLtheoryPtwoDim{} of

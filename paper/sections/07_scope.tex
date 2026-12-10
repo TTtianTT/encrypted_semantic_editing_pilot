@@ -17,7 +17,7 @@ writes in every form that learned the step. Two remedies helped learned editors 
 state, needed only in training but unavailable where no encoder of the next state exists, as for a step of latent reasoning; and edits
 confined to the attribute's own state subspace, which the exact step uses and projection approximates.
 
-\paragraph{Other limits.}\claim{CL28}\claim{CL43}\claim{CL13}\claim{CL40}\claim{CL50}
+\paragraph{Other limits.}\claim{CL43}\claim{CL13}\claim{CL40}\claim{CL50}
 States are single tokens, and natural text covers months only. With two attributes in one sentence, state writes applied in turn mostly
 still decode correctly, though a frozen reader of the edited states misreads the weekday for several of them (Appendix~\ref{app:v12}); edits that must look content up elsewhere in the sentence did not compose: a two-layer attention
 editor that points the slot to the next of three listed participants decays by 100 steps on all eight seeds
