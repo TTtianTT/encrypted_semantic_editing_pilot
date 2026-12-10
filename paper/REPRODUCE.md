@@ -47,6 +47,7 @@ SCRIPT=scripts/bound_audit.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/facts.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/reproduce_md.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=check.py sbatch --parsable --export=ALL paper/job_cpu.slurm
+SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 ```
 
 Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic 0.17.0 from conda-forge, installed with micromamba under /dataset1/zailong/envs/tectonic; it runs bibtex itself).

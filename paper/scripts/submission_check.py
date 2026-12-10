@@ -1,0 +1,170 @@
+"""Round 21 B68 (LEAD_ROUND21 section 4; CPU): submission checks on a fresh tectonic build of the paper and on the anonymous supplement.
+Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job_cpu.slurm   (defq; no GPU). Output: generated/submission_check.md.
+(1) Page limit: the page holding '(limits: Section 7).' must be <= 8; the lines left on page 8 below that sentence (to the lowest body line
+    of the page, in baselines of its column).
+(2) Anonymity: the words below, case-insensitive, in the PDF text (and its metadata) and in main.tex and every file it \\input's
+    (recursively). Hits are reported as file, line and word only; no text is changed. The words are stored rot13-encoded so that this file
+    does not itself contain them (supplement_anon.py asserts that no packaged file holds an author string). Distinctive words match as
+    substrings; the short words 'NTU' and the surname match as whole words only (as substrings 'ntu' would hit 'until', 'quantum', ...).
+(3) Fonts: every font resource of every page (and of its form XObjects), via pypdf; embedded = a FontFile/FontFile2/FontFile3 in its
+    descriptor (for Type0 fonts, in the descendant font's descriptor); Type3 fonts carry their glyphs as content streams and count as
+    embedded. Also the file size.
+(4) Impact Statement and AI Disclosure Statement: present (as headings), their pages, and whether they come before or after the References.
+(5) Supplement: supplement_anon.py --write into a temporary directory (the default variant, without lock_commit); file count, total size,
+    size as a zip archive, and check (2) on every file. The temporary build and package directories are removed at the end."""
+import codecs
+import re
+import shutil
+import subprocess
+import tempfile
+import zipfile
+from common import *
+
+ROT = ['mnvybat', 'gggvnagg', 'tvguho.pbz', 'anaonat', '/qngnfrg1', '/ubzr/']          # substring words (rot13)
+ROT_WORD = ['agh', 'gvna']                                                              # whole-word words (rot13)
+WORDS = [codecs.decode(w, 'rot13') for w in ROT]; WHOLE = [codecs.decode(w, 'rot13') for w in ROT_WORD]
+PAT = re.compile('|'.join([re.escape(w) for w in WORDS] + [rf'\b{re.escape(w)}\b' for w in WHOLE]), re.I)
+MAIN = Path(subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()).parent
+TECTONIC = MAIN.parents[1] / 'envs' / 'tectonic' / 'bin' / 'tectonic'
+
+
+def scan_text(name, text):
+    return [dict(file=name, line=i, word=m.group(0)) for i, l in enumerate(text.split('\n'), 1) for m in PAT.finditer(l)]
+
+
+def input_files(f, seen):
+    """main.tex and every file it \\input's (recursively), relative to paper/."""
+    if f in seen or not (PAPER / f).exists(): return
+    seen.append(f)
+    for m in re.finditer(r'\\input\{([^}]+)\}', (PAPER / f).read_text()):
+        g = m.group(1); g = g if g.endswith('.tex') else g + '.tex'; input_files(g, seen)
+
+
+def build(tmp):
+    b = tmp / 'build'; shutil.copytree(PAPER, b, ignore=shutil.ignore_patterns('logs', 'local_review', 'main.pdf', '*.aux', '*.log', '*.bbl', '*.blg', '*.out'))
+    r = subprocess.run([str(TECTONIC), '--keep-logs', 'main.tex'], cwd=b, capture_output=True, text=True)
+    undef = sorted({l.strip() for l in (b / 'main.log').read_text(errors='replace').split('\n') if re.search(r'undefined', l, re.I)}) if (b / 'main.log').exists() else ['main.log missing']
+    return b / 'main.pdf', r.returncode, undef
+
+
+def page_items(page):
+    H = float(page.mediabox.height); items = []
+    def v(text, cm, tm, fd, fs):
+        if text.strip():
+            x = tm[4] * cm[0] + tm[5] * cm[2] + cm[4]; y = tm[4] * cm[1] + tm[5] * cm[3] + cm[5]; items.append((x, H - y, text.strip(), fs))
+    page.extract_text(visitor_text=v)
+    return items, H, float(page.mediabox.width)
+
+
+def squash(s): return re.sub(r'\s+', '', s)
+
+
+def check_pages(R):
+    out = dict(pages=len(R.pages)); texts = [p.extract_text() or '' for p in R.pages]
+    hit = [i for i, t in enumerate(texts) if '(limits:Section7).' in squash(t)]
+    out['limits_page'] = hit[0] + 1 if hit else None; out['limits_ok'] = bool(hit) and hit[0] + 1 <= 8
+    if len(R.pages) >= 8:
+        items, H, W = page_items(R.pages[7]); h = [i for i in items if 'Section 7).' in i[2] or 'limits:' in i[2]]
+        if h:
+            h = h[-1]; right = h[0] >= W / 2; col = [i for i in items if (i[0] >= W / 2) == right and i[3] > 6.5 and 30 < i[1] < H - 40]
+            ys = sorted({round(i[1], 1) for i in col}); gaps = sorted(b - a for a, b in zip(ys, ys[1:]) if b - a > 3); skip = gaps[len(gaps) // 2]
+            bottom = max(i[1] for i in items if i[3] > 6.5 and i[1] < H - 40)
+            out.update(p8_y=round(h[1], 1), p8_skip=round(skip, 2), p8_space_pt=round(bottom - h[1], 1), p8_lines=round((bottom - h[1]) / skip, 1))
+    return out, texts
+
+
+def heading_pos(texts, title):
+    """(page, offset) of the first line that is exactly the heading (pypdf text, whitespace squashed)."""
+    for p, t in enumerate(texts):
+        off = 0
+        for l in t.split('\n'):
+            if squash(l).lower() == squash(title).lower(): return p + 1, off
+            off += len(l) + 1
+    return None
+
+
+def fonts(R):
+    seen = {}
+    def walk(res):
+        if res is None: return
+        res = res.get_object(); fd = res.get('/Font')
+        for _, ref in (fd.get_object().items() if fd is not None else []):
+            f = ref.get_object(); name = str(f.get('/BaseFont', f.get('/Name', '?'))); sub = str(f.get('/Subtype'))
+            if sub == '/Type3': emb = True
+            else:
+                d = f['/DescendantFonts'][0].get_object() if sub == '/Type0' else f; desc = d.get('/FontDescriptor')
+                emb = desc is not None and any(k in desc.get_object() for k in ('/FontFile', '/FontFile2', '/FontFile3'))
+            seen[(name, sub)] = seen.get((name, sub), True) and emb
+        xo = res.get('/XObject')
+        for _, ref in (xo.get_object().items() if xo is not None else []):
+            x = ref.get_object()
+            if x.get('/Subtype') == '/Form': walk(x.get('/Resources'))
+    for p in R.pages: walk(p.get('/Resources'))
+    return seen
+
+
+def supplement(tmp):
+    d = tmp / 'supplement'
+    r = subprocess.run([sys.executable, str(PAPER / 'scripts/supplement_anon.py'), '--write', str(d)], cwd=PAPER / 'scripts', capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-2000:]
+    files = sorted(p for p in d.rglob('*') if p.is_file()); size = sum(p.stat().st_size for p in files)
+    z = tmp / 'supplement.zip'
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for p in files: zf.write(p, p.relative_to(d))
+    hits = []
+    for p in files: hits += scan_text(str(p.relative_to(d)), p.read_text(errors='replace'))
+    return dict(files=len(files), bytes=size, zip_bytes=z.stat().st_size), hits
+
+
+def main():
+    require_slurm()
+    import pypdf
+    tmp = Path(tempfile.mkdtemp(prefix='subcheck-'))
+    try:
+        pdf, rc, undef = build(tmp); R = pypdf.PdfReader(str(pdf)); size = pdf.stat().st_size
+        pg, texts = check_pages(R)
+        tex = []; input_files('main.tex', tex)
+        tex_hits = [h for f in tex for h in scan_text(f, (PAPER / f).read_text())]
+        pdf_hits = [dict(file=f'main.pdf p.{i + 1}', line=h['line'], word=h['word']) for i, t in enumerate(texts) for h in scan_text('', t)]
+        meta = {str(k): str(v) for k, v in (R.metadata or {}).items()}
+        pdf_hits += [dict(file='main.pdf metadata', line=k, word=m.group(0)) for k, v in meta.items() for m in PAT.finditer(v)]
+        F = fonts(R)
+        pos = {t: heading_pos(texts, t) for t in ('Impact Statement', 'AI Disclosure Statement', 'References')}
+        sup, sup_hits = supplement(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    def rel(t):
+        a, b = pos[t], pos['References']
+        if a is None: return 'missing'
+        if b is None: return 'References heading not found'
+        return 'before the References' if a < b else 'after the References'
+    L = ['# Submission check (generated by `paper/scripts/submission_check.py`; do not edit)', '',
+         f'Fresh tectonic build of `paper/` in a temporary directory: exit {rc}, {pg["pages"]} pages, undefined references or citations: {len(undef)}.', '',
+         '## (1) Page limit', '',
+         f'- "(limits: Section 7)." is on page {pg["limits_page"]}: {"PASS" if pg["limits_ok"] else "FAIL"} (limit: page 8).']
+    if 'p8_lines' in pg:
+        L.append(f'- Page 8: the sentence sits {pg["p8_y"]} pt from the page top; {pg["p8_space_pt"]} pt to the lowest body line of the page, '
+                 f'i.e. {pg["p8_lines"]} lines at a baseline skip of {pg["p8_skip"]} pt.')
+    L += ['', '## (2) Anonymity (PDF text, PDF metadata, main.tex and its \\input files)', '',
+          f'{len(tex)} tex files scanned; {len(R.pages)} PDF pages; metadata fields: {", ".join(sorted(meta)) or "none"}.', '']
+    hits = tex_hits + pdf_hits
+    L += [f'{len(hits)} hits.' if hits else 'No hits.']
+    if hits: L += ['', '| file | line | word |', '| --- | --- | --- |'] + [f'| `{h["file"]}` | {h["line"]} | `{h["word"]}` |' for h in hits]
+    bad = sorted(k for k, e in F.items() if not e)
+    L += ['', '## (3) Fonts and file size', '', f'PDF size: {size:,} bytes ({size / 2 ** 20:.2f} MiB). {len(F)} fonts; not embedded: {len(bad)}.', '',
+          '| font | type | embedded |', '| --- | --- | --- |'] + [f'| `{n}` | {s.lstrip("/")} | {"yes" if e else "NO"} |' for (n, s), e in sorted(F.items())]
+    L += ['', '## (4) Statements', '']
+    for t in ('Impact Statement', 'AI Disclosure Statement'):
+        L.append(f'- {t}: ' + (f'present, page {pos[t][0]}, {rel(t)}' if pos[t] else 'MISSING') + '.')
+    L.append(f'- References heading: page {pos["References"][0] if pos["References"] else "not found"}.')
+    L += ['', '## (5) Anonymous supplement (`supplement_anon.py --write`, default variant without lock_commit)', '',
+          f'- {sup["files"]} files, {sup["bytes"]:,} bytes ({sup["bytes"] / 2 ** 20:.2f} MiB); as a zip archive {sup["zip_bytes"]:,} bytes ({sup["zip_bytes"] / 2 ** 20:.2f} MiB).',
+          f'- Anonymity check (2) on every file: ' + (f'{len(sup_hits)} hits.' if sup_hits else 'no hits.')]
+    if sup_hits: L += ['', '| file | line | word |', '| --- | --- | --- |'] + [f'| `{h["file"]}` | {h["line"]} | `{h["word"]}` |' for h in sup_hits]
+    if undef: L += ['', '## Undefined references (main.log)', ''] + [f'- `{u}`' for u in undef]
+    (PAPER / 'generated/submission_check.md').write_text('\n'.join(L) + '\n')
+    print('\n'.join(L), flush=True)
+
+
+if __name__ == '__main__':
+    main()

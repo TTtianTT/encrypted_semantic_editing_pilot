@@ -9,6 +9,14 @@ checked against the file in the package. Files not listed are unchanged.
 | --- | --- | --- |
 | `experiments/composability_mechanisms_v10/lib11.py` | `d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4` | `f2f8b57b23ad77d0468753c3bdcc83de258d8356185eebc88a592c2840a93ed3` |
 | `experiments/composability_mechanisms_v11/lib11.py` | `d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4` | `f2f8b57b23ad77d0468753c3bdcc83de258d8356185eebc88a592c2840a93ed3` |
+| `experiments/composability_mechanisms_v12/lib11.py` | `d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4` | `f2f8b57b23ad77d0468753c3bdcc83de258d8356185eebc88a592c2840a93ed3` |
+| `experiments/composability_mechanisms_v13/lib11.py` | `d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4` | `f2f8b57b23ad77d0468753c3bdcc83de258d8356185eebc88a592c2840a93ed3` |
+| `experiments/composability_mechanisms_v14/dlib.py` | `7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277` | `149ca39f2f9a4bd11d30d0016442a4a63fa6f38903afe33771eb21e397bc69fe` |
+| `experiments/composability_mechanisms_v14/lib11.py` | `d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4` | `f2f8b57b23ad77d0468753c3bdcc83de258d8356185eebc88a592c2840a93ed3` |
+| `experiments/composability_mechanisms_v14/lib15.py` | `e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632` | `3b677212d55332a00c215be6dc706575fdb55aa65d196cb445acd7ce428bbda1` |
+| `experiments/composability_mechanisms_v15/dlib.py` | `7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277` | `149ca39f2f9a4bd11d30d0016442a4a63fa6f38903afe33771eb21e397bc69fe` |
+| `experiments/composability_mechanisms_v15/lib11.py` | `d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4` | `f2f8b57b23ad77d0468753c3bdcc83de258d8356185eebc88a592c2840a93ed3` |
+| `experiments/composability_mechanisms_v15/lib15.py` | `e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632` | `3b677212d55332a00c215be6dc706575fdb55aa65d196cb445acd7ce428bbda1` |
 | `experiments/composability_mechanisms_v5/protocol.json` | `ca3fb360e9a5a4f04d4570a03f81cce19fa68aaabbce58fea6ba785e6892a234` | `add71c79390b8b0219320e7d18168b2f736ea90010d9b0a35defb98f7185d7a6` |
 | `experiments/composability_mechanisms_v7/dlib.py` | `c19752b8df84db1717e4e18fe4653d9cd7229c87cc6c052cf3dec2dff64f3d1f` | `e5eafb865e913861e50958684f716c4bf1af81ebea69707a43a90f6f77061b74` |
 | `experiments/composability_mechanisms_v7/lib8.py` | `26ff7ed5485ca33bfee47587110324d00e019df76914607be4ed0f78a9f46395` | `fad6d7de6be9917f09301f228c16f49741767c92e4e42f33414d04aae15424fd` |
@@ -22,6 +30,6 @@ checked against the file in the package. Files not listed are unchanged.
 | `experiments/composability_mechanisms_v8/protocol.json` | `639a3fd5334e11a9803360e95da042a15401466085582d09f016a2baf43875f6` | `637880bd13ad9191369e7471d09392f027132c5bfe849ca256dd06cbca15a5bc` |
 | `experiments/composability_mechanisms_v9/lib10.py` | `e3874f7e27ede4b42c6c8093c8878b0917b82a7a1ae69d92c7e1e75fa84e8fc7` | `a92dad16d0b4e9587c2f4cef1a309d0c92c6f9c989bab52f52399edb01d68baf` |
 | `paper/job_cpu.slurm` | `851e0038007755c472e8268e3f73abd6ad30a377b510f3e15beb35f9cc253c2e` | `9c35fd528f5c968b9374e8cc2ce00ac9f1f5a2af9a3235f30eb7553d64aa3033` |
-| `paper/scripts/reproduce_md.py` | `26c95f93e62231a2ac639c03f58f4828f8cabcb1a473463e215e268be546c076` | `a6371d5b749077879da0668c1d968eb689ae9daf2998e87361e670db703a964d` |
+| `paper/scripts/reproduce_md.py` | `5f546ec212e801980e10a6db7c2c4d79e22bc15fae7c63fe79bc572dbec48ea5` | `d80f7b057b31521e55a3ed14695347700c4fc268900dc53c1acac8f3985576c2` |
 
-16 files changed.
+24 files changed.
