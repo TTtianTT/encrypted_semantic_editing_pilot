@@ -11507,6 +11507,106 @@ claims:
     path: null
     note: null
     pending: false
+- id: CL80
+  zh: 真实 S-RRR 拟合的岭参数（B85，描述性，只用训练编码）：16 个组合、64 个拟合中 λ/v₁ 至多 0.03%，保留平面的收缩 1−γ 至多
+    0.12%，岭排序在全部 64 个拟合中都先放弃基频，要到 λ ≥ 0.18·v₁ 才会改变；秩 N−2 的 32 个拟合中，基频的一步变化留在拟合输出张成中的比例为
+    0.55–0.80，其余平面至少 0.91，即真实拟合放弃的都是基频
+  en: The ridge of the real slot fits is far too small to change the order of Proposition
+    2, and the real fits of rank N-2 give up the fundamental in every case.
+  nature: descriptive (round 25 B85; CPU, train codes only, nothing decoded)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits: {}
+  evidence:
+    paper/generated/srrr_ridge.json: 7c1eaa1e46a7d446f4e73ffa4ed1cc135c99ec77811ad29631693262b795ab8c
+  numbers:
+  - macro: CLeightyCombos
+    value: 16
+    text: '16'
+    source: derived:sr_combos
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyFits
+    value: 64
+    text: '64'
+    source: derived:sr_fits
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyLamPctMax
+    value: 0.02771855357374153
+    text: '0.03'
+    source: derived:sr_lam_pct_max
+    path: null
+    note: largest lambda / v_1 over the fits, in percent
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLeightyGammaPctMax
+    value: 0.1128828181149788
+    text: '0.12'
+    source: derived:sr_one_minus_gamma_pct_max
+    path: null
+    note: largest 1 - gamma_k of a retained plane, in percent
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLeightyFundFirst
+    value: 64
+    text: '64'
+    source: derived:sr_fund_first
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyCritMin
+    value: 0.18328780258400065
+    text: '0.18'
+    source: derived:sr_crit_min
+    path: null
+    note: smallest lambda / v_1 at which another plane would rank below the fundamental
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLeightyNtwoFits
+    value: 32
+    text: '32'
+    source: derived:sr_ntwo_fits
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyNtwoDropFund
+    value: 32
+    text: '32'
+    source: derived:sr_ntwo_drop_fund
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyRhoOneLo
+    value: 0.5474681610285277
+    text: '0.55'
+    source: derived:sr_rho1_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyRhoOneHi
+    value: 0.8028488676653323
+    text: '0.80'
+    source: derived:sr_rho1_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyRhoOtherMin
+    value: 0.911909165100548
+    text: '0.91'
+    source: derived:sr_rho_other_min
+    path: null
+    note: smallest rho_k of a plane other than the fundamental at rank N-2
+    pending: false
+    fmt: '{:.2f}'
+    round: down
 - id: THEORY
   zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
   en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
@@ -11518,6 +11618,7 @@ claims:
   lock_commits: {}
   evidence:
     experiments/composability_mechanisms_v6/results/theory/t_theory.json: 15a61ef6d419d462df1ea822e87992fa2ff09578777e15b888009d2b2b7647f5
+    paper/generated/remark2_check.json: ed1cfba2a91577d36ceed0f78eef527d69122bfe6f1a0a46750f272f822f769d
   numbers:
   - macro: CLtheoryPoneHolds
     value: 9
@@ -11596,4 +11697,193 @@ claims:
     source: derived:t2a_ranks
     path: null
     note: null
+    pending: false
+  - macro: CLtheoryRtwoLines
+    value: 180
+    text: '180'
+    source: derived:r2_lines
+    path: null
+    note: 'round 26 B90: Remark 2 check (remark2_check.py), lines through the fundamental'
+    pending: false
+  - macro: CLtheoryRtwoSteps
+    value: 20
+    text: '20'
+    source: derived:r2_steps_per_n
+    path: null
+    note: chain length in multiples of N
+    pending: false
+  - macro: CLtheoryRtwoFrozenNoneMax
+    value: 8
+    text: '8'
+    source: derived:r2_frozen_none_max
+    path: null
+    note: largest N at which no start composes with the fundamental frozen
+    pending: false
+  - macro: CLtheoryRtwoFrozenAllMin
+    value: 9
+    text: '9'
+    source: derived:r2_frozen_all_min
+    path: null
+    note: smallest N from which every start composes with it frozen
+    pending: false
+  - macro: CLtheoryRtwoCutNoneMax
+    value: 4
+    text: '4'
+    source: derived:r2_cut_none_max
+    path: null
+    note: largest N at which no (line, start) pair composes with the fundamental cut
+    pending: false
+  - macro: CLtheoryRtwoInsideAllMin
+    value: 8
+    text: '8'
+    source: derived:r2_inside_all_min
+    path: null
+    note: smallest N from which every pair with |y0| <= a1 sin(pi/N) composes
+    pending: false
+  - macro: CLtheoryRtwoOutsideNoneMax
+    value: 8
+    text: '8'
+    source: derived:r2_outside_none_max
+    path: null
+    note: largest N up to which no pair outside that band composes
+    pending: false
+  - macro: CLtheoryRtwoCutThree
+    value: 0.0
+    text: '0.000'
+    source: derived:r2_cut_3
+    path: null
+    note: 'N = 3: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideThree
+    value: 0.0
+    text: '0.000'
+    source: derived:r2_inside_3
+    path: null
+    note: 'N = 3: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutFour
+    value: 0.0
+    text: '0.000'
+    source: derived:r2_cut_4
+    path: null
+    note: 'N = 4: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideFour
+    value: 0.0
+    text: '0.000'
+    source: derived:r2_inside_4
+    path: null
+    note: 'N = 4: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutFive
+    value: 0.12777777777777777
+    text: '0.128'
+    source: derived:r2_cut_5
+    path: null
+    note: 'N = 5: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideFive
+    value: 0.3150684931506849
+    text: '0.315'
+    source: derived:r2_inside_5
+    path: null
+    note: 'N = 5: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutSix
+    value: 0.3277777777777778
+    text: '0.328'
+    source: derived:r2_cut_6
+    path: null
+    note: 'N = 6: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideSix
+    value: 0.9672131147540983
+    text: '0.967'
+    source: derived:r2_inside_6
+    path: null
+    note: 'N = 6: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutSeven
+    value: 0.2261904761904762
+    text: '0.226'
+    source: derived:r2_cut_7
+    path: null
+    note: 'N = 7: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideSeven
+    value: 0.7894736842105263
+    text: '0.789'
+    source: derived:r2_inside_7
+    path: null
+    note: 'N = 7: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutEight
+    value: 0.25
+    text: '0.250'
+    source: derived:r2_cut_8
+    path: null
+    note: 'N = 8: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideEight
+    value: 1.0
+    text: '1.000'
+    source: derived:r2_inside_8
+    path: null
+    note: 'N = 8: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutNine
+    value: 0.29444444444444445
+    text: '0.294'
+    source: derived:r2_cut_9
+    path: null
+    note: 'N = 9: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideNine
+    value: 1.0
+    text: '1.000'
+    source: derived:r2_inside_9
+    path: null
+    note: 'N = 9: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutTen
+    value: 0.35
+    text: '0.350'
+    source: derived:r2_cut_10
+    path: null
+    note: 'N = 10: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideTen
+    value: 1.0
+    text: '1.000'
+    source: derived:r2_inside_10
+    path: null
+    note: 'N = 10: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutEleven
+    value: 0.3378787878787879
+    text: '0.338'
+    source: derived:r2_cut_11
+    path: null
+    note: 'N = 11: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideEleven
+    value: 1.0
+    text: '1.000'
+    source: derived:r2_inside_11
+    path: null
+    note: 'N = 11: the same share among pairs with |y0| <= a1 sin(pi/N)'
+    pending: false
+  - macro: CLtheoryRtwoCutTwelve
+    value: 0.3611111111111111
+    text: '0.361'
+    source: derived:r2_cut_12
+    path: null
+    note: 'N = 12: share of (line, start) pairs composing with the fundamental cut'
+    pending: false
+  - macro: CLtheoryRtwoInsideTwelve
+    value: 1.0
+    text: '1.000'
+    source: derived:r2_inside_12
+    path: null
+    note: 'N = 12: the same share among pairs with |y0| <= a1 sin(pi/N)'
     pending: false
