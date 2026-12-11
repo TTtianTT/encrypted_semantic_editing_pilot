@@ -2045,6 +2045,50 @@ claims:
       - {macro: CLeightyRhoOneLo, derived: sr_rho1_lo, fmt: '{:.2f}'}
       - {macro: CLeightyRhoOneHi, derived: sr_rho1_hi, fmt: '{:.2f}'}
       - {macro: CLeightyRhoOtherMin, derived: sr_rho_other_min, fmt: '{:.2f}', round: down, note: 'smallest rho_k of a plane other than the fundamental at rank N-2'}
+  - id: CL81
+    zh: 第十七轮 E2（锁定）：把 C1 的更新限制在 SS-P 的状态子空间（C1-P）。BART-base 上每个种子都学会第一步，读出读为目标（D ≤ 0.05），但 R_2 只有 0.14–0.76，R_2N 为 0（两格 mixed）；T5Gemma 上学不会第一步（none/mixed）。限制在同维随机子空间（C1-R）则四格都是 H-P-none，符合预期
+    en: Confined to the state subspace, a decoder-trained editor learns a first step that the readout reads as the next state on BART-base, but no chain composes; on T5Gemma, and in a random subspace of the same dimension, it does not learn the step.
+    nature: decided (seventeenth round, E2); C1-P mixed on BART-base weekday and month and on T5Gemma month, H-P-none on T5Gemma weekday (no expectation); C1-R H-P-none in all four cells, as expected
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLeightyoneBartPROneMin, derived: e2_bart_p_r1_min, fmt: '{:.2f}'}
+      - {macro: CLeightyoneBartPDMax, derived: e2_bart_p_d_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightyoneBartPRtwoLo, derived: e2_bart_p_r2_lo, fmt: '{:.2f}'}
+      - {macro: CLeightyoneBartPRtwoHi, derived: e2_bart_p_r2_hi, fmt: '{:.2f}'}
+      - {macro: CLeightyonePRtwoNMax, derived: e2_p_r2n_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightyoneTfivePROneBothMax, derived: e2_t5_p_r1both_max, fmt: '{:.2f}', round: up, note: 'largest over T5Gemma C1-P seeds of the smaller of R_1 plus and minus'}
+      - {macro: CLeightyoneRROneMax, derived: e2_r_r1_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightyoneRCellsNone, derived: e2_r_cells_none, fmt: '{:d}'}
+      - {macro: CLeightyoneAngleMin, derived: e2_angle_min, fmt: '{:.1f}'}
+      - {macro: CLeightyoneAngleMax, derived: e2_angle_max, fmt: '{:.1f}'}
+  - id: CL82
+    zh: 第十七轮 E1（锁定，Gemma 2 2B）：句子在前、请求在后，同一个槽位残差分别用于复述（COPY）和问"前一天"（PREV）。状态写入可用：S-RRR-(N−1) 在 2N 步中每步都答对（1.00），C3-U4 的 U_1 = 1.00；C1 让模型复述目标，但 U_1 ≤ 0.16，正向路径上多半回显被复述的目标词。S-RRR-(N−2) 第一步可用但链不成立；U5 按锁定规则判为相反（k = 2N 时状态与源相同）
+    en: An instruction is not a state the model uses - asked for the day before the one in the edited sentence, Gemma 2 2B answers from a written state but, after a decoder-trained write, mostly names the copied target instead.
+    nature: decided (seventeenth round, E1, Gemma 2 2B); U1, U2 and U3 held in both domains, as expected; U4 (C1-P) mixed, no expectation; U5 failed in both domains, against the authors' expectation (the rule counts a model that ignores the edit as correct at k = 2N)
+    predictions: []
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLeightytwoLayer, derived: e1_layer, fmt: '{:d}'}
+      - {macro: CLeightytwoSRRRUtrajMin, derived: e1_srrr_utraj_min, fmt: '{:.2f}', round: down}
+      - {macro: CLeightytwoCthreeUoneMin, derived: e1_c3_u1_min, fmt: '{:.2f}', round: down}
+      - {macro: CLeightytwoCOneROneMin, derived: e1_c1_r1_min, fmt: '{:.2f}', round: down}
+      - {macro: CLeightytwoCOneUoneMax, derived: e1_c1_u1_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightytwoCOneEchoWdLo, derived: e1_c1_echo_wd_lo, fmt: '{:.2f}'}
+      - {macro: CLeightytwoCOneEchoWdHi, derived: e1_c1_echo_wd_hi, fmt: '{:.2f}'}
+      - {macro: CLeightytwoCOneEchoMoLo, derived: e1_c1_echo_mo_lo, fmt: '{:.2f}'}
+      - {macro: CLeightytwoCOneEchoMoHi, derived: e1_c1_echo_mo_hi, fmt: '{:.2f}'}
+      - {macro: CLeightytwoCOneSrcMax, derived: e1_c1_src_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightytwoNtwoUoneMin, derived: e1_ntwo_u1_min, fmt: '{:.2f}', round: down}
+      - {macro: CLeightytwoNtwoUtrajMax, derived: e1_ntwo_utraj_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightytwoNtwoUtwoNmOneMax, derived: e1_ntwo_u2nm1_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightytwoNtwoUtwoNWd, derived: e1_ntwo_u2n_wd, fmt: '{:.2f}'}
+      - {macro: CLeightytwoNtwoUtwoNMo, derived: e1_ntwo_u2n_mo, fmt: '{:.2f}'}
+      - {macro: CLeightytwoCOnePUoneLo, derived: e1_c1p_u1_lo, fmt: '{:.2f}'}
+      - {macro: CLeightytwoCOnePUoneHi, derived: e1_c1p_u1_hi, fmt: '{:.2f}'}
+      - {macro: CLeightytwoCOnePRtwoNMax, derived: e1_c1p_r2n_max, fmt: '{:.2f}', round: up}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).

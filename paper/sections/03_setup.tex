@@ -27,10 +27,8 @@ A chain applies $k$ operations from the world's start state, one-way (plus or mi
 one produced. $\Rk{k}$ is the fraction of worlds
 whose decoded sentence is correct at every step $1,\dots,k$; $n$ counts world--seed records. An editor \emph{composes} if its one-way
 $\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%; one-way results are on the plus path unless stated. Intervals are 95\%
-world-cluster bootstraps, or exact (Clopper--Pearson) intervals over the distinct worlds where every or no world succeeds. They pool
-seeds, so where seeds disagree we give per-seed values; intervals that also resample seeds are much wider there
-(\CLseventytwoExPooled{} on the minus path of Table~\ref{tab:table1}: [\CLseventytwoExWorldLo, \CLseventytwoExWorldHi] against
-[\CLseventytwoExSeedLo, \CLseventytwoExSeedHi]; Table~\ref{tab:seed-ci}).\claim{CL72}
+bootstraps over worlds, and over seeds and then worlds where a value pools seeds, or exact (Clopper--Pearson) intervals over the
+distinct worlds where every or no world succeeds; where seeds disagree we also give per-seed values (Table~\ref{tab:seed-ci}).
 
 \paragraph{Reading the slot.}
 To ask what an edit wrote, we read the edited slot against the clean encodings of the same world's candidate states, with a vote model
@@ -47,5 +45,5 @@ decoded earlier (Appendix~\ref{app:protocol}). The lock is ours, not an external
 every locked prediction and every cell we ran, the \CLthirtysevenDemotedAll{} conditions removed or demoted before or at their lock,
 and the units whose dev chains were decoded before a lock (Appendix~\ref{app:protocol}). Counting an expectation wherever a plan named a
 predicted and a rival hypothesis, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided tests went as expected,
-\CLthirtyeightAgainst{} against and \CLthirtyeightNone{} had no expectation (Table~\ref{tab:table2}). Results that were not locked are
-labelled exploratory or descriptive; Table~\ref{tab:claims} lists every claim with its status.
+\CLthirtyeightAgainst{} against and \CLthirtyeightNone{} had no expectation (Table~\ref{tab:table2}). Every result in Sections~\ref{sec:instructions}--\ref{sec:scope}
+comes from a locked test unless it is labelled exploratory or descriptive; Table~\ref{tab:claims} lists every claim with its status.

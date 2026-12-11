@@ -11,29 +11,25 @@ a probe of the slot in only \CLthirtynineFlagged{} of \CLthirtynineCells{} cells
 most of its chains break. Nor is $D$ a certificate of composition: \CLthirtysixFalseAccept{} of the
 \CLthirtysixFalseAcceptN{} cells of one round's full grid with $D\le\Dlo$ do not compose, and across five rounds
 \CLfiftyfiveTrainedFail{} of the \CLfiftyfiveTrainedAccepted{} passing units of trained editors do not compose (both descriptive;
-Table~\ref{tab:d-accept}). $D$ tells whether the first step moved the slot's readout, not whether the chain will hold.
+Table~\ref{tab:d-accept}), nor does C1 confined to the state subspace, which passes it on BART-base. $D$ tells whether the first step moved the slot's readout, not whether the chain will hold.
 
 \begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}
 \caption{(a) Unrolled decoder-trained editors are exact inside their training horizon and fail after it: a step counter. (b) Step-1
-disagreement $D$ against one-way $\Rk{2N}$ (fifth round, locked): $D$ separates the two families but not which
+disagreement $D$ against one-way $\Rk{2N}$ (fifth round): $D$ separates the two families but not which
 state-supervised editors compose.}\label{fig:fig5full}\end{figure*}
 
-\paragraph{Latent chains screen, mostly at the level of whole cells.}\claim{CL8}\claim{CL34}\claim{CL70}
+\paragraph{Latent chains screen, mostly at the level of whole cells.}\claim{CL8}\claim{CL34}
 Running a chain on encoder states and reading the slot after every step predicts the decoded outcome for \CLeightAgreeBart{} of
 (world, cell) pairs on BART-base and \CLeightAgreeTfive{} on T5Gemma, against \CLeightNaiveBart{} and \CLeightNaiveTfive{} for a
-prediction from the first decoded step (locked; over all fifth-round cells but the decoder-trained ones \CLeightLatentBartVal{} and
-\CLeightLatentTfiveVal{} against \CLeightNaiveBartVal{} and \CLeightNaiveTfiveVal, descriptive; Figure~\ref{fig:fig6}). Most of the gain is at the level of whole cells: a baseline
-that predicts from the same cell's dev chains falls short of it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi, and when the readout
-predicts that a chain composes it does in \CLthirtyfourPrecLo--\CLthirtyfourPrecHi{} of the worlds, its errors being mostly
-over-estimates (a locked estimate without a directional prediction; Table~\ref{tab:readout}). As a score, the latent
-chain's $\Rk{2N}$ ranks \CLseventyN{} state-supervised editors by whether their decoded minus chains compose (AUC \CLseventyLatentAUC;
-descriptive). The readout needs the clean encodings of every candidate state of the same world, which a developer testing an editor can
-compute and a deployed pipeline does not have.
+prediction from the first decoded step (Figure~\ref{fig:fig6}). Most of the gain is at the level of whole cells: a baseline that predicts
+from the same cell's dev chains falls short of it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi{} (Table~\ref{tab:readout}).
+The readout needs the clean encodings of every candidate state of the same world, which a developer testing an editor can compute and a
+deployed pipeline does not have.
 
 \paragraph{Short chains miss late failures.}\claim{CL53}\claim{CL59}\claim{CL60}
 Decoded chains of two cycles do not certify composition (Figure~\ref{fig:lc2main}): of the \CLfiftythreeUnits{} one-way units,
-closed-form or state-supervised, that compose over $2N$ steps, \CLfiftythreeFail{} fail by $4N$ (locked; mixed, against our expectation),
-and of the \CLfiftynineUnits{} units that compose on alternating chains over $2N$ steps, \CLfiftynineHold{} hold at $4N$ (locked). Only the
+closed-form or state-supervised, that compose over $2N$ steps, \CLfiftythreeFail{} fail by $4N$ (against our expectation),
+and of the \CLfiftynineUnits{} units that compose on alternating chains over $2N$ steps, \CLfiftynineHold{} hold at $4N$. Only the
 slot-only operator at rank $N-1$ held nearly everywhere: all \CLfiftythreeSRRRN{} of its one-way units to $10N$, and
 \CLfiftynineSRRRHold{} of its \CLfiftynineSRRRN{} alternating ones to $4N$ (the eighth ends at \CLfiftynineSRRRMin).
 
@@ -48,4 +44,5 @@ best ending at \CLsixtyCThreeMax{} (descriptive).}\label{fig:lc2main}
 \paragraph{What to check.}
 An edit that will be applied again should be tested as it will be used: on both one-way paths and on alternating chains, for at least as
 many steps as it will be applied. The step-1 disagreement cheaply rejects the instruction writes of editors trained from the identity on the
-decoder objective alone, and a latent screen can rank candidates, but neither replaces decoded chains of that length.
+decoder objective alone, a question about the edited attribute does so without clean encodings (Section~\ref{sec:instructions}), and a
+latent screen can rank candidates, but none of them replaces decoded chains of that length.

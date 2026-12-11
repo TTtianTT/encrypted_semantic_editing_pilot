@@ -4,7 +4,7 @@
 Given the state target, editors write the next state: C3-U4 reaches one-way $\Rk{2N}$ of \CLfourCThreeUfourBartVal{} and
 \CLfourCThreeUfourTfiveVal{} on month (Table~\ref{tab:table1}), at least \CLtwentyfourCThreeMin{} per seed on five further seeds, and
 \CLeighteenNineBCThreeMin{} at 9B--9B. The closed-form operator fitted on the slot alone holds at rank $N-1$ in all
-\CLfiftythreeSRRRN{} of its one-way units over $4N$ steps and still at $10N$ (locked, as expected), where the operator fitted on all tokens fails
+\CLfiftythreeSRRRN{} of its one-way units over $4N$ steps and still at $10N$, where the operator fitted on all tokens fails
 in \CLsixtyBaseFail{} of \CLsixtyBaseCombos{} combinations and every C3-U4 unit of Table~\ref{tab:table1} fails (descriptive;
 Figure~\ref{fig:lc2main}).
 
@@ -19,7 +19,7 @@ plane $k$ is $s_k\propto a_k\sin(\pi k/N)$ for amplitude $a_k$, and measured $s_
 the two main backbones (\CLsevenSoneSmallest{} of them in a locked test, the others exploratory), though not on Gemma~3 month
 (Section~\ref{sec:instructions}). Any $N$ centred points decompose so; the account claims which planes carry the state and how edits treat them
 (with the state words scrambled, closed-form operators still compose, at another rank, in \CLelevenScrComposable{} of
-\CLelevenScrTotal{} cells; locked).\claim{CL11}
+\CLelevenScrTotal{} cells).\claim{CL11}
 
 \paragraph{Rank $N-1$.}\claim{CL5}\claim{CL31}\claim{CL76}\claim{CL75}\claim{CL77}\claim{CL80}
 Write the clean slot code as $c(x)=\mu+\tilde c(x)$, with $\mu$ the mean of the $N$ codes and the centred states spanning a subspace
@@ -69,21 +69,17 @@ offset slightly along the rank axis.}\label{fig:rank}
 \paragraph{Fits on all tokens spend rank on the context.}\claim{CL41}\claim{CL32}\claim{CL10}\claim{CL12}
 Fitted on all tokens, the operators often need more rank ($r^\star$, the smallest rank reaching 95\%, up to \CLthirtyoneRstarTfiveHour{}
 for hour on T5Gemma; Table~\ref{tab:rank}), because the fit spends directions on the context, not because the map is applied there
-(locked, \CLfortyoneHfit{} of \CLfortyoneCombos{} combinations). Fitted on all tokens at rank $N-1$, which is then short of what they
-need, they give up the fundamental first, as Proposition~2 predicts for slot fits when the fundamental changes least (locked, all
-\CLthirtytwoCells{} combinations judged). Freezing the fundamental breaks one-way chains at large displacements while alternating chains
-survive, as Proposition~3 predicts when the fundamental carries most of the readout's distance, as the locked weights give it near
-half a turn; this held in all \CLfiveVoneN{} locked cells of its first test (Figure~\ref{fig:fig2full}, Appendix~\ref{app:figures};
-Appendix~\ref{app:analyses}).
+(\CLfortyoneHfit{} of \CLfortyoneCombos{} combinations). At rank $N-1$, short of what they need, they give up the fundamental first, as
+Proposition~2 predicts (all \CLthirtytwoCells{} combinations judged), and freezing the fundamental breaks one-way chains at large
+displacements while alternating chains survive, as Proposition~3 predicts when the fundamental carries most of the readout's distance
+(all \CLfiveVoneN{} cells of its first test; Figure~\ref{fig:fig2full}, Appendix~\ref{app:analyses}).
 
 \paragraph{Learned state writes compose only in part.}\claim{CL48}\claim{CL54}\claim{CL57}\claim{CL67}\claim{CL73}\claim{CL70}
 On other paths and over more steps, state-supervised editors compose less, although their training sampled plus, minus and alternating
 paths of up to four steps: \CLfortyeightFail{} of the \CLfortyeightPop{} seed-cells that compose on the plus path do not compose on the
 minus path, and \CLfiftyfourUnrolledFail{} of the \CLfiftyfourUnrolledN{} trained over unrolled chains do not compose on alternating
-chains of $2N$ steps (descriptive), also when trained on chains of up to $2N$ steps (locked). Restricted to the slot, they keep every
-one-way chain in every seed (locked, as expected) and the alternating chains on BART-base (\CLsixtysevenAltBartLo{} and
-\CLsixtysevenAltBartHi) but not on T5Gemma (\CLsixtysevenAltTfiveLo{} and \CLsixtysevenAltTfiveHi), where a quarter of the write leaves
-the span of the clean codes (Figure~\ref{fig:write}); projected onto that span, they keep alternating chains of $2N$ steps in three of
-four combinations (locked; one verdict mixed, against our expectation) but decay again by $4N$ (Appendix~\ref{app:v16}). Failing on the minus path goes with turning
-some harmonic plane with the wrong gain or angle in a single step (Spearman $\rho=\CLseventyGainRho$ and $\CLseventyAngleRho$ over
-\CLseventyN{} editors; descriptive, Appendix~\ref{app:minus-diag}).
+chains of $2N$ steps (descriptive), also when trained on chains of up to $2N$ steps. Restricted to the slot, they keep every one-way
+chain and the alternating chains on BART-base but not on T5Gemma (\CLsixtysevenAltTfiveLo{} and \CLsixtysevenAltTfiveHi), where a quarter
+of the write leaves the span of the clean codes (Figure~\ref{fig:write}); projected onto that span, they keep alternating chains of $2N$
+steps in three of four combinations but decay again by $4N$ (Appendix~\ref{app:v16}). The editors that fail on the minus path turn some
+harmonic plane with the wrong gain or angle in a single step (descriptive; Appendix~\ref{app:minus-diag}).
