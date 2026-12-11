@@ -4,21 +4,22 @@
 On \CLseventeenWorlds{} WikiText-103 sentences that mention one month, each reconstructed exactly by both backbones with every month
 substituted, the slot-only operator composes (one-way plus $\Rk{2N}$ \CLseventeenSRRRBartVal{} and \CLseventeenSRRRTfiveVal), C1 again
 writes instructions ($\Rk{2}=\CLseventeenCOneRtwoBartVal$, $D\ge\CLseventeenDMin$), and the latent prediction holds; the freeze test
-holds as locked on both backbones, although on T5Gemma the condition removed before the lock, that frozen one-way chains fail, does not
+holds on both backbones, although on T5Gemma the condition removed before the lock, that frozen one-way chains fail, does not
 ($\Rk{2N}=\CLseventeenFoneTfive$). On T5Gemma 9B--9B five of six locked tests hold, the lower side of the rank threshold failing on
 month, and smaller sizes repeat the weekday picture (exploratory, Table~\ref{tab:scale}). On unseen templates the slot-only operator composes and C1
-transfers less (a mixed locked verdict); alternating chains drift further off the clean encodings than one-way chains (confirmed), but
+transfers less (a mixed verdict); alternating chains drift further off the clean encodings than one-way chains (confirmed), but
 the first-order account of that drift, under which one-way errors cancel over each cycle while alternating ones accumulate, failed its
-locked tests (Remark~1 in Appendix~\ref{app:theory}; Appendix~\ref{app:analyses}).
+tests (Remark~1 in Appendix~\ref{app:theory}; Appendix~\ref{app:analyses}).
 
 \paragraph{What this means for latent pipelines.}
 Edits or adapters trained end to end through a decoder see only the decoded output, C1's signal, which here produced instruction
-writes in every form that learned the step. Two remedies helped learned editors only in part: a target that encodes the next
+writes in every form that learned the step except one confined to the state subspace, whose chains broke as well. Two remedies helped learned editors only in part: a target that encodes the next
 state, needed only in training but unavailable where no encoder of the next state exists, as for a step of latent reasoning; and edits
 confined to the attribute's own state subspace, which the exact step uses and projection approximates.
 
-\paragraph{Other limits.}\claim{CL43}\claim{CL13}\claim{CL40}\claim{CL50}
-States are single tokens, and natural text covers months only. With two attributes in one sentence, state writes applied in turn mostly
+\paragraph{Other limits.}\claim{CL43}\claim{CL33}\claim{CL13}\claim{CL40}\claim{CL50}
+States are single tokens, and natural text covers months only; on number words, which have no cycle, C1 again writes an
+instruction and C3-U4 composes (Appendix~\ref{app:analyses}). With two attributes in one sentence, state writes applied in turn mostly
 still decode correctly, though a frozen reader of the edited states misreads the weekday for several of them (Appendix~\ref{app:v12}); edits that must look content up elsewhere in the sentence did not compose: a two-layer attention
 editor that points the slot to the next of three listed participants decays by 100 steps on all eight seeds
 ($\Rk{100}=\CLthirteenBindRhundredVal$), even given oracle routing (Appendix~\ref{app:analyses}). Decoding is greedy; with beam search

@@ -6,8 +6,8 @@ This appendix collects analyses that the main text summarises. Round numbers ref
 
 \begin{table}[H]\centering\small
 \input{generated/tables/table1_more.tex}
-\caption{Further results in the format of Table~\ref{tab:table1}: the one-step gate of the closed-form base operator, the step-1
-prediction that the latent readout is compared with, unseen templates, natural text, decoding and re-encoding after every step (a
+\caption{Further results in the format of Table~\ref{tab:table1}: the one-step gate of the closed-form base operator, steering indexed
+by an oracle (the locked readout picks the vector at each step), the step-1 prediction that the latent readout is compared with, unseen templates, natural text, decoding and re-encoding after every step (a
 reference that needs decoding), and binding.}
 \label{tab:table1-more}\end{table}
 
@@ -405,6 +405,56 @@ it did in the fifteenth round, and the second composed in two seeds of three. Ov
 $N-1$ composes (\CLseventyfourSRRRMin), that of rank $N-2$ does not ($\le\CLseventyfourSRRRBelowMax$), the decoder-trained slot editor
 never composes ($\Rk{2N}=\CLseventyfourCOneRtwoNMax$, seed-median $D\ge\CLseventyfourCOneDMin$), and the readout agrees with decoding
 (\CLseventyfourAgreeLo--\CLseventyfourAgreeHi{} against \CLseventyfourNaiveLo--\CLseventyfourNaiveHi{} naive).
+
+\subsection{The seventeenth round in full}\label{app:v17}
+The seventeenth round took up two questions of a review of the sixteenth: whether a decoder-trained editor confined to the state
+subspace composes (E2), and whether an edited latent can feed a computation other than copying (E1). Both were locked before any of
+their confirmation chains was decoded, on the worlds of the fifth and the seventh round.
+
+\paragraph{C1 confined to the state subspace (E2).}\claim{CL81}
+C1-P is C1-slot (rank \CLmetaRank, from the identity, one editor per operation, AdamW at learning rate \CLmetaLR,
+\CLmetaUpdatesOneStep{} updates; seeds 81--83) with its update projected onto the subspace that SS-P uses, the top $N-1$ principal
+directions of the world-centred clean slot codes of the training worlds (Appendix~\ref{app:implementation}); C1-R projects onto a random
+subspace of the same dimension, at principal angles of \CLeightyoneAngleMin--\CLeightyoneAngleMax{} degrees to it. An editor whose dev
+$R_1$ missed 0.90 on either path was trained again for \CLmetaUpdatesUnrolled{} updates; every editor was then evaluated,
+admitted or not, on the 160 confirmation worlds of the fifth round. A seed is H-P-state if its one-way $\Rk{2N}$ is at least
+0.90 on both paths and $D\le\Dlo$, H-P-instr if $R_1\ge0.90$ on both paths, $D\ge\Dhi$ and both one-way
+$\Rk{2N}$ are at most 0.50, and H-P-none if $R_1<0.50$ on both paths; a cell takes the class of at least two of its three seeds and is
+mixed otherwise. We had no expectation for C1-P and expected C1-R not to be H-P-state in any cell.
+
+On BART-base every C1-P seed learns both first steps ($R_1=\CLeightyoneBartPROneMin$) with a write that the locked readout reads as the
+next state ($D\le\CLeightyoneBartPDMax$), yet $R_2$ is \CLeightyoneBartPRtwoLo--\CLeightyoneBartPRtwoHi{} and no chain lasts $2N$ steps
+($\Rk{2N}=\CLeightyonePRtwoNMax$ on every path): both cells are mixed. On T5Gemma no C1-P seed learns the first step on both paths
+(at most \CLeightyoneTfivePROneBothMax), even after \CLmetaUpdatesUnrolled{} updates; weekday is H-P-none and month mixed. C1-R is
+H-P-none in all \CLeightyoneRCellsNone{} cells ($R_1$ at most \CLeightyoneRROneMax{} on either path), as expected. Confined to the state
+subspace, the decoder objective thus yields a first step that moves the slot's readout, where it yields one at all, but not a step that
+the next application can start from; we read this as the one-step objective rewarding any write that the decoder maps to the target, on
+the code or off it (an interpretation).
+
+\paragraph{Use of the edited state (E1).}\claim{CL82}
+On Gemma~2~2B~\citep{gemmateam2024gemma2} (instruction-tuned, in its own chat format) three requests follow the same sentence: COPY
+(``Repeat the sentence above exactly.''), PREV (``Which day of the week comes right before the one in the sentence above? Answer with one
+word.'', with ``month'' on month) and NEXT (the same with ``right after''). The prompts agree token for token through the slot and the
+rest of the sentence on every world, so the slot's residual is the same under all three, up to bf16 rounding. Unedited, the model
+answered all three correctly on every dev world, and replacing the slot's residual at layer 10, 6 or 2 by the clean code of the next state
+made COPY print and PREV answer for the next state on every dev world; by the locked rule we edit at the deepest of these, layer
+\CLeightytwoLayer. Every editor was fitted or trained on COPY alone: S-RRR at ranks $N-1$ and $N-2$, and C3-U4-slot, C1-slot and C1-P
+(seeds 84--86, with the settings of Appendix~\ref{app:v15}); two C1-P seeds on month missed admission and were evaluated anyway. Chains
+ran on the 160 confirmation worlds of the seventh round. After $k$ steps on the plus path the edited state is $x_0+k$, and $U_k$ counts
+the worlds whose PREV answer is $x_0+k-1$.
+
+The locked tests and their outcomes are as follows. U1, the operator at $N-1$ used at steps 1 and $2N$ ($U_1,U_{2N}\ge0.90$):
+held in both domains, and \CLeightytwoSRRRUtrajMin{} of the worlds were answered correctly at every step on both paths. U2, C1 not used
+($U_1\le0.20$ for every seed with $R_1\ge0.90$): held in every seed ($U_1$ at most \CLeightytwoCOneUoneMax); on the
+plus path the wrong answers are mostly the copied target $x_0+1$ (\CLeightytwoCOneEchoWdLo--\CLeightytwoCOneEchoWdHi{} of the worlds on
+weekday, \CLeightytwoCOneEchoMoLo--\CLeightytwoCOneEchoMoHi{} on month) and rarely the predecessor of the source (at most
+\CLeightytwoCOneSrcMax), while on the minus path the two coincide. U3, C3-U4 used at step 1 ($U_1\ge0.90$): held in every
+seed ($U_1=\CLeightytwoCthreeUoneMin$). U4, C1-P (no expectation): mixed in both domains, with $U_1$ from \CLeightytwoCOnePUoneLo{} to
+\CLeightytwoCOnePUoneHi{} and no chain composing ($\Rk{2N}=\CLeightytwoCOnePRtwoNMax$). U5, the operator at $N-2$ not used at step $2N$
+($U_{2N}\le0.20$): failed in both domains, against our expectation ($U_{2N}=\CLeightytwoNtwoUtwoNWd$ on weekday and
+\CLeightytwoNtwoUtwoNMo{} on month). At $k=2N$ the edited state is the start state again, so a model that ignores the edit answers
+correctly there; one step earlier $U$ is at most \CLeightytwoNtwoUtwoNmOneMax, and the share of worlds answered correctly at every step is
+\CLeightytwoNtwoUtrajMax. The rule did not anticipate this, and the verdict stands as locked.
 
 \subsection{Seed-level intervals}\label{app:seed-ci}
 Table~\ref{tab:seed-ci} gives, for \CLseventytwoRows{} trained-editor results, the world-cluster interval of the main text beside one that

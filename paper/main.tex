@@ -34,14 +34,16 @@ Edits of a model's internal representations are usually accepted when the edited
 pass representations on without decoding them, such as latent reasoning or models that exchange key--value caches, need more: edits that
 compose, moving a variable by $k$ steps when applied $k$ times. We measure composition exactly on single-token cyclic attributes
 (weekdays, months) of sentences that frozen encoder--decoder models reconstruct, and in the residual stream of four decoder-only models.
-Editors trained so that the decoder outputs the edited sentence pass the one-step test, yet they do not write the next state: they write
-an instruction that the decoder carries out, and their chains break as soon as they run past the steps they were trained on. This holds
-for every editor form, write location, constraint and model that we tested and that learned the step from the identity. What composes is a write of the state itself:
+Editors trained from the identity so that the decoder outputs the edited sentence pass the one-step test, yet they do not write the next
+state: they write an instruction that the decoder carries out, and a decoder-only model asked about the edited attribute then mostly
+names the copied word instead of answering from a state. No editor form, write location, constraint or model that we tested makes such an
+editor compose; confined to the attribute's state subspace, it writes towards the next state where it learns the step at all, but its
+chains still break. What composes is a write of the state itself:
 a closed-form step fitted on the attribute's token kept every one-way chain we ran over ten cycles, and does not compose below rank $N-1$ for $N$
 states, the least rank an exact step can have; learned state writes compose only in part, and many lose alternating or longer chains.
 Comparing a readout of the edited token with the decoded output after one step diagnoses the instruction writes of editors that
 learned the step from the identity on the decoder objective alone, but no short test certifies composition. Every construction that
-composes, and the step-1 check, uses clean encodings of the candidate states, which the pipelines that motivate this work lack: this is a
+composes, and the readout, uses clean encodings of the candidate states, which the pipelines that motivate this work lack: this is a
 controlled diagnosis, not a recipe for them. Each round's predictions were locked before its confirmation chains were decoded, and we
 report every verdict.
 \end{abstract}
