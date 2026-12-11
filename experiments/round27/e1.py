@@ -1,4 +1,4 @@
-"""E1 (paper/LEAD_ROUND27.md section 5, B97): use transfer. --model gemma|qwen3_32b|gemma3_12b --domains weekday[+month] --part prep|run.
+"""E1 (paper/LEAD_ROUND27.md section 5, B97; second model: LEAD_ROUND28.md B101, seeds 87-89, no C1-P, rules in protocol_E1b.json): use transfer. --model gemma|qwen3_32b|gemma3_12b --domains weekday[+month] --part prep|run.
 --part prep (GPU, before the lock; dev and train worlds are decoded, confirmation worlds are only encoded):
   1. worlds with a single-token slot (COPY prompt; dlib.slot_position) on train, dev and confirm7; token check of the three prompts
      (lib27d.token_check: same slot position, same ids up to and including the slot) on every world of the three splits.
@@ -60,8 +60,8 @@ def part_prep(model, doms):
         r['latents_sha256'] = {sp: sha(lfile(model, d, sp)) for sp in X}; r['fits_sha256'] = sha(lfile(model, d, 'fits'))
         r['srrr_dev_single_plus'] = {N - k: DP.single(eng, d, W['dev'], P['dev'], X['dev'], layer, DP.lin(fits['plus', N - k]), ops=('plus',))['rate'] for k in (1, 2)}
         r['editors'] = {}; dump(of, res)
-        for v, upd in (('C1', 600), ('C3U4', 1200), ('C1P', 600)):
-            for s in E1_SEEDS:
+        for v, upd in VARIANTS[model]:
+            for s in SEEDS[model]:
                 def run(u):
                     if v == 'C1P': ed, hist = train_editor_p(eng, d, W['train'], P['train'], X['train'], layer, s, u, Q); step = step_of(ed, Q)
                     else: ed, hist = DP.train_editor(eng, d, W['train'], P['train'], X['train'], layer, s, v == 'C3U4', u); step = step_of(ed)
@@ -164,10 +164,34 @@ def part_analyze(model, doms):
     dump(ROOT / f'results/e1_verdicts_{model}.json', res)
 
 
+def part_analyze_b(model, doms):
+    """B101 rules (protocol_E1b.json): U1' (S-RRR-(N-1) U_1 >= .90 and Ubar_2N >= .90), U2, U3, U5' (S-RRR-(N-2) Ubar_2N <= .20); plus path."""
+    run = json.load(gzip.open(ROOT / f'results/e1_run_{model}.json.gz', 'rt')); res = dict(model=model, cells={}, verdicts={}, against_expectation=[]); sd = SEEDS[model]
+    for d in doms:
+        N = len(S.states(d)); M = {}
+        for key, rec in run.items():
+            dd, name, op = key.split('/')
+            if dd == d: M[f'{name}/{op}'] = path_metrics(rec, d, op)
+        if not M: continue
+        res['cells'][d] = M; V = {}
+        a = M[f'SRRR{N - 1}/plus']; V["U1'"] = dict(holds=a['U1'] >= .90 and a['U2N_traj'] >= .90, U1=a['U1'], Ubar2N=a['U2N_traj'], U2Nm1=a['U2Nm1'])
+        b = M[f'SRRR{N - 2}/plus']; V["U5'"] = dict(holds=b['U2N_traj'] <= .20, Ubar2N=b['U2N_traj'], U2Nm1=b['U2Nm1'], U2N=b['U2N'], U1=b['U1'])
+        c1 = {s: M[f'C1_s{s}/plus'] for s in sd}; cnt = {s: v for s, v in c1.items() if v['R1'] >= .90}; ok = sum(v['U1'] <= .20 for v in cnt.values())
+        V['U2'] = dict(holds=(ok > len(cnt) / 2) if cnt else None, counted=len(cnt), satisfying=ok, U1={s: v['U1'] for s, v in c1.items()}, R1={s: v['R1'] for s, v in c1.items()},
+                       wrong_step1={s: dict(source=v['steps'][0]['source'], echo=v['steps'][0]['echo'], other=v['steps'][0]['other']) for s, v in c1.items()})
+        c3 = {s: M[f'C3U4_s{s}/plus'] for s in sd}; V['U3'] = dict(holds=sum(v['U1'] >= .90 for v in c3.values()) >= 2, U1={s: v['U1'] for s, v in c3.items()})
+        V['descriptive'] = {k: dict(U2Nm1=v['U2Nm1'], next_step1=v['steps'][0]['next_acc'], next_2N=v['steps'][-1]['next_acc']) for k, v in M.items()}
+        res['verdicts'][d] = V
+        for h in ("U1'", 'U2', 'U3', "U5'"):
+            if V[h]['holds'] is False: res['against_expectation'].append(f'{d}/{h}')
+        print('E1b verdicts', model, d, json.dumps({h: V[h]['holds'] for h in ("U1'", 'U2', 'U3', "U5'")}), flush=True)
+    dump(ROOT / f'results/e1_verdicts_{model}.json', res)
+
+
 def main():
     require_slurm(); part = sys.argv[sys.argv.index('--part') + 1]; model = sys.argv[sys.argv.index('--model') + 1]
     doms = sys.argv[sys.argv.index('--domains') + 1].split('+')
-    {'prep': part_prep, 'run': part_run, 'analyze': part_analyze}[part](model, doms)
+    {'prep': part_prep, 'run': part_run, 'analyze': part_analyze if model == 'gemma' else part_analyze_b}[part](model, doms)
 
 
 if __name__ == '__main__':
