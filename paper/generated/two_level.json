@@ -1,0 +1,121 @@
+{
+ "note": "Round 27 B95.3 (LEAD_ROUND27 section 5): two-level intervals for the rows of Table 1 and table1_more that pool a trained editor over\nseeds. The main interval of such a row becomes the two-level bootstrap of seed_ci.py (resample seeds with replacement, then worlds with\nreplacement within each drawn seed; pooled mean over the drawn records; 2000 resamples, numpy default_rng(3101), 95% quantiles), the same\nfunction and records as seed_ci.py (whose values for the Table 1 rows it must reproduce exactly). Rows whose pooled value is 0 or 1 keep\nthe Clopper-Pearson interval over the distinct worlds, and closed-form rows (one operator, no seed) keep the world-cluster interval.\nRows (records as experiments/composability_mechanisms_v9/st.py): Table 1 - C3-U4 one-way minus R_2N (BART; T5Gemma is 1.00, CP) and\nLoReFT-C1 R_2 (BART; T5Gemma 0.00, CP); table1_more - binding bind3 Att2L-U8 R_100 and R_30 (BART, 8 seeds).\nDescriptive (not applied; a question for the lead): the latent-prediction and naive-prediction agreement rows pool (world, cell) records over\ncells whose operators include trained seeds; their two-level interval with the cell's operator as the unit is computed from the records of\nlatent_l1_v5.py (generated/latent_l1_v5.json, field two_level) and copied here.\nWrites generated/two_level.json (rows keyed by the table1.py key and backbone; the world-cluster interval printed before; the two-level\ninterval; per-seed values).",
+ "reps": 2000,
+ "seed": 3101,
+ "rows": {
+  "bart/C3U4_minus_R2N": {
+   "table": "table1",
+   "value": 0.8,
+   "n": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "C3U4v4_s42": 1.0,
+    "C3U4v4_s43": 0.48125,
+    "C3U4v4_s44": 0.91875
+   },
+   "world_ci": [
+    0.76875,
+    0.8313020833333331
+   ],
+   "two_level_ci": [
+    0.48744791666666665,
+    1.0
+   ]
+  },
+  "bart/LoReFTC1_R2": {
+   "table": "table1",
+   "value": 0.041666666666666664,
+   "n": 480,
+   "worlds": 160,
+   "seeds": 3,
+   "seed_values": {
+    "LoReFTC1_s45": 0.0,
+    "LoReFTC1_s46": 0.125,
+    "LoReFTC1_s47": 0.0
+   },
+   "world_ci": [
+    0.025,
+    0.058333333333333334
+   ],
+   "two_level_ci": [
+    0.0,
+    0.12291666666666666
+   ]
+  },
+  "bart/bind_R100": {
+   "table": "table1_more",
+   "value": 0.0125,
+   "n": 1280,
+   "worlds": 160,
+   "seeds": 8,
+   "seed_values": {
+    "Att2LU8_s42": 0.0125,
+    "Att2LU8_s43": 0.00625,
+    "Att2LU8_s44": 0.01875,
+    "Att2LU8_s45": 0.0,
+    "Att2LU8_s46": 0.0,
+    "Att2LU8_s47": 0.0,
+    "Att2LU8_s48": 0.0625,
+    "Att2LU8_s49": 0.0
+   },
+   "world_ci": [
+    0.00703125,
+    0.01875
+   ],
+   "two_level_ci": [
+    0.0015625,
+    0.02890625
+   ]
+  },
+  "bart/bind_R30": {
+   "table": "table1_more",
+   "value": 0.73671875,
+   "n": 1280,
+   "worlds": 160,
+   "seeds": 8,
+   "seed_values": {
+    "Att2LU8_s42": 1.0,
+    "Att2LU8_s43": 0.975,
+    "Att2LU8_s44": 0.99375,
+    "Att2LU8_s45": 0.08125,
+    "Att2LU8_s46": 0.28125,
+    "Att2LU8_s47": 0.58125,
+    "Att2LU8_s48": 1.0,
+    "Att2LU8_s49": 0.98125
+   },
+   "world_ci": [
+    0.72109375,
+    0.7508007812499998
+   ],
+   "two_level_ci": [
+    0.49916015625,
+    0.9453320312499999
+   ]
+  }
+ },
+ "descriptive_latent_rows": {
+  "bart": {
+   "latent": [
+    0.8937215467466133,
+    0.9457761150234741
+   ],
+   "naive": [
+    0.47379490659233175,
+    0.685768062312134
+   ],
+   "units": 46
+  },
+  "t5": {
+   "latent": [
+    0.9409828259172521,
+    0.9762669081428461
+   ],
+   "naive": [
+    0.5569954427083333,
+    0.7252769423558897
+   ],
+   "units": 28
+  }
+ }
+}

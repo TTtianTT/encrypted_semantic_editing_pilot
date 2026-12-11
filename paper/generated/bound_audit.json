@@ -23,22 +23,8 @@
  ],
  "hits": [
   {
-   "file": "main.tex",
-   "line": 44,
-   "bound": "over",
-   "direction": "lower",
-   "macro": "CLmetaRounds",
-   "fmt": "{:d}",
-   "round": null,
-   "context": "chains (two re-analyses of earlier chains aside), over \\CLmetaRounds{} rounds,",
-   "exact": 16,
-   "printed": "16",
-   "claim": "META",
-   "verdict": "integer"
-  },
-  {
    "file": "sections/04_instructions.tex",
-   "line": 41,
+   "line": 42,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLsixtysixSlotOffMin",
@@ -53,7 +39,7 @@
   },
   {
    "file": "sections/04_instructions.tex",
-   "line": 50,
+   "line": 51,
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLsixtynineRtwoMax",
@@ -113,7 +99,7 @@
   },
   {
    "file": "sections/05_state_code.tex",
-   "line": 69,
+   "line": 70,
    "bound": "up to",
    "direction": "upper",
    "macro": "CLthirtyoneRstarTfiveHour",
@@ -127,7 +113,7 @@
   },
   {
    "file": "sections/05_state_code.tex",
-   "line": 88,
+   "line": 89,
    "bound": "over",
    "direction": "lower",
    "macro": "CLseventyN",
@@ -153,6 +139,90 @@
    "claim": "CL17",
    "verdict": "ok",
    "round_matches": true
+  },
+  {
+   "file": "sections/C_theory.tex",
+   "line": 164,
+   "bound": "\\ge",
+   "direction": "lower",
+   "macro": "CLtheoryRtwoFrozenAllMin",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "the frozen chain composes from every start for $N\\ge\\CLtheoryRtwoFrozenAllMin$ and from",
+   "exact": 9,
+   "printed": "9",
+   "claim": "THEORY",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/C_theory.tex",
+   "line": 164,
+   "bound": "\\le",
+   "direction": "upper",
+   "macro": "CLtheoryRtwoFrozenNoneMax",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "\\ge\\CLtheoryRtwoFrozenAllMin$ and from none for $N\\le\\CLtheoryRtwoFrozenNoneMax$ (Proposi",
+   "exact": 8,
+   "printed": "8",
+   "claim": "THEORY",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/C_theory.tex",
+   "line": 166,
+   "bound": "\\le",
+   "direction": "upper",
+   "macro": "CLtheoryRtwoCutNoneMax",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "steps, a tie counted as an error) from none for $N\\le\\CLtheoryRtwoCutNoneMax$ and from",
+   "exact": 4,
+   "printed": "4",
+   "claim": "THEORY",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/C_theory.tex",
+   "line": 167,
+   "bound": "\\ge",
+   "direction": "lower",
+   "macro": "CLtheoryRtwoInsideAllMin",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "ery start with $|y_0|<a_1\\sin(\\theta_1/2)$ when $N\\ge\\CLtheoryRtwoInsideAllMin$ and no s",
+   "exact": 8,
+   "printed": "8",
+   "claim": "THEORY",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/C_theory.tex",
+   "line": 168,
+   "bound": "\\le",
+   "direction": "upper",
+   "macro": "CLtheoryRtwoOutsideNoneMax",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "sideAllMin$ and no start outside that band when $N\\le\\CLtheoryRtwoOutsideNoneMax$.\\claim{T",
+   "exact": 8,
+   "printed": "8",
+   "claim": "THEORY",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/C_theory.tex",
+   "line": 168,
+   "bound": "\\ge",
+   "direction": "lower",
+   "macro": "CLtheoryRtwoFrozenAllMin",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "\\CLtheoryRtwoOutsideNoneMax$.\\claim{THEORY} For $N\\ge\\CLtheoryRtwoFrozenAllMin$ a cut fi",
+   "exact": 9,
+   "printed": "9",
+   "claim": "THEORY",
+   "verdict": "integer"
   },
   {
    "file": "sections/D_implementation.tex",
@@ -753,7 +823,37 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 464,
+   "line": 454,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLseventysixVoteMin",
+   "fmt": "{:.2f}",
+   "round": "down",
+   "context": "adout alone, every run composes at $N-1$ (one-way at least \\CLseventysixVoteMin{} in all",
+   "exact": 0.90625,
+   "printed": "0.90",
+   "claim": "CL76",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 455,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLseventysixVoteBelowOtherMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "sixVoteGthreeHi), and below $N-1$ every run stays at most \\CLseventysixVoteBelowOtherMax{} except",
+   "exact": 0.1625,
+   "printed": "0.17",
+   "claim": "CL76",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_analyses.tex",
+   "line": 466,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLseventysevenMeasNtwoSeedMax",
@@ -768,7 +868,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 464,
+   "line": 466,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLseventysevenMeasNtwoMax",
@@ -783,7 +883,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 465,
+   "line": 467,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLseventysevenRealNtwoMax",
@@ -798,7 +898,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 533,
+   "line": 535,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLtwentysevenVfiveLo",
@@ -813,7 +913,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 541,
+   "line": 543,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLtwobRelOtherMax",
@@ -828,7 +928,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 613,
+   "line": 615,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLtwentythreeEllLo",
@@ -843,7 +943,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 614,
+   "line": 616,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLtwentythreeAngHi",
@@ -858,7 +958,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 615,
+   "line": 617,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLtwentythreeScrAngLo",
@@ -873,7 +973,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 637,
+   "line": 639,
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLthirteenHundredMax",
@@ -888,7 +988,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 646,
+   "line": 648,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLthirteenEtwoRthirtyMax",
@@ -903,7 +1003,7 @@
   },
   {
    "file": "sections/G_analyses.tex",
-   "line": 649,
+   "line": 651,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLthirteenEtwoDirMin",
@@ -925,9 +1025,9 @@
  "violations_outside_multi_use": [],
  "round_mismatch": [],
  "counts": {
-  "ok": 54,
+  "ok": 56,
   "violates": 0,
-  "integer": 6,
+  "integer": 11,
   "not numeric": 0,
   "macro not in claims.yaml": 0
  }

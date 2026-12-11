@@ -1,0 +1,56 @@
+{
+  "name": "C1-P_bart_month_s81",
+  "kind": "C1-P",
+  "backbone": "bart",
+  "domain": "month",
+  "seed": 81,
+  "updates": 600,
+  "path": "local/C1-P_bart_month_s81_u600.pt",
+  "sha256": "74d4c577e90aa3c518741bb272aa08d93f7848b036b801af040209fd953c4cd8",
+  "Q_sha256": "f579a455f63ddecd1ea28ced66b733181ddb9f6f1e00f80ea740b24b5d50fda0",
+  "admitted": true,
+  "dev_step1": {
+    "plus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    },
+    "minus": {
+      "n": 384,
+      "k": 384,
+      "rate": 1.0,
+      "ci95": [
+        0.9900952857583228,
+        0.9999999999999999
+      ]
+    }
+  },
+  "train_seconds": 31.56168270111084,
+  "decode_seconds": 2.973332405090332,
+  "update_outside_Q": {
+    "plus": 1.181944710992866e-07,
+    "minus": 1.1611979999770483e-07
+  },
+  "train_terms": {
+    "ce": {
+      "first_k": 0.484026410812512,
+      "last_k": 0.0009318109902960714,
+      "k": 50
+    },
+    "reg": {
+      "first_k": 0.0,
+      "last_k": 0.0,
+      "k": 50
+    },
+    "loss": {
+      "first_k": 0.484026410812512,
+      "last_k": 0.0009318109902960714,
+      "k": 50
+    }
+  },
+  "first_attempt": null
+}

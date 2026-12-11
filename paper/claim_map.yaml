@@ -1865,6 +1865,14 @@ claims:
       - {macro: CLseventytwoExWorldHi, derived: b55_ex_world_hi, fmt: '{:.2f}'}
       - {macro: CLseventytwoExSeedLo, derived: b55_ex_seed_lo, fmt: '{:.2f}'}
       - {macro: CLseventytwoExSeedHi, derived: b55_ex_seed_hi, fmt: '{:.2f}'}
+      - {macro: CLseventytwoTwoLevelCThreeMinusBartLo, file: paper/generated/two_level.json, path: rows/bart~1C3U4_minus_R2N/two_level_ci/0, fmt: '{:.2f}', note: 'round 27 B95.3: Table 1, C3-U4 one-way minus R_2N, BART-base month, 3 seeds pooled; two-level interval (seeds, then worlds; two_level.py) now printed in Table 1 in place of CLfourCThreeMinusBartPooledLo / Hi'}
+      - {macro: CLseventytwoTwoLevelCThreeMinusBartHi, file: paper/generated/two_level.json, path: rows/bart~1C3U4_minus_R2N/two_level_ci/1, fmt: '{:.2f}'}
+      - {macro: CLseventytwoTwoLevelLoReFTRtwoBartLo, file: paper/generated/two_level.json, path: rows/bart~1LoReFTC1_R2/two_level_ci/0, fmt: '{:.2f}', note: 'round 27 B95.3: Table 1, LoReFT one-step CE R_2, BART-base month, 3 seeds pooled; two-level interval'}
+      - {macro: CLseventytwoTwoLevelLoReFTRtwoBartHi, file: paper/generated/two_level.json, path: rows/bart~1LoReFTC1_R2/two_level_ci/1, fmt: '{:.2f}'}
+      - {macro: CLseventytwoTwoLevelBindRhundredLo, file: paper/generated/two_level.json, path: rows/bart~1bind_R100/two_level_ci/0, fmt: '{:.2f}', note: 'round 27 B95.3: table1_more, binding R_100, BART-base, 8 seeds pooled; two-level interval in place of CL13 world-cluster interval'}
+      - {macro: CLseventytwoTwoLevelBindRhundredHi, file: paper/generated/two_level.json, path: rows/bart~1bind_R100/two_level_ci/1, fmt: '{:.2f}'}
+      - {macro: CLseventytwoTwoLevelBindRthirtyLo, file: paper/generated/two_level.json, path: rows/bart~1bind_R30/two_level_ci/0, fmt: '{:.2f}', note: 'round 27 B95.3: table1_more, binding R_30, BART-base, 8 seeds pooled; two-level interval in place of CLthirteenBindRthirtyLo / Hi'}
+      - {macro: CLseventytwoTwoLevelBindRthirtyHi, file: paper/generated/two_level.json, path: rows/bart~1bind_R30/two_level_ci/1, fmt: '{:.2f}'}
   - id: CL73
     zh: 写入投影到干净编码的张成里（v16 SS-P）：两个骨干的单向链每个 seed 都组合；交替链在 2N 时四格中三格组合（T5Gemma weekday 为 mixed），T5Gemma 的 6 个 seed 全部高于 v15 的 SS，但到 4N 仍衰减
     en: With its update projected onto the span of the clean codes, the slot-only state editor keeps every one-way chain and the alternating chains of 2N steps in three of four combinations; every T5Gemma seed improves on the unprojected editor, but alternating chains still decay by 4N.

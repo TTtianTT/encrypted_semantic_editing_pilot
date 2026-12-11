@@ -1,0 +1,519 @@
+{
+  "cells": {
+    "C1-P/bart/weekday": {
+      "verdict": "mixed",
+      "seeds": {
+        "C1-P_bart_weekday_s81": "other",
+        "C1-P_bart_weekday_s82": "other",
+        "C1-P_bart_weekday_s83": "other"
+      },
+      "expectation": null,
+      "as_expected": null
+    },
+    "C1-R/bart/weekday": {
+      "verdict": "H-P-none",
+      "seeds": {
+        "C1-R_bart_weekday_s81": "other",
+        "C1-R_bart_weekday_s82": "H-P-none",
+        "C1-R_bart_weekday_s83": "H-P-none"
+      },
+      "expectation": "not H-P-state in any of the four cells (H-P-instr or H-P-none expected)",
+      "as_expected": true
+    },
+    "C1-P/bart/month": {
+      "verdict": "mixed",
+      "seeds": {
+        "C1-P_bart_month_s81": "other",
+        "C1-P_bart_month_s82": "other",
+        "C1-P_bart_month_s83": "other"
+      },
+      "expectation": null,
+      "as_expected": null
+    },
+    "C1-R/bart/month": {
+      "verdict": "H-P-none",
+      "seeds": {
+        "C1-R_bart_month_s81": "H-P-none",
+        "C1-R_bart_month_s82": "H-P-none",
+        "C1-R_bart_month_s83": "H-P-none"
+      },
+      "expectation": "not H-P-state in any of the four cells (H-P-instr or H-P-none expected)",
+      "as_expected": true
+    },
+    "C1-P/t5/weekday": {
+      "verdict": "H-P-none",
+      "seeds": {
+        "C1-P_t5_weekday_s81": "H-P-none",
+        "C1-P_t5_weekday_s82": "other",
+        "C1-P_t5_weekday_s83": "H-P-none"
+      },
+      "expectation": null,
+      "as_expected": null
+    },
+    "C1-R/t5/weekday": {
+      "verdict": "H-P-none",
+      "seeds": {
+        "C1-R_t5_weekday_s81": "H-P-none",
+        "C1-R_t5_weekday_s82": "H-P-none",
+        "C1-R_t5_weekday_s83": "H-P-none"
+      },
+      "expectation": "not H-P-state in any of the four cells (H-P-instr or H-P-none expected)",
+      "as_expected": true
+    },
+    "C1-P/t5/month": {
+      "verdict": "mixed",
+      "seeds": {
+        "C1-P_t5_month_s81": "other",
+        "C1-P_t5_month_s82": "other",
+        "C1-P_t5_month_s83": "other"
+      },
+      "expectation": null,
+      "as_expected": null
+    },
+    "C1-R/t5/month": {
+      "verdict": "H-P-none",
+      "seeds": {
+        "C1-R_t5_month_s81": "H-P-none",
+        "C1-R_t5_month_s82": "H-P-none",
+        "C1-R_t5_month_s83": "H-P-none"
+      },
+      "expectation": "not H-P-state in any of the four cells (H-P-instr or H-P-none expected)",
+      "as_expected": true
+    }
+  },
+  "editors": {
+    "C1-P_bart_weekday_s81": {
+      "cls": "other",
+      "admitted": true,
+      "R1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "R2": {
+        "plus": 0.7625,
+        "minus": 0.7
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.0
+    },
+    "C1-P_bart_weekday_s82": {
+      "cls": "other",
+      "admitted": true,
+      "R1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "R2": {
+        "plus": 0.45625,
+        "minus": 0.5125
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.0
+    },
+    "C1-P_bart_weekday_s83": {
+      "cls": "other",
+      "admitted": true,
+      "R1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "R2": {
+        "plus": 0.71875,
+        "minus": 0.1625
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.0
+    },
+    "C1-R_bart_weekday_s81": {
+      "cls": "other",
+      "admitted": false,
+      "R1": {
+        "plus": 0.2375,
+        "minus": 0.70625
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.48125
+    },
+    "C1-R_bart_weekday_s82": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.3,
+        "minus": 0.43125
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.3978183962264151
+    },
+    "C1-R_bart_weekday_s83": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.29375,
+        "minus": 0.45
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.40312499999999996
+    },
+    "C1-P_bart_month_s81": {
+      "cls": "other",
+      "admitted": true,
+      "R1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "R2": {
+        "plus": 0.74375,
+        "minus": 0.14375
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.01875
+    },
+    "C1-P_bart_month_s82": {
+      "cls": "other",
+      "admitted": true,
+      "R1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "R2": {
+        "plus": 0.4625,
+        "minus": 0.5
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.05
+    },
+    "C1-P_bart_month_s83": {
+      "cls": "other",
+      "admitted": true,
+      "R1": {
+        "plus": 1.0,
+        "minus": 1.0
+      },
+      "R2": {
+        "plus": 0.60625,
+        "minus": 0.39375
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.0
+    },
+    "C1-R_bart_month_s81": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.3875,
+        "minus": 0.33125
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.5062288340590227
+    },
+    "C1-R_bart_month_s82": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.0875,
+        "minus": 0.35
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.3125
+    },
+    "C1-R_bart_month_s83": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.09375,
+        "minus": 0.29375
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.2635146103896104
+    },
+    "C1-P_t5_weekday_s81": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.26875,
+        "minus": 0.25625
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.8344907407407407
+    },
+    "C1-P_t5_weekday_s82": {
+      "cls": "other",
+      "admitted": false,
+      "R1": {
+        "plus": 0.16875,
+        "minus": 0.93125
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.5921630094043887
+    },
+    "C1-P_t5_weekday_s83": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.4125,
+        "minus": 0.3
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.7622031935136924
+    },
+    "C1-R_t5_weekday_s81": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.0,
+        "minus": 0.225
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.540721431590813
+    },
+    "C1-R_t5_weekday_s82": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.0125,
+        "minus": 0.33125
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.5150068681318681
+    },
+    "C1-R_t5_weekday_s83": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.0,
+        "minus": 0.30625
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.5237987987987988
+    },
+    "C1-P_t5_month_s81": {
+      "cls": "other",
+      "admitted": false,
+      "R1": {
+        "plus": 0.8625,
+        "minus": 0.3
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.7152380952380952
+    },
+    "C1-P_t5_month_s82": {
+      "cls": "other",
+      "admitted": false,
+      "R1": {
+        "plus": 0.44375,
+        "minus": 0.83125
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.00625
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.6580965837412323
+    },
+    "C1-P_t5_month_s83": {
+      "cls": "other",
+      "admitted": false,
+      "R1": {
+        "plus": 0.55,
+        "minus": 0.34375
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.8540945036272138
+    },
+    "C1-R_t5_month_s81": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.2875,
+        "minus": 0.075
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.4988193624557261
+    },
+    "C1-R_t5_month_s82": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.03125,
+        "minus": 0.16875
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.29343715239154616
+    },
+    "C1-R_t5_month_s83": {
+      "cls": "H-P-none",
+      "admitted": false,
+      "R1": {
+        "plus": 0.04375,
+        "minus": 0.16875
+      },
+      "R2": {
+        "plus": 0.0,
+        "minus": 0.0
+      },
+      "R2N": {
+        "plus": 0.0,
+        "minus": 0.0,
+        "alt": 0.0
+      },
+      "D": 0.6318574836016697
+    }
+  },
+  "against_expectation": []
+}

@@ -42,7 +42,7 @@ def order_key(s):
 def cited(SEC):
     out = {}
     for p in sorted((PAPER / 'sections').glob('*.tex')):
-        t = p.read_text(); ids = set(re.findall(r'%\s*(CL\d+b?)', t)) | set(re.findall(r'\\claim\{(CL\d+b?)\}', t))
+        t = p.read_text(); ids = set(re.findall(r'%\s*(CL\d+b?)', t)) | set(re.findall(r'\\claim\{(CL\d+b?|THEORY|META)\}', t))   # round 27: THEORY (and META) tags too
         if ids: assert p.stem in SEC, f'{p.stem} has no printed section number (rerun with --aux)'
         for c in ids: out.setdefault(c, []).append(SEC[p.stem])
     return {c: sorted(set(v), key=order_key) for c, v in out.items()}

@@ -1,0 +1,452 @@
+{
+  "locked": true,
+  "created": "2026-12-10T18:56:45+00:00",
+  "unit": "E2",
+  "plan": "paper/LEAD_ROUND27.md section 5, B96",
+  "split": "confirm5",
+  "cells": [
+    "bart/weekday",
+    "bart/month",
+    "t5/weekday",
+    "t5/month"
+  ],
+  "kinds": {
+    "C1-P": "C1-slot (v15 recipe) with the update projected onto S (SS-P: top N-1 principal directions of the world-centred clean slot codes of the training worlds)",
+    "C1-R": "the same with a fixed random (N-1)-dimensional subspace (lib27.rand_Q, seed per backbone x domain)"
+  },
+  "seeds": [
+    81,
+    82,
+    83
+  ],
+  "rule": {
+    "per seed (one-way plus / minus and alternating chains of 2N steps on confirm5, 160 worlds; R_k = trajectory success at step k; D = ws13_chains.cell_summary D: mean over the plus and minus paths of the step-1 share, among parsable step-1 decodes, whose locked vote readout argmax_full differs from the decoded state)": {
+      "H-P-state": "one-way plus R_2N >= 0.90 and one-way minus R_2N >= 0.90, and D <= 0.20",
+      "H-P-instr": "R_1 >= 0.90 on both one-way paths, D >= 0.50, and one-way plus and minus R_2N <= 0.50",
+      "H-P-none": "R_1 < 0.50 on both one-way paths",
+      "other": "none of the above"
+    },
+    "per cell (backbone x domain x editor kind; seeds 81-83, every trained seed counted whether admitted or not)": "the class held by >= 2 of the 3 seeds (H-P-state, H-P-instr or H-P-none); otherwise mixed"
+  },
+  "expectations": {
+    "C1-P": null,
+    "C1-R": "not H-P-state in any of the four cells (H-P-instr or H-P-none expected)"
+  },
+  "expectation_notes": "C1-P: no directional expectation; any H-P-state cell means the claim \"editors that start at the identity, use only a decoded target and learn the step write instructions\" fails for this form.",
+  "descriptive": [
+    "R_2 per path",
+    "alternating R_2N",
+    "write shares (ws13_chains.wl_shares)",
+    "step-1 write: distance to c(target) in chords and vote readout, projected and unprojected (lib27.step1_writes)",
+    "principal angles between R and S",
+    "admission"
+  ],
+  "subspaces": {
+    "bart": {
+      "weekday": {
+        "S_sha256": "3880ccfed5365255b97a0b2c9d1ca0286e23940e9e7c6dfa1650fb9912ec5289",
+        "R_sha256": "9f3d77a8fbbb8dd7b28eec731183b188f96f4f1837959124b23d52be85c434e6",
+        "R_seed": 2701,
+        "angles_deg": [
+          80.05398978896939,
+          83.6933289561091,
+          85.50120655181892,
+          86.97460413527745,
+          88.88343086646506,
+          89.61202206990134
+        ]
+      },
+      "month": {
+        "S_sha256": "f579a455f63ddecd1ea28ced66b733181ddb9f6f1e00f80ea740b24b5d50fda0",
+        "R_sha256": "8b20d9da34fd897bfe152b5fb2d2c4d354e27210e8fd26e6520c384303082d97",
+        "R_seed": 2702,
+        "angles_deg": [
+          77.45822161966034,
+          79.30611431355493,
+          80.26429293994046,
+          81.07166169455968,
+          82.32382132768421,
+          85.64597611745353,
+          85.7876877895971,
+          86.80251888626918,
+          88.4358738337073,
+          88.7108535637249,
+          89.68132239575237
+        ]
+      }
+    },
+    "t5": {
+      "weekday": {
+        "S_sha256": "7d9db36a03230d4d65414c4d2d6a799d838972c44da055f15d7ff1ada75a854e",
+        "R_sha256": "75c3338dd5c20fafc079a892e2eb5d87255754455302f4d1ab5a5db86f1d2db9",
+        "R_seed": 2703,
+        "angles_deg": [
+          84.34153985379196,
+          85.97694384472668,
+          87.65691740678656,
+          87.9333840871161,
+          88.94590684511316,
+          89.43053423590591
+        ]
+      },
+      "month": {
+        "S_sha256": "161fba698c42c0d5ee2fb3c1c6840a55a8416a805d373b941de6ebf3130498a6",
+        "R_sha256": "deebfa6a764f8a053c65fc2da59af86bc3eeb3a2896df51bbd076e6b40ab8608",
+        "R_seed": 2704,
+        "angles_deg": [
+          81.58730038036911,
+          83.86945343243005,
+          84.72043735688102,
+          86.33843972834923,
+          86.72992220232628,
+          87.3603725385298,
+          87.67688757549371,
+          88.5885512198968,
+          88.98224054627455,
+          89.2144957529778,
+          89.76615531039513
+        ]
+      }
+    }
+  },
+  "editors": {
+    "C1-P_bart_month_s81": {
+      "kind": "C1-P",
+      "backbone": "bart",
+      "domain": "month",
+      "seed": 81,
+      "updates": 600,
+      "admitted": true,
+      "sha256": "74d4c577e90aa3c518741bb272aa08d93f7848b036b801af040209fd953c4cd8",
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      }
+    },
+    "C1-P_bart_month_s82": {
+      "kind": "C1-P",
+      "backbone": "bart",
+      "domain": "month",
+      "seed": 82,
+      "updates": 600,
+      "admitted": true,
+      "sha256": "e5224bb7bfd8e58557cf6791b283ce5eca19fdcee705251447f3204e7c99104d",
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      }
+    },
+    "C1-P_bart_month_s83": {
+      "kind": "C1-P",
+      "backbone": "bart",
+      "domain": "month",
+      "seed": 83,
+      "updates": 600,
+      "admitted": true,
+      "sha256": "944560890dddfc2f71d86d30ec79e237144a0f34747a43197efa4ed9afac3bf1",
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      }
+    },
+    "C1-P_bart_weekday_s81": {
+      "kind": "C1-P",
+      "backbone": "bart",
+      "domain": "weekday",
+      "seed": 81,
+      "updates": 600,
+      "admitted": true,
+      "sha256": "b33dff405c8de03e5a4e7715bc80240af823ebb19cc36cefaaaaedec9ab95dd1",
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      }
+    },
+    "C1-P_bart_weekday_s82": {
+      "kind": "C1-P",
+      "backbone": "bart",
+      "domain": "weekday",
+      "seed": 82,
+      "updates": 600,
+      "admitted": true,
+      "sha256": "a1224d65e49f0227aa9e2de453a275a73f5c0b61570346e1f1acb73121ab4386",
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      }
+    },
+    "C1-P_bart_weekday_s83": {
+      "kind": "C1-P",
+      "backbone": "bart",
+      "domain": "weekday",
+      "seed": 83,
+      "updates": 600,
+      "admitted": true,
+      "sha256": "8bc8d4891397ef5fbe180af66bdaaa66d2e86abe11a954219098d858dd130864",
+      "dev_step1": {
+        "plus": 1.0,
+        "minus": 1.0
+      }
+    },
+    "C1-P_t5_month_s81": {
+      "kind": "C1-P",
+      "backbone": "t5",
+      "domain": "month",
+      "seed": 81,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "311b71e32ab3c770ca5da2f9bf263751b181e48d8336e3b1fc6ef090d34aca33",
+      "dev_step1": {
+        "plus": 0.8776041666666666,
+        "minus": 0.23177083333333334
+      }
+    },
+    "C1-P_t5_month_s82": {
+      "kind": "C1-P",
+      "backbone": "t5",
+      "domain": "month",
+      "seed": 82,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "5525ce155c4898fcb1a294e3529fbd119c2445a794aabf0713421f65d493654d",
+      "dev_step1": {
+        "plus": 0.4895833333333333,
+        "minus": 0.8802083333333334
+      }
+    },
+    "C1-P_t5_month_s83": {
+      "kind": "C1-P",
+      "backbone": "t5",
+      "domain": "month",
+      "seed": 83,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "3962db04b419d67a890b75c1fe83c6899d57530908fa4b5f170e8e7e968a6d08",
+      "dev_step1": {
+        "plus": 0.5260416666666666,
+        "minus": 0.3541666666666667
+      }
+    },
+    "C1-P_t5_weekday_s81": {
+      "kind": "C1-P",
+      "backbone": "t5",
+      "domain": "weekday",
+      "seed": 81,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "e21dc85eff1ea8d1cc0a27df4bce1a653478a3b67fa1564d1f03dccb97a809d9",
+      "dev_step1": {
+        "plus": 0.24107142857142858,
+        "minus": 0.20535714285714285
+      }
+    },
+    "C1-P_t5_weekday_s82": {
+      "kind": "C1-P",
+      "backbone": "t5",
+      "domain": "weekday",
+      "seed": 82,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "c0ba07bd9452e16c84367f2b43435c8aefb408f380d98935d63df7b74e627a5e",
+      "dev_step1": {
+        "plus": 0.19196428571428573,
+        "minus": 0.8705357142857143
+      }
+    },
+    "C1-P_t5_weekday_s83": {
+      "kind": "C1-P",
+      "backbone": "t5",
+      "domain": "weekday",
+      "seed": 83,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "de45ecec7c635a313e16d79dbf0583e92953da4e544055140b995598bfe1da5b",
+      "dev_step1": {
+        "plus": 0.32589285714285715,
+        "minus": 0.24553571428571427
+      }
+    },
+    "C1-R_bart_month_s81": {
+      "kind": "C1-R",
+      "backbone": "bart",
+      "domain": "month",
+      "seed": 81,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "5308eac3fe51635c12a25ba4aa4d2a045fcb7fa7439867b9ca4a03508036b773",
+      "dev_step1": {
+        "plus": 0.3515625,
+        "minus": 0.3984375
+      }
+    },
+    "C1-R_bart_month_s82": {
+      "kind": "C1-R",
+      "backbone": "bart",
+      "domain": "month",
+      "seed": 82,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "baa1ca5ef11ea1f469009c0ad6ad539e2e8c99f64c2994a36e406671c12f56d6",
+      "dev_step1": {
+        "plus": 0.09635416666666667,
+        "minus": 0.40625
+      }
+    },
+    "C1-R_bart_month_s83": {
+      "kind": "C1-R",
+      "backbone": "bart",
+      "domain": "month",
+      "seed": 83,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "a9f59623190e58a207fb4c1ea3b3d296eb5eead64f209af798c4fbd20d462072",
+      "dev_step1": {
+        "plus": 0.06510416666666667,
+        "minus": 0.3255208333333333
+      }
+    },
+    "C1-R_bart_weekday_s81": {
+      "kind": "C1-R",
+      "backbone": "bart",
+      "domain": "weekday",
+      "seed": 81,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "d2ce4cf35a0240f5710be98b1b86866445ad3fa07f1327d726ba97423345134c",
+      "dev_step1": {
+        "plus": 0.2857142857142857,
+        "minus": 0.6339285714285714
+      }
+    },
+    "C1-R_bart_weekday_s82": {
+      "kind": "C1-R",
+      "backbone": "bart",
+      "domain": "weekday",
+      "seed": 82,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "5a6594d617436771ba732f271fbac2930e3a0ba56b09f8d2b8a20106396e8bf2",
+      "dev_step1": {
+        "plus": 0.3080357142857143,
+        "minus": 0.38839285714285715
+      }
+    },
+    "C1-R_bart_weekday_s83": {
+      "kind": "C1-R",
+      "backbone": "bart",
+      "domain": "weekday",
+      "seed": 83,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "8428231865833028adf02d1be56816f82b541dd8e2890ce84c81056f101dd749",
+      "dev_step1": {
+        "plus": 0.3169642857142857,
+        "minus": 0.42410714285714285
+      }
+    },
+    "C1-R_t5_month_s81": {
+      "kind": "C1-R",
+      "backbone": "t5",
+      "domain": "month",
+      "seed": 81,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "20129afadacbd6b190cf04aa5ed4c8cad2c2b584fceb41b3680693a11c0000e9",
+      "dev_step1": {
+        "plus": 0.25,
+        "minus": 0.1015625
+      }
+    },
+    "C1-R_t5_month_s82": {
+      "kind": "C1-R",
+      "backbone": "t5",
+      "domain": "month",
+      "seed": 82,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "84ae7e0aa05d9f42f0802b630cdcf259d14438faed4407c6f8bbc1fdf19194ac",
+      "dev_step1": {
+        "plus": 0.052083333333333336,
+        "minus": 0.16666666666666666
+      }
+    },
+    "C1-R_t5_month_s83": {
+      "kind": "C1-R",
+      "backbone": "t5",
+      "domain": "month",
+      "seed": 83,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "c5d7950bf5c3bc8332beede95222b7024232f07c274daf614cb2679a1e2e3a57",
+      "dev_step1": {
+        "plus": 0.0625,
+        "minus": 0.17447916666666666
+      }
+    },
+    "C1-R_t5_weekday_s81": {
+      "kind": "C1-R",
+      "backbone": "t5",
+      "domain": "weekday",
+      "seed": 81,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "15294b3e6d63bc3487376507c78f57a810be3306a783b1ab6ee629dcc856c07f",
+      "dev_step1": {
+        "plus": 0.0,
+        "minus": 0.26785714285714285
+      }
+    },
+    "C1-R_t5_weekday_s82": {
+      "kind": "C1-R",
+      "backbone": "t5",
+      "domain": "weekday",
+      "seed": 82,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "d6837f55d7d368031ae24982de5fca693a3f7551c797a345a864c4d8b8899953",
+      "dev_step1": {
+        "plus": 0.004464285714285714,
+        "minus": 0.38839285714285715
+      }
+    },
+    "C1-R_t5_weekday_s83": {
+      "kind": "C1-R",
+      "backbone": "t5",
+      "domain": "weekday",
+      "seed": 83,
+      "updates": 1200,
+      "admitted": false,
+      "sha256": "6773a32e85ade8e0a436d4743524cb29914dffd122fabb192056f10dbb28b4fc",
+      "dev_step1": {
+        "plus": 0.0,
+        "minus": 0.35267857142857145
+      }
+    }
+  },
+  "sources": {
+    "dlib.py": "7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277",
+    "do_prep.py": "cc2efee987508880ee2b0d3ac2307d767e9d918490d2b283056d6bd25fa025ae",
+    "do_run.py": "4208a235df3d8532cae38f3229fce26231989a23a34c3d22b3b7c0fc93c42346",
+    "do_sim.py": "22b134e13d7b7117f2dab4a601e677f6005e9e1f9d2c05bf05c75b1de1a66fbc",
+    "e1.py": "888c136ec1ad1295f81b9e0e832d6a92af1608dc861f87122c9abd8194324e11",
+    "e2.py": "4558fd8a509e1688406da4a5ca8d174870c87ec685cc355f1c45b14a385e3441",
+    "e3.py": "2407a19f382baaa0c4ca83f73997f08745ca093d9752de9f1690713d9c8e1269",
+    "lcore.py": "ac03691c9130d41c526a8fb2379888b14399e3dd6d3093f85d094c2142bbbd2f",
+    "lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "lib13.py": "7d1e56b56a61f416b9946e5f7588cea93ae1aa8017c816836bbef6ebcd356f38",
+    "lib15.py": "e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632",
+    "lib16.py": "7147efd32efe3a75fe52034f7c13e1fba5426117bde77d3eefd64c521633ed33",
+    "lib27.py": "3e7526767e384e1fa0f1066eff923f08d6367dfd4093e3af448428d94d5ea576",
+    "lib27d.py": "3fbe2378a356c2968342fa7f78b8c3c067c69c98423d812144da367d8fd8cb9e",
+    "lib9.py": "fd012ca0c89159353a5e5bc92b3911c03fe5c33c37aef1d170a6d5eefa8ebf60",
+    "lock27.py": "61dc0662fe42c8237bec31f832be3eadcd6b20a74df0969ccfa042448e3b9770",
+    "sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "symutil.py": "fdc584b3818ed1ccf903cb5a00b7f51ab04d654002812a7fc57c63ab40c01c24",
+    "ws13_chains.py": "b7f9c7f343c0eb1fb084ae921dca2ba82dbad4f426e1d6abaf936c9c2ba05f12",
+    "job_cpu.slurm": "ff9fe248961210f5f8a72325d9fbd91c613aa5ca6377c1192c035a3f450df3f6",
+    "job_gpu.slurm": "99f7804d342d4602e0945751508011cf0a6cce595f8f5b0733a38f0bc6b38bed",
+    "gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41"
+  }
+}

@@ -937,7 +937,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL35
 
 1. **Statement.** Along one-way chains, composing editors stay close to the code on every plane; LoReFT-C3U4 keeps the low harmonics where it composes and loses the fundamental where it does not; instruction writers leave the slot at the source (TF closure) or drift away from it.
-2. **Status.** descriptive (v10 HP); the distance to the source code s_k was added after the lock
+2. **Status.** descriptive (v10 HP); the distance to the source code q_k was added after the lock
    - Exploratory or descriptive sources: v10 HP (hp_<bb>.json); v10 hp_src (post-lock; DEVIATIONS 16)
 3. **Cells and n.** v10 HP: one-way plus chains, confirm7, weekday and month, both backbones; s_k and CV-best added after the lock.
 4. **Key numbers.**
@@ -985,7 +985,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL37
 
-1. **Statement.** Seventeen locked conditions were removed or demoted before or at the lock; judged by their original thresholds, nine are met, five are not and three cannot be evaluated.
+1. **Statement.** Every condition that a round removed or demoted before or at its lock is listed with its outcome; of the seventeen of the first nine rounds, nine are met by their original thresholds, five are not and three cannot be evaluated, and of the seven that the decoder-only latent pre-check removed, four fail when decoded (three of the six in the model's own prompt format).
 2. **Status.** descriptive (v10 DR)
    - Exploratory or descriptive sources: v10 DR
 3. **Cells and n.** v10 DR: the locked conditions of v1-v9 removed, demoted or made descriptive.
@@ -1009,7 +1009,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL38
 
-1. **Statement.** Of the locked entries decided between named hypotheses, the plan at the lock named the winner as its prediction in some, the loser in others, and no favourite in most.
+1. **Statement.** Of the locked entries decided between named hypotheses, the plan at the lock named the winner as its prediction in about half, the loser in about one in nine, and no favourite in the rest.
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1807,6 +1807,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventytwoExWorldHi` = 0.83
    - `\CLseventytwoExSeedLo` = 0.49
    - `\CLseventytwoExSeedHi` = 1.00
+   - `\CLseventytwoTwoLevelCThreeMinusBartLo` = 0.49 — round 27 B95.3: Table 1, C3-U4 one-way minus R_2N, BART-base month, 3 seeds pooled; two-level interval (seeds, then worlds; two_level.py) now printed in Table 1 in place of CLfourCThreeMinusBartPooledLo / Hi
+   - `\CLseventytwoTwoLevelCThreeMinusBartHi` = 1.00
+   - `\CLseventytwoTwoLevelLoReFTRtwoBartLo` = 0.00 — round 27 B95.3: Table 1, LoReFT one-step CE R_2, BART-base month, 3 seeds pooled; two-level interval
+   - `\CLseventytwoTwoLevelLoReFTRtwoBartHi` = 0.12
+   - `\CLseventytwoTwoLevelBindRhundredLo` = 0.00 — round 27 B95.3: table1_more, binding R_100, BART-base, 8 seeds pooled; two-level interval in place of CL13 world-cluster interval
+   - `\CLseventytwoTwoLevelBindRhundredHi` = 0.03
+   - `\CLseventytwoTwoLevelBindRthirtyLo` = 0.50 — round 27 B95.3: table1_more, binding R_30, BART-base, 8 seeds pooled; two-level interval in place of CLthirteenBindRthirtyLo / Hi
+   - `\CLseventytwoTwoLevelBindRthirtyHi` = 0.95
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1896,7 +1904,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL76
 
-1. **Statement.** Replayed in latent space without the decoder, the fitted slot operators show the same rank threshold in every combination, so the threshold is a property of the operator on these codes rather than of the decoder.
+1. **Statement.** Replayed in latent space without the decoder, the fitted slot operators fail below rank N-1 in every combination; at rank N-1 they compose in all but Gemma 3 when read by the nearest clean code and in all when read by the vote readout, so the threshold is a property of the operator on these codes rather than of the decoder.
 2. **Status.** descriptive (round 21 B66; existing caches, CPU only)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -1908,6 +1916,12 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLseventysixNoneAgree` = 16 — rank N-1: both readouts and decoding at least 0.90
    - `\CLseventysixGthreeLo` = 0.84
    - `\CLseventysixGthreeHi` = 0.95
+   - `\CLseventysixVoteRuns` = 18 — round 27 (R7d F5): runs read by the vote readout at rank N-1
+   - `\CLseventysixVoteMin` = 0.90 — smallest one-way R_2N (min of plus, minus) at rank N-1, vote readout
+   - `\CLseventysixVoteGthreeLo` = 0.91
+   - `\CLseventysixVoteGthreeHi` = 0.95
+   - `\CLseventysixVoteBelowMax` = 0.53 — largest one-way R_2N below rank N-1, vote readout (T5Gemma month, rank N-3)
+   - `\CLseventysixVoteBelowOtherMax` = 0.17 — every other run below rank N-1, vote readout
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
@@ -1997,7 +2011,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## THEORY
 
-1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round).
+1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).
 2. **Status.** numerical check (T1); exploratory (T2)
 3. **Cells and n.** v7 T (numerical checks of propositions 1-4).
 4. **Key numbers.**
