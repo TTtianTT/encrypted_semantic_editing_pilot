@@ -319,3 +319,50 @@ Everything here is post hoc. It changes no locked verdict.
   7. Lock C, then the C decode.
   8. D at any time.
 - Every job resumes from saved partial results. Every result file records the SHA-256 of its inputs.
+
+## 7. Amendment 1
+
+Written 2026-12-13, after the Gemma A gate (dev only) and before any confirmation decode, any lock of unit A or B, and any B training.
+
+### 7.1 What the gate found
+Gemma 2 2B, layer 10, `results/a29_gate_gemma.json`.
+
+| condition | weekday | month |
+|---|---|---|
+| unedited, joint LK | 0.98 | 1.00 |
+| oracle patch (slot ← clean latent of x+1), COPY / PREV / NEXT | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+| oracle patch, joint LK | 0.00 | 0.00 |
+| oracle patch, LK answers that are the code of the original x | 222/224 | 384/384 |
+
+The P2/M2 backup fails G-base. Unedited joint P2/M2 is 0.05 on weekday and 0.10 on month: the model cannot do ±2.
+
+Consequences under the rule of section 2.4:
+- The primary comparison (A1) is not evaluable for Gemma at l = 10. This is the "G-base passes, G-oracle fails" case: a single-slot application boundary.
+- The lookup reads the source state through a route the layer-10 slot patch does not reach. Positions after the slot read it at layers ≤ 10.
+
+### 7.2 Separate analysis (exploratory, dev only)
+- **Oracle patch layer sweep**, slot ← clean latent of x+1 at layer l:
+  - Gemma: l ∈ {1, …, 12, 14, 16, 18};
+  - Qwen3 32B: l ∈ {2, 4, …, 28}.
+- Tasks: COPY, PREV, NEXT, LKA and LKB, with the class shares (source / correct) per layer.
+- The same sweep runs for any model whose A gate fails G-oracle with G-base passing.
+
+### 7.3 A′ rule (fixed now, before the sweep is seen)
+- **Choosing l′:** for each (model, domain), take the deepest sweep layer l′ < l_v whose dev oracle patch passes:
+  - COPY ≥ 0.95;
+  - joint LK ≥ 0.80;
+  - PREV ≥ 0.90.
+- **If l′ exists**, unit A is repeated at l′ as A′. Locked in protocol_A2.json; hypotheses A1–A6 unchanged.
+  - S-RRR-(N−1) and S-RRR-(N−2) are refitted in closed form on the train latents at l′.
+  - C1-slot (600 updates) and C3-U4-slot (1200 updates) are retrained at l′, seeds as in 2.1 (Gemma 84–86, Qwen 87–89).
+    - Same recipe as round 27 (do_prep.train_editor, COPY prompts of train worlds only).
+    - Same admission rule (one retrain with twice the updates).
+    - Every trained seed counts.
+  - The confirm29 latents at l′ are encoded.
+  - The dev gate at l′ is the sweep itself.
+- **If no layer passes,** LK is not evaluable through a single-slot patch for that model and domain. This is reported as a limitation.
+- **Unit A at l = 10 itself** is still locked and decoded on confirm29. Its rules become descriptive for the cells that fail the gate; COPY, PREV and NEXT replicate E1 on new worlds.
+
+### 7.4 Unit B
+- B stays at layer 10, the round-27 C1 / C3-U4 layer, for continuity.
+- M1 is not evaluable there because the oracle joint LK is 0.00. B's primary outcome is therefore J_2N alone; M1 and LK are reported descriptively.
