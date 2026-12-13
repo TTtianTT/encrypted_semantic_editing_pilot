@@ -366,3 +366,25 @@ Consequences under the rule of section 2.4:
 ### 7.4 Unit B
 - B stays at layer 10, the round-27 C1 / C3-U4 layer, for continuity.
 - M1 is not evaluable there because the oracle joint LK is 0.00. B's primary outcome is therefore J_2N alone; M1 and LK are reported descriptively.
+
+## 8. Amendment 2 (2026-12-13, during the C decode, before any C verdict)
+The C confirmation decode on confirm29 (protocol_C.json, job 81244) stopped after 13 of 85 (map, rank) settings.
+
+### 8.1 What failed
+BART-base cannot reconstruct the confirm29 sentences whose quantity is 10–12:
+- s = 1, r = 12: trajectory success is 168/168 chains for worlds with quantity ≤ 9 and 0/1752 for quantity ≥ 10.
+- s = 1, r = 11 gives the same pattern.
+
+This is a data-validity failure of the new worlds for this decoder. It is not an operator result. I should have caught it with a reconstruction gate before the C lock.
+
+It does not affect units A and B: on the same worlds, the decoder-only controls have unedited COPY 1.00 for Gemma 2 2B and Qwen3 32B.
+
+### 8.2 What changes
+- C's decode moves to the BART month confirm7 split (`--split confirm7`, locked in protocol_C2.json). Its encodings come from composability_mechanisms_v6, with quantities 1–9.
+- **Data reuse, disclosed:** earlier rounds decoded these worlds with ±1 operators. The s-step fits, the ranks and the decodes here are new.
+- **Fits and rules:** unchanged. These are the same fits as protocol_C.json (fits_sha256), with the same C2/C3 rules and the same 24 steps from every start state.
+- **New pre-condition:** the unedited reconstruction of every (world, state) of the split must be ≥ 0.95. Below that, the decoded measures are not evaluable.
+- **The partial confirm29 run is kept and reported as a failed attempt:**
+  - results/c29_run.json.gz (13 settings) and logs/81244.out;
+  - its per-quantity split above;
+  - its latent measures, which do not depend on the decoder.

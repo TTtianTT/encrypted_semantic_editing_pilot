@@ -61,11 +61,13 @@ B)
       expectations: {replication: "C3-U4 - C1 positive on J_2N (round 27)", decomposition: null},
       statistics: "two-level bootstrap (seeds 90-92 paired across arms, then worlds shared), 2000 resamples, seed 2903; no multiplicity adjustment",
       sources: $src}' > "$OUT" ;;
-C)
+C|C2)
   F=results/c29_fit.json; chk local/c29_fits.pt "$(jq -r .fits_sha256 $F)"
-  jq -n --arg now "$NOW" --argjson F "$(cat $F)" --argjson src "$SRC" \
-    '{locked: true, created: $now, unit: "C", plan: "experiments/round29/PLAN.md section 4", backbone: "bart", domain: "month", split: "confirm29", fits_sha256: $F.fits_sha256,
-      confirm29_sha256: $F.confirm29_sha256, maps: ($F.maps | map_values({kind, nxt, r_min})), synthetic_C1: $F.synthetic.C1_holds,
+  if [ $U = C ]; then SP=confirm29; DSHA=$(jq .confirm29_sha256 $F); PL="experiments/round29/PLAN.md section 4"; else SP=confirm7; PL="experiments/round29/PLAN.md sections 4 and 8 (Amendment 2: confirm7, reconstruction gate >= 0.95)"
+    V7=$(cd ../../.. && pwd)/experiments/composability_mechanisms_v6/local; DSHA=$(hashes $(for s in $(seq 0 11); do echo $V7/bart_month_confirm7_t0_s$s.pt; done)); fi
+  jq -n --arg now "$NOW" --argjson F "$(cat $F)" --argjson src "$SRC" --arg u $U --arg sp $SP --arg pl "$PL" --argjson dsha "$DSHA" \
+    '{locked: true, created: $now, unit: $u, plan: $pl, backbone: "bart", domain: "month", split: $sp, fits_sha256: $F.fits_sha256,
+      data_sha256: $dsha, reconstruction_gate: "unedited reconstruction of every (world, state) >= 0.95 (C2 only; Amendment 2)", maps: ($F.maps | map_values({kind, nxt, r_min})), synthetic_C1: $F.synthetic.C1_holds,
       ranks_decoded: {shift: "4..12", perm: "max(4, r_min - 2)..12"}, steps: 24, starts: "every state of every confirm29 world",
       hypotheses: {C1: {rule: "synthetic exact: residual < 1e-8 iff r >= N - gcd(N, s) (every s and permutation)", expectation: "holds", status: "computed before the lock (synthetic only)"},
                    C2: {rule: "r_dec(5) > r_dec(6) and r_dec(1) > r_dec(6); r_dec(s) = smallest decoded rank with trajectory accuracy >= 0.90 at k = 24 and at k = 2 N / gcd(N, s); none counts as > 12", expectation: "holds"},

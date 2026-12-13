@@ -13,7 +13,9 @@ D3 = 'month'; N3 = 12; BB = 'bart'; POS = 7
 SHIFTS = (1, 2, 3, 4, 5, 6)
 GCDS = (1, 2, 3, 4, 6)
 RANKS_FIT = tuple(range(1, 13))
-LOCK = R29 / 'protocol_C.json'
+SPLIT = sys.argv[sys.argv.index("--split") + 1] if "--split" in sys.argv else CONF      # Amendment 2: confirm7 (BART reconstructs only quantities 1-9)
+LOCK = R29 / ("protocol_C.json" if SPLIT == CONF else "protocol_C2.json")
+SUF = "" if SPLIT == CONF else f"_{SPLIT}"
 
 
 def rmin(N, s): return N - math.gcd(N, s)
@@ -92,6 +94,9 @@ def encode_conf(eng):
 
 
 def conf_X():
+    if SPLIT != CONF:
+        assert all(int(p) == POS for p in lib11.slots(BB, D3, SPLIT)); C = [lib11.cache5(BB, D3, SPLIT, s) for s in S.states(D3)]
+        return torch.stack([c["h"][:, POS].double() for c in C], 1), C
     C = [load(cfile(s)) for s in S.states(D3)]; return torch.stack([c['h'][:, POS].double() for c in C], 1), C
 
 
@@ -118,10 +123,16 @@ def run_ranks(m):
     return [r for r in range(4, 13)] if m['kind'] == 'shift' else [r for r in range(max(4, m['r_min'] - 2), 13)]
 
 
+def cat_pad(C):
+    """states stacked (chain j = s0 * W + w), every state padded to the longest encoding (right padding, mask 0)."""
+    T = max(c["h"].shape[1] for c in C); F = torch.nn.functional
+    return (torch.cat([F.pad(c["h"], (0, 0, 0, T - c["h"].shape[1])) for c in C]), torch.cat([F.pad(c["m"], (0, T - c["m"].shape[1])) for c in C]))
+
+
 @torch.no_grad()
 def chains(eng, Xc, C, ws, nxt, fr, n_steps=24, bs=640):
     """latent chains from every (world, start state): slot v <- v + v L R + b; nearest-code readout and BART decode of every step."""
-    Wn = len(ws); H0 = torch.cat([C[s]['h'] for s in range(N3)]); M0 = torch.cat([C[s]['m'] for s in range(N3)])          # chain j = s0 * W + w
+    Wn = len(ws); H0, M0 = cat_pad(C)          # chain j = s0 * W + w
     widx = torch.arange(Wn).repeat(N3); s0 = torch.arange(N3).repeat_interleave(Wn); nx = torch.tensor(nxt)
     L, R, b = (fr[k].double() for k in ('left', 'right', 'bias'))
     v = Xc[widx, s0].clone(); st = s0.clone(); ok = torch.ones(len(st), dtype=torch.bool); lok = torch.ones(len(st), dtype=torch.bool); traj, lat, step_acc, lat_traj = [], [], [], []
@@ -143,10 +154,25 @@ def smoke(eng, fits, maps_):
 
 
 @torch.no_grad()
+def recon(eng, C, ws, bs=640):
+    """Amendment 2 gate: unedited reconstruction of every (world, state) clean encoding of the split (k = 0), overall and by quantity."""
+    Wn = len(ws); H0, M0 = cat_pad(C); outs = []
+    widx = torch.arange(Wn).repeat(N3); s0 = torch.arange(N3).repeat_interleave(Wn)
+    for lo in range(0, len(H0), bs): outs += lib11.dec(eng, H0[lo:lo + bs].cuda(), M0[lo:lo + bs].cuda())
+    ok = [bool(Ev.score(o['text'], S.gold(ws[int(wi)], int(si), 0), ws[int(wi)], o['ended'])['success']) for o, wi, si in zip(outs, widx, s0)]
+    byq = {}
+    for o, wi in zip(ok, widx): byq.setdefault(str(ws[int(wi)]['quantity']), []).append(o)
+    return dict(split=SPLIT, rate=float(np.mean(ok)), n=len(ok), by_quantity={q: [int(sum(v)), len(v)] for q, v in sorted(byq.items(), key=lambda x: int(x[0]))},
+                passes=float(np.mean(ok)) >= .95, examples=[o['text'] for o in outs[:2]])
+
+
+@torch.no_grad()
 def part_run():
     lk = read(LOCK); assert lk.get('locked') is True; fitres = read(R29 / 'results/c29_fit.json'); assert sha(R29 / 'local/c29_fits.pt') == lk['fits_sha256']
-    fits = load(R29 / 'local/c29_fits.pt'); eng = lib11.engine5(BB); Xc, C = conf_X(); ws = worlds29(D3, CONF)
-    f = R29 / 'results/c29_run.json.gz'; out = json.load(gzip.open(f, 'rt')) if f.exists() else {}; t0 = time.time()
+    fits = load(R29 / 'local/c29_fits.pt'); eng = lib11.engine5(BB); Xc, C = conf_X(); ws = worlds29(D3, SPLIT)
+    f = R29 / f"results/c29_run{SUF}.json.gz"; out = json.load(gzip.open(f, 'rt')) if f.exists() else {}; t0 = time.time()
+    rf = R29 / f"results/c29_recon{SUF}.json"
+    if not rf.exists(): rc = recon(eng, C, ws); dump(rf, rc); print("C29 recon", json.dumps(rc), flush=True)
     for name, m in fitres['maps'].items():
         for r in run_ranks(m):
             key = f'{name}/r{r}'
@@ -155,12 +181,12 @@ def part_run():
             out[key] = dict(map=name, rank=r, r_min=m['r_min'], conf_resid=rel_resid(Xc, m['nxt'], fr), train_resid=fitres['train_resid'][name][str(r)]) | chains(eng, Xc, C, ws, m['nxt'], fr)
             with gzip.open(f, 'wt') as g: json.dump(out, g)
             print('C29 run', key, 'r_min', m['r_min'], 'traj24', round(out[key]['traj'][-1], 3), 'lat24', round(out[key]['latent'][-1], 3), round(time.time() - t1), flush=True)
-    dump(R29 / 'results/c29_run_complete.json', dict(keys=sorted(out), sha256=sha(f), seconds=time.time() - t0, resources=dict(max_memory_gb=torch.cuda.max_memory_allocated() / 1e9)))
+    dump(R29 / f"results/c29_run{SUF}_complete.json", dict(split=SPLIT, keys=sorted(out), sha256=sha(f), seconds=time.time() - t0, resources=dict(max_memory_gb=torch.cuda.max_memory_allocated() / 1e9)))
     part_analyze()
 
 
 def part_analyze():
-    run = json.load(gzip.open(R29 / 'results/c29_run.json.gz', 'rt')); fitres = read(R29 / 'results/c29_fit.json'); res = dict(maps={}, synthetic_C1=fitres['synthetic']['C1_holds'])
+    run = json.load(gzip.open(R29 / f"results/c29_run{SUF}.json.gz", "rt")); fitres = read(R29 / 'results/c29_fit.json'); res = dict(maps={}, synthetic_C1=fitres['synthetic']['C1_holds'])
     for name, m in fitres['maps'].items():
         cyc = 2 * N3 // math.gcd(N3, m['s']) if m['kind'] == 'shift' else 2 * N3 // m['g']
         rows_ = {int(k.split('/r')[1]): v for k, v in run.items() if v['map'] == name}
@@ -173,7 +199,9 @@ def part_analyze():
     res['C2'] = dict(r_dec={s: res['maps'][f's{s}']['r_dec'] for s in SHIFTS}, rule='r_dec(5) > r_dec(6) and r_dec(1) > r_dec(6); None counts as > 12',
                      verdict='not evaluable' if res['maps']['s6']['r_dec'] is None else 'holds' if rd(5) > rd(6) and rd(1) > rd(6) else 'fails')
     res['C3'] = {s: dict(r_min=rmin(N3, s), r_dec=res['maps'][f's{s}']['r_dec'], r_fit=res['maps'][f's{s}']['r_fit'], equal=res['maps'][f's{s}']['r_dec'] == rmin(N3, s)) for s in SHIFTS}
-    dump(R29 / 'results/c29_verdicts.json', res); print('C29 verdicts', json.dumps(res['C2']), json.dumps(res['C3']), flush=True)
+    rf = R29 / f"results/c29_recon{SUF}.json"; res["recon"] = read(rf) if rf.exists() else None
+    if res["recon"] is not None and not res["recon"]["passes"]: res["C2"]["verdict"] = "not evaluable (reconstruction gate, Amendment 2)"
+    res["split"] = SPLIT; dump(R29 / f"results/c29_verdicts{SUF}.json", res); print('C29 verdicts', json.dumps(res['C2']), json.dumps(res['C3']), flush=True)
 
 
 def main():
