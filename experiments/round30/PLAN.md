@@ -160,3 +160,14 @@ Estimated total: under 10 GPU hours. Two GPUs at most at any time.
 
 Every pre-registered test is reported with its verdict (as expected / against / not evaluable / no expectation) in
 `results/predictions.json`; post hoc analyses are labelled as such. Deviations go to `DEVIATIONS.md` with the time and reason.
+
+## Amendment 0 (2026-12-14, before the lock; no model output seen)
+
+Section 2 and 5 asked that the (item, colour, quantity, status) context of every ID scene and test world occur in no earlier world
+file. A count without any model (`ctx_count.py`, Slurm job on B300q) found only 1–5 such contexts per old item with quantities 2–9
+(25–34 with quantities 1–12), against about 53 needed per item (conf30, dev30, test30). The criterion is therefore narrowed to what
+the frozen editors and the P1-A editors saw: the context must not occur in the round-27 train and dev weekday worlds (the editors'
+training and admission data) nor in the round-29 confirmation worlds, and the conf30, dev30 and test30 contexts are disjoint. About
+100 contexts per old item remain with quantities 2–9, so the quantity range stays 2–9. How many ID contexts also occur in some other
+earlier world file is reported (`prep30_scenes.json`, `context_overlap_any_earlier_file`); the codebooks and start days of every
+block are new in any case.
