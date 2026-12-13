@@ -43,7 +43,7 @@ def a_summary(tag):
 def fig_a(tag):
     V, f = a_summary(tag)
     if V is None: return
-    ST.main_style(); doms = list(V['domains']); fig, axs = plt.subplots(1, len(doms), figsize=(ST.COL_W, 2.3), sharey=True, squeeze=False); axs = axs[0]
+    ST.main_style(); doms = list(V['domains']); fig, axs = plt.subplots(1, len(doms), figsize=(ST.COL_W, 2.5), sharey=True, squeeze=False); axs = axs[0]
     for ax, d in zip(axs, doms):
         c = V['domains'][d]['cells']; N = len(S.states(d)); seeds = lib27d.SEEDS[V['model']]
         med = lambda stem, key: np.median([[s[key] for s in c[f'{stem}_s{x}/plus']] for x in seeds], 0)
@@ -54,7 +54,7 @@ def fig_a(tag):
         ax.plot(K, med('C1', 'COPY'), color=O['vermillion'], lw=.8, ls=(0, (3, 1.5)), label='C1 COPY (median)')
         ax.set_title(d); ax.set_xlabel('step $k$'); ax.set_ylim(-.03, 1.03)
     axs[0].set_ylabel('$M1_k$ (COPY and both lookups)'); fig.legend(*axs[0].get_legend_handles_labels(), loc='upper center', ncol=2, frameon=False, fontsize=7)
-    fig.subplots_adjust(left=.14, right=.98, top=.72, bottom=.17, wspace=.08); out(fig, f'fig29_a_{tag}', [f])
+    fig.subplots_adjust(left=.14, right=.98, top=.64, bottom=.17, wspace=.08); out(fig, f'fig29_a_{tag}', [f])
 
 
 def fig_b():
@@ -69,13 +69,13 @@ def fig_b():
                 ax.scatter(xs, ys, s=6, color=col, zorder=3)
             ax.plot([0, 1], [np.mean([v[m] for v in per[arms[0]].values()]), np.mean([v[m] for v in per[arms[1]].values()])], color=col, lw=1.2,
                     label='horizon 1' if x == 0 else 'horizon 1--4')
-        ax.set_xticks([0, 1]); ax.set_xticklabels(['CE only', 'CE + state L2']); ax.set_ylim(-.03, 1.03); ax.set_title(lab); ax.set_xlim(-.3, 1.3)
+        ax.set_xticks([0, 1]); ax.set_xticklabels(['CE only', 'CE + L2']); ax.set_ylim(-.03, 1.03); ax.set_title(lab); ax.set_xlim(-.3, 1.3)
     fig.legend(*axs[0].get_legend_handles_labels(), loc='upper center', ncol=2, frameon=False); fig.subplots_adjust(left=.12, right=.98, top=.76, bottom=.14, wspace=.35)
     out(fig, 'fig29_b', [f])
 
 
 def fig_c():
-    f = R29 / 'results/c29_verdicts.json'; g = R29 / 'results/c29_fit.json'
+    f = R29 / 'results/c29_verdicts_confirm7.json'; g = R29 / 'results/c29_fit.json'   # Amendment 2: decoded on confirm7
     if not f.exists(): return
     V = read(f); ST.main_style(); fig, ax = plt.subplots(figsize=(ST.COL_W, 2.2)); s = list(range(1, 7))
     ax.plot(s, [V['C3'][str(x)]['r_min'] for x in s], color='0.3', lw=1, marker='s', ms=3, label='theory $N-\\gcd(N,s)$')
@@ -84,6 +84,8 @@ def fig_c():
     pr = {int(k.split('_g')[1]): v for k, v in V['maps'].items() if k.startswith('perm')}
     ax.scatter([x for x in s if math_gcd(12, x) in pr], [pr[math_gcd(12, x)]['r_dec'] or 13 for x in s if math_gcd(12, x) in pr], marker='x', s=14, color=O['vermillion'],
                label='random perm., same cycle type', zorder=4)
+    lo = min(int(r) for r in V['maps']['s6']['by_rank']); cen = [x for x in s if V['C3'][str(x)]['r_dec'] == lo]
+    ax.scatter(cen, [lo - .35] * len(cen), marker='v', s=10, color=O['blue'], zorder=4)   # censored: passes at the smallest tested rank
     ax.set_xlabel('shift $s$ (month, $N=12$)'); ax.set_ylabel('rank'); ax.set_ylim(3.5, 13.5); ax.set_yticks([4, 6, 8, 10, 12]); ax.legend(frameon=False, fontsize=6.5, loc='lower left')
     fig.subplots_adjust(left=.13, right=.98, top=.97, bottom=.18); out(fig, 'fig29_c', [f, g])
 

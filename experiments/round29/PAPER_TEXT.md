@@ -24,11 +24,11 @@ Re-reading the long-chain records with one pairing (same editor, backbone, seed,
 
 **Figure (fig29_sweep).** Oracle-patch layer sweep, Gemma 2 2B dev worlds. The slot is replaced by the clean code of the next state at layer ℓ; curves show copy and PREV accuracy, joint accuracy on two random codebook lookups, and the share of lookup answers that give the code of the original state. Vertical line: the layer of the earlier experiments (10). Lookups read the state before layer 9; copy and PREV read it after.
 
-**Figure (fig29_a).** M1_k (copy and both lookups correct from the same edited vector) along one-way plus chains, Gemma 2 2B at layer 5 (weekday, month). C1 decodes (dashed, copy accuracy) but its write supports neither lookup; S-RRR-(N−2) is usable at step 1 and fails as the chain continues; S-RRR-(N−1) and C3-U4 stay usable.
+**Figure (fig29_a).** M1_k (copy and both lookups correct from the same edited vector) along one-way plus chains, Gemma 2 2B at layer 5 (weekday, month). C1 decodes (dashed, copy accuracy) but its write supports neither lookup; S-RRR-(N−2) is usable at step 1, then loses usability and only partly recovers about every N steps; S-RRR-(N−1) and C3-U4 stay usable (their curves overlap).
 
-**Figure (fig29_b).** 2 × 2 factorial at a fixed budget (Gemma 2 2B, weekday, layer 10, 1200 updates, seeds 90–92). Left: J_k, the share of 160 new worlds with copy, PREV and NEXT all correct at every step up to k, for single-step cross-entropy (C1), plus state loss (C3), unrolled cross-entropy (C1-U4) and both (C3-U4); thin lines are seeds. Right: paired effects on J_2N with two-level bootstrap 95% CIs. The state loss accounts for the whole gain; unrolling adds none.
+**Figure (fig29_b).** 2 × 2 factorial at a fixed budget (Gemma 2 2B, weekday, layer 10, 1200 updates). J_2N (copy, PREV and NEXT all correct at every step of a 14-step chain) and R_2N (copy only) on 160 new worlds, for cross-entropy only vs cross-entropy plus state loss, at training horizon 1 (orange) and 1–4 (green). Dots are seeds 90–92; lines join seed means. The state loss accounts for the whole gain at either horizon; unrolling adds none.
 
-**Figure (fig29_c).** Minimum rank for a shift by s (month, N = 12): exact theory N − gcd(N, s) (squares), BART-base decode threshold for 24-step trajectories from every start state (circles; s = 6 censored at the smallest tested rank, 4), training-residual threshold (triangles), and random permutations with the same cycle type (crosses).
+**Figure (fig29_c).** Minimum rank for a shift by s (month, N = 12): exact theory N − gcd(N, s) (squares), BART-base decode threshold for 24-step trajectories from every start state (circles; the triangle at s = 6 marks that it already passes at the smallest tested rank, 4; decoded on confirm7, see Amendment 2), training-residual threshold (triangles), and random permutations with the same cycle type (crosses).
 
 ## Sentence for the limitations / robustness paragraph (E3)
 
