@@ -194,7 +194,8 @@ def part_analyze():
                        train_resid=v['train_resid'], conf_resid=v['conf_resid']) for r, v in sorted(rows_.items())}
         dec = next((r for r in sorted(tab) if tab[r]['traj24'] >= .90 and tab[r]['traj_2cyc'] >= .90), None)
         fit = next((r for r in range(1, 13) if fitres['train_resid'][name][str(r)] <= .05), None)
-        res['maps'][name] = dict(kind=m['kind'], r_min=m['r_min'], two_cycles=cyc, r_dec=dec, r_fit=fit, by_rank=tab)
+        ok_r = {r: tab[r]["traj24"] >= .90 and tab[r]["traj_2cyc"] >= .90 for r in tab}; stable = next((r for r in sorted(tab) if all(ok_r[q] for q in tab if q >= r)), None)   # descriptive (not locked)
+        res["maps"][name] = dict(kind=m["kind"], r_min=m["r_min"], two_cycles=cyc, r_dec=dec, r_dec_stable=stable, r_fit=fit, by_rank=tab)
     rd = lambda s: res['maps'][f's{s}']['r_dec'] or 13
     res['C2'] = dict(r_dec={s: res['maps'][f's{s}']['r_dec'] for s in SHIFTS}, rule='r_dec(5) > r_dec(6) and r_dec(1) > r_dec(6); None counts as > 12',
                      verdict='not evaluable' if res['maps']['s6']['r_dec'] is None else 'holds' if rd(5) > rd(6) and rd(1) > rd(6) else 'fails')
