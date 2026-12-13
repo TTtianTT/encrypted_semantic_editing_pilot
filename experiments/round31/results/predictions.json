@@ -1,0 +1,42 @@
+{
+ "round": "v20",
+ "tests": {
+  "A/two_laps/qwen3_32b": {
+   "verdict": true,
+   "expected": "holds",
+   "cls": "as expected",
+   "source": "v20 plan l. 66",
+   "detail": "confirmed",
+   "D": 0.19642857142857142,
+   "ci95": [
+    0.1626984126984127,
+    0.23015873015873015
+   ]
+  },
+  "A/two_laps/gemma": {
+   "verdict": false,
+   "expected": "holds",
+   "cls": "against",
+   "source": "v20 plan l. 66",
+   "detail": "existence only (decoding noise material)",
+   "D": 0.10912698412698411,
+   "ci95": [
+    0.07936507936507937,
+    0.14087301587301587
+   ]
+  },
+  "B/DiD_layer5_minus_layer10": {
+   "verdict": true,
+   "expected": "holds",
+   "cls": "as expected",
+   "source": "v20 plan l. 98",
+   "note": "controlled re-test (layer 5 seen); rule of DEVIATIONS 6",
+   "DiD": 0.6666666666666666,
+   "ci95": [
+    0.625,
+    0.7083333333333334
+   ]
+  }
+ },
+ "lock": "2a5612ef4ace5f2bb949263a5b042521b8938589"
+}

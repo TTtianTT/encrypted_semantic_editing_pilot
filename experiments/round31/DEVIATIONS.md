@@ -24,3 +24,7 @@ Appended in order; nothing earlier is rewritten.
    'DiD > 0' and the bootstrap but no pass rule. We count it as went as expected if the scene-bootstrap 95% interval of DiD lies above 0
    and at least two of the three per-seed DiD values are positive (the shape of the round-30 rules), against expectation otherwise. It is
    a controlled re-test on layer-5 data already seen, and is reported as such.
+7. **Descriptive diagnostic after unblinding (no decision rule).** After Experiment A was unblinded we added `diag31.py`: for every
+   in-table wrong lookup answer, the day whose code it is (offset from the target day; whether it is the source day of the prompt's
+   sentence), on conf31 and on the round-30 both-new records. Prompted by the two worked examples, whose lap-2 answers are the source
+   day's codes. Reported as descriptive only.
