@@ -20,7 +20,7 @@ def e1prep(model): return read(R27 / f'results/e1_prep_{model}.json')
 def l27(model, d, sp): return load(R27 / f'local/e1_{model}_{d}_{sp}.pt')
 
 
-def lconf(model, d): return R29 / f'local/a29_{model}_{d}_{CONF}.pt'
+def lconf(model, d, var="A"): return R29 / (f"local/a29_{model}_{d}_{CONF}.pt" if var == "A" else f"local/a2_{model}_{d}_{CONF}.pt")
 
 
 def joint(recs, tasks):
@@ -76,10 +76,83 @@ def part_gate(model, doms):
     res['resources'] = eng.resources(); res['seconds'] = res.get('seconds', 0) + time.time() - t0; dump(of, res)
 
 
+# ---------------------------------------------------------------- Amendment 1 (PLAN 7): dev layer sweep, A' prep
+SWEEP = {'gemma': list(range(1, 13)) + [14, 16, 18], 'qwen3_32b': list(range(2, 29, 2)), 'gemma3_12b': list(range(2, 19, 2))}
+
+
+def part_sweep(model, doms):
+    """dev oracle patch (slot <- clean latent of x+1) at every sweep layer; COPY PREV NEXT LKA LKB; l' by PLAN 7.3."""
+    of = R29 / f'results/a29_gate_{model}.json'; res = read(of); eng = A29Engine(model); t0 = time.time()
+    for d in doms:
+        r = res['domains'][d]
+        if 'sweep' in r and r['sweep'].get('done'): continue
+        if r['passes']['LK'] or not r['passes']['base_LK']: continue
+        N = len(S.states(d)); Ld = l27(model, d, 'dev'); wmap = {w['world_id']: w for w in worlds5(d, 'dev')}; wd = [wmap[i] for i in Ld['world_ids']]; pd = Ld['pos']
+        lays = SWEEP[model]; Xs = lib27d.latents_at(eng, 'COPY', d, wd, pd, lays)
+        pairs = [(i, x) for x in range(N) for i in range(len(wd))]; W = [wd[i] for i, _ in pairs]; X = [x for _, x in pairs]; P = [pd[i] for i, _ in pairs]; Xp = [(x + 1) % N for x in X]
+        sw = r['sweep'] = dict(layers=lays, by_layer={})
+        for l in lays:
+            rec = eval_tasks(eng, d, W, X, Xp, X, P, l, torch.stack([Xs[l][i, (x + 1) % N] for i, x in pairs]), tasks=TASKS[:5])
+            s = summary(rec); cls = {t: dict(__import__('collections').Counter(x['cls'] for x in rec[t])) for t in LK}
+            sw['by_layer'][l] = dict(rates={t: v['rate'] for t, v in s.items()}, classes=cls,
+                                     passes=s['COPY']['rate'] >= GATE['oracle_COPY'] and s['joint_LK']['rate'] >= GATE['oracle_joint'] and s['PREV']['rate'] >= .90)
+            print('A29 sweep', model, d, l, json.dumps({t: round(v['rate'], 3) for t, v in s.items()}), json.dumps(cls), flush=True); dump(of, res)
+        ok = [l for l in lays if l < r['layer'] and sw['by_layer'][l]['passes']]
+        r['l_prime'] = max(ok) if ok else None; sw['rule'] = "PLAN 7.3: deepest sweep layer < l_v with oracle COPY >= .95, joint LK >= .80, PREV >= .90"; sw['done'] = True
+        print('A29 l_prime', model, d, r['l_prime'], flush=True); dump(of, res)
+    res['seconds_sweep'] = res.get('seconds_sweep', 0) + time.time() - t0; dump(of, res)
+
+
+def lfile2(model, d, sp): return R29 / f'local/a2_{model}_{d}_{sp}.pt'
+
+
+def part_prep2(model, doms):
+    """A' (PLAN 7.3) at l': train / dev / confirm29 latents, S-RRR refits, C1 and C3-U4 retrained (round-27 recipe, COPY prompts only)."""
+    gate = read(R29 / f'results/a29_gate_{model}.json'); eng = A29Engine(model); eng.set('COPY', 'weekday'); t0 = time.time(); of = R29 / f'results/a2_prep_{model}.json'
+    res = read(of) if of.exists() else dict(model=model, domains={})
+    for d in doms:
+        lp = gate['domains'][d].get('l_prime')
+        if lp is None or res['domains'].get(d, {}).get('done'): continue
+        r = res['domains'][d] = dict(layer=lp); N = len(S.states(d)); W, P, X = {}, {}, {}; eng.set('COPY', d)
+        for sp in ('train', 'dev'):
+            L = l27(model, d, sp); wmap = {w['world_id']: w for w in worlds5(d, sp)}; W[sp] = [wmap[i] for i in L['world_ids']]; P[sp] = L['pos']
+        Lc = load(lconf(model, d)); wmap = {w['world_id']: w for w in worlds29(d, CONF)}; W[CONF] = [wmap[i] for i in Lc['world_ids']]; P[CONF] = Lc['pos']
+        for sp in ('train', 'dev', CONF):
+            X[sp] = lib27d.latents_at(eng, 'COPY', d, W[sp], P[sp], [lp])[lp]
+            save(lfile2(model, d, sp), dict(latents=X[sp], pos=P[sp], world_ids=[w['world_id'] for w in W[sp]], layer=lp))
+        r['latents_sha256'] = {sp: sha(lfile2(model, d, sp)) for sp in X}
+        fits, info = fit_srrr_X(X['train'], {op: next_idx(d, op) for op in ('plus', 'minus')}, [N - 1, N - 2])
+        save(lfile2(model, d, 'fits'), dict(fits=fits, ranks=[N - 1, N - 2], layer=lp)); r['fits_sha256'] = sha(lfile2(model, d, 'fits'))
+        r['srrr_dev_single'] = {N - k: DP.single(eng, d, W['dev'], P['dev'], X['dev'], lp, DP.lin(fits['plus', N - k]), ops=('plus',))['rate'] for k in (1, 2)}
+        r['editors'] = {}; dump(of, res)
+        for v, upd in (('C1', 600), ('C3U4', 1200)):
+            for s in lib27d.SEEDS[model]:
+                def run(u):
+                    ed, hist = DP.train_editor(eng, d, W['train'], P['train'], X['train'], lp, s, v == 'C3U4', u); step = lib27d.step_of(ed)
+                    dv = DP.chain_rate(eng, d, W['dev'], P['dev'], X['dev'], lp, step, ['plus'] * 4) if v == 'C3U4' else DP.single(eng, d, W['dev'], P['dev'], X['dev'], lp, step)
+                    f = R29 / f'local/a2_{model}_{v}_{d}_s{s}_u{u}.pt'; save(f, dict(editor={k: x.cpu() for k, x in ed.state_dict().items()}, seed=s, layer=lp, variant=v, updates=u, dev=dv))
+                    write(R29 / f'results/train29/a2_{model}_{v}_{d}_s{s}_u{u}.jsonl', hist); return dv, f
+                t1 = time.time(); dv, f = run(upd); rec = dict(updates=upd, dev=dv, admitted=dv['rate'] >= .90)
+                if not rec['admitted']: dv2, f = run(2 * upd); rec = dict(updates=2 * upd, dev=dv2, first=dv, admitted=dv2['rate'] >= .90, note=None if dv2['rate'] >= .90 else 'cannot learn')
+                rec |= dict(path=str(f.relative_to(R29)), sha256=sha(f), seconds=time.time() - t1); r['editors'][f'{v}/s{s}'] = rec
+                print('A2 editor', model, d, v, s, rec['updates'], round(rec['dev']['rate'], 3), rec['admitted'], round(rec['seconds']), flush=True); dump(of, res)
+        r['done'] = True; dump(of, res)
+    res['resources'] = eng.resources(); res['seconds'] = res.get('seconds', 0) + time.time() - t0; dump(of, res)
+
+
+def cells_a2(model, d):
+    N = len(S.states(d)); F = load(lfile2(model, d, 'fits')); out = {}
+    for rk in (N - 1, N - 2): out[f'SRRR{rk}'] = (DP.lin(F['fits']['plus', rk]), DP.lin(F['fits']['minus', rk]))
+    for key, e in read(R29 / f'results/a2_prep_{model}.json')['domains'][d]['editors'].items():
+        v, s = key.split('/'); st = lib27d.load_step(R29 / e['path']); out[f'{v}_{s}'] = (st, st)
+    return out
+
+
 # ---------------------------------------------------------------- run (after the lock)
-def cells(model, d):
-    """S-RRR-(N-1), S-RRR-(N-2) and the trained C1 / C3-U4 editors (round 27), as step functions (op, V) -> V."""
-    N = len(S.states(d)); F = load(R27 / f'local/e1_{model}_{d}_fits.pt'); out = {}
+def cells(model, d, var="A"):
+    """S-RRR-(N-1), S-RRR-(N-2) and the trained C1 / C3-U4 editors (round 27), as step functions (op, V) -> V. var A2: the layer-l' refits / retrained editors (results/a2_prep_<model>.json)."""
+    if var == "A2": return cells_a2(model, d)
+    N = len(S.states(d)); F = load(R27 / f"local/e1_{model}_{d}_fits.pt"); out = {}
     for rk in (N - 1, N - 2): fp, fm = DP.lin(F['fits']['plus', rk]), DP.lin(F['fits']['minus', rk]); out[f'SRRR{rk}'] = (fp, fm)
     for key, e in e1prep(model)['domains'][d]['editors'].items():
         v, s = key.split('/')
@@ -100,13 +173,13 @@ def strip(steps):
     return steps          # every per-world record is kept, with its decoded text (raw results)
 
 
-def part_run(model, doms, editors_fn=None, tag=None, lock=None, minus_full=False):
+def part_run(model, doms, editors_fn=None, tag=None, lock=None, minus_full=False, var="A"):
     lock = lock or LOCK; assert lock.exists() and read(lock).get('locked') is True, f'confirmation decodes only after {lock.name}'; lk = read(lock)
     gate = read(R29 / f'results/a29_gate_{model}.json'); eng = A29Engine(model); t0 = time.time(); tag = tag or model
     f = R29 / f'results/a29_run_{tag}.json.gz'; out = json.load(gzip.open(f, 'rt')) if f.exists() else {}
     for d in doms:
-        g = gate['domains'][d]; layer = g['layer']; N = len(S.states(d)); L = load(lconf(model, d)); X = L['latents']; pos = L['pos']
-        assert sha(lconf(model, d)) == lk['data'][model][d]['confirm29_latents_sha256'] and sha(wfile29(d)) == lk['data'][model][d]['worlds_sha256']
+        g = gate["domains"][d]; layer = g["layer"] if var == "A" else g["l_prime"]; N = len(S.states(d)); L = load(lconf(model, d, var)); X = L['latents']; pos = L['pos']
+        assert sha(lconf(model, d, var)) == lk['data'][model][d]['confirm29_latents_sha256'] and sha(wfile29(d)) == lk['data'][model][d]['worlds_sha256']
         wmap = {w['world_id']: w for w in worlds29(d, CONF)}; ws = [wmap[i] for i in L['world_ids']]; x0 = [w['start_state'] for w in ws]
         def save_():
             with gzip.open(f, "wt") as g: json.dump(out, g)
@@ -126,7 +199,7 @@ def part_run(model, doms, editors_fn=None, tag=None, lock=None, minus_full=False
                     tg = [(s + k) % N for s in x0]; V = X[torch.arange(len(ws)), torch.tensor(tg)]
                     steps.append(dict(states=tg, recs=eval_tasks(eng, d, ws, x0, tg, x0, pos, layer, V, TASKS if k == 1 else TASKS[:5])))
                 out[key] = dict(world_ids=L['world_ids'], start=x0, steps=strip(steps)); save_(); print('A29 oracle plus done', model, d, flush=True)
-        fns_all = editors_fn(d) if editors_fn is not None else cells(model, d)
+        fns_all = editors_fn(d) if editors_fn is not None else cells(model, d, var)
         for name, fns in fns_all.items():
             for op, n in (('plus', 2 * N), ('minus', 2 * N if minus_full else 1)):
                 key = f'{d}/{name}/{op}'
@@ -203,7 +276,9 @@ def part_analyze(model, doms, tag=None):
     tag = tag or model; run = json.load(gzip.open(R29 / f'results/a29_run_{tag}.json.gz', 'rt')); gate = read(R29 / f'results/a29_gate_{model}.json')
     seeds = list(lib27d.SEEDS[model]); res = dict(model=model, domains={}, against_expectation=[])
     for d in doms:
-        task = gate['domains'][d]['task']; r = analyze_domain(run, d, seeds, task or 'LK'); r['evaluable'] = task is not None; res['domains'][d] = r
+        task = gate["domains"][d]["task"] if not tag.endswith("_A2") else ("LK" if gate["domains"][d].get("l_prime") is not None else None)
+        if tag.endswith("_A2") and task is None: continue
+        r = analyze_domain(run, d, seeds, task or 'LK'); r['evaluable'] = task is not None; res['domains'][d] = r
         for h, v in r['hypotheses'].items():
             if v['verdict'] == 'fails': res['against_expectation'].append(f'{d}/{h}')
         print('A29 verdicts', model, d, json.dumps({h: v['verdict'] for h, v in r['hypotheses'].items()}), json.dumps(r['hypotheses']['A1']['delta_per_seed']), flush=True)
@@ -212,9 +287,13 @@ def part_analyze(model, doms, tag=None):
 
 def main():
     require_slurm(); part = sys.argv[sys.argv.index('--part') + 1]; model = sys.argv[sys.argv.index('--model') + 1]; doms = sys.argv[sys.argv.index('--domains') + 1].split('+')
-    if part == 'gate': part_gate(model, doms)
-    elif part == 'run': part_run(model, doms); part_analyze(model, doms)
-    elif part == 'analyze': part_analyze(model, doms)
+    var = sys.argv[sys.argv.index('--variant') + 1] if '--variant' in sys.argv else 'A'
+    tag = model if var == 'A' else f'{model}_A2'; lock = LOCK if var == 'A' else R29 / 'protocol_A2.json'
+    if part == 'gate': part_gate(model, doms); part_sweep(model, doms)
+    elif part == 'sweep': part_sweep(model, doms)
+    elif part == 'prep2': part_prep2(model, doms)
+    elif part == 'run': part_run(model, doms, tag=tag, lock=lock, var=var); part_analyze(model, doms, tag=tag)
+    elif part == 'analyze': part_analyze(model, doms, tag=tag)
 
 
 if __name__ == '__main__':
