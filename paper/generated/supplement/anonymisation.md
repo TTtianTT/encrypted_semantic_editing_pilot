@@ -29,7 +29,16 @@ checked against the file in the package. Files not listed are unchanged.
 | `experiments/composability_mechanisms_v8/prep_do.py` | `d5f1c077ca6751f77cd43af1acb4ec21e2241e3a06e24fe5df672038782afe3c` | `1a8d513c907fc6e3775f6b69cb27185a2ab2f4df853b420017d48124e29593f5` |
 | `experiments/composability_mechanisms_v8/protocol.json` | `639a3fd5334e11a9803360e95da042a15401466085582d09f016a2baf43875f6` | `637880bd13ad9191369e7471d09392f027132c5bfe849ca256dd06cbca15a5bc` |
 | `experiments/composability_mechanisms_v9/lib10.py` | `e3874f7e27ede4b42c6c8093c8878b0917b82a7a1ae69d92c7e1e75fa84e8fc7` | `a92dad16d0b4e9587c2f4cef1a309d0c92c6f9c989bab52f52399edb01d68baf` |
+| `experiments/round27/dlib.py` | `7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277` | `149ca39f2f9a4bd11d30d0016442a4a63fa6f38903afe33771eb21e397bc69fe` |
+| `experiments/round27/job_cpu.slurm` | `ff9fe248961210f5f8a72325d9fbd91c613aa5ca6377c1192c035a3f450df3f6` | `cbd25aaf848a144097045b7d1563b29940095f897ffa48947c953e9c53bc1dbc` |
+| `experiments/round27/job_gpu.slurm` | `99f7804d342d4602e0945751508011cf0a6cce595f8f5b0733a38f0bc6b38bed` | `aa5b60e190172885a6c389e8422d3d84a99840c244ee2144cded04fb3169d5db` |
+| `experiments/round27/lib11.py` | `d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4` | `f2f8b57b23ad77d0468753c3bdcc83de258d8356185eebc88a592c2840a93ed3` |
+| `experiments/round27/lib15.py` | `e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632` | `3b677212d55332a00c215be6dc706575fdb55aa65d196cb445acd7ce428bbda1` |
+| `experiments/round29/job_cpu.slurm` | `b5e7db3273e683b452d5f5ba6b67fc8c01b2fec1f9f88248e3f680e094190964` | `a189346b6d9d0dfb22a5a18ad469944bd48b461a9f02905dbb9d882dc370e15b` |
+| `experiments/round29/job_gpu.slurm` | `9daaa4a52e89b10f37ba237d4265d89c86b6fe1863a195c447a1d820a4f31c5c` | `ac3d4b9e67c981971b7be7aec50840416b968a042e99faac05de16f82b471758` |
+| `experiments/round29/paper_b300.slurm` | `4fc39c99aa406b4effa76146febf37b288ad35997aafbae1c9f42eba4907c1e9` | `ce6d28e9de17dea50263c133f781e72d2c757834633feb68d8828c6968a4f048` |
+| `experiments/round29/protocol_C2.json` | `d77e689d34dc8fbacbd389b8e1220bcd0733f8cebdd55c74f3f6d12dd0b88464` | `8564b299646bb51a10a343948729cb4312cd9984fdc05e311468e3f69f960440` |
 | `paper/job_cpu.slurm` | `851e0038007755c472e8268e3f73abd6ad30a377b510f3e15beb35f9cc253c2e` | `9c35fd528f5c968b9374e8cc2ce00ac9f1f5a2af9a3235f30eb7553d64aa3033` |
-| `paper/scripts/reproduce_md.py` | `d882727f4888bcb547f1e79fd1f17e4bbb6553d2f5f67bead90997193642b0f7` | `8232d0d028c7898c9d116e49297eeaae8b60c9a44ea3c3929236c753b3315e48` |
+| `paper/scripts/reproduce_md.py` | `1e0808b2ee17f220fc0f1dc65d121fb778055ff8cbf331f766ee48aa8018b6cd` | `0772282d54d9d43b043eed674992ad8bbb4ab0f07850d61db81900c5701aed0a` |
 
-24 files changed.
+33 files changed.

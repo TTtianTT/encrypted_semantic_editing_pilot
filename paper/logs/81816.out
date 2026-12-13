@@ -1,0 +1,24 @@
+=== STEP paper/scripts/r29_audit.py (00:40:20)
+r29_audit qwen3_32b weekday {'SRRR_N1': (159, 159, 160), 'SRRR_N2': (147, 147, 160), 'C1_s87': (7, 7, 160), 'C1_s88': (1, 1, 160), 'C1_s89': (2, 2, 160), 'C3U4_s87': (159, 159, 160), 'C3U4_s88': (159, 159, 160), 'C3U4_s89': (159, 159, 160)}
+r29_audit gemma_A2 weekday {'SRRR_N1': (156, 156, 160), 'SRRR_N2': (152, 152, 160), 'C1_s84': (2, 2, 160), 'C1_s85': (2, 1, 160), 'C1_s86': (1, 1, 160), 'C3U4_s84': (155, 155, 160), 'C3U4_s85': (156, 156, 160), 'C3U4_s86': (156, 156, 160)}
+r29_audit gemma_A2 month {'SRRR_N1': (160, 160, 160), 'SRRR_N2': (160, 160, 160), 'C1_s84': (2, 2, 160), 'C1_s85': (1, 1, 160), 'C1_s86': (1, 1, 160), 'C3U4_s84': (160, 160, 160), 'C3U4_s85': (160, 160, 160), 'C3U4_s86': (160, 160, 160)}
+r29_audit gemma_L10 weekday {'SRRR_N1': (0, 0, 160), 'SRRR_N2': (0, 0, 160), 'C1_s84': (0, 0, 160), 'C1_s85': (0, 0, 160), 'C1_s86': (0, 0, 160), 'C3U4_s84': (0, 0, 160), 'C3U4_s85': (0, 0, 160), 'C3U4_s86': (0, 0, 160)}
+r29_audit gemma_L10 month {'SRRR_N1': (0, 0, 160), 'SRRR_N2': (0, 0, 160), 'C1_s84': (0, 0, 160), 'C1_s85': (0, 0, 160), 'C1_s86': (0, 0, 160), 'C3U4_s84': (0, 0, 160), 'C3U4_s85': (0, 0, 160), 'C3U4_s86': (0, 0, 160)}
+r29_audit tuesday {"old_confirm": {"records": 2240, "errors": 167, "errors_by_edited_state": {"1": 167}, "parsed_answer_of_errors": {"1": 167}, "texts_kept": false}, "confirm29": {"records": 2240, "errors": 200, "errors_by_edited_state": {"1": 200}, "classes": {"last_day_word_correct": 119, "truncated": 81}, "note": "last_day_word_correct: the output ends (sentence-final punctuation) and its last day word is the right answer; truncated: no sentence-final punctuation within the 16-token limit"}, "confirm29_last_word": {"U1": 151, "Ubar2N": 114, "n": 160}, "confirm29_locked_parser": {"U1": 142, "Ubar2N": 50, "n": 160}}
+r29_audit regression A1 qwen3_32b/weekday True
+r29_audit counterexample qwen3_32b/weekday {'s87': (61, 158), 's88': (3, 158), 's89': (0, 158)}
+r29_audit regression A1 gemma_A2/weekday True
+r29_audit counterexample gemma_A2/weekday {'s84': (9, 153), 's85': (10, 154), 's86': (21, 154)}
+r29_audit regression A1 gemma_A2/month True
+r29_audit counterexample gemma_A2/month {'s84': (0, 160), 's85': (0, 160), 's86': (2, 160)}
+r29_audit regression A1 gemma_L10/weekday True
+r29_audit counterexample gemma_L10/weekday {'s84': (0, 0), 's85': (0, 0), 's86': (0, 0)}
+r29_audit regression A1 gemma_L10/month True
+r29_audit counterexample gemma_L10/month {'s84': (0, 0), 's85': (0, 0), 's86': (0, 0)}
+wrote paper/generated/r29_audit.json
+=== STEP paper/scripts/r29_prefix.py (00:40:23)
+r29_prefix gemma weekday {"train": {"unique_pre_slot": 8, "unique_with_slot": 56, "worlds": 96, "with_slot": 96, "slot_pos_min": 10, "slot_pos_max": 10, "len_min": 40, "len_max": 40, "objects": ["book", "box", "cup", "key", "lamp", "parcel", "sensor", "ticket"]}, "dev": {"unique_pre_slot": 8, "unique_with_slot": 56, "worlds": 32, "with_slot": 32, "slot_pos_min": 10, "slot_pos_max": 10, "len_min": 40, "len_max": 40, "objects": ["book", "box", "cup", "key", "lamp", "parcel", "sensor", "ticket"]}, "confirm29": {"unique_pre_slot": 8, "unique_with_slot": 56, "worlds": 160, "with_slot": 160, "slot_pos_min": 10, "slot_pos_ma
+r29_prefix gemma month {"train": {"unique_pre_slot": 8, "unique_with_slot": 96, "worlds": 96, "with_slot": 96, "slot_pos_min": 10, "slot_pos_max": 10, "len_min": 40, "len_max": 40, "objects": ["book", "box", "cup", "key", "lamp", "parcel", "sensor", "ticket"]}, "dev": {"unique_pre_slot": 8, "unique_with_slot": 96, "worlds": 32, "with_slot": 32, "slot_pos_min": 10, "slot_pos_max": 10, "len_min": 40, "len_max": 40, "objects": ["book", "box", "cup", "key", "lamp", "parcel", "sensor", "ticket"]}, "confirm29": {"unique_pre_slot": 8, "unique_with_slot": 96, "worlds": 160, "with_slot": 160, "slot_pos_min": 10, "slot_pos_ma
+r29_prefix qwen3_32b weekday {"train": {"unique_pre_slot": 8, "unique_with_slot": 56, "worlds": 96, "with_slot": 96, "slot_pos_min": 9, "slot_pos_max": 9, "len_min": 42, "len_max": 42, "objects": ["book", "box", "cup", "key", "lamp", "parcel", "sensor", "ticket"]}, "dev": {"unique_pre_slot": 8, "unique_with_slot": 56, "worlds": 32, "with_slot": 32, "slot_pos_min": 9, "slot_pos_max": 9, "len_min": 42, "len_max": 42, "objects": ["book", "box", "cup", "key", "lamp", "parcel", "sensor", "ticket"]}, "confirm29": {"unique_pre_slot": 8, "unique_with_slot": 56, "worlds": 160, "with_slot": 160, "slot_pos_min": 9, "slot_pos_max": 9
+wrote paper/generated/r29_prefix.json
+=== DONE (00:41:04)

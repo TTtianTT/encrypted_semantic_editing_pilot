@@ -416,10 +416,10 @@ C1-P is C1-slot (rank \CLmetaRank, from the identity, one editor per operation, 
 \CLmetaUpdatesOneStep{} updates; seeds 81--83) with its update projected onto the subspace that SS-P uses, the top $N-1$ principal
 directions of the world-centred clean slot codes of the training worlds (Appendix~\ref{app:implementation}); C1-R projects onto a random
 subspace of the same dimension, at principal angles of \CLeightyoneAngleMin--\CLeightyoneAngleMax{} degrees to it. An editor whose dev
-$R_1$ missed 0.90 on either path was trained again for \CLmetaUpdatesUnrolled{} updates; every editor was then evaluated,
+$R_1$ missed \CLeightyoneThrLearn{} on either path was trained again for \CLmetaUpdatesUnrolled{} updates; every editor was then evaluated,
 admitted or not, on the 160 confirmation worlds of the fifth round. A seed is H-P-state if its one-way $\Rk{2N}$ is at least
-0.90 on both paths and $D\le\Dlo$, H-P-instr if $R_1\ge0.90$ on both paths, $D\ge\Dhi$ and both one-way
-$\Rk{2N}$ are at most 0.50, and H-P-none if $R_1<0.50$ on both paths; a cell takes the class of at least two of its three seeds and is
+\CLeightyoneThrState{} on both paths and $D\le\Dlo$, H-P-instr if $R_1\ge\CLeightyoneThrLearnBd$ on both paths, $D\ge\Dhi$ and both one-way
+$\Rk{2N}$ are at most \CLeightyoneThrMid, and H-P-none if $R_1<\CLeightyoneThrNone$ on both paths; a cell takes the class of at least two of its three seeds and is
 mixed otherwise. We had no expectation for C1-P and expected C1-R not to be H-P-state in any cell.
 
 On BART-base every C1-P seed learns both first steps ($R_1=\CLeightyoneBartPROneMin$) with a write that the locked readout reads as the

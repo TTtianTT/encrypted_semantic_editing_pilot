@@ -17,6 +17,7 @@ lock_commits:
   v15: d43eca552f5b393b1902e8556b82811a53c7b405
   v16: 3fd90d1cc0253bd16836ae0b340d635bb75389e0
   v17: bae7b372a83d170861e5c8cd508677c8e9323917
+  v18: 6a32b33411378d439657fdc073ee8beec673c8b9
 claims:
 - id: CL1
   zh: 单步解码正确 ≠ 可组合
@@ -2549,6 +2550,7 @@ claims:
     experiments/composability_mechanisms_v9/results/st.json: 5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5
     experiments/composability_mechanisms_v9/run_ledger.json: 1e3c48e72a572e3d6d4d0515adde95b6a4c38e2e2164ae2958713e96849b6f89
     experiments/round27/protocol_lock.json: 367cc36b4e39f4442d13a2baa2acb0de15d869582066eee36f41b4fd57faa9f9
+    experiments/round29/protocol_lock.json: dc9edba9dfc9a950c514a675409281817368594215258e7ce199da174467ba64
     experiments/symmetry_composability_v1/protocol.json: 34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1
     experiments/symmetry_composability_v1/protocol_lock.json: 5750c199bcdd2e7009f69a2401a3a2086bedfd5a2a517cb9b0357191ce6dcead
     experiments/symmetry_composability_v1/run_ledger.json: 50bdb0b80c0f260c9f873e854483dfd8ce6eb1e9ef787d0836a2fddb7b76ca6f
@@ -2640,8 +2642,8 @@ claims:
     note: null
     pending: false
   - macro: CLmetaRounds
-    value: 17
-    text: '17'
+    value: 18
+    text: '18'
     source: derived:rounds_locked
     path: null
     note: preregistered rounds with a lock commit; regenerate after v8
@@ -5040,6 +5042,8 @@ claims:
     path: null
     note: null
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLtwentyfourSCOneRtwoCells
     value: 3
     text: '3'
@@ -6724,7 +6728,7 @@ claims:
   lock_commits: {}
   evidence:
     experiments/composability_mechanisms_v9/results/dr.json: ca27acb1183320b7d38ca0cf675f17e2e42e1ecc54e350efd78836ee4cc8a012
-    paper/generated/predictions_all.json: cb7ee751b038c3bc3fe63f797be2bc8c412391abf66d21285771aca5ab30ec8d
+    paper/generated/predictions_all.json: 34ef9f28d150abf199e107a9ee11ea1c96b8fdca06a30f911d2660ef68dc6cd3
   numbers:
   - macro: CLthirtysevenConditions
     value: 17
@@ -6840,18 +6844,18 @@ claims:
     experiments/composability_mechanisms_v13/results/analysis14.json: 64a6ca525926527ebf50737cb52c25274464d4329fd114a95c9833afec4e650c
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
     experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
-    paper/generated/expectations.json: d131ec5087b5e8eb35c96fd74cbe1133d92810e8764efd91c1bad6c85cb69949
+    paper/generated/expectations.json: 29dcf7f161b3428faf1a648d8c53a40f21dddd339c6788a7d2cd52505062d209
   numbers:
   - macro: CLthirtyeightTotal
-    value: 506
-    text: '506'
+    value: 541
+    text: '541'
     source: paper/generated/expectations.json
     path: all/total
     note: null
     pending: false
   - macro: CLthirtyeightDecided
-    value: 200
-    text: '200'
+    value: 202
+    text: '202'
     source: derived:r7_decided_total
     path: null
     note: null
@@ -6871,49 +6875,49 @@ claims:
     note: null
     pending: false
   - macro: CLthirtyeightNone
-    value: 73
-    text: '73'
+    value: 75
+    text: '75'
     source: paper/generated/expectations.json
     path: all/decided_no_expectation
     note: null
     pending: false
   - macro: CLthirtyeightConfirmed
-    value: 187
-    text: '187'
+    value: 207
+    text: '207'
     source: paper/generated/expectations.json
     path: all/confirmed
     note: null
     pending: false
   - macro: CLthirtyeightWritten
-    value: 180
-    text: '180'
+    value: 213
+    text: '213'
     source: paper/generated/expectations.json
     path: all/written
     note: entries whose plan named a hypothesis (any outcome)
     pending: false
   - macro: CLthirtyeightStrict
-    value: 152
-    text: '152'
+    value: 185
+    text: '185'
     source: paper/generated/expectations.json
     path: all/strict_written
     note: null
     pending: false
   - macro: CLthirtyeightRatePublished
-    value: 0.7648221343873518
+    value: 0.756007393715342
     text: '0.76'
     source: paper/generated/expectations.json
     path: all/rate_published
     note: (confirmed + decided) / all
     pending: false
   - macro: CLthirtyeightRateExpected
-    value: 0.5770750988142292
+    value: 0.5767097966728281
     text: '0.58'
     source: paper/generated/expectations.json
     path: all/rate_expected
     note: (confirmed + decided as expected) / all
     pending: false
   - macro: CLthirtyeightRateExpectedExcl
-    value: 0.674364896073903
+    value: 0.6695278969957081
     text: '0.67'
     source: paper/generated/expectations.json
     path: all/rate_expected_excl_none
@@ -7175,6 +7179,8 @@ claims:
     path: null
     note: max over all PC editors of one-way plus, minus and alternating R_2N
     pending: false
+    fmt: '{:.2f}'
+    round: up
   - macro: CLthirtyninePevalMin
     value: 1.0
     text: '1.00'
@@ -10897,7 +10903,7 @@ claims:
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
     experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
     experiments/composability_mechanisms_v8/results/predictions.json: 526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09
-    paper/generated/predictions_all.json: cb7ee751b038c3bc3fe63f797be2bc8c412391abf66d21285771aca5ab30ec8d
+    paper/generated/predictions_all.json: 34ef9f28d150abf199e107a9ee11ea1c96b8fdca06a30f911d2660ef68dc6cd3
   numbers:
   - macro: CLseventyfourAllLocked
     value: 7
@@ -11748,6 +11754,7 @@ claims:
   lock_commits:
     v17: bae7b372a83d170861e5c8cd508677c8e9323917
   evidence:
+    experiments/round27/protocol_E2.json: aaa40ac06d30ad85dbbf71fe4e19ab01b380b976bb32e25ad3d38fa6b09d7ab4
     experiments/round27/results/e2_subspaces_bart.json: fc3db3981fdd4b0b40cf26cc5a81b0eed01a23f58a8dfa8b84bc77ec0a217ad7
     experiments/round27/results/e2_subspaces_t5.json: 0448d3ecce0b24a69b88ee6c39899a9ec4af6e9801ef275f1908d43995a0b161
     experiments/round27/results/e2_verdicts.json: b60795439dbfe3eae48152a92350ac7bcc186812db1d6ca4431e77561632af29
@@ -11788,6 +11795,51 @@ claims:
     source: derived:e2_p_r2n_max
     path: null
     note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLeightyoneThrLearn
+    value: 0.9
+    text: '0.90'
+    source: derived:e2_thr_learn
+    path: null
+    note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLeightyoneThrLearnBd
+    value: 0.9
+    text: '0.90'
+    source: derived:e2_thr_learn
+    path: null
+    note: 'round 30 v1: the same threshold after a bound (exact)'
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLeightyoneThrState
+    value: 0.9
+    text: '0.90'
+    source: derived:e2_thr_state
+    path: null
+    note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLeightyoneThrMid
+    value: 0.5
+    text: '0.50'
+    source: derived:e2_thr_mid
+    path: null
+    note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLeightyoneThrNone
+    value: 0.5
+    text: '0.50'
+    source: derived:e2_thr_none
+    path: null
+    note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'
     pending: false
     fmt: '{:.2f}'
     round: up
@@ -12006,6 +12058,1012 @@ claims:
     pending: false
     fmt: '{:.2f}'
     round: up
+- id: CL83
+  zh: 第十八轮 A/A′（锁定）：同一个编辑后的槽位向量同时交给复述（COPY）和两张临时随机码表的查表（LKA、LKB）。C1 让模型在每个世界复述目标，但两表同时答对很少（Qwen3
+    32B 10/480，Gemma 2 2B 5/480 与 4/480）；S-RRR-(N−1) 为 159/160、156/160、160/160。配对差
+    ΔM1 的两级区间下界都大于 0。Gemma 在预注册的第 10 层连干净目标也查不到（0/224、0/384），按修正 1 在 dev 上选第 5 层；第
+    10 层的查表结果不可评估。
+  en: Decodable is not usable - the vector a decoder-trained editor writes is copied
+    correctly in every world but supports two codebook lookups in almost none, whereas
+    a state write supports them in nearly every world (Qwen3 32B layer 28; Gemma 2
+    2B layer 5 after the dev gate failed at layer 10).
+  nature: confirmed (eighteenth round, units A and A′); A1, A2, A4 and A6 held in
+    all three evaluable model-domain cells, as expected; the six tests of the Gemma
+    layer-10 run are not evaluable (its dev gate failed for the clean target)
+  predictions:
+  - v18/A/qwen3_32b/weekday/A1
+  - v18/A/qwen3_32b/weekday/A2
+  - v18/A/qwen3_32b/weekday/A4
+  - v18/A/qwen3_32b/weekday/A6
+  - v18/A2/gemma/weekday/A1
+  - v18/A2/gemma/weekday/A2
+  - v18/A2/gemma/weekday/A4
+  - v18/A2/gemma/weekday/A6
+  - v18/A2/gemma/month/A1
+  - v18/A2/gemma/month/A2
+  - v18/A2/gemma/month/A4
+  - v18/A2/gemma/month/A6
+  counter_predictions:
+  - v18/A/gemma/weekday/A1
+  - v18/A/gemma/month/A1
+  exploratory_sources: []
+  figures:
+  - fig1
+  lock_commits:
+    v18: 6a32b33411378d439657fdc073ee8beec673c8b9
+  evidence:
+    experiments/round29/results/a29_gate_gemma.json: 27585c0c4148f0cf55802c7fa87bc9395855bc2c8ac7276065c4158a30ffcfb7
+    paper/generated/r29_audit.json: a6b2609f8379bdcfad0c76e06bfdec4eaf7b844120b6f1b69b90949fbadb4f35
+    paper/generated/r29_prefix.json: ee1fd91be1a2c46d0ca666585d1a9ab652b2fd5bb1d19d8cb770c0b49c5a8db4
+  numbers:
+  - macro: CLeightythreeQCOneMOne
+    value: 10
+    text: '10'
+    source: derived:r29_Q_c1_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGWCOneMOne
+    value: 5
+    text: '5'
+    source: derived:r29_GW_c1_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGMCOneMOne
+    value: 4
+    text: '4'
+    source: derived:r29_GM_c1_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQCOneMOneStrict
+    value: 10
+    text: '10'
+    source: derived:r29_Q_c1_m1_strict
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGWCOneMOneStrict
+    value: 4
+    text: '4'
+    source: derived:r29_GW_c1_m1_strict
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGMCOneMOneStrict
+    value: 4
+    text: '4'
+    source: derived:r29_GM_c1_m1_strict
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeCOneN
+    value: 480
+    text: '480'
+    source: derived:r29_Q_c1_n
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQCOneCopy
+    value: 480
+    text: '480'
+    source: derived:r29_Q_c1_copy
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGWCOneCopy
+    value: 480
+    text: '480'
+    source: derived:r29_GW_c1_copy
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGMCOneCopy
+    value: 480
+    text: '480'
+    source: derived:r29_GM_c1_copy
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQSRRRMOne
+    value: 159
+    text: '159'
+    source: derived:r29_Q_srrr_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGWSRRRMOne
+    value: 156
+    text: '156'
+    source: derived:r29_GW_srrr_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGMSRRRMOne
+    value: 160
+    text: '160'
+    source: derived:r29_GM_srrr_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeN
+    value: 160
+    text: '160'
+    source: derived:r29_Q_n
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQDelta
+    value: 0.9729166666666667
+    text: '0.97'
+    source: derived:r29_Q_delta
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQDeltaLo
+    value: 0.9395833333333333
+    text: '0.94'
+    source: derived:r29_Q_delta_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQDeltaHi
+    value: 0.9958333333333333
+    text: '1.00'
+    source: derived:r29_Q_delta_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGWDelta
+    value: 0.9645833333333333
+    text: '0.96'
+    source: derived:r29_GW_delta
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGWDeltaLo
+    value: 0.9333333333333333
+    text: '0.93'
+    source: derived:r29_GW_delta_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGWDeltaHi
+    value: 0.9875
+    text: '0.99'
+    source: derived:r29_GW_delta_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGMDelta
+    value: 0.9916666666666667
+    text: '0.99'
+    source: derived:r29_GM_delta
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGMDeltaLo
+    value: 0.9770833333333333
+    text: '0.98'
+    source: derived:r29_GM_delta_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGMDeltaHi
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_GM_delta_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeDeltaSeedMin
+    value: 0.95
+    text: '0.95'
+    source: derived:r29_delta_seed_min
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLeightythreeSRRRCFMin
+    value: 156
+    text: '156'
+    source: derived:r29_srrr_cf_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeCOneCFMax
+    value: 0
+    text: '0'
+    source: derived:r29_c1_cf_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeCOneChangeMin
+    value: 49
+    text: '49'
+    source: derived:r29_c1_change_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeCOneChangeMax
+    value: 127
+    text: '127'
+    source: derived:r29_c1_change_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQSrcLo
+    value: 0.5755395683453237
+    text: '0.58'
+    source: derived:r29_Q_c1_src_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeQSrcHi
+    value: 0.7115384615384616
+    text: '0.71'
+    source: derived:r29_Q_c1_src_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGSrcLo
+    value: 0.16901408450704225
+    text: '0.17'
+    source: derived:r29_G_c1_src_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeGSrcHi
+    value: 0.46938775510204084
+    text: '0.47'
+    source: derived:r29_G_c1_src_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeCthreeMOneMin
+    value: 155
+    text: '155'
+    source: derived:r29_c3_m1_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeOracleMOneMin
+    value: 156
+    text: '156'
+    source: derived:r29_oracle_m1_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeUneditedLKMin
+    value: 160
+    text: '160'
+    source: derived:r29_unedited_lk_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeTenOracleWd
+    value: 0
+    text: '0'
+    source: derived:r29_l10_oracle_lk_wd
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeTenOracleMo
+    value: 0
+    text: '0'
+    source: derived:r29_l10_oracle_lk_mo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeTenDevWd
+    value: 224
+    text: '224'
+    source: derived:r29_l10_dev_wd
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeTenDevMo
+    value: 384
+    text: '384'
+    source: derived:r29_l10_dev_mo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeTenOracleCopyMin
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_l10_oracle_copy_min
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLeightythreeSweepPassMax
+    value: 5
+    text: '5'
+    source: derived:r29_sweep_lk_pass_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeSweepZeroFrom
+    value: 9
+    text: '9'
+    source: derived:r29_sweep_lk_zero_from
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeSweepMaxLayer
+    value: 18
+    text: '18'
+    source: derived:r29_sweep_max_layer
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreeSweepCopyMin
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_sweep_copy_min
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLeightythreeTenLKAll
+    value: 0
+    text: '0'
+    source: derived:r29_l10_lk_all
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreePrefixConf
+    value: 8
+    text: '8'
+    source: derived:r29_prefix_conf
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightythreePrefixSeen
+    value: 8
+    text: '8'
+    source: derived:r29_prefix_seen
+    path: null
+    note: null
+    pending: false
+- id: CL84
+  zh: 第十八轮 A/A′（锁定 A3、A5）：可用不等于可组合。S-RRR-(N−2) 第一步三项全对 147/160、152/160、160/160，但没有一个世界在
+    2N 步内始终三项全对；S-RRR-(N−1) 在三格都保持。事后（post hoc）配对反例：干净目标替换 14 步始终三项全对、C3-U4 始终复述正确且第一步两表都对的星期场景中，随后至少一次查错的比例逐种子为
+    Qwen 61/158、3/158、0/158，Gemma 9/153、10/154、21/154。
+  en: Usable once is not composable - a rank-(N-2) state write supports all three
+    readers at step 1 in most worlds but in no world over 2N steps, and (post hoc)
+    a trained state writer whose copies stay right for 14 steps loses the lookups
+    later in some worlds of some seeds.
+  nature: confirmed (eighteenth round, A3 and A5 in all three evaluable cells); the
+    paired counterexample is post hoc (descriptive)
+  predictions:
+  - v18/A/qwen3_32b/weekday/A3
+  - v18/A/qwen3_32b/weekday/A5
+  - v18/A2/gemma/weekday/A3
+  - v18/A2/gemma/weekday/A5
+  - v18/A2/gemma/month/A3
+  - v18/A2/gemma/month/A5
+  counter_predictions:
+  - v18/A/gemma/weekday/A5
+  - v18/A/gemma/month/A5
+  exploratory_sources: []
+  figures:
+  - fig1
+  lock_commits:
+    v18: 6a32b33411378d439657fdc073ee8beec673c8b9
+  evidence:
+    paper/generated/r29_audit.json: a6b2609f8379bdcfad0c76e06bfdec4eaf7b844120b6f1b69b90949fbadb4f35
+  numbers:
+  - macro: CLeightyfourQNtwoMOne
+    value: 147
+    text: '147'
+    source: derived:r29_Q_ntwo_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourGWNtwoMOne
+    value: 152
+    text: '152'
+    source: derived:r29_GW_ntwo_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourGMNtwoMOne
+    value: 160
+    text: '160'
+    source: derived:r29_GM_ntwo_m1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourQNtwoMbar
+    value: 0
+    text: '0'
+    source: derived:r29_Q_ntwo_mbar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourGWNtwoMbar
+    value: 0
+    text: '0'
+    source: derived:r29_GW_ntwo_mbar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourGMNtwoMbar
+    value: 0
+    text: '0'
+    source: derived:r29_GM_ntwo_mbar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourGNtwoPrevOne
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_G_ntwo_prev1_min
+    path: null
+    note: 'round 30 v1: S-RRR-(N-2), Gemma 2 2B layer 5, PREV right at step 1, min
+      over weekday and month (round 29 records)'
+    pending: false
+  - macro: CLeightyfourQSRRRMbar
+    value: 159
+    text: '159'
+    source: derived:r29_Q_srrr_mbar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourGWSRRRMbar
+    value: 154
+    text: '154'
+    source: derived:r29_GW_srrr_mbar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourGMSRRRMbar
+    value: 160
+    text: '160'
+    source: derived:r29_GM_srrr_mbar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQaEF
+    value: 61
+    text: '61'
+    source: derived:r29_ce_Q_s87_ef
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQbEF
+    value: 3
+    text: '3'
+    source: derived:r29_ce_Q_s88_ef
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQcEF
+    value: 0
+    text: '0'
+    source: derived:r29_ce_Q_s89_ef
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQaE
+    value: 158
+    text: '158'
+    source: derived:r29_ce_Q_s87_e
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQbE
+    value: 158
+    text: '158'
+    source: derived:r29_ce_Q_s88_e
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQcE
+    value: 158
+    text: '158'
+    source: derived:r29_ce_Q_s89_e
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGaEF
+    value: 9
+    text: '9'
+    source: derived:r29_ce_GW_s84_ef
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGbEF
+    value: 10
+    text: '10'
+    source: derived:r29_ce_GW_s85_ef
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGcEF
+    value: 21
+    text: '21'
+    source: derived:r29_ce_GW_s86_ef
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGaE
+    value: 153
+    text: '153'
+    source: derived:r29_ce_GW_s84_e
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGbE
+    value: 154
+    text: '154'
+    source: derived:r29_ce_GW_s85_e
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGcE
+    value: 154
+    text: '154'
+    source: derived:r29_ce_GW_s86_e
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQMbarLo
+    value: 97
+    text: '97'
+    source: derived:r29_ce_Q_mbar_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEQMbarHi
+    value: 159
+    text: '159'
+    source: derived:r29_ce_Q_mbar_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGMbarLo
+    value: 133
+    text: '133'
+    source: derived:r29_ce_GW_mbar_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfourCEGMbarHi
+    value: 144
+    text: '144'
+    source: derived:r29_ce_GW_mbar_hi
+    path: null
+    note: null
+    pending: false
+- id: CL85
+  zh: 第十八轮 B（锁定，Gemma 2 2B weekday，第 10 层，2×2，1,200 次更新，主终点正向 J_14）：状态监督的效应在两个展开长度下都为正（+1.00
+    与 +0.93），展开效应为 0（只用 CE）和 −0.07（加 L2，区间含 0），判定 H-state。C1-U4 的 R_2 为 0.82–1.00，但
+    R_14 与 PREV 为 0。第 10 层的查表不可评估；相同更新次数不等于相同算力（U4 约 2.5 倍 CE 调用、1.6 倍显存）。
+  en: At a fixed number of updates, a state loss, not unrolled training, made slot
+    editors keep copy, previous-day and next-day answers right for 14 steps (one model,
+    domain and layer; three paired seeds).
+  nature: 'decided (eighteenth round, unit B): H-state at both checkpoints (no expectation
+    for the decomposition); the replication C3-U4 - C1 positive held, as expected'
+  predictions:
+  - v18/B/decomposition/J2N
+  - v18/B/replication/J2N
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v18: 6a32b33411378d439657fdc073ee8beec673c8b9
+  evidence:
+    experiments/round29/results/b29_train.json: ee3f857262c4472051a55545c2fb7bc68e69bc2a4aafa4c0791f3509ec0e4584
+    experiments/round29/results/b29_verdicts.json: 24430117940595d565274a12339d7ced74930b94d839779b0290e182b3286df5
+    paper/generated/r29_audit.json: a6b2609f8379bdcfad0c76e06bfdec4eaf7b844120b6f1b69b90949fbadb4f35
+  numbers:
+  - macro: CLeightyfiveStateHone
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_b_state_h1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveStateHoneLo
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_b_state_h1_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveStateHfour
+    value: 0.9291666666666667
+    text: '0.93'
+    source: derived:r29_b_state_h4
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveStateHfourLo
+    value: 0.85
+    text: '0.85'
+    source: derived:r29_b_state_h4_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveStateHfourHi
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_b_state_h4_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveUnrollCE
+    value: 0.0
+    text: '0.00'
+    source: derived:r29_b_unroll_ce
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveUnrollLtwo
+    value: -0.07083333333333333
+    text: '-0.07'
+    source: derived:r29_b_unroll_l2
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveUnrollLtwoLo
+    value: -0.15
+    text: '-0.15'
+    source: derived:r29_b_unroll_l2_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveUnrollLtwoHi
+    value: 0.0
+    text: '0.00'
+    source: derived:r29_b_unroll_l2_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveJCOne
+    value: 0.0
+    text: '0.00'
+    source: derived:r29_b_j_c1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveJCthree
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_b_j_c3
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveJCOneUfour
+    value: 0.0
+    text: '0.00'
+    source: derived:r29_b_j_c1u4
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveJCthreeUfour
+    value: 0.9291666666666667
+    text: '0.93'
+    source: derived:r29_b_j_c3u4
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveCOneUfourRtwoLo
+    value: 0.81875
+    text: '0.82'
+    source: derived:r29_b_c1u4_r2_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveCOneUfourRtwoHi
+    value: 1.0
+    text: '1.00'
+    source: derived:r29_b_c1u4_r2_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveCOneUfourRtwoNMax
+    value: 0.0
+    text: '0.00'
+    source: derived:r29_b_c1u4_r2n_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLeightyfiveCOneUfourPrevMax
+    value: 0.0
+    text: '0.00'
+    source: derived:r29_b_c1u4_prev_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLeightyfiveCERatio
+    value: 2.510277777777778
+    text: '2.5'
+    source: derived:r29_b_ce_ratio
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveMemRatio
+    value: 1.6398191740464154
+    text: '1.6'
+    source: derived:r29_b_mem_ratio
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyfiveUpdates
+    value: 1200
+    text: 1,200
+    source: derived:r29_b_updates
+    path: null
+    note: null
+    pending: false
+- id: CL86
+  zh: 第十八轮 C2（锁定，BART-base month，confirm7，修正 2）：对移位 s，精确残差仿射更新的最小秩为 N − gcd(N, s)（合成数据逐一吻合）；解码阈值的形状符合预测（s=5
+    回升，s=6 下降，C2 成立），但数值只在 s=1 相等，其余低于精确秩；s=6 在最低测试秩 4 已通过。
+  en: For a shift by s, an exact affine step needs rank N - gcd(N, s); decoded thresholds
+    on BART-base month follow this non-monotone shape but lie at or below it (equal
+    only at s = 1).
+  nature: confirmed (eighteenth round, C2 on confirm7 after Amendment 2); C3 (pointwise
+    equality) has no expectation and holds only at s = 1; the confirm29 run is not
+    evaluable (reconstruction)
+  predictions:
+  - v18/C2/C2
+  - v18/C2/C3
+  counter_predictions:
+  - v18/C/confirm29
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v18: 6a32b33411378d439657fdc073ee8beec673c8b9
+  evidence:
+    experiments/round29/results/c29_verdicts_confirm7.json: 68c5a6a4598feda78096ed69c87326fc0aafdb3e3f32e89379077bf0c319703d
+  numbers:
+  - macro: CLeightysixRdecOne
+    value: 11
+    text: '11'
+    source: derived:r29_c_rdec_one
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysixRdecFive
+    value: 9
+    text: '9'
+    source: derived:r29_c_rdec_five
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysixRdecSix
+    value: 4
+    text: '4'
+    source: derived:r29_c_rdec_six
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysixRminFive
+    value: 11
+    text: '11'
+    source: derived:r29_c_rmin_five
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysixRminSix
+    value: 6
+    text: '6'
+    source: derived:r29_c_rmin_six
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysixEqualN
+    value: 1
+    text: '1'
+    source: derived:r29_c_equal_n
+    path: null
+    note: null
+    pending: false
+- id: CL87
+  zh: 事后（post hoc）长链重分析：60 个在 2N 时三条路径都 ≥ .90 的 BART 训练编辑器中，4N 时交替路径仍过的只有 19 个；两条单向路径都过的
+    48 个中有 29 个交替路径低于 .90。
+  en: Post hoc, passing both one-way chains at 4N does not certify alternating chains
+    - of the trained BART editors that pass both, most fall below on alternating chains.
+  nature: descriptive (post hoc re-analysis of earlier long-chain records)
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits: {}
+  evidence:
+    experiments/round29/results/d29.json: 96c079cfee24f4a84e035cec9f2dd640d53f51ed9be0b2fc73575731ab883d14
+  numbers:
+  - macro: CLeightysevenSel
+    value: 60
+    text: '60'
+    source: derived:r29_d_sel
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysevenAlt
+    value: 19
+    text: '19'
+    source: derived:r29_d_alt
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysevenBoth
+    value: 48
+    text: '48'
+    source: derived:r29_d_both
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightysevenBelow
+    value: 29
+    text: '29'
+    source: derived:r29_d_below
+    path: null
+    note: null
+    pending: false
+- id: CL88
+  zh: 第十七轮 E3（锁定）：C1 的学习率规则在 6 个可评估格中都成立（2 格不可评估）；C3-U4 的超参扫描（描述性）显示可组合性对学习率与更新次数敏感（lr
+    0.3 时 R_2N ≤ 0.62；T5Gemma 交替路径 ≤ 0.37）。
+  en: The instruction write of C1 holds across learning rates, while the composition
+    of the trained state writer C3-U4 depends on its learning rate and number of updates
+    (descriptive sweep).
+  nature: 'confirmed (seventeenth round, E3: C1-LR held in all evaluable cells; two
+    not evaluable); the C3-U4 sweep is descriptive'
+  predictions:
+  - v17/E3/C1-LR/bart/lr0.3
+  - v17/E3/C1-LR/bart/lr3
+  - v17/E3/C1-LR/bart/lr10
+  - v17/E3/C1-LR/t5/lr0.1
+  - v17/E3/C1-LR/t5/lr0.3
+  - v17/E3/C1-LR/t5/lr3
+  counter_predictions:
+  - v17/E3/C1-LR/bart/lr0.1
+  - v17/E3/C1-LR/t5/lr10
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v17: bae7b372a83d170861e5c8cd508677c8e9323917
+  evidence:
+    experiments/round27/results/e3_verdicts.json: a59a09cb2a8938fe678c81686c7849f894ded4f9b8033de955f0c7ebe69564fd
+  numbers:
+  - macro: CLeightyeightHold
+    value: 6
+    text: '6'
+    source: derived:r29_e3_hold
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyeightEval
+    value: 6
+    text: '6'
+    source: derived:r29_e3_eval
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightyeightLrLowMax
+    value: 0.61875
+    text: '0.62'
+    source: derived:r29_e3_c3_lrlow_r2n_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+  - macro: CLeightyeightTfiveAltMax
+    value: 0.36875
+    text: '0.37'
+    source: derived:r29_e3_t5_alt_max
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: up
+- id: CL89
+  zh: 第十七轮 E1b（锁定，Qwen3 32B weekday）：U1′ 与预期相反（S-RRR-6 的 U_1 为 0.93，但 2N 步全程答对只有 0.43），U2、U3、U5′
+    成立。事后计分审计：旧确认集 167 个 PREV 错误全在编辑后为 Tuesday 的步骤；confirm29 的 200 个同类错误中 119 个回答末尾给出了正确的
+    Monday，其余 81 个在 16 个 token 处截断。解析器先取了 Tuesday。改用最后一个星期词（事后诊断）全程答对为 114/160，锁定计分为
+    50/160。
+  en: On Qwen3 32B the locked trajectory test of the rank-(N-1) state write failed,
+    and a post hoc audit traces its errors to the scoring of one answer format and
+    to truncation, not to a decaying state.
+  nature: 'failed (seventeenth round, E1b: U1'' against expectation; U2, U3, U5''
+    held); the scoring audit is post hoc (descriptive)'
+  predictions:
+  - v17/E1b/qwen3_32b/weekday/U2
+  - v17/E1b/qwen3_32b/weekday/U3
+  - v17/E1b/qwen3_32b/weekday/U5'
+  counter_predictions:
+  - v17/E1b/qwen3_32b/weekday/U1'
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v17: bae7b372a83d170861e5c8cd508677c8e9323917
+  evidence:
+    experiments/round27/results/e1_verdicts_qwen3_32b.json: 97e0cb49830fd89adf32ad9dc7a98ef8e6f614be286674c7a1b8d24c3ff735d1
+    paper/generated/r29_audit.json: a6b2609f8379bdcfad0c76e06bfdec4eaf7b844120b6f1b69b90949fbadb4f35
+  numbers:
+  - macro: CLeightynineUone
+    value: 0.93125
+    text: '0.93'
+    source: derived:r29_e1b_u1
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineUbar
+    value: 0.425
+    text: '0.42'
+    source: derived:r29_e1b_ubar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineOldErr
+    value: 167
+    text: '167'
+    source: derived:r29_tue_old_err
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineOldTue
+    value: 167
+    text: '167'
+    source: derived:r29_tue_old_tue
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineNewErr
+    value: 200
+    text: '200'
+    source: derived:r29_tue_new_err
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineNewTue
+    value: 200
+    text: '200'
+    source: derived:r29_tue_new_tue
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineNewMon
+    value: 119
+    text: '119'
+    source: derived:r29_tue_new_mon
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineNewTrunc
+    value: 81
+    text: '81'
+    source: derived:r29_tue_new_trunc
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineLwUbar
+    value: 114
+    text: '114'
+    source: derived:r29_tue_lw_ubar
+    path: null
+    note: null
+    pending: false
+  - macro: CLeightynineLkUbar
+    value: 50
+    text: '50'
+    source: derived:r29_tue_lk_ubar
+    path: null
+    note: null
+    pending: false
 - id: THEORY
   zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
   en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark

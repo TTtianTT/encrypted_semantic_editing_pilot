@@ -1,0 +1,15 @@
+=== scripts/reproduce_md.py
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/reproduce_md.py", line 56, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/reproduce_md.py", line 15, in main
+    claims = yaml.safe_load((PAPER / 'claims.yaml').read_text()); figs = json.loads((PAPER / 'figs/manifest.json').read_text())
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 100 column 1 (char 4839)
+srun: error: Jupyter: task 0: Exited with exit code 1
+FAILED scripts/reproduce_md.py

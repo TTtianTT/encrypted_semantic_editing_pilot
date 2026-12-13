@@ -4,46 +4,55 @@
 The encoder--decoder backbones are BART-base~\citep{lewis2020bart} and T5Gemma 2B--2B in bf16~\citep{zhang2025t5gemma}, with T5Gemma
 9B--9B and smaller sizes as checks; no model is ever updated. A sentence $x$ is encoded into states $h=E(x)$, an edit maps $h$ to $h'$,
 and the frozen decoder generates from $h'$. A \emph{world} fixes a template and its content; one single-token word, the \emph{slot},
-takes one of $N$ states: weekday ($N=7$), month and hour ($N=12$), compass8 ($N=8$), or compass, season and egoside (front, right,
-back, left; $N=4$). The
-operations \emph{plus} and \emph{minus} move the state by $\pm1\bmod N$. Number words (``one'' to ``twelve'') have no cycle, and
-\CLseventeenWorlds{} WikiText-103 sentences that mention one month test natural text (Appendix~\ref{app:data}). Decoder-only models are
-edited in the residual stream (Section~\ref{sec:instructions}).
+takes one of $N$ states: weekday ($N=7$), month and hour ($N=12$), compass8 ($N=8$), or compass, season and egoside ($N=4$). The
+operations \emph{plus} and \emph{minus} move the state by $\pm1\bmod N$. Number words have no cycle, and \CLseventeenWorlds{}
+WikiText-103 sentences that mention one month test natural text (Appendix~\ref{app:data}). In the decoder-only models Gemma~2~2B~\citep{gemmateam2024gemma2},
+Gemma~3~12B~\citep{gemmateam2025gemma3}, Mistral-Small~24B~\citep{mistral2025small3} and Qwen3~32B~\citep{qwen2025qwen3}, each in its own
+chat format, the slot's vector in the residual stream is replaced after an intermediate layer $\ell$, so every later layer and the
+key--value cache read the edited vector.
 
 \paragraph{Editors.}
 \emph{Closed-form operators} are fitted on pairs of clean encodings $(E(x),E(x\pm1))$ of training worlds by reduced-rank regression:
 RRR-$r$ on all tokens and S-RRR-$r$ on the slot only. \emph{Trained editors} are rank-16 affine maps $h_i\mapsto h_i+UVh_i+b$ trained
-through the frozen decoder: C1 minimises the cross-entropy (CE) of the target sentence after one step; C3 adds an $L_2$ term that pulls
+through the frozen model: C1 minimises the cross-entropy (CE) of the target sentence after one step; C3 adds an $L_2$ term that pulls
 $T(E(x))$ towards $E(x\pm1)$, the \emph{state target}; U4 variants are trained along chains of up to four steps (AdamW, learning rate
-$10^{-3}$; \CLmetaUpdatesOneStep{} and \CLmetaUpdatesUnrolled{} updates). The state target is the encoder's own encoding of the target
-sentence that C1's cross-entropy already uses, so C3 needs no label that C1 lacks, and clean encodings are needed only in training:
-chains are decoded only to score them. C1, C3 and RRR-$r$ have the same form and differ only in how they are obtained. The \emph{base operator} of a combination is RRR-16
-(RRR-32 on T5Gemma hour), the reference for warm starts and long chains. We call editors
-trained with the decoder objective alone, with or without constraints that use no state, \emph{decoder-trained}, and C3 and C3-U4
-\emph{state-supervised}; editors start from the identity unless stated.
+$10^{-3}$; \CLmetaUpdatesOneStep{} and \CLmetaUpdatesUnrolled{} updates). The state target is the encoding of the target sentence whose
+tokens C1's cross-entropy already uses, so C3 needs no label that C1 lacks, only an encoder of the target. C1, C3 and RRR-$r$ have the
+same form and differ only in how they are obtained. The \emph{base operator} of a combination is RRR-16 (RRR-32 on T5Gemma hour). We
+call editors trained with the decoder objective alone \emph{decoder-trained}, and C3 and C3-U4 \emph{state-supervised}; editors start
+from the identity unless stated.
 
-\paragraph{Metrics.}
-A chain applies $k$ operations from the world's start state, one-way (plus or minus) or alternating, each to the latent the previous
-one produced. $\Rk{k}$ is the fraction of worlds
-whose decoded sentence is correct at every step $1,\dots,k$; $n$ counts world--seed records. An editor \emph{composes} if its one-way
-$\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%; one-way results are on the plus path unless stated. Intervals are 95\%
-bootstraps over worlds, and over seeds and then worlds where a value pools seeds, or exact (Clopper--Pearson) intervals over the
-distinct worlds where every or no world succeeds; where seeds disagree we also give per-seed values (Table~\ref{tab:seed-ci}).
+\paragraph{Readers and metrics.}
+A chain applies $k$ operations from the world's start state, one-way (plus or minus) or alternating, each to the latent the previous one
+produced. $\Rk{k}$ is the share of worlds whose decoded sentence (COPY) is right at every step $1,\dots,k$. In the decoder-only models
+the sentence comes before the request, so the slot's residual is the same, token for token up to the slot, under five requests: repeat
+the sentence (COPY), name the day or month right before or after the one in it (PREV, NEXT), and two lookups, LKA and LKB, in codebooks
+of random capital letters drawn per world, with the rows shuffled and every state coded differently in the two tables
+(Appendix~\ref{app:v18}). One edited vector is patched into all five. At step $k$ let $m_k$ indicate that COPY, LKA and LKB are all
+right; $M_1$ is the share of worlds with $m_1$, and the trajectory share $\bar M_k$ the share with $m_1,\dots,m_k$ all true. $J_k$
+requires COPY, PREV and NEXT at every step $1,\dots,k$, and $U_k$ is the share answering PREV right at step $k$ alone. By definition
+$\bar M_k\le\Rk{k}$; the gap between them is what a copy-only test misses, not by itself evidence for a mechanism. An editor
+\emph{composes} if its one-way $\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%; one-way results are on the plus path
+unless stated. Intervals are 95\% bootstraps over worlds, and over seeds and then worlds where a value pools seeds, or exact
+(Clopper--Pearson) intervals where every or no world succeeds; $n$ counts world--seed records, and per-seed values are in
+Appendix~\ref{app:seed-ci}.
 
-\paragraph{Reading the slot.}
-To ask what an edit wrote, we read the edited slot against the clean encodings of the same world's candidate states, with a vote model
-over the harmonic planes of the slot code (Section~\ref{sec:fourier}) calibrated once on decoded dev probes. The \emph{step-1
-disagreement} $D$ is the fraction of worlds whose readout after one step differs from the decoded state; $D\ge\Dhi$ marks an
-instruction write and $D\le\Dlo$ a readout-consistent first step, which says nothing about later steps.
+\paragraph{What needs clean encodings.}
+The closed-form operators, the state target, the \emph{clean target} (the slot replaced by the clean encoding of the target state, which
+bounds what any slot edit can achieve) and the slot readout below use clean encodings of the candidate states. $\Rk{k}$, $J_k$, $M_1$
+and $\bar M_k$ use only the model's outputs. To ask what an edit wrote, we read the edited slot against the clean encodings of the same
+world's candidate states, with a vote model over the harmonic planes of the slot code (Section~\ref{sec:fourier}) calibrated once on
+decoded dev probes. The \emph{step-1 disagreement} $D$ is the share of worlds whose readout after one step differs from the decoded
+state; $D\ge\Dhi$ marks an instruction write and $D\le\Dlo$ a readout-consistent first step, which says nothing about later steps.
 
 \paragraph{Protocol.}\claim{CL37}\claim{CL38}
-The work ran in \CLmetaRounds{} rounds, each planned after the previous round's results. Each round committed its predictions, thresholds
-and decision rules to the repository before decoding any of its confirmation chains, on freshly generated worlds (the last seven rounds
-reused earlier rounds' worlds for their rank, fit-versus-apply, warm-start, unrolling, long-chain, write-location, projection and
-decoder-only tests), and sanity gates had to pass first. Two re-analyses in the twelfth round used chains
-decoded earlier (Appendix~\ref{app:protocol}). The lock is ours, not an external registry's, and it does not protect the choice of what to test next, so the appendix lists
-every locked prediction and every cell we ran, the \CLthirtysevenDemotedAll{} conditions removed or demoted before or at their lock,
-and the units whose dev chains were decoded before a lock (Appendix~\ref{app:protocol}). Counting an expectation wherever a plan named a
-predicted and a rival hypothesis, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided tests went as expected,
-\CLthirtyeightAgainst{} against and \CLthirtyeightNone{} had no expectation (Table~\ref{tab:table2}). Every result in Sections~\ref{sec:instructions}--\ref{sec:scope}
-comes from a locked test unless it is labelled exploratory or descriptive; Table~\ref{tab:claims} lists every claim with its status.
+The work ran in \CLmetaRounds{} rounds, each planned after the previous round's results. Each round committed its predictions,
+thresholds and decision rules to the repository before decoding any of its confirmation chains, mostly on freshly generated worlds, and
+sanity gates had to pass first; two re-analyses used chains decoded earlier, and two amendments of the last round, made after a gate
+failure and a data failure and before the affected decodes, are disclosed with the failed runs (Appendices~\ref{app:protocol}
+and~\ref{app:v18}). The lock is ours, not an external registry's, and it does not protect the choice of what to test next, so the
+appendix lists every locked prediction and cell we ran and the \CLthirtysevenDemotedAll{} conditions removed or demoted before or at their
+lock. Counting an expectation wherever a plan named one, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided tests went as
+expected, \CLthirtyeightAgainst{} against and \CLthirtyeightNone{} had no expectation (Table~\ref{tab:table2}). Every result in
+Sections~\ref{sec:instructions}--\ref{sec:scope} comes from a locked test unless it is labelled exploratory, descriptive or post hoc;
+Table~\ref{tab:claims} lists every claim with its status.

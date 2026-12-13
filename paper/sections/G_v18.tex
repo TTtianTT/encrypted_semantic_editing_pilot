@@ -1,0 +1,93 @@
+\subsection{The eighteenth round in full}\label{app:v18}
+
+The eighteenth round asked whether an edited latent that decodes correctly also serves other readers (units A and A$^\prime$), separated
+the state target from unrolled training (unit B), extended Proposition~1 to shifts by $s$ steps (unit C) and re-read earlier long-chain
+records (D, post hoc). Each unit was locked by its own protocol file before its confirmation decodes; the plan, two amendments and every
+failed run are in the repository.
+
+\paragraph{Design of units A and A$^\prime$.}\claim{CL83}\claim{CL84}
+Each domain has \CLeightythreeN{} new confirmation worlds whose (object, colour, quantity, status) combinations occur in no earlier world
+file. Each world has two codebooks of capital letters (without A, I and O), drawn from a seed fixed by the world's id, with the rows in a
+random order and every state's code different in the two tables. The five requests share the sentence and differ only after it, and their
+token ids agree up to and including the slot for every world and state (checked before the lock). The edited vector of every step is
+patched into all requests; COPY, LKA and LKB are decoded at every step, PREV and NEXT as well, and two-step questions only at step 1. The
+locked parser takes the first stand-alone capital letter of a lookup output. The editors are those of the seventeenth round on Qwen3~32B
+(S-RRR at ranks $N-1$ and $N-2$ fitted on the training worlds; C1 and C3-U4, seeds 87--89) and, on Gemma~2~2B at the layer chosen by
+Amendment~1, S-RRR refitted and C1 and C3-U4 retrained with the seventeenth round's recipe (seeds 84--86), all admitted on dev. The six
+locked tests per cell were: A1, the paired gap in $M_1$ between S-RRR-$(N-1)$ and C1 (at least $50\%$ in two of three seeds and a
+two-level interval above 0); A2, C1 decodes but its lookups fail; A3, S-RRR-$(N-1)$ usable over $2N$ steps; A4, C3-U4 usable at step 1;
+A5, S-RRR-$(N-2)$ usable at step 1 but not over $2N$ steps; A6, the lookups of S-RRR-$(N-1)$ follow the direction of the edit. All
+eighteen tests of the three evaluable cells held, as expected (Tables~\ref{tab:v18-a-0}--\ref{tab:v18-a-2}).
+
+\paragraph{Amendment 1: the lookup gate failed at layer 10.}
+The dev gate required, before any confirmation decode, that the unedited model and the clean target answer COPY and both lookups. On
+Gemma~2~2B at layer 10 the clean target answered COPY, PREV and NEXT right in every dev world but both lookups in
+\CLeightythreeTenOracleWd{} of \CLeightythreeTenDevWd{} and \CLeightythreeTenOracleMo{} of \CLeightythreeTenDevMo; the tables returned
+the original state's code. The amendment, written before the sweep, fixed the rule to take the deepest layer below 10 whose dev clean
+target passes; the sweep (Table~\ref{tab:v18-sweep}) gave layer 5 in both domains, and unit A$^\prime$ was locked there. The layer-10 run
+of unit A was decoded as planned and is reported as descriptive: every editor, the clean target included, has both lookups right in
+\CLeightythreeTenLKAll{} worlds, and the six tests per domain are entered as not evaluable. Qwen3~32B passed its gate at layer 28.
+
+\paragraph{Readers, steps and seeds.}
+Table~\ref{tab:v18-steps} separates the single tables, both tables at step $k$ alone, and the trajectory shares. The trajectory share
+$\bar M_k$ can only fall with $k$; a per-step share can recover, as for S-RRR-$(N-2)$, whose state returns near the start every $N$ steps.
+C1's lookups are not frozen: its answer to table~A changes with the direction of the edit in \CLeightythreeCOneChangeMin--\CLeightythreeCOneChangeMax{}
+of \CLeightythreeN{} worlds per seed, while it is right in both directions in no world (the largest CF over its seeds is \CLeightythreeCOneCFMax).
+
+\paragraph{The post hoc counterexample.}\claim{CL84}
+After seeing the results we selected, per seed of C3-U4 on weekday, the worlds in which the clean target keeps all three readers right
+for $2N$ steps, C3-U4 is repeated correctly at every step and its two lookups are right at step 1, and counted those in which a later
+lookup fails (Table~\ref{tab:v18-ce}). The selection was not planned; the counts depend strongly on the seed and describe one editor on a
+fixed set of worlds. The examples kept in generated/r29\_audit.json name the worlds.
+
+\paragraph{Unit B.}\claim{CL85}
+Table~\ref{tab:v18-b} gives every arm and seed. The four arms share the training worlds, initialisation, optimiser, batches, gradient
+clipping and the sampled paths within a horizon; C3 and C3-U4 add the $L_2$ term at weight 1. The locked rule called an effect positive if
+its seed mean was at least 20 percentage points with a two-level interval above 0 and positive in two of three seeds, null if its mean was within
+10 points of 0 and its interval inside $\pm20$ points. The pattern H-state (state effect positive at both horizons) held at both checkpoints. The
+unrolled arms used about \CLeightyfiveCERatio{} times the cross-entropy calls of the one-step arms and \CLeightyfiveMemRatio{} times the
+peak memory.
+
+
+\paragraph{Unit C and Amendment 2.}\claim{CL86}
+\emph{Proposition~4.} Let the $N$ codes be affinely independent and $\pi$ a permutation of the states with $g$ cycles. An affine edit
+$T(h)=h+\Delta h+b$ with $T(c(x))=c(\pi(x))$ for every $x$ needs $\operatorname{rank}\Delta\ge N-g$, and this rank is attained.
+\emph{Proof.} With $\tilde c(x)=c(x)-\mu$, averaging the equations gives $\Delta\mu+b=0$ (a permutation preserves the mean), so $\Delta$
+must act on $S$ as $P_\pi-I$, where $P_\pi$ sends $\tilde c(x)$ to $\tilde c(\pi(x))$; it is well defined because the $\tilde c(x)$ span
+$S$ with the single relation $\sum_x\tilde c(x)=0$, which $P_\pi$ preserves. In the coordinates of the $N$ codes, $P_\pi-I$ is the
+permutation matrix minus the identity restricted to vectors with zero sum; the kernel of $P_\pi-I$ on all vectors is spanned by the
+indicators of the $g$ cycles, and its intersection with the zero-sum vectors has dimension $g-1$. Hence $\operatorname{rank}\Delta\ge
+(N-1)-(g-1)=N-g$, attained by $\Delta=(P_\pi-I)P_S$, $b=-\Delta\mu$. For the shift by $s$, $g=\gcd(N,s)$. $\square$
+
+For month ($N=12$) the bound is 11, 10, 9, 8, 11, 6 for $s=1,\dots,6$, which a synthetic check with exact codes reproduced for every
+shift and for random permutations of each cycle type before the lock. The decoded test was locked on the new worlds, but BART-base does
+not reconstruct their sentences with quantities 10--12 (chains from those worlds failed even at full rank);
+Amendment 2 moved the decodes to the seventh round's confirmation worlds, which pass a reconstruction gate in every world, with the
+same fits (the reuse of these worlds is disclosed, and the failed run is kept). The locked comparison C2 holds; equality at every $s$
+(C3, no expectation) holds only at $s=1$ (Table~\ref{tab:v18-c}). The decoded rank profile is not monotone in the rank either (at $s=5$
+rank 9 passes and rank 10 does not), so the smallest passing rank and the rank from which every larger rank passes differ; the second was
+added after the lock as a description. The exact rank is a property of exact affine steps on affinely independent codes, not a decoding
+threshold.
+
+\paragraph{D: long chains, post hoc.}\claim{CL87}
+Pairing the long-chain records of the earlier rounds by editor, backbone, seed, domain and split, \CLeightysevenSel{} trained BART-base
+configurations compose at $2N$ on the plus, minus and alternating paths. At $4N$, \CLeightysevenAlt{} still pass the alternating path, and
+of the \CLeightysevenBoth{} that pass both one-way paths \CLeightysevenBelow{} fall below 90\% on the alternating one (other thresholds:
+the round's d29.json). The closed-form units add eight
+configurations per backbone and are reported there.
+
+\paragraph{The Qwen3 trajectory test and its scoring.}\claim{CL89}
+The locked U1$^\prime$ test of the seventeenth round failed on Qwen3~32B. The texts of its PREV answers were not kept, only the parsed
+day; all \CLeightynineOldErr{} errors are parsed as Tuesday at steps where the edited day is Tuesday. The new worlds of unit A kept the
+texts: of \CLeightynineNewErr{} such errors, \CLeightynineNewMon{} restate Tuesday and then give Monday, the right answer, and
+\CLeightynineNewTrunc{} restate Tuesday and are cut off by the limit of 16 new tokens (Table~\ref{tab:v18-tue}). Scoring by the last day
+word, a post hoc diagnostic, raises the worlds right at every step on the new worlds from \CLeightynineLkUbar{} to \CLeightynineLwUbar{} of
+\CLeightythreeN, still short of the 90\% the rule asked for. We therefore withdraw the explanation we first gave (independent per-step
+errors compounding over $2N$ steps) and keep the locked verdict; whether the remaining failures are semantic, format or truncation is open.
+
+\paragraph{How new the inputs are.}
+Table~\ref{tab:v18-prefix} counts token prefixes in each model's chat template. The new worlds differ from the training worlds in what
+follows the slot (status, colour, quantity) and in the codebooks, not in what precedes it: the template and the eight objects are shared,
+and every prefix up to and including the slot also occurs in training.
+
+\input{generated/tables/v18.tex}

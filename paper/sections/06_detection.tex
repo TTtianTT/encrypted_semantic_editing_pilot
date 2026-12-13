@@ -4,34 +4,39 @@
 Because an instruction leaves the slot at the source while the decoder outputs the target, the step-1 disagreement $D$ exposes it. In the
 locked tests of the fifth round every decoder-trained cell had $D\ge\Dhi$ and failed, and every state-supervised cell had $D\le\Dlo$
 (the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is \CLnineCEDMin, the largest over the \CLnineStateDCells{}
-state-supervised cells \CLnineStateDMax; Figure~\ref{fig:fig5full}b), also at 9B--9B and for the instruction writes of every later
-editor that learned the step from the identity on the decoder objective alone; a readout that uses no harmonic model, the nearest clean code, gives
-the same $D$ in all \CLseventyeightCells{} cells of the fifth round (descriptive; Table~\ref{tab:readout-nearest}). $D$ misses other failing editors: it flags the instruction writes of editors trained against
-a probe of the slot in only \CLthirtynineFlagged{} of \CLthirtynineCells{} cells, and C1 started from a state write passes it although
-most of its chains break. Nor is $D$ a certificate of composition: \CLthirtysixFalseAccept{} of the
-\CLthirtysixFalseAcceptN{} cells of one round's full grid with $D\le\Dlo$ do not compose, and across five rounds
-\CLfiftyfiveTrainedFail{} of the \CLfiftyfiveTrainedAccepted{} passing units of trained editors do not compose (both descriptive;
-Table~\ref{tab:d-accept}), nor does C1 confined to the state subspace, which passes it on BART-base. $D$ tells whether the first step moved the slot's readout, not whether the chain will hold.
-
-\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}
-\caption{(a) Unrolled decoder-trained editors are exact inside their training horizon and fail after it: a step counter. (b) Step-1
-disagreement $D$ against one-way $\Rk{2N}$ (fifth round): $D$ separates the two families but not which
-state-supervised editors compose.}\label{fig:fig5full}\end{figure*}
+state-supervised cells \CLnineStateDMax; Figure~\ref{fig:fig5full}), also at 9B--9B and for every later editor that learned the step
+from the identity on the decoder objective alone; the nearest clean code as readout gives the same $D$ in all \CLseventyeightCells{}
+cells of the fifth round (descriptive). $D$ misses other failing editors: it flags the instruction writes of editors trained against a
+probe of the slot in only \CLthirtynineFlagged{} of \CLthirtynineCells{} cells, and C1 started from a state write passes it although
+most of its chains break. Nor is $D$ a certificate: \CLthirtysixFalseAccept{} of the \CLthirtysixFalseAcceptN{} cells of one round's
+full grid with $D\le\Dlo$ do not compose, and across five rounds \CLfiftyfiveTrainedFail{} of the \CLfiftyfiveTrainedAccepted{} passing
+units of trained editors do not compose (both descriptive; Table~\ref{tab:d-accept}), nor does C1 confined to the state subspace. A
+question about the edited attribute, or a lookup, flags the same writes from outputs alone, and is equally a test of the step it asks
+about.
 
 \paragraph{Latent chains screen, mostly at the level of whole cells.}\claim{CL8}\claim{CL34}
 Running a chain on encoder states and reading the slot after every step predicts the decoded outcome for \CLeightAgreeBart{} of
 (world, cell) pairs on BART-base and \CLeightAgreeTfive{} on T5Gemma, against \CLeightNaiveBart{} and \CLeightNaiveTfive{} for a
-prediction from the first decoded step (Figure~\ref{fig:fig6}). Most of the gain is at the level of whole cells: a baseline that predicts
-from the same cell's dev chains falls short of it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi{} (Table~\ref{tab:readout}).
-The readout needs the clean encodings of every candidate state of the same world, which a developer testing an editor can compute and a
-deployed pipeline does not have.
+prediction from the first decoded step (Figure~\ref{fig:fig6}); a baseline that predicts from the same cell's dev chains falls short of
+it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi{} (Table~\ref{tab:readout}). The readout needs the clean encodings of every
+candidate state of the same world, which a developer testing an editor can compute and a deployed pipeline does not have.
 
-\paragraph{Short chains miss late failures.}\claim{CL53}\claim{CL59}\claim{CL60}
+\paragraph{Short chains miss late failures.}\claim{CL53}\claim{CL59}\claim{CL60}\claim{CL87}\claim{CL84}
 Decoded chains of two cycles do not certify composition (Figure~\ref{fig:lc2main}): of the \CLfiftythreeUnits{} one-way units,
-closed-form or state-supervised, that compose over $2N$ steps, \CLfiftythreeFail{} fail by $4N$ (against our expectation),
-and of the \CLfiftynineUnits{} units that compose on alternating chains over $2N$ steps, \CLfiftynineHold{} hold at $4N$. Only the
-slot-only operator at rank $N-1$ held nearly everywhere: all \CLfiftythreeSRRRN{} of its one-way units to $10N$, and
-\CLfiftynineSRRRHold{} of its \CLfiftynineSRRRN{} alternating ones to $4N$ (the eighth ends at \CLfiftynineSRRRMin).
+closed-form or state-supervised, that compose over $2N$ steps, \CLfiftythreeFail{} fail by $4N$ (against our expectation), and of the
+\CLfiftynineUnits{} units that compose on alternating chains over $2N$ steps, \CLfiftynineHold{} hold at $4N$. Re-reading these records
+post hoc with one pairing per editor, of the \CLeightysevenSel{} trained BART-base editors that compose on all three paths at $2N$, only
+\CLeightysevenAlt{} still compose on alternating chains at $4N$, and \CLeightysevenBelow{} of the \CLeightysevenBoth{} that pass both
+one-way paths at $4N$ fall below 90\% when the directions alternate (Appendix~\ref{app:v18}). Copy-only chains can also hide errors of
+other readers. In a post hoc selection on the weekday worlds where the clean target keeps all three readers right for $2N$ steps and
+C3-U4 is repeated correctly at every step with both lookups right at step 1, some later lookup fails in
+\CLeightyfourCEQaEF/\CLeightyfourCEQaE, \CLeightyfourCEQbEF/\CLeightyfourCEQbE{} and \CLeightyfourCEQcEF/\CLeightyfourCEQcE{} worlds for the
+three Qwen3 seeds and \CLeightyfourCEGaEF/\CLeightyfourCEGaE, \CLeightyfourCEGbEF/\CLeightyfourCEGbE{} and
+\CLeightyfourCEGcEF/\CLeightyfourCEGcE{} for the three Gemma~2 seeds; without the selection, C3-U4 keeps all three readers right to $2N$
+in \CLeightyfourCEQMbarLo--\CLeightyfourCEQMbarHi{} and \CLeightyfourCEGMbarLo--\CLeightyfourCEGMbarHi{} of \CLeightythreeN{} worlds per
+seed. These counts describe particular seeds of one editor on a fixed test set, not a failure rate of the model. Only the slot-only
+operator at rank $N-1$ held nearly everywhere: all \CLfiftythreeSRRRN{} of its one-way units to $10N$, and \CLfiftynineSRRRHold{} of its
+\CLfiftynineSRRRN{} alternating ones to $4N$.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figs/fig_lc2_main.pdf}
@@ -42,7 +47,7 @@ best ending at \CLsixtyCThreeMax{} (descriptive).}\label{fig:lc2main}
 \end{figure}
 
 \paragraph{What to check.}
-An edit that will be applied again should be tested as it will be used: on both one-way paths and on alternating chains, for at least as
-many steps as it will be applied. The step-1 disagreement cheaply rejects the instruction writes of editors trained from the identity on the
-decoder objective alone, a question about the edited attribute does so without clean encodings (Section~\ref{sec:instructions}), and a
-latent screen can rank candidates, but none of them replaces decoded chains of that length.
+An edit that will be applied again should be tested as it will be used: by every reader that will consume it, on both one-way paths and
+on alternating chains, for at least as many steps as it will be applied. The step-1 disagreement cheaply rejects the instruction writes
+of editors trained from the identity on the decoder objective alone, a question or a lookup about the edited attribute does so without
+clean encodings, and a latent screen can rank candidates, but none of them replaces chains of that length read by those readers.

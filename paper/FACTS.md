@@ -1013,14 +1013,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 506
-   - `\CLthirtyeightDecided` = 200
+   - `\CLthirtyeightTotal` = 541
+   - `\CLthirtyeightDecided` = 202
    - `\CLthirtyeightAsExpected` = 105
    - `\CLthirtyeightAgainst` = 22
-   - `\CLthirtyeightNone` = 73
-   - `\CLthirtyeightConfirmed` = 187
-   - `\CLthirtyeightWritten` = 180 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 152
+   - `\CLthirtyeightNone` = 75
+   - `\CLthirtyeightConfirmed` = 207
+   - `\CLthirtyeightWritten` = 213 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 185
    - `\CLthirtyeightRatePublished` = 0.76 — (confirmed + decided) / all
    - `\CLthirtyeightRateExpected` = 0.58 — (confirmed + decided as expected) / all
    - `\CLthirtyeightRateExpectedExcl` = 0.67 — as above, without the decided entries that had no expectation
@@ -2021,6 +2021,11 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLeightyoneBartPRtwoLo` = 0.14
    - `\CLeightyoneBartPRtwoHi` = 0.76
    - `\CLeightyonePRtwoNMax` = 0.00
+   - `\CLeightyoneThrLearn` = 0.90 — round 30 v1: locked class threshold (protocol_E2 rule), exact
+   - `\CLeightyoneThrLearnBd` = 0.90 — round 30 v1: the same threshold after a bound (exact)
+   - `\CLeightyoneThrState` = 0.90 — round 30 v1: locked class threshold (protocol_E2 rule), exact
+   - `\CLeightyoneThrMid` = 0.50 — round 30 v1: locked class threshold (protocol_E2 rule), exact
+   - `\CLeightyoneThrNone` = 0.50 — round 30 v1: locked class threshold (protocol_E2 rule), exact
    - `\CLeightyoneTfivePROneBothMax` = 0.45 — largest over T5Gemma C1-P seeds of the smaller of R_1 plus and minus
    - `\CLeightyoneRROneMax` = 0.71
    - `\CLeightyoneRCellsNone` = 4
@@ -2056,6 +2061,199 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLeightytwoCOnePUoneHi` = 0.54
    - `\CLeightytwoCOnePRtwoNMax` = 0.00
 5. **Counter-predictions and failed predictions.** v17/E1/gemma/weekday/U5 (failed, False); v17/E1/gemma/month/U5 (failed, False); v17/E1/gemma/weekday/U4 (mixed, mixed); v17/E1/gemma/month/U4 (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL83
+
+1. **Statement.** Decodable is not usable - the vector a decoder-trained editor writes is copied correctly in every world but supports two codebook lookups in almost none, whereas a state write supports them in nearly every world (Qwen3 32B layer 28; Gemma 2 2B layer 5 after the dev gate failed at layer 10).
+2. **Status.** confirmed (eighteenth round, units A and A′); A1, A2, A4 and A6 held in all three evaluable model-domain cells, as expected; the six tests of the Gemma layer-10 run are not evaluable (its dev gate failed for the clean target)
+   - Supporting predictions: v18/A/qwen3_32b/weekday/A1 (confirmed); v18/A/qwen3_32b/weekday/A2 (confirmed); v18/A/qwen3_32b/weekday/A4 (confirmed); v18/A/qwen3_32b/weekday/A6 (confirmed); v18/A2/gemma/weekday/A1 (confirmed); v18/A2/gemma/weekday/A2 (confirmed); v18/A2/gemma/weekday/A4 (confirmed); v18/A2/gemma/weekday/A6 (confirmed); v18/A2/gemma/month/A1 (confirmed); v18/A2/gemma/month/A2 (confirmed); v18/A2/gemma/month/A4 (confirmed); v18/A2/gemma/month/A6 (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightythreeQCOneMOne` = 10
+   - `\CLeightythreeGWCOneMOne` = 5
+   - `\CLeightythreeGMCOneMOne` = 4
+   - `\CLeightythreeQCOneMOneStrict` = 10
+   - `\CLeightythreeGWCOneMOneStrict` = 4
+   - `\CLeightythreeGMCOneMOneStrict` = 4
+   - `\CLeightythreeCOneN` = 480
+   - `\CLeightythreeQCOneCopy` = 480
+   - `\CLeightythreeGWCOneCopy` = 480
+   - `\CLeightythreeGMCOneCopy` = 480
+   - `\CLeightythreeQSRRRMOne` = 159
+   - `\CLeightythreeGWSRRRMOne` = 156
+   - `\CLeightythreeGMSRRRMOne` = 160
+   - `\CLeightythreeN` = 160
+   - `\CLeightythreeQDelta` = 0.97
+   - `\CLeightythreeQDeltaLo` = 0.94
+   - `\CLeightythreeQDeltaHi` = 1.00
+   - `\CLeightythreeGWDelta` = 0.96
+   - `\CLeightythreeGWDeltaLo` = 0.93
+   - `\CLeightythreeGWDeltaHi` = 0.99
+   - `\CLeightythreeGMDelta` = 0.99
+   - `\CLeightythreeGMDeltaLo` = 0.98
+   - `\CLeightythreeGMDeltaHi` = 1.00
+   - `\CLeightythreeDeltaSeedMin` = 0.95
+   - `\CLeightythreeSRRRCFMin` = 156
+   - `\CLeightythreeCOneCFMax` = 0
+   - `\CLeightythreeCOneChangeMin` = 49
+   - `\CLeightythreeCOneChangeMax` = 127
+   - `\CLeightythreeQSrcLo` = 0.58
+   - `\CLeightythreeQSrcHi` = 0.71
+   - `\CLeightythreeGSrcLo` = 0.17
+   - `\CLeightythreeGSrcHi` = 0.47
+   - `\CLeightythreeCthreeMOneMin` = 155
+   - `\CLeightythreeOracleMOneMin` = 156
+   - `\CLeightythreeUneditedLKMin` = 160
+   - `\CLeightythreeTenOracleWd` = 0
+   - `\CLeightythreeTenOracleMo` = 0
+   - `\CLeightythreeTenDevWd` = 224
+   - `\CLeightythreeTenDevMo` = 384
+   - `\CLeightythreeTenOracleCopyMin` = 1.00
+   - `\CLeightythreeSweepPassMax` = 5
+   - `\CLeightythreeSweepZeroFrom` = 9
+   - `\CLeightythreeSweepMaxLayer` = 18
+   - `\CLeightythreeSweepCopyMin` = 1.00
+   - `\CLeightythreeTenLKAll` = 0
+   - `\CLeightythreePrefixConf` = 8
+   - `\CLeightythreePrefixSeen` = 8
+5. **Counter-predictions and failed predictions.** v18/A/gemma/weekday/A1 (not evaluable, None); v18/A/gemma/month/A1 (not evaluable, None)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL84
+
+1. **Statement.** Usable once is not composable - a rank-(N-2) state write supports all three readers at step 1 in most worlds but in no world over 2N steps, and (post hoc) a trained state writer whose copies stay right for 14 steps loses the lookups later in some worlds of some seeds.
+2. **Status.** confirmed (eighteenth round, A3 and A5 in all three evaluable cells); the paired counterexample is post hoc (descriptive)
+   - Supporting predictions: v18/A/qwen3_32b/weekday/A3 (confirmed); v18/A/qwen3_32b/weekday/A5 (confirmed); v18/A2/gemma/weekday/A3 (confirmed); v18/A2/gemma/weekday/A5 (confirmed); v18/A2/gemma/month/A3 (confirmed); v18/A2/gemma/month/A5 (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightyfourQNtwoMOne` = 147
+   - `\CLeightyfourGWNtwoMOne` = 152
+   - `\CLeightyfourGMNtwoMOne` = 160
+   - `\CLeightyfourQNtwoMbar` = 0
+   - `\CLeightyfourGWNtwoMbar` = 0
+   - `\CLeightyfourGMNtwoMbar` = 0
+   - `\CLeightyfourGNtwoPrevOne` = 1.00 — round 30 v1: S-RRR-(N-2), Gemma 2 2B layer 5, PREV right at step 1, min over weekday and month (round 29 records)
+   - `\CLeightyfourQSRRRMbar` = 159
+   - `\CLeightyfourGWSRRRMbar` = 154
+   - `\CLeightyfourGMSRRRMbar` = 160
+   - `\CLeightyfourCEQaEF` = 61
+   - `\CLeightyfourCEQbEF` = 3
+   - `\CLeightyfourCEQcEF` = 0
+   - `\CLeightyfourCEQaE` = 158
+   - `\CLeightyfourCEQbE` = 158
+   - `\CLeightyfourCEQcE` = 158
+   - `\CLeightyfourCEGaEF` = 9
+   - `\CLeightyfourCEGbEF` = 10
+   - `\CLeightyfourCEGcEF` = 21
+   - `\CLeightyfourCEGaE` = 153
+   - `\CLeightyfourCEGbE` = 154
+   - `\CLeightyfourCEGcE` = 154
+   - `\CLeightyfourCEQMbarLo` = 97
+   - `\CLeightyfourCEQMbarHi` = 159
+   - `\CLeightyfourCEGMbarLo` = 133
+   - `\CLeightyfourCEGMbarHi` = 144
+5. **Counter-predictions and failed predictions.** v18/A/gemma/weekday/A5 (not evaluable, None); v18/A/gemma/month/A5 (not evaluable, None)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL85
+
+1. **Statement.** At a fixed number of updates, a state loss, not unrolled training, made slot editors keep copy, previous-day and next-day answers right for 14 steps (one model, domain and layer; three paired seeds).
+2. **Status.** decided (eighteenth round, unit B): H-state at both checkpoints (no expectation for the decomposition); the replication C3-U4 - C1 positive held, as expected
+   - Supporting predictions: v18/B/decomposition/J2N (decided, H-state); v18/B/replication/J2N (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightyfiveStateHone` = 1.00
+   - `\CLeightyfiveStateHoneLo` = 1.00
+   - `\CLeightyfiveStateHfour` = 0.93
+   - `\CLeightyfiveStateHfourLo` = 0.85
+   - `\CLeightyfiveStateHfourHi` = 1.00
+   - `\CLeightyfiveUnrollCE` = 0.00
+   - `\CLeightyfiveUnrollLtwo` = -0.07
+   - `\CLeightyfiveUnrollLtwoLo` = -0.15
+   - `\CLeightyfiveUnrollLtwoHi` = 0.00
+   - `\CLeightyfiveJCOne` = 0.00
+   - `\CLeightyfiveJCthree` = 1.00
+   - `\CLeightyfiveJCOneUfour` = 0.00
+   - `\CLeightyfiveJCthreeUfour` = 0.93
+   - `\CLeightyfiveCOneUfourRtwoLo` = 0.82
+   - `\CLeightyfiveCOneUfourRtwoHi` = 1.00
+   - `\CLeightyfiveCOneUfourRtwoNMax` = 0.00
+   - `\CLeightyfiveCOneUfourPrevMax` = 0.00
+   - `\CLeightyfiveCERatio` = 2.5
+   - `\CLeightyfiveMemRatio` = 1.6
+   - `\CLeightyfiveUpdates` = 1,200
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL86
+
+1. **Statement.** For a shift by s, an exact affine step needs rank N - gcd(N, s); decoded thresholds on BART-base month follow this non-monotone shape but lie at or below it (equal only at s = 1).
+2. **Status.** confirmed (eighteenth round, C2 on confirm7 after Amendment 2); C3 (pointwise equality) has no expectation and holds only at s = 1; the confirm29 run is not evaluable (reconstruction)
+   - Supporting predictions: v18/C2/C2 (confirmed); v18/C2/C3 (decided, not equal)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightysixRdecOne` = 11
+   - `\CLeightysixRdecFive` = 9
+   - `\CLeightysixRdecSix` = 4
+   - `\CLeightysixRminFive` = 11
+   - `\CLeightysixRminSix` = 6
+   - `\CLeightysixEqualN` = 1
+5. **Counter-predictions and failed predictions.** v18/C/confirm29 (not evaluable, None)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL87
+
+1. **Statement.** Post hoc, passing both one-way chains at 4N does not certify alternating chains - of the trained BART editors that pass both, most fall below on alternating chains.
+2. **Status.** descriptive (post hoc re-analysis of earlier long-chain records)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightysevenSel` = 60
+   - `\CLeightysevenAlt` = 19
+   - `\CLeightysevenBoth` = 48
+   - `\CLeightysevenBelow` = 29
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL88
+
+1. **Statement.** The instruction write of C1 holds across learning rates, while the composition of the trained state writer C3-U4 depends on its learning rate and number of updates (descriptive sweep).
+2. **Status.** confirmed (seventeenth round, E3: C1-LR held in all evaluable cells; two not evaluable); the C3-U4 sweep is descriptive
+   - Supporting predictions: v17/E3/C1-LR/bart/lr0.3 (confirmed); v17/E3/C1-LR/bart/lr3 (confirmed); v17/E3/C1-LR/bart/lr10 (confirmed); v17/E3/C1-LR/t5/lr0.1 (confirmed); v17/E3/C1-LR/t5/lr0.3 (confirmed); v17/E3/C1-LR/t5/lr3 (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightyeightHold` = 6
+   - `\CLeightyeightEval` = 6
+   - `\CLeightyeightLrLowMax` = 0.62
+   - `\CLeightyeightTfiveAltMax` = 0.37
+5. **Counter-predictions and failed predictions.** v17/E3/C1-LR/bart/lr0.1 (not evaluable, None); v17/E3/C1-LR/t5/lr10 (not evaluable, None)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL89
+
+1. **Statement.** On Qwen3 32B the locked trajectory test of the rank-(N-1) state write failed, and a post hoc audit traces its errors to the scoring of one answer format and to truncation, not to a decaying state.
+2. **Status.** failed (seventeenth round, E1b: U1' against expectation; U2, U3, U5' held); the scoring audit is post hoc (descriptive)
+   - Supporting predictions: v17/E1b/qwen3_32b/weekday/U2 (confirmed); v17/E1b/qwen3_32b/weekday/U3 (confirmed); v17/E1b/qwen3_32b/weekday/U5' (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightynineUone` = 0.93
+   - `\CLeightynineUbar` = 0.42
+   - `\CLeightynineOldErr` = 167
+   - `\CLeightynineOldTue` = 167
+   - `\CLeightynineNewErr` = 200
+   - `\CLeightynineNewTue` = 200
+   - `\CLeightynineNewMon` = 119
+   - `\CLeightynineNewTrunc` = 81
+   - `\CLeightynineLwUbar` = 114
+   - `\CLeightynineLkUbar` = 50
+5. **Counter-predictions and failed predictions.** v17/E1b/qwen3_32b/weekday/U1' (failed, False)
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
@@ -2125,7 +2323,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
    - `\CLmetaGpuTotal` = 164.2
-   - `\CLmetaRounds` = 17 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaRounds` = 18 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)
