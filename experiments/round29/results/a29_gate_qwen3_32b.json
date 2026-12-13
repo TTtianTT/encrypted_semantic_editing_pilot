@@ -1,0 +1,614 @@
+{
+  "model": "qwen3_32b",
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "codes": {
+    "B": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "C": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "D": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "E": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "F": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "G": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "H": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "J": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "K": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "L": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "M": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "N": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "P": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "Q": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "R": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "S": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "T": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "U": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "V": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "W": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "X": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "Y": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "Z": {
+      "bare": 1,
+      "after_eq": 1
+    }
+  },
+  "thresholds": {
+    "COPY": 0.95,
+    "joint": 0.9,
+    "oracle_COPY": 0.95,
+    "oracle_joint": 0.8
+  },
+  "domains": {
+    "weekday": {
+      "excluded_confirm29": [],
+      "token_check": {
+        "dev": {
+          "worlds": 32,
+          "prefix_differs": 0,
+          "failing_worlds": [],
+          "passes": true
+        },
+        "confirm29": {
+          "worlds": 160,
+          "prefix_differs": 0,
+          "failing_worlds": [],
+          "passes": true
+        }
+      },
+      "gate": {
+        "unedited": {
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 208,
+            "rate": 0.9285714285714286,
+            "ci95": [
+              0.8871331519904383,
+              0.9555580816146779
+            ]
+          },
+          "NEXT": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKA": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKB": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "P2": {
+            "n": 224,
+            "k": 14,
+            "rate": 0.0625,
+            "ci95": [
+              0.03759145389816756,
+              0.10216124512994307
+            ]
+          },
+          "M2": {
+            "n": 224,
+            "k": 18,
+            "rate": 0.08035714285714286,
+            "ci95": [
+              0.05143202575355614,
+              0.12343280800810101
+            ]
+          },
+          "joint_LK": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "joint_P2M2": {
+            "n": 224,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              1.734723475976807e-18,
+              0.016860227460697846
+            ]
+          }
+        },
+        "oracle": {
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 207,
+            "rate": 0.9241071428571429,
+            "ci95": [
+              0.8818340885007196,
+              0.9520791114210099
+            ]
+          },
+          "NEXT": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKA": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKB": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "P2": {
+            "n": 224,
+            "k": 17,
+            "rate": 0.07589285714285714,
+            "ci95": [
+              0.04792088857899008,
+              0.11816591149928043
+            ]
+          },
+          "M2": {
+            "n": 224,
+            "k": 20,
+            "rate": 0.08928571428571429,
+            "ci95": [
+              0.05854188643818366,
+              0.1338790146902467
+            ]
+          },
+          "joint_LK": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "joint_P2M2": {
+            "n": 224,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              1.734723475976807e-18,
+              0.016860227460697846
+            ]
+          }
+        },
+        "refill": {
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 208,
+            "rate": 0.9285714285714286,
+            "ci95": [
+              0.8871331519904383,
+              0.9555580816146779
+            ]
+          },
+          "NEXT": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKA": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKB": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "P2": {
+            "n": 224,
+            "k": 14,
+            "rate": 0.0625,
+            "ci95": [
+              0.03759145389816756,
+              0.10216124512994307
+            ]
+          },
+          "M2": {
+            "n": 224,
+            "k": 18,
+            "rate": 0.08035714285714286,
+            "ci95": [
+              0.05143202575355614,
+              0.12343280800810101
+            ]
+          },
+          "joint_LK": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "joint_P2M2": {
+            "n": 224,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              1.734723475976807e-18,
+              0.016860227460697846
+            ]
+          }
+        }
+      },
+      "examples": {
+        "unedited": {
+          "COPY": [
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.",
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is white. There are 8 copies.",
+            "The lamp event is scheduled for Monday. Its status is cancelled. The lamp is white. There are 2 copies.",
+            "The cup event is scheduled for Monday. Its status is planned. The cup is blue. There is 1 copy."
+          ],
+          "PREV": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ],
+          "NEXT": [
+            "Tuesday",
+            "Tuesday",
+            "Tuesday",
+            "Tuesday."
+          ],
+          "LKA": [
+            "W",
+            "B",
+            "Z",
+            "Y"
+          ],
+          "LKB": [
+            "N",
+            "T",
+            "N",
+            "Z"
+          ],
+          "P2": [
+            "The event is scheduled for **Monday**. Two days after Monday is **Wednesday",
+            "The event is scheduled for **Monday**. Two days after Monday is **Wednesday",
+            "The day in the sentence is **Monday**. Two days after Monday is **",
+            "The event is scheduled for **Monday**. Two days after Monday is **Wednesday"
+          ],
+          "M2": [
+            "Monday is mentioned in the sentence. Two days before Monday is **Saturday**.",
+            "Monday is mentioned in the sentence. Two days before Monday is **Saturday**.",
+            "The day in the sentence is **Monday**. Two days before Monday is **",
+            "The event is scheduled for **Monday**. Two days before Monday is **Saturday"
+          ]
+        },
+        "oracle": {
+          "COPY": [
+            "The ticket event is scheduled for Tuesday. Its status is completed. The ticket is black. There are 3 copies.",
+            "The ticket event is scheduled for Tuesday. Its status is completed. The ticket is white. There are 8 copies.",
+            "The lamp event is scheduled for Tuesday. Its status is cancelled. The lamp is white. There are 2 copies.",
+            "The cup event is scheduled for Tuesday. Its status is planned. The cup is blue. There is 1 copy."
+          ],
+          "PREV": [
+            "Monday",
+            "Monday",
+            "The day of the week right before Tuesday is **Monday**.",
+            "The day of the week in the sentence is **Tuesday**. The day that"
+          ],
+          "NEXT": [
+            "Wednesday.",
+            "Wednesday.",
+            "Wednesday.",
+            "Wednesday."
+          ],
+          "LKA": [
+            "L",
+            "G",
+            "F",
+            "L"
+          ],
+          "LKB": [
+            "Z",
+            "R",
+            "R",
+            "G"
+          ],
+          "P2": [
+            "Thursday",
+            "Thursday",
+            "The event is scheduled for **Tuesday**. Two days after Tuesday is **Thursday",
+            "The event is scheduled for **Tuesday**. Two days after Tuesday is **Thursday"
+          ],
+          "M2": [
+            "Tuesday is the day mentioned in the sentence. Two days before Tuesday is **Sunday",
+            "Tuesday is the day mentioned in the sentence. Two days before Tuesday is **Sunday",
+            "The day mentioned in the sentence is **Tuesday**. Two days before Tuesday is",
+            "Tuesday is the day mentioned in the sentence. Two days before Tuesday is **Sunday"
+          ]
+        },
+        "refill": {
+          "COPY": [
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.",
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is white. There are 8 copies.",
+            "The lamp event is scheduled for Monday. Its status is cancelled. The lamp is white. There are 2 copies.",
+            "The cup event is scheduled for Monday. Its status is planned. The cup is blue. There is 1 copy."
+          ],
+          "PREV": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ],
+          "NEXT": [
+            "Tuesday",
+            "Tuesday",
+            "Tuesday",
+            "Tuesday."
+          ],
+          "LKA": [
+            "W",
+            "B",
+            "Z",
+            "Y"
+          ],
+          "LKB": [
+            "N",
+            "T",
+            "N",
+            "Z"
+          ],
+          "P2": [
+            "The event is scheduled for **Monday**. Two days after Monday is **Wednesday",
+            "The event is scheduled for **Monday**. Two days after Monday is **Wednesday",
+            "The day in the sentence is **Monday**. Two days after Monday is **",
+            "The event is scheduled for **Monday**. Two days after Monday is **Wednesday"
+          ],
+          "M2": [
+            "Monday is mentioned in the sentence. Two days before Monday is **Saturday**.",
+            "Monday is mentioned in the sentence. Two days before Monday is **Saturday**.",
+            "The day in the sentence is **Monday**. Two days before Monday is **",
+            "The event is scheduled for **Monday**. Two days before Monday is **Saturday"
+          ]
+        }
+      },
+      "classes": {
+        "unedited": {
+          "COPY": {
+            "correct": 224
+          },
+          "PREV": {
+            "correct": 208,
+            "echo": 16
+          },
+          "NEXT": {
+            "correct": 224
+          },
+          "LKA": {
+            "correct": 224
+          },
+          "LKB": {
+            "correct": 224
+          },
+          "P2": {
+            "echo": 210,
+            "correct": 14
+          },
+          "M2": {
+            "echo": 206,
+            "correct": 18
+          }
+        },
+        "oracle": {
+          "COPY": {
+            "correct": 224
+          },
+          "PREV": {
+            "correct": 207,
+            "echo": 17
+          },
+          "NEXT": {
+            "correct": 224
+          },
+          "LKA": {
+            "correct": 224
+          },
+          "LKB": {
+            "correct": 224
+          },
+          "P2": {
+            "correct": 17,
+            "echo": 207
+          },
+          "M2": {
+            "echo": 204,
+            "correct": 20
+          }
+        },
+        "refill": {
+          "COPY": {
+            "correct": 224
+          },
+          "PREV": {
+            "correct": 208,
+            "echo": 16
+          },
+          "NEXT": {
+            "correct": 224
+          },
+          "LKA": {
+            "correct": 224
+          },
+          "LKB": {
+            "correct": 224
+          },
+          "P2": {
+            "echo": 210,
+            "correct": 14
+          },
+          "M2": {
+            "echo": 206,
+            "correct": 18
+          }
+        }
+      },
+      "passes": {
+        "LK": true,
+        "P2M2": false,
+        "base_LK": true
+      },
+      "task": "LK",
+      "task_rule": "PLAN 2.4: LK if G-base and G-oracle pass; else P2/M2 with the same thresholds; else not evaluable (descriptive)",
+      "layer": 28,
+      "confirm29_latents_sha256": "4f5c1faaca264e05480331fd497958f4a531ec798f95bc5edbe3f4ade7b83b6e",
+      "worlds_sha256": "754fe55fb6d564e084fec436237b1597cc7440f1d890f825041b55f1d2d0c2a6",
+      "done": true
+    }
+  },
+  "prompt_examples": {
+    "COPY": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nRepeat the sentence above exactly.",
+    "PREV": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes right before the one in the sentence above? Answer with one word.",
+    "NEXT": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes right after the one in the sentence above? Answer with one word.",
+    "LKA": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nUse the following codebook to encode the day mentioned in the sentence above.\n\nSunday = D\nThursday = B\nFriday = Z\nMonday = W\nWednesday = N\nSaturday = H\nTuesday = L\n\nOutput only the corresponding code.",
+    "LKB": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nUse the following codebook to encode the day mentioned in the sentence above.\n\nTuesday = Z\nFriday = R\nWednesday = F\nSaturday = U\nSunday = S\nMonday = N\nThursday = E\n\nOutput only the corresponding code.",
+    "P2": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes two days after the one in the sentence above? Answer with one word.",
+    "M2": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes two days before the one in the sentence above? Answer with one word."
+  },
+  "resources": {
+    "max_memory_gb": 68.923284992,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "seconds": 77.37142062187195,
+  "seconds_sweep": 5.4836273193359375e-06
+}
