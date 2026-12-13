@@ -1,0 +1,128 @@
+{
+  "locked": true,
+  "created": "2026-12-13T05:21:44+00:00",
+  "unit": "E1b",
+  "plan": "paper/LEAD_ROUND28.md section 5, B101 (second E1 model; prompts, gate and layer rule as E1)",
+  "split": "confirm7",
+  "models": {
+    "qwen3_32b": {
+      "weekday": {
+        "layer": 28,
+        "latents_sha256": {
+          "train": "cee5d009615eecf1589a76b23f82ef7f8cae66e51190c4c55ada58417acb0ce1",
+          "dev": "37f36559d15ecdff8a83eb11c5e4c6a2c9d2c334feb2bd25ffedc636fd7cabee",
+          "confirm7": "eecbd19a26f08767bf689eb6e046ca529da5d887929a29224d2f4c302d4fc082"
+        },
+        "fits_sha256": "824cb739d1ff1bd080ae115dba1652eb691e8585d7a5819d9c5b28fecdcacea1",
+        "editors": {
+          "C1/s87": {
+            "sha256": "e2b6d7ba9eb9e7905db9fd82e1126717d89c9f1e47b5c541989c69efe6b6c5c3",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C1/s88": {
+            "sha256": "f6394253170a0bfbd53d1d50f585ba2cfe3e0ef780c82aa3195d09e6368bc69f",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C1/s89": {
+            "sha256": "ce61f2f39f53c7571b2b1aa1cbbd07ce4c02599d972027200bd63e0e79a02d1d",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s87": {
+            "sha256": "f39a0a5a1651fa09d7b1a40e24e8063173e91ea6df6a2d3bfb81c55844f82304",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s88": {
+            "sha256": "2e6747f9e8b8f373b8c31518731207c52a13f64be3874d68b723b7932a540780",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s89": {
+            "sha256": "4a0d485216397e0360871d4139be1dd3c4d4a67dba88c9c9cb74277e7c090158",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          }
+        }
+      }
+    }
+  },
+  "measures": {
+    "R_k": "COPY trajectory success at step k (dlib.success at every step 1..k)",
+    "U_k": "share of worlds whose PREV answer at step k (first state word) is pred(x0 + k) (per step, not a trajectory)",
+    "source share": "PREV answer = pred(x0)",
+    "echo share": "PREV answer = x0 + k",
+    "other": "anything else, including no state word",
+    "D": "step-1 share, among parsable COPY decodes, whose plane readout (do_sim.readout_fn on the layer-l latents) differs from the decoded state",
+    "agreement": "per world, U_k correct vs R_k (trajectory), share equal"
+  },
+  "paths": "one-way plus and one-way minus, 2N steps, every cell; the rules use the plus path",
+  "hypotheses": {
+    "U1'": {
+      "editor": "S-RRR-(N-1)",
+      "rule": "plus path: U_1 >= 0.90 and trajectory share Ubar_2N >= 0.90 (worlds whose PREV answer is pred(x0 + k) at every step k = 1..2N)",
+      "expectation": "holds"
+    },
+    "U2": {
+      "editor": "C1 (seeds 87-89)",
+      "rule": "among the seeds with plus R_1 >= 0.90: U_1 <= 0.20 (plus) in a majority of them (more than half); no such seed: not evaluable",
+      "expectation": "holds",
+      "descriptive": "source vs echo share of the wrong step-1 answers"
+    },
+    "U3": {
+      "editor": "C3-U4 (seeds 87-89)",
+      "rule": "plus path: U_1 >= 0.90 in >= 2 of 3 seeds",
+      "expectation": "holds"
+    },
+    "U5'": {
+      "editor": "S-RRR-(N-2)",
+      "rule": "plus path: trajectory share Ubar_2N <= 0.20",
+      "expectation": "holds"
+    }
+  },
+  "descriptive": [
+    "U_{2N-1} (per step) for every cell",
+    "NEXT accuracy (answer = x0 + k + 1) per step"
+  ],
+  "notes": [
+    "Ubar_k replaces U_2N in U1 / U5 because at k = 2N the state answer equals the source answer (round-27 U5).",
+    "Every trained seed counts in U3; U2 counts the seeds with plus R_1 >= 0.90 on the confirmation worlds.",
+    "Written by lock27_e1b.sh (shell twin of lock27.py --unit E1b) while defq was down; same fields."
+  ],
+  "sources": {
+    "dlib.py": "7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277",
+    "do_prep.py": "cc2efee987508880ee2b0d3ac2307d767e9d918490d2b283056d6bd25fa025ae",
+    "do_run.py": "4208a235df3d8532cae38f3229fce26231989a23a34c3d22b3b7c0fc93c42346",
+    "do_sim.py": "22b134e13d7b7117f2dab4a601e677f6005e9e1f9d2c05bf05c75b1de1a66fbc",
+    "e1.py": "72e23e64cf7e6d426c81209f04c50b1fd67073be2cbff8164c0efb405c3bf04b",
+    "e2.py": "4558fd8a509e1688406da4a5ca8d174870c87ec685cc355f1c45b14a385e3441",
+    "e3.py": "2407a19f382baaa0c4ca83f73997f08745ca093d9752de9f1690713d9c8e1269",
+    "gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "job_cpu.slurm": "ff9fe248961210f5f8a72325d9fbd91c613aa5ca6377c1192c035a3f450df3f6",
+    "job_gpu.slurm": "99f7804d342d4602e0945751508011cf0a6cce595f8f5b0733a38f0bc6b38bed",
+    "lcore.py": "ac03691c9130d41c526a8fb2379888b14399e3dd6d3093f85d094c2142bbbd2f",
+    "ledger27.py": "7d40381a999c65f830eefb64f915fc3eaceb3257843fa429b41d27b41364528b",
+    "lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "lib13.py": "7d1e56b56a61f416b9946e5f7588cea93ae1aa8017c816836bbef6ebcd356f38",
+    "lib15.py": "e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632",
+    "lib16.py": "7147efd32efe3a75fe52034f7c13e1fba5426117bde77d3eefd64c521633ed33",
+    "lib27d.py": "ba58471abc29f8f9ac48b424fc4cea4c85080e2906ea7bb614021981576d9f6a",
+    "lib27.py": "3e7526767e384e1fa0f1066eff923f08d6367dfd4093e3af448428d94d5ea576",
+    "lib9.py": "fd012ca0c89159353a5e5bc92b3911c03fe5c33c37aef1d170a6d5eefa8ebf60",
+    "lock27_e1b.sh": "78eab056f82ac740b47562050c7a70ea44583f24a3c1ab9e881bf2a68ed0bc48",
+    "lock27.py": "2afeff6669969a7e635ff0c15255611a1a9f4456dc2f37578f9398ec92c3dd7a",
+    "sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "symutil.py": "fdc584b3818ed1ccf903cb5a00b7f51ab04d654002812a7fc57c63ab40c01c24",
+    "ws13_chains.py": "b7f9c7f343c0eb1fb084ae921dca2ba82dbad4f426e1d6abaf936c9c2ba05f12"
+  }
+}
