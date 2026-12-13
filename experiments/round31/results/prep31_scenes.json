@@ -1,0 +1,169 @@
+{
+  "items": {
+    "dev31": [
+      "xylophone",
+      "yacht",
+      "zither",
+      "banjo",
+      "catamaran",
+      "dumbbell",
+      "flute",
+      "grill",
+      "hourglass",
+      "jigsaw",
+      "kiln",
+      "loom",
+      "metronome",
+      "paddle"
+    ],
+    "conf31": [
+      "accordion",
+      "bagpipe",
+      "canvas",
+      "dinghy",
+      "fiddle",
+      "gazebo",
+      "harpoon",
+      "igloo",
+      "jukebox",
+      "lawnmower",
+      "mandolin",
+      "oboe",
+      "parachute",
+      "quilt",
+      "radiator",
+      "sled",
+      "tambourine",
+      "tuba",
+      "unicycle",
+      "vase",
+      "wheelbarrow"
+    ]
+  },
+  "families": {
+    "dev31": [
+      "The {item} show opens on",
+      "The {item} lesson is on",
+      "The {item} visit is due on",
+      "The {item} sermon is given on"
+    ],
+    "conf31": [
+      "The {item} fair is set for",
+      "The {item} class meets on",
+      "The {item} sale starts on",
+      "The {item} talk is planned for",
+      "The {item} tour leaves on",
+      "The {item} demo happens on",
+      "The {item} contest ends on",
+      "The {item} drive is held on"
+    ]
+  },
+  "novelty": {
+    "dev31": {
+      "world_files": 130,
+      "bad_items": [],
+      "bad_fams": []
+    },
+    "conf31": {
+      "world_files": 130,
+      "bad_items": [],
+      "bad_fams": []
+    }
+  },
+  "replacements": [
+    {
+      "split": "dev31",
+      "family": "The {item} test runs on",
+      "replaced_by": "The {item} sermon is given on",
+      "novelty": true
+    }
+  ],
+  "sha256": {
+    "dev31": "f98a08268c5d27833e4314f264f49938bd0ec5a10269258c33a7848794fe875b",
+    "conf31": "29cfe469c54b3b3b973684bf296c80f0662524f2c8b4927b7f98c11af42792da"
+  },
+  "counts": {
+    "dev31": 56,
+    "conf31": 168
+  },
+  "balance": {
+    "day": {
+      "0": 24,
+      "1": 24,
+      "2": 24,
+      "3": 24,
+      "4": 24,
+      "5": 24,
+      "6": 24
+    },
+    "family_day_min": 3,
+    "family_day_max": 3
+  },
+  "positions": {
+    "qwen3_32b": {
+      "conf31": {
+        "8": 35,
+        "9": 66,
+        "10": 52,
+        "11": 15
+      },
+      "dev31": {
+        "10": 20,
+        "11": 6,
+        "9": 22,
+        "8": 8
+      },
+      "round30": {
+        "ID": [
+          9
+        ],
+        "both_new": [
+          12,
+          13,
+          14,
+          16
+        ]
+      }
+    },
+    "gemma": {
+      "conf31": {
+        "9": 50,
+        "10": 80,
+        "11": 35,
+        "12": 3
+      },
+      "dev31": {
+        "10": 26,
+        "11": 8,
+        "9": 20,
+        "12": 2
+      },
+      "round30": {
+        "ID": [
+          10
+        ],
+        "both_new": [
+          13,
+          14,
+          15,
+          17
+        ]
+      }
+    }
+  },
+  "prefix": {
+    "qwen3_32b": {
+      "dev31": 0,
+      "conf31": 0
+    },
+    "gemma": {
+      "dev31": 0,
+      "conf31": 0
+    }
+  },
+  "examples": [
+    "The parachute contest ends on Monday. Its status is cancelled. The parachute is black. There are 9 copies.",
+    "The parachute tour leaves on Tuesday. Its status is completed. The parachute is red. There are 2 copies.",
+    "The parachute class meets on Wednesday. Its status is planned. The parachute is white. There are 7 copies."
+  ]
+}
