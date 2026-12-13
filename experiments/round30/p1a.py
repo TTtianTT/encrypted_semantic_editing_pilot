@@ -2,7 +2,7 @@
 checkpoints at 600 and 1,200. --part train|run|analyze [--smoke].
 train (GPU, before the lock): round-29 b29.train29 verbatim except the layer (5), the files and the cost counters (prompt and target token
   lengths from separate caches). Every arm and seed is kept. results/p1a_train.json, local/p1a_<arm>_s<seed>_u<upd>.pt.
-run (GPU, after protocol_lock.json): test30 (168 new ID worlds), plus path 14 steps (COPY PREV NEXT LKA LKB) and minus step 1, every arm x
+run (GPU, after protocol.json): test30 (168 new ID worlds), plus path 14 steps (COPY PREV NEXT LKA LKB) and minus step 1, every arm x
   seed x checkpoint, plus the clean-slot transplant chain. results/p1a/<cell>.json.gz.
 analyze (CPU): results/p1a_verdicts.json."""
 import argparse
@@ -16,7 +16,7 @@ MODEL = 'gemma'
 SEEDS30 = (90, 91, 92)
 ARMS = {'C1': dict(horizon=1, l2=False), 'C3': dict(horizon=1, l2=True), 'C1U4': dict(horizon=4, l2=False), 'C3U4': dict(horizon=4, l2=True)}
 UPD, CKPT = 1200, (600, 1200)
-LOCK = R30 / 'protocol_lock.json'
+LOCK = R30 / 'protocol.json'
 SMOKE = '--smoke' in sys.argv
 if SMOKE: SEEDS30, UPD, CKPT = (90,), 4, (2, 4)
 BOOT_P1A = 3005
@@ -96,7 +96,7 @@ def put(f, v):
 
 
 def part_run():
-    assert LOCK.exists() and read(LOCK).get('locked') is True, 'confirmation decodes only after protocol_lock.json'; lk = read(LOCK)
+    assert LOCK.exists() and read(LOCK).get('locked') is True, 'confirmation decodes only after protocol.json'; lk = read(LOCK)
     tr = read(R30 / 'results/p1a_train.json')
     for key, e in tr['editors'].items():
         for u, c in e['checkpoints'].items(): assert sha(R30 / c['path']) == lk['p1a_editors'][key][u], (key, u)

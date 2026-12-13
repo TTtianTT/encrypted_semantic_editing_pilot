@@ -1,5 +1,5 @@
 """P0-A and P1-B (PLAN sections 2 and 3). --model M --part run|analyze.
-run (GPU, after protocol_lock.json): conf30 scenes; per condition the four controls (step 1) and every frozen editor (plus path);
+run (GPU, after protocol.json): conf30 scenes; per condition the four controls (step 1) and every frozen editor (plus path);
   ID and both_new: chains to 2N=14 steps for the clean-slot transplant, S-RRR-6, S-RRR-5 and C3-U4 seeds (C1 to step 2); new_item and
   new_template: step 1 only. Every record keeps its decoded text. Shards per (condition, cell): results/p0a/<M>/<cond>__<cell>.json.gz.
 analyze (CPU): results/p0a_verdicts_<M>.json (primary, secondary, P1-B)."""
@@ -9,7 +9,7 @@ import os
 from lib30 import *
 import prep30 as P
 
-LOCK = R30 / 'protocol_lock.json'
+LOCK = R30 / 'protocol.json'
 LONG = ('ID', 'both_new')
 
 
@@ -27,7 +27,7 @@ def get(f):
 
 
 def check_lock(model):
-    assert LOCK.exists() and read(LOCK).get('locked') is True, 'confirmation decodes only after protocol_lock.json'
+    assert LOCK.exists() and read(LOCK).get('locked') is True, 'confirmation decodes only after protocol.json'
     lk = read(LOCK); P.editor_records(model)
     assert sha(scene_file('conf30')) == lk['data']['conf30'], 'scene file changed'
     assert sha(P.lat_file(model, 'conf30')) == lk['data'][f'{model}_conf30_codes'], 'codes changed'

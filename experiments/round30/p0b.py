@@ -1,6 +1,6 @@
 """P0-B (PLAN section 4): Qwen3 32B PREV after S-RRR-6 on the 160 confirm29 weekday scenes, plus path, 14 steps.
 --part rescore (CPU): the saved round-29 texts (S-RRR-6 and the clean target), three scorings -> results/p0b_rescore.json.
---part replay (GPU, after protocol_lock.json): arms srrr6 / clean / true_text at 16 new tokens (reproduction check against the saved
+--part replay (GPU, after protocol.json): arms srrr6 / clean / true_text at 16 new tokens (reproduction check against the saved
   texts), then at 64 new tokens; the constrained readout (seven candidates) per record. results/p0b/<arm>_<limit>.json.gz.
 --part analyze (CPU): results/p0b_verdicts.json. The U1' verdict of round 27 stays failed whatever this unit finds."""
 import argparse
@@ -10,7 +10,7 @@ from lib30 import *
 import a29
 
 MODEL = 'qwen3_32b'
-LOCK = R30 / 'protocol_lock.json'
+LOCK = R30 / 'protocol.json'
 DAYW = [d.lower() for d in DAYS]
 WORD = re.compile(r'\b(' + '|'.join(DAYW) + r')\b', re.I)
 ARMS = ('srrr6', 'clean', 'true_text')
@@ -79,7 +79,7 @@ def put(f, v):
 
 
 def part_replay():
-    assert LOCK.exists() and read(LOCK).get('locked') is True, 'replay only after protocol_lock.json'
+    assert LOCK.exists() and read(LOCK).get('locked') is True, 'replay only after protocol.json'
     lk = read(LOCK); f_lat = a29.lconf(MODEL, D); assert sha(f_lat) == lk['data']['p0b_confirm29_latents'] and sha(lib29.wfile29(D)) == lk['data']['p0b_confirm29_worlds']
     eng = A29Engine(MODEL); layer = LAYER[MODEL]; L = load(f_lat); X = L['latents'].double(); pos = L['pos']
     wmap = {w['world_id']: w for w in worlds29(D, CONF)}; ws = [wmap[i] for i in L['world_ids']]; x0 = [w['start_state'] for w in ws]; ar = torch.arange(len(ws))

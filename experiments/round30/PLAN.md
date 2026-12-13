@@ -1,7 +1,7 @@
 # Round 30 plan (statistical round v19)
 
 Written before any round-30 code ran on a model. Round-29 and earlier scripts, locks, editors and raw results are read only; every
-round-30 output is written under `experiments/round30/`. Confirmation decodes happen only after `protocol_lock.json` (SHA-256 of this
+round-30 output is written under `experiments/round30/`. Confirmation decodes happen only after `protocol.json` (written once by `lock30.py`; `protocol_lock.json` then records its commit; SHA-256 of this
 plan, the code, the scene files, the editor and weight files) is committed. Train and dev data only before the lock; confirmation data
 are never used to choose anything. Every Python entry calls `require_slurm()`; GPU jobs use B300q, `--gres=gpu:1`, at most two GPUs at
 once including other jobs (`gpu_guard.sh`); CPU steps run on B300q while defq is down (user approval 2026-12-13). Shards are written
@@ -152,7 +152,7 @@ not equal compute.
 
 1. Code; tokenizer and novelty checks (CPU-side tokenizers on B300q); scene files; smoke on dev only (one model at a time).
 2. P1-A training (Gemma, one GPU, about 1 GPU hour); dev gates of P0-A (both models); weight and data hashes.
-3. Lock (`protocol_lock.json`, SHA-256 of this plan and every input) and commit.
+3. Lock (`protocol.json`, SHA-256 of this plan and every input) and commit.
 4. Confirmation: P0-A + P1-B Qwen3 (one GPU, about 2 h), P0-A + P1-B Gemma, P1-A run, P0-B replay; then analysis on CPU.
 Estimated total: under 10 GPU hours. Two GPUs at most at any time.
 

@@ -1,10 +1,10 @@
-"""Round 30 lock (PLAN sections 6-7): writes protocol_lock.json once, before any confirmation decode. Records the SHA-256 of this plan,
+"""Round 30 lock (PLAN sections 6-7): writes protocol.json once, before any confirmation decode. Records the SHA-256 of this plan,
 every source file here and of the round-29 / round-27 modules imported read only, the scene files, the clean codes of the confirmation
 scenes, the frozen editors (P0-A), the P1-A weights after training, the P0-B inputs, the dev gate decisions and the locked tests."""
 from lib30 import *
 import prep30 as P
 
-OUT = R30 / 'protocol_lock.json'
+OUT = R30 / 'protocol.json'
 TESTS = {
     'P0A/primary/<model>': dict(claim='Delta M1 = M1(S-RRR-6) - M1(C1, mean of 3 seeds) on both_new, strict parser, step 1, plus path',
                                 rule='holds iff (i) both_new dev gate passes, (ii) step-1 COPY >= 0.90 for S-RRR-6 and each C1 seed, (iii) 95% two-level '

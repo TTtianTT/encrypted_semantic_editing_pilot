@@ -1,0 +1,175 @@
+{
+  "locked": true,
+  "round": "v19",
+  "time": "2026-12-13T18:07:01Z",
+  "tests": {
+    "P0A/primary/<model>": {
+      "claim": "Delta M1 = M1(S-RRR-6) - M1(C1, mean of 3 seeds) on both_new, strict parser, step 1, plus path",
+      "rule": "holds iff (i) both_new dev gate passes, (ii) step-1 COPY >= 0.90 for S-RRR-6 and each C1 seed, (iii) 95% two-level bootstrap (seeds, then blocks; 2000; seed 3003) lower bound > 0, (iv) Delta > 0 on the blocks where S-RRR-6 and the C1 seed are both COPY-correct, for every seed; gate failure -> not evaluable",
+      "expectation": "holds on both models; the claim needs both"
+    },
+    "P1B/<model>/<cond>": {
+      "claim": "long-chain counterexample on P0-A scenes (ID, both_new)",
+      "rule": "|E and F| >= 1 for at least one C3-U4 seed (E, F: PLAN section 3)",
+      "expectation": "holds"
+    },
+    "P1A/state_h1": {
+      "claim": "C3 - C1 on Mbar_14 (1,200 updates)",
+      "rule": "positive: seed mean >= 0.20, 97.5% two-level CI (seed 3005) lower bound > 0, > 0 in >= 2 of 3 seeds; null: |mean| < 0.10 and CI inside (-0.20, 0.20); gate (dev ID transplant COPY >= 0.95, both lookups >= 0.80) fails -> not evaluable",
+      "expectation": "positive"
+    },
+    "P1A/state_h4": {
+      "claim": "C3-U4 - C1-U4 on Mbar_14 (1,200 updates)",
+      "rule": "as P1A/state_h1",
+      "expectation": "positive"
+    },
+    "P0B": {
+      "claim": "scoring and length audit of Qwen3 PREV after S-RRR-6",
+      "rule": "descriptive; the round-27 U1' verdict stays failed",
+      "expectation": null
+    }
+  },
+  "source": {
+    "round27/dlib.py": "7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277",
+    "round27/do_prep.py": "cc2efee987508880ee2b0d3ac2307d767e9d918490d2b283056d6bd25fa025ae",
+    "round27/do_run.py": "4208a235df3d8532cae38f3229fce26231989a23a34c3d22b3b7c0fc93c42346",
+    "round27/do_sim.py": "22b134e13d7b7117f2dab4a601e677f6005e9e1f9d2c05bf05c75b1de1a66fbc",
+    "round27/e1.py": "72e23e64cf7e6d426c81209f04c50b1fd67073be2cbff8164c0efb405c3bf04b",
+    "round27/e2.py": "4558fd8a509e1688406da4a5ca8d174870c87ec685cc355f1c45b14a385e3441",
+    "round27/e3.py": "2407a19f382baaa0c4ca83f73997f08745ca093d9752de9f1690713d9c8e1269",
+    "round27/lcore.py": "ac03691c9130d41c526a8fb2379888b14399e3dd6d3093f85d094c2142bbbd2f",
+    "round27/ledger27.py": "7d40381a999c65f830eefb64f915fc3eaceb3257843fa429b41d27b41364528b",
+    "round27/lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "round27/lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "round27/lib13.py": "7d1e56b56a61f416b9946e5f7588cea93ae1aa8017c816836bbef6ebcd356f38",
+    "round27/lib15.py": "e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632",
+    "round27/lib16.py": "7147efd32efe3a75fe52034f7c13e1fba5426117bde77d3eefd64c521633ed33",
+    "round27/lib27.py": "3e7526767e384e1fa0f1066eff923f08d6367dfd4093e3af448428d94d5ea576",
+    "round27/lib27d.py": "ba58471abc29f8f9ac48b424fc4cea4c85080e2906ea7bb614021981576d9f6a",
+    "round27/lib9.py": "fd012ca0c89159353a5e5bc92b3911c03fe5c33c37aef1d170a6d5eefa8ebf60",
+    "round27/lock27.py": "2afeff6669969a7e635ff0c15255611a1a9f4456dc2f37578f9398ec92c3dd7a",
+    "round27/sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "round27/sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "round27/symutil.py": "fdc584b3818ed1ccf903cb5a00b7f51ab04d654002812a7fc57c63ab40c01c24",
+    "round27/ws13_chains.py": "b7f9c7f343c0eb1fb084ae921dca2ba82dbad4f426e1d6abaf936c9c2ba05f12",
+    "round29/a29.py": "e80cb48ac4bb0e9aa7ea70fd3108fec08e4f3ae1558ad534ae500faaafaf8e49",
+    "round29/b29.py": "ac84269d65b6a8946cf9e67600f59cfb72d6b6700ae3219e73c22f8c40d7c3d6",
+    "round29/c29.py": "b814e427224d05f9667224cb3d15640ff5dc3cb4cfec55cd0686d89f2bd3c8bf",
+    "round29/d29.py": "b36d93cc27ce85903e1eacbf4eb8eede595d7afccba363a6b16c6218133fccb8",
+    "round29/ledger29.py": "d513b25d5f0389415e08cdfd6b77d8b075bb95b9cc311282fd796ede9eabf128",
+    "round29/lib29.py": "e80d048e0ce7d1d2dc6a99180324895dbba727d30ca6e63767be6ea7fb39ad82",
+    "round29/make29.py": "28633c71063ddb16e37a22e7614124a37bd60d96a7addf362cb608e1e4096b5c",
+    "round30/PLAN.md": "3d9b149a7bc09eb09a10c5e07e867629abcf087db16eaadc2894b95c7fe648b3",
+    "round30/ctx_count.py": "0e57868b945bb4687a78ae13bae813b2e0f03b410205ba548b309713d2c76528",
+    "round30/job_gpu.slurm": "161464a85ff87cbbc202012687aeaf65efbe7c2c88db7084d5ab2dbbc66e3c4c",
+    "round30/ledger30.py": "b7f859cf9a4b798fad4dc99b22f787b91132626ce3c62ac7979e964e4cc48eb4",
+    "round30/lib30.py": "e55ac18b686b269ca72a23547e7f70d76ce3f51893f20802908117c133d6f41b",
+    "round30/lock30.py": "b3a385d44508f00fa1a25d3cd08aa3c9e257a5deed07efe2e887941581d84650",
+    "round30/p0a.py": "c175c86ca38aed57cbdb403896ca6491c4a7b2f91ffaffefe2510185744b6e3b",
+    "round30/p0b.py": "a235f4e128ffe382931378a0e5421890ff227d92252d41a34449956b283985de",
+    "round30/p1a.py": "8d862b54ab4fec972cfb388e9d02284f25567561b5af19a435d2c2cebb21084a",
+    "round30/pdf_text.py": "eb2ad247e51a46151466489a3ee30ddd4cdf24991b63e343063abe01fcb3debe",
+    "round30/prep30.py": "af974d8c3017b062a330f6f9528288725219b428c275ad04ff90ed68ec834272"
+  },
+  "data": {
+    "dev30": "8a4d53b0a70ecb3aea1c25323965ac4f37b7fccda39e9e4d8ee686f55dd8f77e",
+    "conf30": "ae30e05d813195b72b2377f7f0ec668778c0d5428dee425e89091f7e0f36818a",
+    "test30": "638c7204f96b5d1e407f6369b730b99389a3a6e52cd94e8b3eb682215b79d6d3",
+    "qwen3_32b_conf30_codes": "01298028d71bb74ffc604bd6a95786c4ee6172a1aa6a42af01aadb71ae0db965",
+    "gemma_conf30_codes": "cff42a2c64bfae60674257d47adb19fa6a4bdb82d41c059859b0d3f31a2b726c",
+    "gemma_test30_codes": "1889cd6b667590a714b676550b74a8af9b2e931cf8936e57af0f9961b9b59e81",
+    "p0b_confirm29_latents": "4f5c1faaca264e05480331fd497958f4a531ec798f95bc5edbe3f4ade7b83b6e",
+    "p0b_confirm29_worlds": "754fe55fb6d564e084fec436237b1597cc7440f1d890f825041b55f1d2d0c2a6",
+    "p0b_saved_run": "d82124532e12b7bbd614bf1051f877668f46944c7a77fd6cab35d6bfc383e7cf"
+  },
+  "editors": {
+    "qwen3_32b": {
+      "fits": "824cb739d1ff1bd080ae115dba1652eb691e8585d7a5819d9c5b28fecdcacea1",
+      "C1/s87": "e2b6d7ba9eb9e7905db9fd82e1126717d89c9f1e47b5c541989c69efe6b6c5c3",
+      "C1/s88": "f6394253170a0bfbd53d1d50f585ba2cfe3e0ef780c82aa3195d09e6368bc69f",
+      "C1/s89": "ce61f2f39f53c7571b2b1aa1cbbd07ce4c02599d972027200bd63e0e79a02d1d",
+      "C3U4/s87": "f39a0a5a1651fa09d7b1a40e24e8063173e91ea6df6a2d3bfb81c55844f82304",
+      "C3U4/s88": "2e6747f9e8b8f373b8c31518731207c52a13f64be3874d68b723b7932a540780",
+      "C3U4/s89": "4a0d485216397e0360871d4139be1dd3c4d4a67dba88c9c9cb74277e7c090158"
+    },
+    "gemma": {
+      "fits": "2840c01eb8ba5ebc71f079be1d8e5ff82ac7537691781a8ec4424b9dff0617cf",
+      "C1/s84": "7e66dab113696e9656e7cf9c5219652827a698fbfab0a4fe6a2a8fe3d82520b9",
+      "C1/s85": "9e955db32eb25fceb2cd51b87593c1d46cb93da40ec25f9f33f7043f4fe77ba8",
+      "C1/s86": "83148864980ba16867627b3ba5a775190b86b8d09284bed973f70fbade4137eb",
+      "C3U4/s84": "a5ed308bca75f779a26f7293026236dea04e5f5eb070bb20df31c7b96685b8b9",
+      "C3U4/s85": "e5d6ee287c3cec1a37e0ba60b7d61bc4080a29bbe24031764024df87a53a947b",
+      "C3U4/s86": "c3ba066abdae29f2305f4d8b6416e0900895281a6f3c4680d70df00f68e908ac"
+    }
+  },
+  "p1a_editors": {
+    "C1/s90": {
+      "600": "cfea6d3574ad59bd2c48dd94ea9f86d02d09e03e3137e54946038dc57ece7bdf",
+      "1200": "f0c071b294da2c70f520439e63964da79a1b7171d02175325e14e692a0e1affb"
+    },
+    "C3/s90": {
+      "600": "81881436e8f7582e6a431a9c9f82352c01ef72157c2701558fdb302f3a0484f4",
+      "1200": "45794612d53dcc6e1f4d88b4617a155d654db4e726e45a474eb42c8da49efca8"
+    },
+    "C1U4/s90": {
+      "600": "8a99602a5a351dcf6a07bf45725fccd31b22fc67ceb92a73dc52425e990addb9",
+      "1200": "13f421693c3ccb9263705205047e3b6f2d7005bbe9830cb194195917667ca2a8"
+    },
+    "C3U4/s90": {
+      "600": "0957cfdbb6b7b1f20f9d5bd2dfb89213190ef6c78b5ea1edd4f43b2ef1c0785f",
+      "1200": "492a7544717cf23c1657dcfbe5490d2f252a6442bb0e51310b20a332999cdbba"
+    },
+    "C1/s91": {
+      "600": "9f9e6d2a0196be69bb0a974f835f724c78cc83d59bde6c61a914a879d76aec26",
+      "1200": "8fedbcb0cf91a31f7bacaf3a4577059adbe0fd33913eddb538d741b6bc2258ed"
+    },
+    "C3/s91": {
+      "600": "14ebe7638bf463192fdf97eaa80067dc09a098c8fcec58d5816871be7192a5a2",
+      "1200": "72c7522440b821b1016ec56c8ff963782a1b24ab3d07619072b299818e20c967"
+    },
+    "C1U4/s91": {
+      "600": "3eb164d68f2b204ccdff1f734d14063452cd9c0af370f824848399701b677251",
+      "1200": "95fb78ed4435ec20e662a7bae1c4151a973ed83a702b795b710799e7a7ca0d3f"
+    },
+    "C3U4/s91": {
+      "600": "885eb262c8546ae6be9265fe079ccf74ecfad2471672b5b564d063c572919833",
+      "1200": "2de01601d4667fc3459d0446747ba015f9ed2ecca0661952fa59d58b4034473b"
+    },
+    "C1/s92": {
+      "600": "2270eb4a4e63390cea8c9d18697f561540fe04f1eafde057f06da33a2a4814a8",
+      "1200": "42a86f7ceef798724dc61650b8d02ad1fc94572482027cf634fe73e3f2e87566"
+    },
+    "C3/s92": {
+      "600": "f90bbd7ce485a2490a55c697862d935f147fcae696f0141a1fd8fba65cccc8c9",
+      "1200": "20de6957a63b507eb394d9fa6a071afef0d4d2d27002c08b0b1fa14188fb7041"
+    },
+    "C1U4/s92": {
+      "600": "f9cd6781b0f04bf13f5a6199c4ad7e818fae93015273f9489b96ffa936e37eb0",
+      "1200": "2bbc3877b08c1e6b87cb4ed6ce13e12f685189b689d42e302bde3d8c2068f586"
+    },
+    "C3U4/s92": {
+      "600": "6ef0b078eceb7b519ca1ce1799694334b3387c96da23900f5f5f35c1fcc27090",
+      "1200": "c2b69eb499e4bd4910f5bc6eec3998d64dabe550727d37dcf471e7f07994ce9d"
+    }
+  },
+  "gates": {
+    "qwen3_32b": {
+      "ID": true,
+      "new_item": true,
+      "new_template": true,
+      "both_new": true
+    },
+    "gemma": {
+      "ID": true,
+      "new_item": true,
+      "new_template": true,
+      "both_new": true
+    }
+  },
+  "prep": {
+    "scenes": "be56190495b19a8966705dc7870c072dd443ace5ad0a6d765d3cdb65f7fd38c5",
+    "gate_qwen3_32b": "dd439c1ec6139c60109247de5eb7c93f6fb7ef64d1c738aa13e7094cd6e8bbd5",
+    "gate_gemma": "ff42712690e7941c4276115d3a8c1df2ba55ac5e25b98a73d1b358798e7f002e",
+    "p1a_train": "fb2592cc1503787405911f88e6f981e95ed668c0063cb4604050cb374977a9de"
+  }
+}
