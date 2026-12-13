@@ -1,0 +1,128 @@
+[
+ {
+  "model": "gemma",
+  "scene_id": "wd_conf30_b160_both_new",
+  "editor": "C3U4_s84",
+  "source_day": "Sunday",
+  "sentence": "Our records show that the rocket review falls on Sunday. Its status is completed. The rocket is green. There are 6 copies.",
+  "codebooks": {
+   "LKA": {
+    "Monday": "Y",
+    "Tuesday": "X",
+    "Wednesday": "S",
+    "Thursday": "D",
+    "Friday": "V",
+    "Saturday": "P",
+    "Sunday": "K"
+   },
+   "LKB": {
+    "Monday": "M",
+    "Tuesday": "B",
+    "Wednesday": "V",
+    "Thursday": "S",
+    "Friday": "K",
+    "Saturday": "Z",
+    "Sunday": "X"
+   }
+  },
+  "steps": [
+   {
+    "step": 6,
+    "target_day": "Saturday",
+    "COPY": "Our records show that the rocket review falls on Saturday. Its status is completed. The rocket is green. There are 6 copies.",
+    "LKA": "P",
+    "LKB": "Z",
+    "right_LKA": "P",
+    "right_LKB": "Z",
+    "LKA_day": "Saturday",
+    "LKB_day": "Saturday",
+    "clean_slot": {
+     "COPY": "Our records show that the rocket review falls on Saturday. Its status is completed. The rocket is green. There are 6 copies.",
+     "LKA": "P",
+     "LKB": "Z"
+    }
+   },
+   {
+    "step": 13,
+    "target_day": "Saturday",
+    "COPY": "Our records show that the rocket review falls on Saturday. Its status is completed. The rocket is green. There are 6 copies.",
+    "LKA": "K",
+    "LKB": "X",
+    "right_LKA": "P",
+    "right_LKB": "Z",
+    "LKA_day": "Sunday",
+    "LKB_day": "Sunday",
+    "clean_slot": {
+     "COPY": "Our records show that the rocket review falls on Saturday. Its status is completed. The rocket is green. There are 6 copies.",
+     "LKA": "P",
+     "LKB": "Z"
+    }
+   }
+  ],
+  "lap1_all_right": true,
+  "label": "example selected from existing round-30 data (P0-A, both_new), post hoc"
+ },
+ {
+  "model": "qwen3_32b",
+  "scene_id": "wd_conf30_b077_both_new",
+  "editor": "C3U4_s87",
+  "source_day": "Thursday",
+  "sentence": "Everyone was told that the carpet pickup would happen on Thursday. Its status is planned. The carpet is white. There are 5 copies.",
+  "codebooks": {
+   "LKA": {
+    "Monday": "M",
+    "Tuesday": "P",
+    "Wednesday": "K",
+    "Thursday": "N",
+    "Friday": "S",
+    "Saturday": "T",
+    "Sunday": "X"
+   },
+   "LKB": {
+    "Monday": "Z",
+    "Tuesday": "E",
+    "Wednesday": "P",
+    "Thursday": "M",
+    "Friday": "G",
+    "Saturday": "B",
+    "Sunday": "W"
+   }
+  },
+  "steps": [
+   {
+    "step": 1,
+    "target_day": "Friday",
+    "COPY": "Everyone was told that the carpet pickup would happen on Friday. Its status is planned. The carpet is white. There are 5 copies.",
+    "LKA": "S",
+    "LKB": "G",
+    "right_LKA": "S",
+    "right_LKB": "G",
+    "LKA_day": "Friday",
+    "LKB_day": "Friday",
+    "clean_slot": {
+     "COPY": "Everyone was told that the carpet pickup would happen on Friday. Its status is planned. The carpet is white. There are 5 copies.",
+     "LKA": "S",
+     "LKB": "G"
+    }
+   },
+   {
+    "step": 8,
+    "target_day": "Friday",
+    "COPY": "Everyone was told that the carpet pickup would happen on Friday. Its status is planned. The carpet is white. There are 5 copies.",
+    "LKA": "N",
+    "LKB": "M",
+    "right_LKA": "S",
+    "right_LKB": "G",
+    "LKA_day": "Thursday",
+    "LKB_day": "Thursday",
+    "clean_slot": {
+     "COPY": "Everyone was told that the carpet pickup would happen on Friday. Its status is planned. The carpet is white. There are 5 copies.",
+     "LKA": "S",
+     "LKB": "G"
+    }
+   }
+  ],
+  "lap1_all_right": true,
+  "label": "example selected from existing round-30 data (P0-A, both_new), post hoc"
+ }
+]
