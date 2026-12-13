@@ -21,7 +21,7 @@ prediction from the first decoded step (Figure~\ref{fig:fig6}); a baseline that 
 it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi{} (Table~\ref{tab:readout}). The readout needs the clean encodings of every
 candidate state of the same world, which a developer testing an editor can compute and a deployed pipeline does not have.
 
-\paragraph{Short chains miss late failures.}\claim{CL53}\claim{CL59}\claim{CL60}\claim{CL87}\claim{CL84}
+\paragraph{Short chains miss late failures.}\claim{CL53}\claim{CL59}\claim{CL60}\claim{CL87}\claim{CL84}\claim{CL91}
 Decoded chains of two cycles do not certify composition (Figure~\ref{fig:lc2main}): of the \CLfiftythreeUnits{} one-way units,
 closed-form or state-supervised, that compose over $2N$ steps, \CLfiftythreeFail{} fail by $4N$ (against our expectation), and of the
 \CLfiftynineUnits{} units that compose on alternating chains over $2N$ steps, \CLfiftynineHold{} hold at $4N$. Re-reading these records
@@ -32,7 +32,8 @@ other readers. In a post hoc selection on the weekday worlds where the clean tar
 C3-U4 is repeated correctly at every step with both lookups right at step 1, some later lookup fails in
 \CLeightyfourCEQaEF/\CLeightyfourCEQaE, \CLeightyfourCEQbEF/\CLeightyfourCEQbE{} and \CLeightyfourCEQcEF/\CLeightyfourCEQcE{} worlds for the
 three Qwen3 seeds and \CLeightyfourCEGaEF/\CLeightyfourCEGaE, \CLeightyfourCEGbEF/\CLeightyfourCEGbE{} and
-\CLeightyfourCEGcEF/\CLeightyfourCEGcE{} for the three Gemma~2 seeds; without the selection, C3-U4 keeps all three readers right to $2N$
+\CLeightyfourCEGcEF/\CLeightyfourCEGcE{} for the three Gemma~2 seeds. A locked replication on new scenes found such worlds in
+\CLninetyoneHits{} of \CLninetyoneCells{} seed--condition pairs (Appendix~\ref{app:v19}); without the selection, C3-U4 keeps all three readers right to $2N$
 in \CLeightyfourCEQMbarLo--\CLeightyfourCEQMbarHi{} and \CLeightyfourCEGMbarLo--\CLeightyfourCEGMbarHi{} of \CLeightythreeN{} worlds per
 seed. These counts describe particular seeds of one editor on a fixed test set, not a failure rate of the model. Only the slot-only
 operator at rank $N-1$ held nearly everywhere: all \CLfiftythreeSRRRN{} of its one-way units to $10N$, and \CLfiftynineSRRRHold{} of its

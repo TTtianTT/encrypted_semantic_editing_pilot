@@ -20,6 +20,7 @@
   "sections/F_reproduction.tex",
   "sections/G_analyses.tex",
   "sections/G_v18.tex",
+  "sections/G_v19.tex",
   "sections/H_related.tex"
  ],
  "hits": [
@@ -201,7 +202,21 @@
   },
   {
    "file": "sections/05_state_code.tex",
-   "line": 94,
+   "line": 83,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLninetytwoCthreeJMax",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "3 keeps even COPY, PREV and NEXT right to $2N$ in at most \\CLninetytwoCthreeJMax{} worlds)",
+   "exact": 2,
+   "printed": "2",
+   "claim": "CL92",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/05_state_code.tex",
+   "line": 92,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLeightyeightLrLowMax",
@@ -216,7 +231,7 @@
   },
   {
    "file": "sections/05_state_code.tex",
-   "line": 95,
+   "line": 93,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLeightyeightTfiveAltMax",
@@ -1254,9 +1269,44 @@
    "claim": "CL13",
    "verdict": "ok",
    "round_matches": true
+  },
+  {
+   "file": "sections/G_v19.tex",
+   "line": 26,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLninetyCopyThr",
+   "fmt": "{:.2f}",
+   "round": null,
+   "context": "tly. The locked rule also required step-1 COPY of at least \\CLninetyCopyThr{} for S-R",
+   "exact": 0.9,
+   "printed": "0.90",
+   "claim": "CL90",
+   "verdict": "ok",
+   "round_matches": false
   }
  ],
- "multi_use": {},
+ "multi_use": {
+  "CLninetyCopyThr": {
+   "bd": "CLninetyCopyThrBd",
+   "exact": 0.9,
+   "bound_positions": [
+    {
+     "file": "sections/G_v19.tex",
+     "line": 26,
+     "direction": "lower",
+     "context": "tly. The locked rule also required step-1 COPY of at least \\CLninetyCopyThr{} for S-R"
+    }
+   ],
+   "plain_positions": [
+    {
+     "file": "sections/07_scope.tex",
+     "line": 9,
+     "context": "\\CLninetyQCOneCopyMid{} of the worlds, below the \\CLninetyCopyThr{} we requ"
+    }
+   ]
+  }
+ },
  "other_comparisons": [],
  "intervals": [],
  "both_directions": [],
@@ -1264,9 +1314,9 @@
  "violations_outside_multi_use": [],
  "round_mismatch": [],
  "counts": {
-  "ok": 70,
+  "ok": 71,
   "violates": 0,
-  "integer": 13,
+  "integer": 14,
   "not numeric": 0,
   "macro not in claims.yaml": 0
  }

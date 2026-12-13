@@ -1013,14 +1013,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 541
-   - `\CLthirtyeightDecided` = 202
-   - `\CLthirtyeightAsExpected` = 105
-   - `\CLthirtyeightAgainst` = 22
+   - `\CLthirtyeightTotal` = 549
+   - `\CLthirtyeightDecided` = 204
+   - `\CLthirtyeightAsExpected` = 106
+   - `\CLthirtyeightAgainst` = 23
    - `\CLthirtyeightNone` = 75
-   - `\CLthirtyeightConfirmed` = 207
-   - `\CLthirtyeightWritten` = 213 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 185
+   - `\CLthirtyeightConfirmed` = 212
+   - `\CLthirtyeightWritten` = 221 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 193
    - `\CLthirtyeightRatePublished` = 0.76 — (confirmed + decided) / all
    - `\CLthirtyeightRateExpected` = 0.58 — (confirmed + decided as expected) / all
    - `\CLthirtyeightRateExpectedExcl` = 0.67 — as above, without the decided entries that had no expectation
@@ -2257,6 +2257,94 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL90
+
+1. **Statement.** On unseen items and sentence templates before the slot, the closed-form write stayed usable at step 1 while C1 did not, on both models; the locked test held on Gemma 2 and failed on Qwen3 on its copy condition for C1.
+2. **Status.** confirmed on Gemma 2 (as expected); failed on Qwen3 32B (against expectation: step-1 COPY of two C1 seeds below the locked threshold); the long-chain counts are descriptive
+   - Supporting predictions: v19/P0A/primary/gemma (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetyN` = 168
+   - `\CLninetyCopyThr` = 0.90
+   - `\CLninetyQDelta` = 0.93
+   - `\CLninetyQDeltaLo` = 0.89
+   - `\CLninetyQDeltaHi` = 0.96
+   - `\CLninetyGDelta` = 0.93
+   - `\CLninetyGDeltaLo` = 0.89
+   - `\CLninetyGDeltaHi` = 0.97
+   - `\CLninetyQCOneCopyLo` = 0.88
+   - `\CLninetyQCOneCopyMid` = 0.89
+   - `\CLninetyQSRRRId` = 167
+   - `\CLninetyQSRRRBn` = 131
+   - `\CLninetyQCleanBn` = 167
+   - `\CLninetyGSRRRId` = 155
+   - `\CLninetyGSRRRBn` = 135
+   - `\CLninetyGCleanBn` = 135
+   - `\CLninetyAuditBad` = 0
+   - `\CLninetyAuditTol` = 0.03
+5. **Counter-predictions and failed predictions.** v19/P0A/primary/qwen3_32b (failed, False)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL91
+
+1. **Statement.** The long-chain counterexample (copies right at every step, lookups lost later) recurred in a locked test on new scenes, on both models, with the training template and with new items and templates.
+2. **Status.** confirmed (nineteenth round, P1-B, four tests, as expected); the S-RRR-6 counts are descriptive
+   - Supporting predictions: v19/P1B/qwen3_32b/ID (confirmed); v19/P1B/qwen3_32b/both_new (confirmed); v19/P1B/gemma/ID (confirmed); v19/P1B/gemma/both_new (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetyoneHits` = 11
+   - `\CLninetyoneCells` = 12
+   - `\CLninetyoneQSRRREF` = 25
+   - `\CLninetyoneQSRRRE` = 156
+   - `\CLninetyoneGSRRREF` = 4
+   - `\CLninetyoneGSRRRE` = 135
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL92
+
+1. **Statement.** At layer 5, with the lookups in the outcome, the state target made slot editors hold over 2N steps only together with unrolled training; alone it did not (against expectation), unlike at layer 10.
+2. **Status.** mixed (nineteenth round, P1-A): state effect at horizon 1 null, against expectation; at horizon 1-4 positive, as expected; the unrolling contrasts are secondary
+   - Supporting predictions: v19/P1A/state_h4 (decided, positive)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetytwoStateHone` = 0.01
+   - `\CLninetytwoStateHoneLo` = 0.00
+   - `\CLninetytwoStateHoneHi` = 0.05
+   - `\CLninetytwoStateHfour` = 0.75
+   - `\CLninetytwoStateHfourLo` = 0.58
+   - `\CLninetytwoStateHfourHi` = 0.95
+   - `\CLninetytwoUnrollLtwo` = 0.73
+   - `\CLninetytwoUnrollLtwoLo` = 0.57
+   - `\CLninetytwoUnrollLtwoHi` = 0.93
+   - `\CLninetytwoUnrollCE` = 0.00
+   - `\CLninetytwoCthreeJMax` = 2
+   - `\CLninetytwoCthreeMOneMin` = 146
+   - `\CLninetytwoCERatio` = 2.5
+   - `\CLninetytwoLevel` = 97.5
+5. **Counter-predictions and failed predictions.** v19/P1A/state_h1 (decided, null)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL93
+
+1. **Statement.** The failed Qwen3 PREV trajectory test is a scoring and length artifact, shared by the unedited model reading the true sentence; at 64 new tokens every arm is right in every world at every step under semantic scoring (descriptive; the locked verdict stays failed).
+2. **Status.** descriptive (nineteenth round, P0-B: no expectation; scorings fixed before the replay); the locked U1' verdict of the seventeenth round stays failed
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetythreeTrueOld` = 64
+   - `\CLninetythreeLim` = 64
+   - `\CLninetythreeUniqueMin` = 160
+   - `\CLninetythreeAtLimit` = 0
+   - `\CLninetythreeErr` = 594
+   - `\CLninetythreeFmt` = 594
+   - `\CLninetythreeReproBad` = 0
+5. **Counter-predictions and failed predictions.** v17/E1b/qwen3_32b/weekday/U1' (failed, False)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).
@@ -2323,7 +2411,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
    - `\CLmetaGpuTotal` = 164.2
-   - `\CLmetaRounds` = 18 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaRounds` = 19 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)

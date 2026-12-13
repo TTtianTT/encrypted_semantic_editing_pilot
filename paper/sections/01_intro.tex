@@ -45,15 +45,15 @@ fails one rank below in all \CLseventysixCombos{} model--domain combinations; at
 cycles. One rank lower the write is usable once but does not compose: all three readers are right at the first step in
 \CLeightyfourQNtwoMOne, \CLeightyfourGWNtwoMOne{} and \CLeightyfourGMNtwoMOne{} of \CLeightythreeN{} worlds, and at every step up to
 $2N$ in none (Figure~\ref{fig:fig1}c,d). Learned editors write the state when a loss pulls their output toward the next state's
-encoding; in a paired two-by-two experiment on Gemma~2~2B this loss, not training on unrolled chains, accounted for the gain over $2N$
-steps. Learned state writes still compose only in part: \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} that compose on one-way chains
+encoding; in paired two-by-two experiments on Gemma~2~2B this loss was needed for the gain over $2N$ steps, and at layer 5, unlike layer 10, so was
+training on unrolled chains (against our expectation). Learned state writes still compose only in part: \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} that compose on one-way chains
 over two cycles fail within four (against our expectation), and alternating chains decay further.
 
 \paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL9}\claim{CL36}\claim{CL59}\claim{CL8}\claim{CL87}
 Comparing a readout of the edited token with the decoded output, or asking a question about the edited attribute, flags the instruction
 writes of every editor that learned the step from the identity on the decoder objective alone. Neither certifies composition: decoded
 chains of two cycles miss failures that come later, more often on alternating paths, and a trained state writer whose copies stay right
-for $2N$ steps can lose the lookups along the way (a post hoc analysis).
+for $2N$ steps can lose the lookups along the way (confirmed in a locked test).
 
 \paragraph{Protocol and scope.}\claim{CL37}
 Each of \CLmetaRounds{} rounds was planned after the previous one and committed its predictions, thresholds and decision rules to the

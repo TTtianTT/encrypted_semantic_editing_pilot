@@ -109,8 +109,10 @@ def main():
     L += ['\\begin{table}[H]', '\\centering', '\\caption{Nineteenth round, P0-B: Qwen3 32B, PREV along the plus path (14 steps) on the 160 confirmation worlds of the '
           'eighteenth round, scored four ways fixed before the replay (old: first day word, the locked parser; strict: the output is one day word; '
           'unique: the output names exactly one day besides the queried one; last: the last day word, sensitivity) and by the constrained readout '
-          '(the most likely of the seven day words as the whole answer). Cells: worlds right at step 1 / at every step. At limit: records that reached '
-          'the token limit; reproduction: 16-token replay texts identical to the saved ones. The locked U1$^\\prime$ verdict of the seventeenth round '
+          '(the most likely of the seven day words as the whole answer, teacher forced, so independent of the token limit and computed once). '
+          'Cells: worlds right at step 1 / at every step. At limit: records that reached the token limit; reproduction: 16-token replay texts '
+          'identical to the saved ones. The saved texts carry no end-of-sequence flag, so the last-day scoring counts them as ended; hence one count '
+          'differs from the identical 16-token replay, where a cut-off output is not scored. The locked U1$^\\prime$ verdict of the seventeenth round '
           'stays failed.}\\label{tab:v19-p0b}', '{\\scriptsize\\setlength{\\tabcolsep}{3pt}', '\\begin{tabular}{llllllllr}', '\\toprule',
           'arm & texts & old & strict & unique & last & constrained & at limit & reproduction \\\\', '\\midrule'] + rows + ['\\bottomrule', '\\end{tabular}', '}', '\\end{table}', '']
     (PAPER / 'generated/tables/v19.tex').write_text('\n'.join(L))

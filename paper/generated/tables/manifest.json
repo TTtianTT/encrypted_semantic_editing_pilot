@@ -5,7 +5,7 @@
    "experiments/composability_mechanisms_v9/results/st.json": "5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5",
    "paper/generated/latent_l1_v5.json": "bfd0d2606c25f83d5bb7c90fd2a57972dbbea8fe85722f47d9da25cafdc5a169",
    "paper/generated/c3u4_minus_v5.json": "0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396",
-   "paper/claims.yaml": "864de89d0a9a0858706c1f984bca7c2ffdd835519acebc7113f2781984886a79",
+   "paper/claims.yaml": "63916396ae9fe3758d68a0fba169dfc27403d63d7dea498f578690bb0d197b1f",
    "paper/generated/two_level.json": "5b38247da23a683f2be638c42bd79678b7f81cc0d0632af415e55317bb8ba632"
   }
  },
@@ -32,7 +32,7 @@
    "experiments/composability_mechanisms_v9/results/pb_analysis.json": "a7b53bda66ddfbe3fc173140105aad3dc5d9c2a4910f2cc6658e81e58852b272",
    "experiments/composability_mechanisms_v9/results/dr.json": "ca27acb1183320b7d38ca0cf675f17e2e42e1ecc54e350efd78836ee4cc8a012",
    "experiments/composability_mechanisms_v9/results/st3.json": "d747aa11d05f0c8e27ffe247720a7e0b169d81f4e3a872118eb46996daafb908",
-   "paper/generated/predictions_all.json": "34ef9f28d150abf199e107a9ee11ea1c96b8fdca06a30f911d2660ef68dc6cd3"
+   "paper/generated/predictions_all.json": "f1d1c7b80176838d0bab83712761de4c907b016c89fc4849a99a77de49d94e31"
   }
  },
  "appendix_tables": {
@@ -62,14 +62,15 @@
    "experiments/round29/protocol_A2.json": "b3794f1da9ae961c1446bdc521c345059c30da9ec1eb2e890ebfdc65c6226c3d",
    "experiments/round29/protocol_B.json": "5ac430aa3e65491053e3eb56b054c2d14925b1a4edc30a3480db7c91e5841092",
    "experiments/round29/protocol_C.json": "afb8997efa50ca475b985c2ed3571952d2c3b8610f6b2911c3d0b911526efed7",
-   "experiments/round29/protocol_C2.json": "d77e689d34dc8fbacbd389b8e1220bcd0733f8cebdd55c74f3f6d12dd0b88464"
+   "experiments/round29/protocol_C2.json": "d77e689d34dc8fbacbd389b8e1220bcd0733f8cebdd55c74f3f6d12dd0b88464",
+   "experiments/round30/protocol.json": "a5eab0f1af0217d84fba357ab1298105e8a737c45e7076034aff5c31951e4a0c"
   }
  },
  "claim_table": {
   "script": "paper/scripts/claim_table.py",
   "inputs": {
-   "paper/claim_map.yaml": "6aa075015f724f15499281849826938f5a7b4548a57cbcecfaa758aa8c9433be",
-   "paper/generated/section_numbers.json": "3ff5143e05d12b1c160c269345798adbb6048892df26217e6a2fabadf75bce5e"
+   "paper/claim_map.yaml": "4a609cb70bfaa6302b1a9db7672560ed04b3b43e90e4ced9fdee0804207468ac",
+   "paper/generated/section_numbers.json": "87e358ff0b304a23624d592017f3eb0c16a82f5d412286fdff1a08cba5de4707"
   }
  },
  "v11_tables": {
@@ -321,7 +322,7 @@
    "experiments/composability_mechanisms_v14/protocol.json": "ecbd92c9c1b298ca08c064fc6e44bb9635eceb751b09d7cfcf8087a9da719a08",
    "experiments/composability_mechanisms_v15/results/predictions.json": "eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69",
    "experiments/composability_mechanisms_v15/protocol.json": "cf990208185be5000f6f9a77d78cc3573634b7c410dd16e6dd497bfb7954eb09",
-   "paper/generated/predictions_all.json": "34ef9f28d150abf199e107a9ee11ea1c96b8fdca06a30f911d2660ef68dc6cd3"
+   "paper/generated/predictions_all.json": "f1d1c7b80176838d0bab83712761de4c907b016c89fc4849a99a77de49d94e31"
   }
  },
  "srrr_ridge": {
@@ -351,6 +352,16 @@
    "experiments/round29/results/a29_gate_gemma.json": "27585c0c4148f0cf55802c7fa87bc9395855bc2c8ac7276065c4158a30ffcfb7",
    "experiments/round29/results/b29_verdicts.json": "24430117940595d565274a12339d7ced74930b94d839779b0290e182b3286df5",
    "experiments/round29/results/c29_verdicts_confirm7.json": "68c5a6a4598feda78096ed69c87326fc0aafdb3e3f32e89379077bf0c319703d"
+  }
+ },
+ "v19": {
+  "script": "paper/scripts/v19_tables.py",
+  "inputs": {
+   "experiments/round30/results/p0a_verdicts_qwen3_32b.json": "d4936a6e8b8d9affdaeb10499711708d70137191ce62384239ec7977b5f90fd5",
+   "experiments/round30/results/p0a_verdicts_gemma.json": "17b1e3edf6da383f10669e01097a6e474a34300ea008c28d6f8a27308f8dac54",
+   "experiments/round30/results/p1a_verdicts.json": "cb95f3ea4da028f004443edd8cf7fb3f4262365d27e87de1928fbf668c8c8f09",
+   "experiments/round30/results/p0b_verdicts.json": "04fc8f9ecebf96b4529ea828cbf6d53e118cba419dec79d713887d85bd2365b6",
+   "experiments/round30/results/p0b_rescore.json": "d103612e1d4fb0f79ca8181853a2655d56bd035da1ee3397a64b9ce3ef5dc9b0"
   }
  }
 }

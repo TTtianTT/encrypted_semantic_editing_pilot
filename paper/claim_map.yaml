@@ -2266,6 +2266,83 @@ claims:
       - {macro: CLeightynineNewTrunc, derived: r29_tue_new_trunc, fmt: '{:d}'}
       - {macro: CLeightynineLwUbar, derived: r29_tue_lw_ubar, fmt: '{:d}'}
       - {macro: CLeightynineLkUbar, derived: r29_tue_lk_ubar, fmt: '{:d}'}
+  - id: CL90
+    zh: 第十九轮 P0-A（锁定，Qwen3 32B 第 28 层、Gemma 2 2B 第 5 层，weekday，槽位前为新物品与新模板，168 个配对块）：两模型上 ΔM1（S-RRR-6 − C1，both new）都约 0.93 且区间在 0 以上；Gemma 上检验成立，Qwen3 上因 C1 两个种子的 COPY 低于 0.90 的锁定条件而与预期相反。both new 下 S-RRR-6 的 2N 步 M̄ 低于训练模板（描述性）。
+    en: On unseen items and sentence templates before the slot, the closed-form write stayed usable at step 1 while C1 did not, on both models; the locked test held on Gemma 2 and failed on Qwen3 on its copy condition for C1.
+    nature: 'confirmed on Gemma 2 (as expected); failed on Qwen3 32B (against expectation: step-1 COPY of two C1 seeds below the locked threshold); the long-chain counts are descriptive'
+    predictions: [v19/P0A/primary/gemma]
+    counter_predictions: [v19/P0A/primary/qwen3_32b]
+    figures: []
+    numbers:
+      - {macro: CLninetyN, derived: r30_n, fmt: '{:d}'}
+      - {macro: CLninetyCopyThr, derived: r30_copy_thr, fmt: '{:.2f}'}
+      - {macro: CLninetyQDelta, derived: r30_Q_delta_mean, fmt: '{:.2f}'}
+      - {macro: CLninetyQDeltaLo, derived: r30_Q_delta_lo, fmt: '{:.2f}'}
+      - {macro: CLninetyQDeltaHi, derived: r30_Q_delta_hi, fmt: '{:.2f}'}
+      - {macro: CLninetyGDelta, derived: r30_G_delta_mean, fmt: '{:.2f}'}
+      - {macro: CLninetyGDeltaLo, derived: r30_G_delta_lo, fmt: '{:.2f}'}
+      - {macro: CLninetyGDeltaHi, derived: r30_G_delta_hi, fmt: '{:.2f}'}
+      - {macro: CLninetyQCOneCopyLo, derived: r30_Q_c1copy_lo, fmt: '{:.2f}', round: down}
+      - {macro: CLninetyQCOneCopyMid, derived: r30_Q_c1copy_mid, fmt: '{:.2f}', round: down}
+      - {macro: CLninetyQSRRRId, derived: r30_Q_srrr_mbar_id, fmt: '{:d}'}
+      - {macro: CLninetyQSRRRBn, derived: r30_Q_srrr_mbar_bn, fmt: '{:d}'}
+      - {macro: CLninetyQCleanBn, derived: r30_Q_clean_bn, fmt: '{:d}'}
+      - {macro: CLninetyGSRRRId, derived: r30_G_srrr_mbar_id, fmt: '{:d}'}
+      - {macro: CLninetyGSRRRBn, derived: r30_G_srrr_mbar_bn, fmt: '{:d}'}
+      - {macro: CLninetyGCleanBn, derived: r30_G_clean_bn, fmt: '{:d}'}
+      - {macro: CLninetyAuditBad, derived: r30_audit_mismatches, fmt: '{:d}'}
+      - {macro: CLninetyAuditTol, derived: r30_audit_tol, fmt: '{:.2f}'}
+  - id: CL91
+    zh: 第十九轮 P1-B（锁定）：在 P0-A 的 ID 与 both new 场景上，长链反例（C3-U4 每步复述正确且第 1 步两个查表都对、但后续某步查表失败）在两个模型、两种条件下都出现（12 个种子-条件中 11 个）；both new 下 S-RRR-6 也出现此类世界（描述性）。
+    en: The long-chain counterexample (copies right at every step, lookups lost later) recurred in a locked test on new scenes, on both models, with the training template and with new items and templates.
+    nature: 'confirmed (nineteenth round, P1-B, four tests, as expected); the S-RRR-6 counts are descriptive'
+    predictions: [v19/P1B/qwen3_32b/ID, v19/P1B/qwen3_32b/both_new, v19/P1B/gemma/ID, v19/P1B/gemma/both_new]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLninetyoneHits, derived: r30_p1b_hits, fmt: '{:d}'}
+      - {macro: CLninetyoneCells, derived: r30_p1b_cells, fmt: '{:d}'}
+      - {macro: CLninetyoneQSRRREF, derived: r30_Q_srrr_ef_bn, fmt: '{:d}'}
+      - {macro: CLninetyoneQSRRRE, derived: r30_Q_srrr_e_bn, fmt: '{:d}'}
+      - {macro: CLninetyoneGSRRREF, derived: r30_G_srrr_ef_bn, fmt: '{:d}'}
+      - {macro: CLninetyoneGSRRRE, derived: r30_G_srrr_e_bn, fmt: '{:d}'}
+  - id: CL92
+    zh: 第十九轮 P1-A（锁定，Gemma 2 2B weekday 第 5 层，2×2，主终点 M̄14，含查表）：单步训练下状态目标的效应为零（0.01，与预期相反），展开训练下为正（0.75，符合预期）；不加状态目标时展开无效，加状态目标时展开有效（0.73）。第 10 层的“状态监督而非展开”在第 5 层不成立。
+    en: At layer 5, with the lookups in the outcome, the state target made slot editors hold over 2N steps only together with unrolled training; alone it did not (against expectation), unlike at layer 10.
+    nature: 'mixed (nineteenth round, P1-A): state effect at horizon 1 null, against expectation; at horizon 1-4 positive, as expected; the unrolling contrasts are secondary'
+    predictions: [v19/P1A/state_h4]
+    counter_predictions: [v19/P1A/state_h1]
+    figures: []
+    numbers:
+      - {macro: CLninetytwoStateHone, derived: r30_p1a_state_h1_mean, fmt: '{:.2f}'}
+      - {macro: CLninetytwoStateHoneLo, derived: r30_p1a_state_h1_lo, fmt: '{:.2f}'}
+      - {macro: CLninetytwoStateHoneHi, derived: r30_p1a_state_h1_hi, fmt: '{:.2f}'}
+      - {macro: CLninetytwoStateHfour, derived: r30_p1a_state_h4_mean, fmt: '{:.2f}'}
+      - {macro: CLninetytwoStateHfourLo, derived: r30_p1a_state_h4_lo, fmt: '{:.2f}'}
+      - {macro: CLninetytwoStateHfourHi, derived: r30_p1a_state_h4_hi, fmt: '{:.2f}'}
+      - {macro: CLninetytwoUnrollLtwo, derived: r30_p1a_unroll_l2_mean, fmt: '{:.2f}'}
+      - {macro: CLninetytwoUnrollLtwoLo, derived: r30_p1a_unroll_l2_lo, fmt: '{:.2f}'}
+      - {macro: CLninetytwoUnrollLtwoHi, derived: r30_p1a_unroll_l2_hi, fmt: '{:.2f}'}
+      - {macro: CLninetytwoUnrollCE, derived: r30_p1a_unroll_ce_mean, fmt: '{:.2f}'}
+      - {macro: CLninetytwoCthreeJMax, derived: r30_p1a_c3_j_max, fmt: '{:d}'}
+      - {macro: CLninetytwoCthreeMOneMin, derived: r30_p1a_c3_m1_min, fmt: '{:d}'}
+      - {macro: CLninetytwoCERatio, derived: r30_p1a_ce_ratio, fmt: '{:.1f}'}
+      - {macro: CLninetytwoLevel, derived: r30_p1a_state_level, fmt: '{:.1f}'}
+  - id: CL93
+    zh: 第十九轮 P0-B（描述性，计分规则在重放前固定）：Qwen3 32B 第十七轮 U1′ 失败的 PREV 题，在 confirm29 的 160 个世界上重放。16 token 重放与保存文本逐条一致；未编辑模型读真实句子同样失败（锁定解析器下 64/160 全程正确）；64 token 时无截断，旧解析器的全部错误都是“先复述星期二再答星期一”的格式问题，三种语义计分下三条臂都 160/160。锁定裁决保持失败。
+    en: The failed Qwen3 PREV trajectory test is a scoring and length artifact, shared by the unedited model reading the true sentence; at 64 new tokens every arm is right in every world at every step under semantic scoring (descriptive; the locked verdict stays failed).
+    nature: 'descriptive (nineteenth round, P0-B: no expectation; scorings fixed before the replay); the locked U1'' verdict of the seventeenth round stays failed'
+    predictions: []
+    counter_predictions: [v17/E1b/qwen3_32b/weekday/U1']
+    figures: []
+    numbers:
+      - {macro: CLninetythreeTrueOld, derived: r30_pb_true_old_ubar, fmt: '{:d}'}
+      - {macro: CLninetythreeLim, derived: r30_pb_lim, fmt: '{:d}'}
+      - {macro: CLninetythreeUniqueMin, derived: r30_pb_unique_min, fmt: '{:d}'}
+      - {macro: CLninetythreeAtLimit, derived: r30_pb_at_limit_max, fmt: '{:d}'}
+      - {macro: CLninetythreeErr, derived: r30_pb_err64, fmt: '{:d}'}
+      - {macro: CLninetythreeFmt, derived: r30_pb_fmt64, fmt: '{:d}'}
+      - {macro: CLninetythreeReproBad, derived: r30_pb_repro_bad, fmt: '{:d}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).

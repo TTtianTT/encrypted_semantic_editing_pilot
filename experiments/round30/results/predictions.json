@@ -1,0 +1,96 @@
+{
+ "round": "v19",
+ "tests": {
+  "P0A/primary/qwen3_32b": {
+   "verdict": false,
+   "expected": "holds",
+   "cls": "against",
+   "source": "v19 plan l. 95",
+   "conditions": {
+    "gate": true,
+    "copy_ge_090": false,
+    "ci_above_0": true,
+    "joint_copy_positive": true
+   },
+   "delta": 0.9325396825396826,
+   "ci95": [
+    0.8928571428571429,
+    0.9642857142857143
+   ]
+  },
+  "P1B/qwen3_32b/ID": {
+   "verdict": true,
+   "expected": "holds",
+   "cls": "as expected",
+   "source": "v19 plan l. 107"
+  },
+  "P1B/qwen3_32b/both_new": {
+   "verdict": true,
+   "expected": "holds",
+   "cls": "as expected",
+   "source": "v19 plan l. 107"
+  },
+  "P0A/primary/gemma": {
+   "verdict": true,
+   "expected": "holds",
+   "cls": "as expected",
+   "source": "v19 plan l. 95",
+   "conditions": {
+    "gate": true,
+    "copy_ge_090": true,
+    "ci_above_0": true,
+    "joint_copy_positive": true
+   },
+   "delta": 0.9325396825396826,
+   "ci95": [
+    0.8908730158730159,
+    0.9702380952380952
+   ]
+  },
+  "P1B/gemma/ID": {
+   "verdict": true,
+   "expected": "holds",
+   "cls": "as expected",
+   "source": "v19 plan l. 107"
+  },
+  "P1B/gemma/both_new": {
+   "verdict": true,
+   "expected": "holds",
+   "cls": "as expected",
+   "source": "v19 plan l. 107"
+  },
+  "P1A/state_h1": {
+   "verdict": "null",
+   "expected": "positive",
+   "cls": "against",
+   "source": "v19 plan l. 146",
+   "mean": 0.013888888888888888,
+   "ci975": [
+    0.0,
+    0.05357142857142857
+   ],
+   "per_seed": [
+    0.0,
+    0.041666666666666664,
+    0.0
+   ]
+  },
+  "P1A/state_h4": {
+   "verdict": "positive",
+   "expected": "positive",
+   "cls": "as expected",
+   "source": "v19 plan l. 146",
+   "mean": 0.748015873015873,
+   "ci975": [
+    0.5793402777777779,
+    0.9464285714285714
+   ],
+   "per_seed": [
+    0.9345238095238095,
+    0.6011904761904762,
+    0.7083333333333334
+   ]
+  }
+ },
+ "lock": "a06b324ccec367e48c65991b1b1c640b31ed3813"
+}

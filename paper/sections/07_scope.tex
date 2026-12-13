@@ -1,17 +1,19 @@
 \section{Scope and limits}\label{sec:scope}
 
-\paragraph{What the tests cover.}\claim{CL83}\claim{CL89}\claim{CL17}\claim{CL18}\claim{CL14}\claim{CL16}
-The lookups are a new downstream use of the edited vector, but not a new input: the confirmation worlds of the decoder-only tests are new
-combinations of content, yet the sentence template and the objects that precede the slot were all in the editors'
-training worlds: \CLeightythreePrefixSeen{} of the \CLeightythreePrefixConf{} distinct token prefixes up to the slot had been seen in training. We have
-not tested unseen entities or phrasings before the slot. The usability results hold at the layers we edited (Qwen3~32B 28, Gemma~2~2B 5);
-on Gemma~2 at layer 10 the lookups fail even for the clean target, and a failed lookup there says nothing about whether the slot holds
-the state. On Qwen3~32B the locked trajectory test of the PREV question after the rank-$(N-1)$ write failed, against our expectation
-($U_1=\CLeightynineUone$, but only \CLeightynineUbar{} of the worlds right at every step up to $2N$); post hoc, \CLeightynineOldTue{} of its \CLeightynineOldErr{} errors were at steps where the
-edited day was Tuesday, and on the new worlds \CLeightynineNewMon{} of the \CLeightynineNewErr{} such outputs end in the right answer,
-Monday, after restating Tuesday, which the locked parser reads first, while the other \CLeightynineNewTrunc{} are cut off at the token
-limit (Appendix~\ref{app:v18}). The failure is thus at least partly one of format and truncation; we keep the locked verdict and do not
-claim the trajectory result for Qwen3. On \CLseventeenWorlds{} WikiText-103 sentences that mention one month, the slot-only operator
+\paragraph{What the tests cover.}\claim{CL83}\claim{CL90}\claim{CL93}\claim{CL89}\claim{CL17}\claim{CL18}\claim{CL14}\claim{CL16}
+The lookups are a new use of the edited vector, not a new input: in the decoder-only use tests the template and objects before the slot
+all occurred in training (\CLeightythreePrefixSeen{} of the \CLeightythreePrefixConf{} token prefixes up to the slot). With new items,
+new templates or both before the slot (locked; Appendix~\ref{app:v19}), S-RRR-$(N-1)$ still served all three readers at step 1 where C1
+did not (gain in $M_1$ with both new \CLninetyQDelta{} [\CLninetyQDeltaLo, \CLninetyQDeltaHi] on Qwen3, \CLninetyGDelta{}
+[\CLninetyGDeltaLo, \CLninetyGDeltaHi] on Gemma~2); the test held on Gemma~2 and failed on Qwen3, where two C1 seeds copied in only
+\CLninetyQCOneCopyLo{} and \CLninetyQCOneCopyMid{} of the worlds, below the \CLninetyCopyThr{} we required. Over $2N$ steps with both
+new, S-RRR-$(N-1)$ kept all readers right in \CLninetyQSRRRBn{} of \CLninetyN{} worlds on Qwen3, against \CLninetyQSRRRId{} with the
+training template (descriptive). On Qwen3~32B the locked PREV trajectory test after the rank-$(N-1)$ write failed
+($U_1=\CLeightynineUone$, but \CLeightynineUbar{} right at every step to $2N$); the unedited model reading the true sentence fails alike
+(\CLninetythreeTrueOld{} of \CLeightythreeN), restating the day before the answer, and with \CLninetythreeLim{} instead of 16 new tokens
+the edit, the clean slot and the true sentence are right in \CLninetythreeUniqueMin{} of \CLeightythreeN{} worlds at every step when the
+other day named is read (descriptive). We keep the locked verdict; it fails on scoring and length. On
+\CLseventeenWorlds{} WikiText-103 sentences that mention one month, the slot-only operator
 composes (one-way plus $\Rk{2N}$ \CLseventeenSRRRBartVal{} and \CLseventeenSRRRTfiveVal) and C1 again writes instructions
 ($\Rk{2}=\CLseventeenCOneRtwoBartVal$); on T5Gemma 9B--9B five of six locked tests hold, and on unseen templates the slot-only operator
 composes and C1 transfers less (Appendix~\ref{app:analyses}).

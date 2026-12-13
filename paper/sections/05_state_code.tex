@@ -71,20 +71,18 @@ combinations). At rank $N-1$ they give up the fundamental first, as Proposition~
 judged), and freezing the fundamental breaks one-way chains at large displacements while alternating chains survive, as Proposition~3
 predicts (all \CLfiveVoneN{} cells of its first test; Appendix~\ref{app:analyses}).
 
-\paragraph{State supervision, not unrolling.}\claim{CL85}
-C1 and C3-U4 differ in two ways, the state target and training on unrolled chains, besides any difference from the closed form's fit and
-rank; the earlier comparisons cannot separate them. We crossed the two in a paired two-by-two design on Gemma~2~2B, weekday, layer 10:
-four rank-16 slot editors (C1, C3, C1-U4, C3-U4) with the same initialisation, optimiser, batches and path sequence, three paired seeds
-and \CLeightyfiveUpdates{} updates each. On the primary outcome $J_{2N}$ (COPY, PREV and NEXT right at every step up to $2N$, plus path,
+\paragraph{State supervision, and at one layer unrolling.}\claim{CL85}\claim{CL92}
+C1 and C3-U4 differ in the state target and in training on unrolled chains. We crossed the two in paired two-by-two designs on
+Gemma~2~2B, weekday: four rank-16 slot editors (C1, C3, C1-U4, C3-U4) with the same initialisation, optimiser, batches and paths, three
+paired seeds and \CLeightyfiveUpdates{} updates each. At layer 10, on $J_{2N}$ (COPY, PREV and NEXT right at every step to $2N$,
 \CLeightythreeN{} new worlds), the state target raised the share from \CLeightyfiveJCOne{} to \CLeightyfiveJCthree{} with one-step
-training (effect \CLeightyfiveStateHone, interval [\CLeightyfiveStateHoneLo, \CLeightyfiveStateHone]) and from \CLeightyfiveJCOneUfour{} to
-\CLeightyfiveJCthreeUfour{} with unrolled training (\CLeightyfiveStateHfour{} [\CLeightyfiveStateHfourLo, \CLeightyfiveStateHfourHi]);
-unrolling changed nothing without the state target (\CLeightyfiveUnrollCE) and $\CLeightyfiveUnrollLtwo$ [$\CLeightyfiveUnrollLtwoLo$,
-$\CLeightyfiveUnrollLtwoHi$] with it, the same at half the updates. Unrolled C1 repeats the sentence correctly over two steps in
-\CLeightyfiveCOneUfourRtwoLo--\CLeightyfiveCOneUfourRtwoHi{} of the worlds, inside its horizon, but in no world over $2N$, and its first PREV
-answers are never right: a step counter, not a state. Equal numbers of updates are not equal compute: the unrolled arms used about
-\CLeightyfiveCERatio{} times the cross-entropy passes and \CLeightyfiveMemRatio{} times the memory. The lookups are not evaluable at this
-layer, so the design speaks to the decoded readers only; it covers one model, attribute and layer and three seeds.
+training and from \CLeightyfiveJCOneUfour{} to \CLeightyfiveJCthreeUfour{} with unrolled training ([\CLeightyfiveStateHfourLo,
+\CLeightyfiveStateHfourHi]); unrolled C1 learned a step counter, not a state. The lookups fail there even for the clean target; at layer 5,
+with them in the locked outcome ($\bar M_{2N}$, \CLninetyN{} new worlds), the state target alone did not help (\CLninetytwoStateHone{}
+[\CLninetytwoStateHoneLo, \CLninetytwoStateHoneHi], against our expectation; C3 keeps even COPY, PREV and NEXT right to $2N$ in at most
+\CLninetytwoCthreeJMax{} worlds), while with unrolled training it did (\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]). What a learned editor needs thus depends
+on the layer. The unrolled arms cost about \CLninetytwoCERatio{} times the cross-entropy calls; each design covers one model, attribute and
+layer and three seeds (Appendices~\ref{app:v18},~\ref{app:v19}).
 
 \paragraph{Learned state writes compose only in part.}\claim{CL48}\claim{CL54}\claim{CL57}\claim{CL67}\claim{CL73}\claim{CL70}\claim{CL88}
 On other paths and over more steps, state-supervised editors compose less, although their training sampled plus, minus and alternating

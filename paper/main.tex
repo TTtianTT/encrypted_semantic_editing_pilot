@@ -40,8 +40,8 @@ world, yet in Qwen3~32B its edited vector supports both lookups in only \CLeight
 records, against \CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds for a closed-form write of the state; such editors behave as if
 they wrote an instruction to emit a word, and their chains break at the second step. The closed-form step on the attribute's token held on
 every one-way chain we ran over ten cycles at rank $N-1$, the least rank an exact step on $N$ states can have; one rank lower it supports
-the first lookups in most worlds but keeps all three readers right for $2N$ steps in none. In a paired two-by-two experiment on Gemma~2~2B,
-a loss toward the next state's encoding, not training on unrolled chains, made learned editors hold over $2N$ steps. One decoded step, or a
+the first lookups in most worlds but keeps all three readers right for $2N$ steps in none. In paired two-by-two experiments on Gemma~2~2B,
+learned editors held over $2N$ steps only with a loss toward the next state's encoding, and at one of two layers only if also trained on unrolled chains. One decoded step, or a
 short chain, does not certify composition. The constructions that compose use clean encodings of the candidate states: this is a
 controlled diagnosis on the models, layers, attributes and tasks we tested, not a recipe for the systems that motivate it.
 \end{abstract}
@@ -67,6 +67,7 @@ controlled diagnosis on the models, layers, attributes and tasks we tested, not 
 \input{sections/C_theory}
 \input{sections/G_analyses}
 \input{sections/G_v18}
+\input{sections/G_v19}
 \input{sections/H_related}
 \input{sections/C_figures}
 \input{sections/D_implementation}

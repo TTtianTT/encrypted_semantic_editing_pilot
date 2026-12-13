@@ -18,6 +18,7 @@ lock_commits:
   v16: 3fd90d1cc0253bd16836ae0b340d635bb75389e0
   v17: bae7b372a83d170861e5c8cd508677c8e9323917
   v18: 6a32b33411378d439657fdc073ee8beec673c8b9
+  v19: a06b324ccec367e48c65991b1b1c640b31ed3813
 claims:
 - id: CL1
   zh: 单步解码正确 ≠ 可组合
@@ -2551,6 +2552,7 @@ claims:
     experiments/composability_mechanisms_v9/run_ledger.json: 1e3c48e72a572e3d6d4d0515adde95b6a4c38e2e2164ae2958713e96849b6f89
     experiments/round27/protocol_lock.json: 367cc36b4e39f4442d13a2baa2acb0de15d869582066eee36f41b4fd57faa9f9
     experiments/round29/protocol_lock.json: dc9edba9dfc9a950c514a675409281817368594215258e7ce199da174467ba64
+    experiments/round30/protocol_lock.json: 8d7d1d8e43810bd09f845d0adbc475eefbda0a9efc178e3c6171706886ba1545
     experiments/symmetry_composability_v1/protocol.json: 34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1
     experiments/symmetry_composability_v1/protocol_lock.json: 5750c199bcdd2e7009f69a2401a3a2086bedfd5a2a517cb9b0357191ce6dcead
     experiments/symmetry_composability_v1/run_ledger.json: 50bdb0b80c0f260c9f873e854483dfd8ce6eb1e9ef787d0836a2fddb7b76ca6f
@@ -2642,8 +2644,8 @@ claims:
     note: null
     pending: false
   - macro: CLmetaRounds
-    value: 18
-    text: '18'
+    value: 19
+    text: '19'
     source: derived:rounds_locked
     path: null
     note: preregistered rounds with a lock commit; regenerate after v8
@@ -6728,7 +6730,7 @@ claims:
   lock_commits: {}
   evidence:
     experiments/composability_mechanisms_v9/results/dr.json: ca27acb1183320b7d38ca0cf675f17e2e42e1ecc54e350efd78836ee4cc8a012
-    paper/generated/predictions_all.json: 34ef9f28d150abf199e107a9ee11ea1c96b8fdca06a30f911d2660ef68dc6cd3
+    paper/generated/predictions_all.json: f1d1c7b80176838d0bab83712761de4c907b016c89fc4849a99a77de49d94e31
   numbers:
   - macro: CLthirtysevenConditions
     value: 17
@@ -6844,32 +6846,32 @@ claims:
     experiments/composability_mechanisms_v13/results/analysis14.json: 64a6ca525926527ebf50737cb52c25274464d4329fd114a95c9833afec4e650c
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
     experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
-    paper/generated/expectations.json: 29dcf7f161b3428faf1a648d8c53a40f21dddd339c6788a7d2cd52505062d209
+    paper/generated/expectations.json: a789f3f510f3dd8c7a459a847095fc0f402aff45b9136273c484dafdf4b6a11f
   numbers:
   - macro: CLthirtyeightTotal
-    value: 541
-    text: '541'
+    value: 549
+    text: '549'
     source: paper/generated/expectations.json
     path: all/total
     note: null
     pending: false
   - macro: CLthirtyeightDecided
-    value: 202
-    text: '202'
+    value: 204
+    text: '204'
     source: derived:r7_decided_total
     path: null
     note: null
     pending: false
   - macro: CLthirtyeightAsExpected
-    value: 105
-    text: '105'
+    value: 106
+    text: '106'
     source: paper/generated/expectations.json
     path: all/decided_as_expected
     note: null
     pending: false
   - macro: CLthirtyeightAgainst
-    value: 22
-    text: '22'
+    value: 23
+    text: '23'
     source: paper/generated/expectations.json
     path: all/decided_against_expectation
     note: null
@@ -6882,42 +6884,42 @@ claims:
     note: null
     pending: false
   - macro: CLthirtyeightConfirmed
-    value: 207
-    text: '207'
+    value: 212
+    text: '212'
     source: paper/generated/expectations.json
     path: all/confirmed
     note: null
     pending: false
   - macro: CLthirtyeightWritten
-    value: 213
-    text: '213'
+    value: 221
+    text: '221'
     source: paper/generated/expectations.json
     path: all/written
     note: entries whose plan named a hypothesis (any outcome)
     pending: false
   - macro: CLthirtyeightStrict
-    value: 185
-    text: '185'
+    value: 193
+    text: '193'
     source: paper/generated/expectations.json
     path: all/strict_written
     note: null
     pending: false
   - macro: CLthirtyeightRatePublished
-    value: 0.756007393715342
+    value: 0.7577413479052824
     text: '0.76'
     source: paper/generated/expectations.json
     path: all/rate_published
     note: (confirmed + decided) / all
     pending: false
   - macro: CLthirtyeightRateExpected
-    value: 0.5767097966728281
+    value: 0.5792349726775956
     text: '0.58'
     source: paper/generated/expectations.json
     path: all/rate_expected
     note: (confirmed + decided as expected) / all
     pending: false
   - macro: CLthirtyeightRateExpectedExcl
-    value: 0.6695278969957081
+    value: 0.6708860759493671
     text: '0.67'
     source: paper/generated/expectations.json
     path: all/rate_expected_excl_none
@@ -10903,7 +10905,7 @@ claims:
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
     experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
     experiments/composability_mechanisms_v8/results/predictions.json: 526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09
-    paper/generated/predictions_all.json: 34ef9f28d150abf199e107a9ee11ea1c96b8fdca06a30f911d2660ef68dc6cd3
+    paper/generated/predictions_all.json: f1d1c7b80176838d0bab83712761de4c907b016c89fc4849a99a77de49d94e31
   numbers:
   - macro: CLseventyfourAllLocked
     value: 7
@@ -13061,6 +13063,411 @@ claims:
     value: 50
     text: '50'
     source: derived:r29_tue_lk_ubar
+    path: null
+    note: null
+    pending: false
+- id: CL90
+  zh: 第十九轮 P0-A（锁定，Qwen3 32B 第 28 层、Gemma 2 2B 第 5 层，weekday，槽位前为新物品与新模板，168 个配对块）：两模型上
+    ΔM1（S-RRR-6 − C1，both new）都约 0.93 且区间在 0 以上；Gemma 上检验成立，Qwen3 上因 C1 两个种子的 COPY
+    低于 0.90 的锁定条件而与预期相反。both new 下 S-RRR-6 的 2N 步 M̄ 低于训练模板（描述性）。
+  en: On unseen items and sentence templates before the slot, the closed-form write
+    stayed usable at step 1 while C1 did not, on both models; the locked test held
+    on Gemma 2 and failed on Qwen3 on its copy condition for C1.
+  nature: 'confirmed on Gemma 2 (as expected); failed on Qwen3 32B (against expectation:
+    step-1 COPY of two C1 seeds below the locked threshold); the long-chain counts
+    are descriptive'
+  predictions:
+  - v19/P0A/primary/gemma
+  counter_predictions:
+  - v19/P0A/primary/qwen3_32b
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v19: a06b324ccec367e48c65991b1b1c640b31ed3813
+  evidence:
+    experiments/round30/protocol.json: a5eab0f1af0217d84fba357ab1298105e8a737c45e7076034aff5c31951e4a0c
+    experiments/round30/results/p0a_verdicts_gemma.json: 17b1e3edf6da383f10669e01097a6e474a34300ea008c28d6f8a27308f8dac54
+    experiments/round30/results/p0a_verdicts_qwen3_32b.json: d4936a6e8b8d9affdaeb10499711708d70137191ce62384239ec7977b5f90fd5
+    paper/generated/r30_audit.json: 43db343599fcbc04d79378347151294bee5e40fda2a97c726227cd74d0977740
+  numbers:
+  - macro: CLninetyN
+    value: 168
+    text: '168'
+    source: derived:r30_n
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyCopyThr
+    value: 0.9
+    text: '0.90'
+    source: derived:r30_copy_thr
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyQDelta
+    value: 0.9325396825396826
+    text: '0.93'
+    source: derived:r30_Q_delta_mean
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyQDeltaLo
+    value: 0.8928571428571429
+    text: '0.89'
+    source: derived:r30_Q_delta_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyQDeltaHi
+    value: 0.9642857142857143
+    text: '0.96'
+    source: derived:r30_Q_delta_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyGDelta
+    value: 0.9325396825396826
+    text: '0.93'
+    source: derived:r30_G_delta_mean
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyGDeltaLo
+    value: 0.8908730158730159
+    text: '0.89'
+    source: derived:r30_G_delta_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyGDeltaHi
+    value: 0.9702380952380952
+    text: '0.97'
+    source: derived:r30_G_delta_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyQCOneCopyLo
+    value: 0.8809523809523809
+    text: '0.88'
+    source: derived:r30_Q_c1copy_lo
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLninetyQCOneCopyMid
+    value: 0.8928571428571429
+    text: '0.89'
+    source: derived:r30_Q_c1copy_mid
+    path: null
+    note: null
+    pending: false
+    fmt: '{:.2f}'
+    round: down
+  - macro: CLninetyQSRRRId
+    value: 167
+    text: '167'
+    source: derived:r30_Q_srrr_mbar_id
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyQSRRRBn
+    value: 131
+    text: '131'
+    source: derived:r30_Q_srrr_mbar_bn
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyQCleanBn
+    value: 167
+    text: '167'
+    source: derived:r30_Q_clean_bn
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyGSRRRId
+    value: 155
+    text: '155'
+    source: derived:r30_G_srrr_mbar_id
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyGSRRRBn
+    value: 135
+    text: '135'
+    source: derived:r30_G_srrr_mbar_bn
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyGCleanBn
+    value: 135
+    text: '135'
+    source: derived:r30_G_clean_bn
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyAuditBad
+    value: 0
+    text: '0'
+    source: derived:r30_audit_mismatches
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyAuditTol
+    value: 0.03
+    text: '0.03'
+    source: derived:r30_audit_tol
+    path: null
+    note: null
+    pending: false
+- id: CL91
+  zh: 第十九轮 P1-B（锁定）：在 P0-A 的 ID 与 both new 场景上，长链反例（C3-U4 每步复述正确且第 1 步两个查表都对、但后续某步查表失败）在两个模型、两种条件下都出现（12
+    个种子-条件中 11 个）；both new 下 S-RRR-6 也出现此类世界（描述性）。
+  en: The long-chain counterexample (copies right at every step, lookups lost later)
+    recurred in a locked test on new scenes, on both models, with the training template
+    and with new items and templates.
+  nature: confirmed (nineteenth round, P1-B, four tests, as expected); the S-RRR-6
+    counts are descriptive
+  predictions:
+  - v19/P1B/qwen3_32b/ID
+  - v19/P1B/qwen3_32b/both_new
+  - v19/P1B/gemma/ID
+  - v19/P1B/gemma/both_new
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v19: a06b324ccec367e48c65991b1b1c640b31ed3813
+  evidence:
+    experiments/round30/results/p0a_verdicts_gemma.json: 17b1e3edf6da383f10669e01097a6e474a34300ea008c28d6f8a27308f8dac54
+    experiments/round30/results/p0a_verdicts_qwen3_32b.json: d4936a6e8b8d9affdaeb10499711708d70137191ce62384239ec7977b5f90fd5
+  numbers:
+  - macro: CLninetyoneHits
+    value: 11
+    text: '11'
+    source: derived:r30_p1b_hits
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyoneCells
+    value: 12
+    text: '12'
+    source: derived:r30_p1b_cells
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyoneQSRRREF
+    value: 25
+    text: '25'
+    source: derived:r30_Q_srrr_ef_bn
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyoneQSRRRE
+    value: 156
+    text: '156'
+    source: derived:r30_Q_srrr_e_bn
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyoneGSRRREF
+    value: 4
+    text: '4'
+    source: derived:r30_G_srrr_ef_bn
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyoneGSRRRE
+    value: 135
+    text: '135'
+    source: derived:r30_G_srrr_e_bn
+    path: null
+    note: null
+    pending: false
+- id: CL92
+  zh: 第十九轮 P1-A（锁定，Gemma 2 2B weekday 第 5 层，2×2，主终点 M̄14，含查表）：单步训练下状态目标的效应为零（0.01，与预期相反），展开训练下为正（0.75，符合预期）；不加状态目标时展开无效，加状态目标时展开有效（0.73）。第
+    10 层的“状态监督而非展开”在第 5 层不成立。
+  en: At layer 5, with the lookups in the outcome, the state target made slot editors
+    hold over 2N steps only together with unrolled training; alone it did not (against
+    expectation), unlike at layer 10.
+  nature: 'mixed (nineteenth round, P1-A): state effect at horizon 1 null, against
+    expectation; at horizon 1-4 positive, as expected; the unrolling contrasts are
+    secondary'
+  predictions:
+  - v19/P1A/state_h4
+  counter_predictions:
+  - v19/P1A/state_h1
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v19: a06b324ccec367e48c65991b1b1c640b31ed3813
+  evidence:
+    experiments/round30/results/p1a_verdicts.json: cb95f3ea4da028f004443edd8cf7fb3f4262365d27e87de1928fbf668c8c8f09
+  numbers:
+  - macro: CLninetytwoStateHone
+    value: 0.013888888888888888
+    text: '0.01'
+    source: derived:r30_p1a_state_h1_mean
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoStateHoneLo
+    value: 0.0
+    text: '0.00'
+    source: derived:r30_p1a_state_h1_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoStateHoneHi
+    value: 0.05357142857142857
+    text: '0.05'
+    source: derived:r30_p1a_state_h1_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoStateHfour
+    value: 0.748015873015873
+    text: '0.75'
+    source: derived:r30_p1a_state_h4_mean
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoStateHfourLo
+    value: 0.5793402777777779
+    text: '0.58'
+    source: derived:r30_p1a_state_h4_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoStateHfourHi
+    value: 0.9464285714285714
+    text: '0.95'
+    source: derived:r30_p1a_state_h4_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoUnrollLtwo
+    value: 0.7341269841269841
+    text: '0.73'
+    source: derived:r30_p1a_unroll_l2_mean
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoUnrollLtwoLo
+    value: 0.5654761904761905
+    text: '0.57'
+    source: derived:r30_p1a_unroll_l2_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoUnrollLtwoHi
+    value: 0.9345238095238095
+    text: '0.93'
+    source: derived:r30_p1a_unroll_l2_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoUnrollCE
+    value: 0.0
+    text: '0.00'
+    source: derived:r30_p1a_unroll_ce_mean
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoCthreeJMax
+    value: 2
+    text: '2'
+    source: derived:r30_p1a_c3_j_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoCthreeMOneMin
+    value: 146
+    text: '146'
+    source: derived:r30_p1a_c3_m1_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoCERatio
+    value: 2.5102777777777776
+    text: '2.5'
+    source: derived:r30_p1a_ce_ratio
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetytwoLevel
+    value: 97.5
+    text: '97.5'
+    source: derived:r30_p1a_state_level
+    path: null
+    note: null
+    pending: false
+- id: CL93
+  zh: 第十九轮 P0-B（描述性，计分规则在重放前固定）：Qwen3 32B 第十七轮 U1′ 失败的 PREV 题，在 confirm29 的 160 个世界上重放。16
+    token 重放与保存文本逐条一致；未编辑模型读真实句子同样失败（锁定解析器下 64/160 全程正确）；64 token 时无截断，旧解析器的全部错误都是“先复述星期二再答星期一”的格式问题，三种语义计分下三条臂都
+    160/160。锁定裁决保持失败。
+  en: The failed Qwen3 PREV trajectory test is a scoring and length artifact, shared
+    by the unedited model reading the true sentence; at 64 new tokens every arm is
+    right in every world at every step under semantic scoring (descriptive; the locked
+    verdict stays failed).
+  nature: 'descriptive (nineteenth round, P0-B: no expectation; scorings fixed before
+    the replay); the locked U1'' verdict of the seventeenth round stays failed'
+  predictions: []
+  counter_predictions:
+  - v17/E1b/qwen3_32b/weekday/U1'
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v17: bae7b372a83d170861e5c8cd508677c8e9323917
+  evidence:
+    experiments/round30/results/p0b_verdicts.json: 04fc8f9ecebf96b4529ea828cbf6d53e118cba419dec79d713887d85bd2365b6
+  numbers:
+  - macro: CLninetythreeTrueOld
+    value: 64
+    text: '64'
+    source: derived:r30_pb_true_old_ubar
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetythreeLim
+    value: 64
+    text: '64'
+    source: derived:r30_pb_lim
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetythreeUniqueMin
+    value: 160
+    text: '160'
+    source: derived:r30_pb_unique_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetythreeAtLimit
+    value: 0
+    text: '0'
+    source: derived:r30_pb_at_limit_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetythreeErr
+    value: 594
+    text: '594'
+    source: derived:r30_pb_err64
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetythreeFmt
+    value: 594
+    text: '594'
+    source: derived:r30_pb_fmt64
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetythreeReproBad
+    value: 0
+    text: '0'
+    source: derived:r30_pb_repro_bad
     path: null
     note: null
     pending: false
