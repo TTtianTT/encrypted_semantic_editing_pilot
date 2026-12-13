@@ -841,7 +841,7 @@ claims:
       - {macro: CLtwentyfourSTfiveMonthCThreeLo, file: experiments/composability_mechanisms_v9/results/st2.json, path: S~1t5~1month~1C3U4_R2N/ci95/0, fmt: '{:.2f}'}
       - {macro: CLtwentyfourSTfiveMonthCThreeHi, file: experiments/composability_mechanisms_v9/results/st2.json, path: S~1t5~1month~1C3U4_R2N/ci95/1, fmt: '{:.2f}'}
       - {macro: CLtwentyfourSCOneRtwoMin, derived: st_s_c1_min, fmt: '{:.2f}'}
-      - {macro: CLtwentyfourSCOneRtwoMax, derived: st_s_c1_max, fmt: '{:.2f}'}
+      - {macro: CLtwentyfourSCOneRtwoMax, derived: st_s_c1_max, fmt: '{:.2f}', round: up}
       - {macro: CLtwentyfourSCOneRtwoCells, derived: st_s_cells, fmt: '{:d}'}
       - {macro: CLtwentyfourSCThreeMin, derived: st_s_c3_min, fmt: '{:.2f}'}
       - {macro: CLtwentyfourSCThreeMax, derived: st_s_c3_max, fmt: '{:.2f}'}
@@ -1214,7 +1214,7 @@ claims:
       - {macro: CLthirtynineEditors, derived: v11_pc_editors, fmt: '{:d}', note: 'PC1, PC-U4 and PC-only-U4 editors, all betas and seeds'}
       - {macro: CLthirtynineCells, derived: v11_pc_cells, fmt: '{:d}', note: 'locked PC1 and PC-U4 cells'}
       - {macro: CLthirtynineFlagged, derived: v11_pc_flagged, fmt: '{:d}', note: 'of those, cells whose seed-mean D is at least 0.5 (the step-1 check flags them)'}
-      - {macro: CLthirtynineRtwoNMax, derived: v11_pc_r2n_max, fmt: '{:.2f}', note: 'max over all PC editors of one-way plus, minus and alternating R_2N'}
+      - {macro: CLthirtynineRtwoNMax, derived: v11_pc_r2n_max, fmt: '{:.2f}', round: up, note: 'max over all PC editors of one-way plus, minus and alternating R_2N'}
       - {macro: CLthirtyninePevalMin, derived: v11_pc_peval_min, fmt: '{:.2f}', note: 'frozen evaluation probe reads the target after step 1 (PC1, PC-U4), min over cells and seeds'}
       - {macro: CLthirtynineROneMin, derived: v11_pc_r1_min, fmt: '{:.2f}'}
       - {macro: CLthirtynineUfourRfourMin, derived: v11_pcu4_r4_min, fmt: '{:.2f}', note: 'PC-U4, min over cells, seeds and the two one-way paths of R_4'}
@@ -2058,6 +2058,11 @@ claims:
       - {macro: CLeightyoneBartPRtwoLo, derived: e2_bart_p_r2_lo, fmt: '{:.2f}'}
       - {macro: CLeightyoneBartPRtwoHi, derived: e2_bart_p_r2_hi, fmt: '{:.2f}'}
       - {macro: CLeightyonePRtwoNMax, derived: e2_p_r2n_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightyoneThrLearn, derived: e2_thr_learn, fmt: '{:.2f}', round: down, note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'}
+      - {macro: CLeightyoneThrLearnBd, derived: e2_thr_learn, fmt: '{:.2f}', round: down, note: 'round 30 v1: the same threshold after a bound (exact)'}
+      - {macro: CLeightyoneThrState, derived: e2_thr_state, fmt: '{:.2f}', round: down, note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'}
+      - {macro: CLeightyoneThrMid, derived: e2_thr_mid, fmt: '{:.2f}', round: up, note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'}
+      - {macro: CLeightyoneThrNone, derived: e2_thr_none, fmt: '{:.2f}', round: up, note: 'round 30 v1: locked class threshold (protocol_E2 rule), exact'}
       - {macro: CLeightyoneTfivePROneBothMax, derived: e2_t5_p_r1both_max, fmt: '{:.2f}', round: up, note: 'largest over T5Gemma C1-P seeds of the smaller of R_1 plus and minus'}
       - {macro: CLeightyoneRROneMax, derived: e2_r_r1_max, fmt: '{:.2f}', round: up}
       - {macro: CLeightyoneRCellsNone, derived: e2_r_cells_none, fmt: '{:d}'}
@@ -2089,6 +2094,178 @@ claims:
       - {macro: CLeightytwoCOnePUoneLo, derived: e1_c1p_u1_lo, fmt: '{:.2f}'}
       - {macro: CLeightytwoCOnePUoneHi, derived: e1_c1p_u1_hi, fmt: '{:.2f}'}
       - {macro: CLeightytwoCOnePRtwoNMax, derived: e1_c1p_r2n_max, fmt: '{:.2f}', round: up}
+  - id: CL83
+    zh: 第十八轮 A/A′（锁定）：同一个编辑后的槽位向量同时交给复述（COPY）和两张临时随机码表的查表（LKA、LKB）。C1 让模型在每个世界复述目标，但两表同时答对很少（Qwen3 32B 10/480，Gemma 2 2B 5/480 与 4/480）；S-RRR-(N−1) 为 159/160、156/160、160/160。配对差 ΔM1 的两级区间下界都大于 0。Gemma 在预注册的第 10 层连干净目标也查不到（0/224、0/384），按修正 1 在 dev 上选第 5 层；第 10 层的查表结果不可评估。
+    en: Decodable is not usable - the vector a decoder-trained editor writes is copied correctly in every world but supports two codebook lookups in almost none, whereas a state write supports them in nearly every world (Qwen3 32B layer 28; Gemma 2 2B layer 5 after the dev gate failed at layer 10).
+    nature: confirmed (eighteenth round, units A and A′); A1, A2, A4 and A6 held in all three evaluable model-domain cells, as expected; the six tests of the Gemma layer-10 run are not evaluable (its dev gate failed for the clean target)
+    predictions: [v18/A/qwen3_32b/weekday/A1, v18/A/qwen3_32b/weekday/A2, v18/A/qwen3_32b/weekday/A4, v18/A/qwen3_32b/weekday/A6, v18/A2/gemma/weekday/A1, v18/A2/gemma/weekday/A2, v18/A2/gemma/weekday/A4, v18/A2/gemma/weekday/A6, v18/A2/gemma/month/A1, v18/A2/gemma/month/A2, v18/A2/gemma/month/A4, v18/A2/gemma/month/A6]
+    counter_predictions: [v18/A/gemma/weekday/A1, v18/A/gemma/month/A1]
+    figures: [fig1]
+    numbers:
+      - {macro: CLeightythreeQCOneMOne, derived: r29_Q_c1_m1, fmt: '{:d}'}
+      - {macro: CLeightythreeGWCOneMOne, derived: r29_GW_c1_m1, fmt: '{:d}'}
+      - {macro: CLeightythreeGMCOneMOne, derived: r29_GM_c1_m1, fmt: '{:d}'}
+      - {macro: CLeightythreeQCOneMOneStrict, derived: r29_Q_c1_m1_strict, fmt: '{:d}'}
+      - {macro: CLeightythreeGWCOneMOneStrict, derived: r29_GW_c1_m1_strict, fmt: '{:d}'}
+      - {macro: CLeightythreeGMCOneMOneStrict, derived: r29_GM_c1_m1_strict, fmt: '{:d}'}
+      - {macro: CLeightythreeCOneN, derived: r29_Q_c1_n, fmt: '{:d}'}
+      - {macro: CLeightythreeQCOneCopy, derived: r29_Q_c1_copy, fmt: '{:d}'}
+      - {macro: CLeightythreeGWCOneCopy, derived: r29_GW_c1_copy, fmt: '{:d}'}
+      - {macro: CLeightythreeGMCOneCopy, derived: r29_GM_c1_copy, fmt: '{:d}'}
+      - {macro: CLeightythreeQSRRRMOne, derived: r29_Q_srrr_m1, fmt: '{:d}'}
+      - {macro: CLeightythreeGWSRRRMOne, derived: r29_GW_srrr_m1, fmt: '{:d}'}
+      - {macro: CLeightythreeGMSRRRMOne, derived: r29_GM_srrr_m1, fmt: '{:d}'}
+      - {macro: CLeightythreeN, derived: r29_Q_n, fmt: '{:d}'}
+      - {macro: CLeightythreeQDelta, derived: r29_Q_delta, fmt: '{:.2f}'}
+      - {macro: CLeightythreeQDeltaLo, derived: r29_Q_delta_lo, fmt: '{:.2f}'}
+      - {macro: CLeightythreeQDeltaHi, derived: r29_Q_delta_hi, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGWDelta, derived: r29_GW_delta, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGWDeltaLo, derived: r29_GW_delta_lo, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGWDeltaHi, derived: r29_GW_delta_hi, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGMDelta, derived: r29_GM_delta, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGMDeltaLo, derived: r29_GM_delta_lo, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGMDeltaHi, derived: r29_GM_delta_hi, fmt: '{:.2f}'}
+      - {macro: CLeightythreeDeltaSeedMin, derived: r29_delta_seed_min, fmt: '{:.2f}', round: down}
+      - {macro: CLeightythreeSRRRCFMin, derived: r29_srrr_cf_min, fmt: '{:d}'}
+      - {macro: CLeightythreeCOneCFMax, derived: r29_c1_cf_max, fmt: '{:d}'}
+      - {macro: CLeightythreeCOneChangeMin, derived: r29_c1_change_min, fmt: '{:d}'}
+      - {macro: CLeightythreeCOneChangeMax, derived: r29_c1_change_max, fmt: '{:d}'}
+      - {macro: CLeightythreeQSrcLo, derived: r29_Q_c1_src_lo, fmt: '{:.2f}'}
+      - {macro: CLeightythreeQSrcHi, derived: r29_Q_c1_src_hi, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGSrcLo, derived: r29_G_c1_src_lo, fmt: '{:.2f}'}
+      - {macro: CLeightythreeGSrcHi, derived: r29_G_c1_src_hi, fmt: '{:.2f}'}
+      - {macro: CLeightythreeCthreeMOneMin, derived: r29_c3_m1_min, fmt: '{:d}'}
+      - {macro: CLeightythreeOracleMOneMin, derived: r29_oracle_m1_min, fmt: '{:d}'}
+      - {macro: CLeightythreeUneditedLKMin, derived: r29_unedited_lk_min, fmt: '{:d}'}
+      - {macro: CLeightythreeTenOracleWd, derived: r29_l10_oracle_lk_wd, fmt: '{:d}'}
+      - {macro: CLeightythreeTenOracleMo, derived: r29_l10_oracle_lk_mo, fmt: '{:d}'}
+      - {macro: CLeightythreeTenDevWd, derived: r29_l10_dev_wd, fmt: '{:d}'}
+      - {macro: CLeightythreeTenDevMo, derived: r29_l10_dev_mo, fmt: '{:d}'}
+      - {macro: CLeightythreeTenOracleCopyMin, derived: r29_l10_oracle_copy_min, fmt: '{:.2f}', round: down}
+      - {macro: CLeightythreeSweepPassMax, derived: r29_sweep_lk_pass_max, fmt: '{:d}'}
+      - {macro: CLeightythreeSweepZeroFrom, derived: r29_sweep_lk_zero_from, fmt: '{:d}'}
+      - {macro: CLeightythreeSweepMaxLayer, derived: r29_sweep_max_layer, fmt: '{:d}'}
+      - {macro: CLeightythreeSweepCopyMin, derived: r29_sweep_copy_min, fmt: '{:.2f}', round: down}
+      - {macro: CLeightythreeTenLKAll, derived: r29_l10_lk_all, fmt: '{:d}'}
+      - {macro: CLeightythreePrefixConf, derived: r29_prefix_conf, fmt: '{:d}'}
+      - {macro: CLeightythreePrefixSeen, derived: r29_prefix_seen, fmt: '{:d}'}
+  - id: CL84
+    zh: 第十八轮 A/A′（锁定 A3、A5）：可用不等于可组合。S-RRR-(N−2) 第一步三项全对 147/160、152/160、160/160，但没有一个世界在 2N 步内始终三项全对；S-RRR-(N−1) 在三格都保持。事后（post hoc）配对反例：干净目标替换 14 步始终三项全对、C3-U4 始终复述正确且第一步两表都对的星期场景中，随后至少一次查错的比例逐种子为 Qwen 61/158、3/158、0/158，Gemma 9/153、10/154、21/154。
+    en: Usable once is not composable - a rank-(N-2) state write supports all three readers at step 1 in most worlds but in no world over 2N steps, and (post hoc) a trained state writer whose copies stay right for 14 steps loses the lookups later in some worlds of some seeds.
+    nature: confirmed (eighteenth round, A3 and A5 in all three evaluable cells); the paired counterexample is post hoc (descriptive)
+    predictions: [v18/A/qwen3_32b/weekday/A3, v18/A/qwen3_32b/weekday/A5, v18/A2/gemma/weekday/A3, v18/A2/gemma/weekday/A5, v18/A2/gemma/month/A3, v18/A2/gemma/month/A5]
+    counter_predictions: [v18/A/gemma/weekday/A5, v18/A/gemma/month/A5]
+    figures: [fig1]
+    numbers:
+      - {macro: CLeightyfourQNtwoMOne, derived: r29_Q_ntwo_m1, fmt: '{:d}'}
+      - {macro: CLeightyfourGWNtwoMOne, derived: r29_GW_ntwo_m1, fmt: '{:d}'}
+      - {macro: CLeightyfourGMNtwoMOne, derived: r29_GM_ntwo_m1, fmt: '{:d}'}
+      - {macro: CLeightyfourQNtwoMbar, derived: r29_Q_ntwo_mbar, fmt: '{:d}'}
+      - {macro: CLeightyfourGWNtwoMbar, derived: r29_GW_ntwo_mbar, fmt: '{:d}'}
+      - {macro: CLeightyfourGMNtwoMbar, derived: r29_GM_ntwo_mbar, fmt: '{:d}'}
+      - {macro: CLeightyfourGNtwoPrevOne, derived: r29_G_ntwo_prev1_min, fmt: '{:.2f}', note: 'round 30 v1: S-RRR-(N-2), Gemma 2 2B layer 5, PREV right at step 1, min over weekday and month (round 29 records)'}
+      - {macro: CLeightyfourQSRRRMbar, derived: r29_Q_srrr_mbar, fmt: '{:d}'}
+      - {macro: CLeightyfourGWSRRRMbar, derived: r29_GW_srrr_mbar, fmt: '{:d}'}
+      - {macro: CLeightyfourGMSRRRMbar, derived: r29_GM_srrr_mbar, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQaEF, derived: r29_ce_Q_s87_ef, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQbEF, derived: r29_ce_Q_s88_ef, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQcEF, derived: r29_ce_Q_s89_ef, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQaE, derived: r29_ce_Q_s87_e, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQbE, derived: r29_ce_Q_s88_e, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQcE, derived: r29_ce_Q_s89_e, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGaEF, derived: r29_ce_GW_s84_ef, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGbEF, derived: r29_ce_GW_s85_ef, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGcEF, derived: r29_ce_GW_s86_ef, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGaE, derived: r29_ce_GW_s84_e, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGbE, derived: r29_ce_GW_s85_e, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGcE, derived: r29_ce_GW_s86_e, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQMbarLo, derived: r29_ce_Q_mbar_lo, fmt: '{:d}'}
+      - {macro: CLeightyfourCEQMbarHi, derived: r29_ce_Q_mbar_hi, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGMbarLo, derived: r29_ce_GW_mbar_lo, fmt: '{:d}'}
+      - {macro: CLeightyfourCEGMbarHi, derived: r29_ce_GW_mbar_hi, fmt: '{:d}'}
+  - id: CL85
+    zh: 第十八轮 B（锁定，Gemma 2 2B weekday，第 10 层，2×2，1,200 次更新，主终点正向 J_14）：状态监督的效应在两个展开长度下都为正（+1.00 与 +0.93），展开效应为 0（只用 CE）和 −0.07（加 L2，区间含 0），判定 H-state。C1-U4 的 R_2 为 0.82–1.00，但 R_14 与 PREV 为 0。第 10 层的查表不可评估；相同更新次数不等于相同算力（U4 约 2.5 倍 CE 调用、1.6 倍显存）。
+    en: At a fixed number of updates, a state loss, not unrolled training, made slot editors keep copy, previous-day and next-day answers right for 14 steps (one model, domain and layer; three paired seeds).
+    nature: 'decided (eighteenth round, unit B): H-state at both checkpoints (no expectation for the decomposition); the replication C3-U4 - C1 positive held, as expected'
+    predictions: [v18/B/decomposition/J2N, v18/B/replication/J2N]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLeightyfiveStateHone, derived: r29_b_state_h1, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveStateHoneLo, derived: r29_b_state_h1_lo, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveStateHfour, derived: r29_b_state_h4, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveStateHfourLo, derived: r29_b_state_h4_lo, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveStateHfourHi, derived: r29_b_state_h4_hi, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveUnrollCE, derived: r29_b_unroll_ce, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveUnrollLtwo, derived: r29_b_unroll_l2, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveUnrollLtwoLo, derived: r29_b_unroll_l2_lo, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveUnrollLtwoHi, derived: r29_b_unroll_l2_hi, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveJCOne, derived: r29_b_j_c1, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveJCthree, derived: r29_b_j_c3, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveJCOneUfour, derived: r29_b_j_c1u4, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveJCthreeUfour, derived: r29_b_j_c3u4, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveCOneUfourRtwoLo, derived: r29_b_c1u4_r2_lo, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveCOneUfourRtwoHi, derived: r29_b_c1u4_r2_hi, fmt: '{:.2f}'}
+      - {macro: CLeightyfiveCOneUfourRtwoNMax, derived: r29_b_c1u4_r2n_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightyfiveCOneUfourPrevMax, derived: r29_b_c1u4_prev_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightyfiveCERatio, derived: r29_b_ce_ratio, fmt: '{:.1f}'}
+      - {macro: CLeightyfiveMemRatio, derived: r29_b_mem_ratio, fmt: '{:.1f}'}
+      - {macro: CLeightyfiveUpdates, derived: r29_b_updates, fmt: '{:,d}'}
+  - id: CL86
+    zh: 第十八轮 C2（锁定，BART-base month，confirm7，修正 2）：对移位 s，精确残差仿射更新的最小秩为 N − gcd(N, s)（合成数据逐一吻合）；解码阈值的形状符合预测（s=5 回升，s=6 下降，C2 成立），但数值只在 s=1 相等，其余低于精确秩；s=6 在最低测试秩 4 已通过。
+    en: For a shift by s, an exact affine step needs rank N - gcd(N, s); decoded thresholds on BART-base month follow this non-monotone shape but lie at or below it (equal only at s = 1).
+    nature: confirmed (eighteenth round, C2 on confirm7 after Amendment 2); C3 (pointwise equality) has no expectation and holds only at s = 1; the confirm29 run is not evaluable (reconstruction)
+    predictions: [v18/C2/C2, v18/C2/C3]
+    counter_predictions: [v18/C/confirm29]
+    figures: []
+    numbers:
+      - {macro: CLeightysixRdecOne, derived: r29_c_rdec_one, fmt: '{:d}'}
+      - {macro: CLeightysixRdecFive, derived: r29_c_rdec_five, fmt: '{:d}'}
+      - {macro: CLeightysixRdecSix, derived: r29_c_rdec_six, fmt: '{:d}'}
+      - {macro: CLeightysixRminFive, derived: r29_c_rmin_five, fmt: '{:d}'}
+      - {macro: CLeightysixRminSix, derived: r29_c_rmin_six, fmt: '{:d}'}
+      - {macro: CLeightysixEqualN, derived: r29_c_equal_n, fmt: '{:d}'}
+  - id: CL87
+    zh: 事后（post hoc）长链重分析：60 个在 2N 时三条路径都 ≥ .90 的 BART 训练编辑器中，4N 时交替路径仍过的只有 19 个；两条单向路径都过的 48 个中有 29 个交替路径低于 .90。
+    en: Post hoc, passing both one-way chains at 4N does not certify alternating chains - of the trained BART editors that pass both, most fall below on alternating chains.
+    nature: descriptive (post hoc re-analysis of earlier long-chain records)
+    predictions: []
+    figures: []
+    numbers:
+      - {macro: CLeightysevenSel, derived: r29_d_sel, fmt: '{:d}'}
+      - {macro: CLeightysevenAlt, derived: r29_d_alt, fmt: '{:d}'}
+      - {macro: CLeightysevenBoth, derived: r29_d_both, fmt: '{:d}'}
+      - {macro: CLeightysevenBelow, derived: r29_d_below, fmt: '{:d}'}
+  - id: CL88
+    zh: 第十七轮 E3（锁定）：C1 的学习率规则在 6 个可评估格中都成立（2 格不可评估）；C3-U4 的超参扫描（描述性）显示可组合性对学习率与更新次数敏感（lr 0.3 时 R_2N ≤ 0.62；T5Gemma 交替路径 ≤ 0.37）。
+    en: The instruction write of C1 holds across learning rates, while the composition of the trained state writer C3-U4 depends on its learning rate and number of updates (descriptive sweep).
+    nature: 'confirmed (seventeenth round, E3: C1-LR held in all evaluable cells; two not evaluable); the C3-U4 sweep is descriptive'
+    predictions: [v17/E3/C1-LR/bart/lr0.3, v17/E3/C1-LR/bart/lr3, v17/E3/C1-LR/bart/lr10, v17/E3/C1-LR/t5/lr0.1, v17/E3/C1-LR/t5/lr0.3, v17/E3/C1-LR/t5/lr3]
+    counter_predictions: [v17/E3/C1-LR/bart/lr0.1, v17/E3/C1-LR/t5/lr10]
+    figures: []
+    numbers:
+      - {macro: CLeightyeightHold, derived: r29_e3_hold, fmt: '{:d}'}
+      - {macro: CLeightyeightEval, derived: r29_e3_eval, fmt: '{:d}'}
+      - {macro: CLeightyeightLrLowMax, derived: r29_e3_c3_lrlow_r2n_max, fmt: '{:.2f}', round: up}
+      - {macro: CLeightyeightTfiveAltMax, derived: r29_e3_t5_alt_max, fmt: '{:.2f}', round: up}
+  - id: CL89
+    zh: 第十七轮 E1b（锁定，Qwen3 32B weekday）：U1′ 与预期相反（S-RRR-6 的 U_1 为 0.93，但 2N 步全程答对只有 0.43），U2、U3、U5′ 成立。事后计分审计：旧确认集 167 个 PREV 错误全在编辑后为 Tuesday 的步骤；confirm29 的 200 个同类错误中 119 个回答末尾给出了正确的 Monday，其余 81 个在 16 个 token 处截断。解析器先取了 Tuesday。改用最后一个星期词（事后诊断）全程答对为 114/160，锁定计分为 50/160。
+    en: On Qwen3 32B the locked trajectory test of the rank-(N-1) state write failed, and a post hoc audit traces its errors to the scoring of one answer format and to truncation, not to a decaying state.
+    nature: 'failed (seventeenth round, E1b: U1'' against expectation; U2, U3, U5'' held); the scoring audit is post hoc (descriptive)'
+    predictions: [v17/E1b/qwen3_32b/weekday/U2, v17/E1b/qwen3_32b/weekday/U3, v17/E1b/qwen3_32b/weekday/U5']
+    counter_predictions: [v17/E1b/qwen3_32b/weekday/U1']
+    figures: []
+    numbers:
+      - {macro: CLeightynineUone, derived: r29_e1b_u1, fmt: '{:.2f}'}
+      - {macro: CLeightynineUbar, derived: r29_e1b_ubar, fmt: '{:.2f}'}
+      - {macro: CLeightynineOldErr, derived: r29_tue_old_err, fmt: '{:d}'}
+      - {macro: CLeightynineOldTue, derived: r29_tue_old_tue, fmt: '{:d}'}
+      - {macro: CLeightynineNewErr, derived: r29_tue_new_err, fmt: '{:d}'}
+      - {macro: CLeightynineNewTue, derived: r29_tue_new_tue, fmt: '{:d}'}
+      - {macro: CLeightynineNewMon, derived: r29_tue_new_mon, fmt: '{:d}'}
+      - {macro: CLeightynineNewTrunc, derived: r29_tue_new_trunc, fmt: '{:d}'}
+      - {macro: CLeightynineLwUbar, derived: r29_tue_lw_ubar, fmt: '{:d}'}
+      - {macro: CLeightynineLkUbar, derived: r29_tue_lk_ubar, fmt: '{:d}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).

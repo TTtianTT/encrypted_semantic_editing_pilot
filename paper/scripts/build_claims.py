@@ -15,7 +15,8 @@ LOCK = {r: f'experiments/{d}/protocol_lock.json' for r, d in (('v1', 'symmetry_c
                                                              ('v14', 'composability_mechanisms_v13'),       # round 19 B54: protocol_lock.json from tag v14-lock
                                                              ('v15', 'composability_mechanisms_v14'),       # round 20 B60: lock15's protocol_lock.json, lock_commit added from tag v15-lock (ledger15.py)
                                                              ('v16', 'composability_mechanisms_v15'),       # round 21 B65: lock16's protocol_lock.json, lock_commit added from tag v16-lock (ledger16.py)
-                                                             ('v17', 'round27'))}                           # round 28 B103: ledger27.py (first unit lock, E1; every unit's commit inside)
+                                                             ('v17', 'round27'),                            # round 28 B103
+                                                             ('v18', 'round29'))}                           # round 30 v1: ledger29.py (first unit lock, A); was round 28 B103: ledger27.py (first unit lock, E1; every unit's commit inside)
 P = {r: f'experiments/{d}/results/predictions.json' for r, d in (('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
                                                                 ('v5', 'composability_mechanisms_v4'))}
 P['v1'] = 'experiments/symmetry_composability_v1/results/e1_predictions.json'
@@ -299,6 +300,8 @@ from derived_r27 import DERIVED_R27          # round 27 (lead): latent replay, v
 DERIVED.update(DERIVED_R27)
 from derived_r28 import DERIVED_R28          # round 28 (lead): seventeenth round E1 and E2 (CL81, CL82)
 DERIVED.update(DERIVED_R28)
+from derived_r29 import DERIVED_R29          # round 30 v1 (Claude Code): the eighteenth round (experiments/round29), E1b and E3 (CL83-CL89)
+DERIVED.update(DERIVED_R29)
 from derived_r26b import DERIVED_R26B        # round 26 B90 (Claude Code): the numerical check of Remark 2 (THEORY, CLtheoryRtwo*)
 DERIVED.update(DERIVED_R26B)
 

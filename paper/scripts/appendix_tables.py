@@ -12,7 +12,7 @@ ROUNDS = [('v1', 'symmetry_composability_v1'), ('v2', 'composability_mechanisms_
           ('v5', 'composability_mechanisms_v4'), ('v6', 'composability_mechanisms_v5'), ('v7', 'composability_mechanisms_v6'), ('v8', 'composability_mechanisms_v7'),
           ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'), ('v11', 'composability_mechanisms_v10'), ('v12', 'composability_mechanisms_v11'),
           ('v13', 'composability_mechanisms_v12'), ('v14', 'composability_mechanisms_v13'), ('v15', 'composability_mechanisms_v14'),
-          ('v16', 'composability_mechanisms_v15')]
+          ('v16', 'composability_mechanisms_v15'), ('v17', 'round27'), ('v18', 'round29')]
 UNITS = {  # one line per round: the units of the plan (from each round's protocol predictions and plan)
     'v1': 'rank threshold, symmetry, write geometry (P1--P8)', 'v2': 'gate, scrambled cycles (A), binding (B), write geometry (M), rank (R), questions Q1--Q4',
     'v3': 'gate, harmonic freezes (H), binding (B), native operations (N), token writes (T)', 'v4': 'gate, spectrum and multi-scale readout (V), allocation (R), unrolled CE (U), attention editors (X), long chains (S)',
@@ -25,7 +25,10 @@ UNITS = {  # one line per round: the units of the plan (from each round's protoc
     'v13': 'gate (G13-0), warm starts with a state target, a label-target objective and on weekday (WSC, WSP, WSD), latent screen of the warm-started editors (WSS), chains to four cycles (LC); descriptive: reader controls (RC), C3-U4 from the identity on the same worlds (WSC-ref), alternating chains of the state-supervised seed-cells (ALT)',
     'v14': 'gate (G14-0), longer unrolls of C3-U4 (AU), the $L_2$ state target alone (WL2), alternating chains to $4N$ (LC2 a), S-RRR one-way chains to $10N$ (LC2 b); descriptive: WL2 from the identity, the other LC2 (b) units and their drift (LC2 c), AU on training worlds, simulated against decoded chains, $D_{\\mathrm{re}}$ on warm starts (DRE), slot motion (SM)',
     'v15': 'gate (G15-0), C1 restricted to the slot (SL), the state target restricted to the slot on one-way and alternating chains (SS), decoder-only replication on Mistral-Small 24B and Gemma 3 12B (DO); descriptive: C1 on the other tokens and on every token, C1 with a norm penalty or input noise, Gemma 2 2B month, write location',
-    'v16': 'gate (G16-0), the slot-only state editor with its update projected onto the span of the clean codes on one-way and alternating chains (SS-P), decoder-only replication in each model\'s own chat format on Mistral-Small 24B (DO-M) and Qwen3 32B without thinking (DO-Q); descriptive: chains to $4N$, write shares, per-plane gain and angle error, comparison with the fifteenth round\'s SS and Mistral results'}
+    'v16': 'gate (G16-0), the slot-only state editor with its update projected onto the span of the clean codes on one-way and alternating chains (SS-P), decoder-only replication in each model\'s own chat format on Mistral-Small 24B (DO-M) and Qwen3 32B without thinking (DO-Q); descriptive: chains to $4N$, write shares, per-plane gain and angle error, comparison with the fifteenth round\'s SS and Mistral results',
+    'v17': 'C1 confined to the state subspace or a random subspace (E2), use of the edited latent by a question about the attribute (E1, E1b); descriptive: learning-rate and update sweeps (E3)',
+    'v18': 'one edited vector read by COPY and two codebook lookups (A; A$^\\prime$ at layer 5 after Amendment 1), state target versus unrolled training in a two-by-two design (B), minimum rank of a shift by $s$ steps (C, C2; Amendment 2); post hoc: long-chain re-reading (D)',
+}
 MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-slot': 'v2: is symmetry necessary? On a single-token slot every cyclic permutation is implemented and composed by a linear edit. v4: no long-range symmetry effect at a composable rank. v6: a context term does not repair the readout.',
     'H-bind': 'Failures come from binding: the target token depends on other positions, which a per-token shared linear map cannot read.',
@@ -97,6 +100,9 @@ MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-ssp-oneway-fails': '(rival of H-ssp-oneway) At least 2 seeds with $\\Rk{2N} \\leq 0.50$ on at least one one-way path.',
     'H-ssp-alt': 'SS-P also composes on alternating chains: at least 2 seeds with alternating $\\Rk{2N} \\geq 0.90$.',
     'H-ssp-noalt': '(rival of H-ssp-alt) At least 2 seeds with alternating $\\Rk{2N} \\leq 0.50$.',
+    # round 30 v1: the seventeenth and eighteenth rounds
+    'H-P-none': 'The decoder-trained editor confined to a subspace does not learn the first step: $R_1 < 0.50$ on both one-way paths in at least 2 of 3 seeds.',
+    'H-state': 'In the two-by-two design the state target raises $J_{2N}$ at both horizons (a positive effect: seed mean at least 0.20, two-level interval above 0, positive in 2 of 3 seeds), whatever the effect of unrolling.',
 }
 
 
@@ -140,10 +146,11 @@ RULES = {'v12': V12_RULES, 'v13': V13_RULES, 'v14': V14_RULES, 'v15': V15_RULES,
 
 def thresholds():
     L = ['% generated by paper/scripts/appendix_tables.py; do not edit', '\\begin{longtable}{lp{0.09\\linewidth}p{0.72\\linewidth}}',
-         '\\caption{Every locked prediction with its threshold and decision rule, as written into each round\'s protocol at the lock, rendered in English (symbols in Table~\\ref{tab:glossary}).}\\label{tab:thresholds} \\\\',
+         '\\caption{Every locked prediction with its threshold and decision rule, as written into each round\'s protocol at the lock, rendered in English (symbols in Table~\\ref{tab:glossary}); for the seventeenth and eighteenth rounds the locked rules are given with their results (Appendices~\\ref{app:v17} and~\\ref{app:v18}).}\\label{tab:thresholds} \\\\',
          '\\toprule round & id & locked rule \\\\ \\midrule \\endfirsthead', '\\toprule round & id & locked rule \\\\ \\midrule \\endhead']
     n = 0
     for r, d in ROUNDS:
+        if r in ('v17', 'v18'): continue   # round 30 v1: these rounds' locked rules are given in their own appendix sections (app:v17, app:v18)
         pr = read(f'experiments/{d}/protocol.json')
         if r == 'v15': items = [(k, pr['admission'] if k == 'admission' else pr['hypotheses'][k]) for k in RULES[r]]   # v15: no thresholds summary; the hypotheses block
         elif r == 'v16': items = [(k, pr['hypotheses'][k]) for k in RULES[r]]   # round 21 B65: v16, the hypotheses block
@@ -154,6 +161,12 @@ def thresholds():
             kid = tex(k).replace('\\_', '\\_\\allowbreak{}'); L.append(f'{r} & {kid} & {txt} \\\\'); n += 1
         L.append('\\addlinespace')
     L += ['\\bottomrule', '\\end{longtable}']; return L, n
+
+def proto_files(d):
+    """round 30 v1: protocol.json, or (rounds 17 and 18) the unit protocol files protocol_<unit>.json."""
+    if (REPO / f'experiments/{d}/protocol.json').exists(): return ['protocol.json']
+    return sorted(p.name for p in (REPO / f'experiments/{d}').glob('protocol_*.json') if p.name != 'protocol_lock.json')
+
 
 
 def supplement_hashes():
@@ -170,7 +183,7 @@ def supplement_hashes():
          '| round | lock date | file | SHA-256 original | SHA-256 `<ROOT>` | SHA-256 `<ROOT>`, no lock_commit |', '| --- | --- | --- | --- | --- | --- |']
     for r, d in ROUNDS:
         ld = git_date(read(f'experiments/{d}/protocol_lock.json')['lock_commit'])
-        for fn in ('protocol.json', 'protocol_lock.json'):
+        for fn in proto_files(d) + ['protocol_lock.json']:
             v, _ = variants(f'experiments/{d}/{fn}'); same = v['root'] == v['original']
             L.append(f"| {r} | {ld} | `rounds/{r}/{fn}` | `{v['original']}` | {'same' if same else '`' + v['root'] + '`'} | {('`' + v['root_no_lock_commit'] + '`') if 'root_no_lock_commit' in v else '--'} |")
     return L
@@ -182,7 +195,7 @@ def main():
     (out / 'rounds.tex').write_text('\n'.join(rounds()) + '\n'); (out / 'hypotheses.tex').write_text('\n'.join(hypotheses()) + '\n')
     th, n = thresholds(); (out / 'thresholds.tex').write_text('\n'.join(th) + '\n'); print('thresholds', n, flush=True)
     m = out / 'manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
-    man['appendix_tables'] = dict(script='paper/scripts/appendix_tables.py', inputs={f'experiments/{d}/protocol.json': sha(f'experiments/{d}/protocol.json') for _, d in ROUNDS}); m.write_text(json.dumps(man, indent=1))
+    man['appendix_tables'] = dict(script='paper/scripts/appendix_tables.py', inputs={f'experiments/{d}/{fn}': sha(f'experiments/{d}/{fn}') for _, d in ROUNDS for fn in proto_files(d)}); m.write_text(json.dumps(man, indent=1))
 
 
 if __name__ == '__main__':

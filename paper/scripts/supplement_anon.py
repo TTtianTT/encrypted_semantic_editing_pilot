@@ -23,7 +23,7 @@ def package_files():
     from appendix_tables import ROUNDS
     spec = [f':(glob)experiments/{d}/**' for _, d in ROUNDS] + [':(glob)paper/**']
     fs = subprocess.run(['git', 'ls-files', *spec], cwd=REPO, capture_output=True, text=True, check=True).stdout.split()
-    return [f for f in fs if re.search(r'\.(py|slurm|sh)$', f) or f.endswith(('/protocol.json', '/protocol_lock.json'))]
+    return [f for f in fs if re.search(r'\.(py|slurm|sh)$', f) or f.endswith(('/protocol.json', '/protocol_lock.json')) or re.search(r'/protocol_[A-Za-z0-9]+\.json$', f)]
 
 
 def anon_text(t):
