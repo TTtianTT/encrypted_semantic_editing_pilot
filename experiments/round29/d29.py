@@ -46,10 +46,11 @@ def d2(bbs=('bart', 't5')):
         lc = read(EXP / f'composability_mechanisms_v12/results/lc_{bb}.json')['units']; la = read(EXP / f'composability_mechanisms_v13/results/lc2a_{bb}.json')['units']
         cfg = defaultdict(dict)
         for k, u in lc.items():
-            base, path = k.rsplit('_', 1); cfg[base][path] = dict(R2N=u['R2N_redecoded'], R4N=u['R_T'], domain=u['domain'], family=u['family'], n=u['n'], split=u.get('split'))
+            base, path = k.replace("/", "_").rsplit("_", 1); cfg[base][path] = dict(R2N=u['R2N_redecoded'], R4N=u['R_T'], domain=u['domain'], family=u['family'], n=u['n'], split=u.get('split'))
         for k, u in la.items():
-            base, path = k.rsplit('_', 1); cfg[base]['alt'] = dict(R2N=u['R_2N'], R4N=u['R_4N'], domain=u['domain'], family=u['family'], n=u['n'], split=u.get('split'))
+            base, path = k.replace("/", "_").rsplit("_", 1); cfg[base]['alt'] = dict(R2N=u['R_2N'], R4N=u['R_4N'], domain=u['domain'], family=u['family'], n=u['n'], split=u.get('split'))
         full = {b: c for b, c in cfg.items() if all(p in c for p in ('plus', 'minus', 'alt'))}
+        fam = "--trained-only" not in sys.argv
         sel = {b: c for b, c in full.items() if all(c[p]['R2N'] >= PASS for p in ('plus', 'minus', 'alt'))}
         cnt = lambda S_, p, th=PASS: sum(1 for c in S_.values() if c[p]['R4N'] >= th)
         both = {b: c for b, c in sel.items() if c['plus']['R4N'] >= PASS and c['minus']['R4N'] >= PASS}
@@ -72,7 +73,12 @@ def d2(bbs=('bart', 't5')):
                        words_4N=words, sensitivity=sens, splits=sorted({str(c[p].get('split')) for c in sel.values() for p in c}),
                        units={b: {p: c[p] for p in ('plus', 'minus', 'alt')} for b, c in sorted(sel.items())})
     res['brief'] = dict(bart=dict(selected=60, plus_4N=51, minus_4N=54, alt_4N=19, both_oneway_4N=48, both_oneway_alt_below=29))
-    res['check_bart'] = {k: dict(recomputed=res['bart'][k], brief=v, equal=res['bart'][k] == v) for k, v in res['brief']['bart'].items()}
+    tr = {b: c for b, c in res["bart"]["units"].items() if c["plus"]["family"] == "state-supervised"}
+    both = {b: c for b, c in tr.items() if c["plus"]["R4N"] >= PASS and c["minus"]["R4N"] >= PASS}
+    res["bart_trained"] = dict(selected=len(tr), plus_4N=sum(c["plus"]["R4N"] >= PASS for c in tr.values()), minus_4N=sum(c["minus"]["R4N"] >= PASS for c in tr.values()),
+                               alt_4N=sum(c["alt"]["R4N"] >= PASS for c in tr.values()), both_oneway_4N=len(both), both_oneway_alt_below=sum(c["alt"]["R4N"] < PASS for c in both.values()))
+    res["check_bart"] = {k: dict(recomputed=res["bart_trained"][k], brief=v, equal=res["bart_trained"][k] == v) for k, v in res["brief"]["bart"].items()}
+    res["note"] = "the brief counts the trained (state-supervised) BART editors (60); the closed-form units (S-RRR-(N-1), RRR-16) add 8 BART and 8 T5Gemma configurations"
     return res
 
 
