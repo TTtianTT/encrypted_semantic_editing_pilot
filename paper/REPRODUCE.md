@@ -23,6 +23,7 @@ SCRIPT=scripts/v13_tables.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/v14_tables.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/v15_tables.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/v16_tables.py sbatch --parsable --export=ALL paper/job_cpu.slurm
+SCRIPT=scripts/v17_tables.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/do_summary.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/latent_replay.py ARGS="--part encdec" sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/latent_replay.py ARGS="--part do" sbatch --parsable --export=ALL paper/job_cpu.slurm
@@ -48,6 +49,7 @@ SCRIPT=figs/make_figS2.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_figS3.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_fig_lc2_main.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_fig_rank.py sbatch --parsable --export=ALL paper/job_cpu.slurm
+SCRIPT=figs/make_fig_use.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_fig_write.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=figs/make_lc2_survival.py sbatch --parsable --export=ALL paper/job_cpu.slurm
 SCRIPT=scripts/bound_audit.py sbatch --parsable --export=ALL paper/job_cpu.slurm
@@ -79,6 +81,7 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 | v14 | `aa665960a1641d4588423630b9cc0f4049dcd555` |
 | v15 | `d43eca552f5b393b1902e8556b82811a53c7b405` |
 | v16 | `3fd90d1cc0253bd16836ae0b340d635bb75389e0` |
+| v17 | `bae7b372a83d170861e5c8cd508677c8e9323917` |
 
 ## Figures
 
@@ -112,6 +115,7 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  |  | `experiments/composability_mechanisms_v13/results/lc2b_bart.json` | `032822c193b3b75553324f3d725813053e53d69e6f3269a3fef40ec305d25b83` |
 |  |  | `experiments/composability_mechanisms_v13/results/lc2b_t5.json` | `7d7c6ea6b0fae6eba44b67e203824c5ef22c16eaf78adbf5f08a52e50b17526b` |
 | fig_rank | `SCRIPT=figs/make_fig_rank.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `paper/generated/latent_replay.json` | `8909836c781c47895ea5f585f5034b159d33ce0ff5dfcfcc17aa1ee89eae3e47` |
+| fig_use | `SCRIPT=figs/make_fig_use.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `experiments/round27/results/e1_verdicts_gemma.json` | `aeadacbd1b63491ea97c84f86b5d0dadab2806f677b6f0414040bd86e17d4fd7` |
 | fig_write | `SCRIPT=figs/make_fig_write.py sbatch --parsable --export=ALL paper/job_cpu.slurm` | `experiments/composability_mechanisms_v14/results/sl_bart.json` | `fe7693ffc1b946d697c6ced963234ebc7520c4a4e59ce99ea6c449b6b9391699` |
 |  |  | `experiments/composability_mechanisms_v14/results/sl_t5.json` | `d428d9badab0e1cd27f310eac1cf98243888c1ad3ec44bea7d943cab54c11cbd` |
 |  |  | `experiments/composability_mechanisms_v14/results/ss_bart.json` | `df5cbfb0882087cf0b30872a6ca2e2b142defc73d4dcf6c8e6dc8867b995bc33` |
@@ -145,6 +149,7 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 | v14 | `experiments/composability_mechanisms_v13/results/predictions.json` | `8af7170fee72b691dee0e7212aa608f8f3e9fe5a9faa3475418ecd18d1e033f0` |
 | v15 | `experiments/composability_mechanisms_v14/results/predictions.json` | `fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a` |
 | v16 | `experiments/composability_mechanisms_v15/results/predictions.json` | `eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69` |
+| v17 | `experiments/round27/results/predictions.json` | `4af4b50908cfd091e3c684da315098f2ba9c25ee610ea5e90a40c95334091267` |
 | amp_profile | `experiments/composability_mechanisms_v4/lib5.py` | `22a8c4e2a5c54814fc79247fe908af302aa522dad86a0b0c3e79d0a5d5ef8a0e` |
 | appendix_tables | `experiments/composability_mechanisms_v1/protocol.json` | `ddabe9aad5b5e00f95d7f6b67bdb1a7397873ff70548051bdbacdbf03fc17617` |
 |  | `experiments/composability_mechanisms_v10/protocol.json` | `47e193dfb02bb198d3aea47b1cbac70b886bbd4cdb7a6ee77aafe917cd3f260d` |
@@ -162,7 +167,7 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  | `experiments/composability_mechanisms_v8/protocol.json` | `639a3fd5334e11a9803360e95da042a15401466085582d09f016a2baf43875f6` |
 |  | `experiments/composability_mechanisms_v9/protocol.json` | `e250f59336a5cfa508f0f371b82eb7f578ad0a4699720f7916d8faf8c6829123` |
 |  | `experiments/symmetry_composability_v1/protocol.json` | `34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1` |
-| claim_table | `paper/claim_map.yaml` | `b7d933017e76fbb3c4ba36aa1669ed5c5951a095b19f29b3a420d3c8ef2db0a2` |
+| claim_table | `paper/claim_map.yaml` | `8c8df2df1a9bd2f42369fcd3f7deb71b4ebc9ca80db3556261a9b98081041a4d` |
 |  | `paper/generated/section_numbers.json` | `105c020c7f00a7baa330d27aa97e69759c1a8eea050da9a6dc999be585d65df3` |
 | code_stats | `experiments/composability_mechanisms_v4/lib5.py` | `22a8c4e2a5c54814fc79247fe908af302aa522dad86a0b0c3e79d0a5d5ef8a0e` |
 | d_accept | `experiments/composability_mechanisms_v10/results/predictions.json` | `78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf` |
@@ -179,7 +184,7 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  | `experiments/composability_mechanisms_v15/results/predictions.json` | `eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69` |
 |  | `experiments/composability_mechanisms_v8/protocol.json` | `639a3fd5334e11a9803360e95da042a15401466085582d09f016a2baf43875f6` |
 |  | `experiments/composability_mechanisms_v8/results/predictions.json` | `526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09` |
-|  | `paper/generated/predictions_all.json` | `b19e4a9e80241b815b16ae8475e9afc7138869c56a4ee478248df1ff895e8bea` |
+|  | `paper/generated/predictions_all.json` | `cb7ee751b038c3bc3fe63f797be2bc8c412391abf66d21285771aca5ab30ec8d` |
 | latent_replay | `paper/generated/latent_replay_do.json` | `6ba6be6d13eb54663f601f6b56d7e3f5b5d11f182680f6190dd41d748aa89d93` |
 |  | `paper/generated/latent_replay_encdec.json` | `51ab5d13084c65350eadb6879a423c97ef96f454aa27c858dca2b175cd2d97ff` |
 | plane_angles | `experiments/composability_mechanisms_v4/lib5.py` | `22a8c4e2a5c54814fc79247fe908af302aa522dad86a0b0c3e79d0a5d5ef8a0e` |
@@ -196,17 +201,18 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  | `experiments/composability_mechanisms_v9/results/st.json` | `5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5` |
 |  | `experiments/composability_mechanisms_v9/results/st3.json` | `d747aa11d05f0c8e27ffe247720a7e0b169d81f4e3a872118eb46996daafb908` |
 |  | `paper/generated/c3u4_minus_v5.json` | `0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396` |
+|  | `paper/generated/latent_l1_v5.json` | `bfd0d2606c25f83d5bb7c90fd2a57972dbbea8fe85722f47d9da25cafdc5a169` |
 | srrr_ridge | `paper/generated/srrr_ridge_do.json` | `36e77c83c23243203fcb4cd53432041bbe5febe463ea6e3e73f0fbf54049fc63` |
 |  | `paper/generated/srrr_ridge_encdec.json` | `9c89bc574bd2bbe1750386390b076af445fc8474a738e304bbc3ad02959cfaa1` |
 | table1 | `experiments/composability_mechanisms_v9/results/st.json` | `5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5` |
-|  | `paper/claims.yaml` | `b56a64a16072327ee413312e6c4c5e84d77a8965fd02a6379487e717295e8df2` |
+|  | `paper/claims.yaml` | `4277f83431f87c5154edb5ade8a9fb67ced1c74e4e2c8fefc571d63d1243a856` |
 |  | `paper/generated/c3u4_minus_v5.json` | `0d04358847112b46b48b6b68781dd41bd169651df72b3cf47d727777d4d6b396` |
-|  | `paper/generated/latent_l1_v5.json` | `61e8e0a7032861aa12e02bb83c0e7417f980db3bb64e87be31e13fad01c28c05` |
+|  | `paper/generated/latent_l1_v5.json` | `bfd0d2606c25f83d5bb7c90fd2a57972dbbea8fe85722f47d9da25cafdc5a169` |
 |  | `paper/generated/two_level.json` | `5b38247da23a683f2be638c42bd79678b7f81cc0d0632af415e55317bb8ba632` |
 | theory_sim | `experiments/composability_mechanisms_v14/results/predictions.json` | `fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a` |
 |  | `experiments/composability_mechanisms_v8/results/predictions.json` | `526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09` |
 |  | `experiments/composability_mechanisms_v9/results/predictions.json` | `63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce` |
-|  | `paper/generated/amp_profile.json` | `e2a69198eb44f71303e75ffb9172d1c13affec57feb704b15a07b76f01b4e315` |
+|  | `paper/generated/amp_profile.json` | `a4f9e9296ba6b07c99d1f1853d3e87e5471bb48cc14b0bab022afffc4ab7481b` |
 |  | `paper/generated/code_stats.json` | `dc6f7bdb8f42407bb81d57a10fb396038d4fe61fb9e88c3ccc8731c959e1f772` |
 | timeline | `experiments/composability_mechanisms_v8/results/p9e.json` | `fc8892cf1e892e7c70a4f22cbe2292a5b4c06f40fccdadb62a86a7b4cd5d1b40` |
 | v10_tables | `experiments/composability_mechanisms_v8/results/predictions.json` | `526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09` |
@@ -214,7 +220,7 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  | `experiments/composability_mechanisms_v9/results/pb_analysis.json` | `a7b53bda66ddfbe3fc173140105aad3dc5d9c2a4910f2cc6658e81e58852b272` |
 |  | `experiments/composability_mechanisms_v9/results/predictions.json` | `63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce` |
 |  | `experiments/composability_mechanisms_v9/results/st3.json` | `d747aa11d05f0c8e27ffe247720a7e0b169d81f4e3a872118eb46996daafb908` |
-|  | `paper/generated/predictions_all.json` | `b19e4a9e80241b815b16ae8475e9afc7138869c56a4ee478248df1ff895e8bea` |
+|  | `paper/generated/predictions_all.json` | `cb7ee751b038c3bc3fe63f797be2bc8c412391abf66d21285771aca5ab30ec8d` |
 | v11_tables | `experiments/composability_mechanisms_v10/results/boot11.json` | `60c8fc5fd34519fe2b4cfc6cbe880daa8cbea982dcff58452469347a53e87ee4` |
 |  | `experiments/composability_mechanisms_v10/results/dr_bart.json` | `84b115096261ee242cc53618e755c846808aede188c0197eaa68e628b319242f` |
 |  | `experiments/composability_mechanisms_v10/results/dr_t5.json` | `2c9fad2087dce199748f27f54a995b29aaf2f4104080d825b570f640d580413c` |
@@ -290,6 +296,9 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  | `experiments/composability_mechanisms_v15/results/predictions.json` | `eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69` |
 |  | `experiments/composability_mechanisms_v15/results/ssp_bart.json` | `0f14a2dcf0b35540088bb2b2f443e2d826ac88114184996480c2fb6c2ef17d42` |
 |  | `experiments/composability_mechanisms_v15/results/ssp_t5.json` | `785772ebded839ac59a06cd6f4676ceaeb0ffac9b075c1a45514f72dd822e3a3` |
+| v17 | `experiments/round27/results/e1_verdicts_gemma.json` | `aeadacbd1b63491ea97c84f86b5d0dadab2806f677b6f0414040bd86e17d4fd7` |
+|  | `experiments/round27/results/e1_verdicts_qwen3_32b.json` | `97e0cb49830fd89adf32ad9dc7a98ef8e6f614be286674c7a1b8d24c3ff735d1` |
+|  | `experiments/round27/results/e2_verdicts.json` | `b60795439dbfe3eae48152a92350ac7bcc186812db1d6ca4431e77561632af29` |
 | ws_all | `experiments/composability_mechanisms_v11/results/ws_bart.json` | `b287eda06eb1f4b41c417008cbf36befe91e4b4a21602217687aa8364eb4749f` |
 |  | `experiments/composability_mechanisms_v11/results/ws_t5.json` | `774fb1f7c3d5e7f581d1ac10528f97f39a25827a6473b848362cd64ee3805531` |
 |  | `experiments/composability_mechanisms_v11/results/ws_train_bart.json` | `9229619d62fc3763962e1d71d7c7279648fab5fa69d3ee075c55b31aba179715` |
@@ -425,6 +434,7 @@ Command: `SCRIPT=scripts/build_claims.py sbatch --parsable --export=ALL paper/jo
 |  | `experiments/composability_mechanisms_v9/protocol_lock.json` | `46b00874d20357075b0397377bc0248f7ae6ef279b029b2859bb5895627efc83` |
 |  | `experiments/composability_mechanisms_v9/results/st.json` | `5fefd6a65f2f14dd121c8d938be604aeb84f55e68ffcb12ce6f993e02e3ed4e5` |
 |  | `experiments/composability_mechanisms_v9/run_ledger.json` | `1e3c48e72a572e3d6d4d0515adde95b6a4c38e2e2164ae2958713e96849b6f89` |
+|  | `experiments/round27/protocol_lock.json` | `367cc36b4e39f4442d13a2baa2acb0de15d869582066eee36f41b4fd57faa9f9` |
 |  | `experiments/symmetry_composability_v1/protocol.json` | `34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1` |
 |  | `experiments/symmetry_composability_v1/protocol_lock.json` | `5750c199bcdd2e7009f69a2401a3a2086bedfd5a2a517cb9b0357191ce6dcead` |
 |  | `experiments/symmetry_composability_v1/run_ledger.json` | `50bdb0b80c0f260c9f873e854483dfd8ce6eb1e9ef787d0836a2fddb7b76ca6f` |
@@ -489,7 +499,7 @@ Command: `SCRIPT=scripts/build_claims.py sbatch --parsable --export=ALL paper/jo
 | CL36 | `experiments/composability_mechanisms_v9/results/da.json` | `f354b8cd546417d5c4255b09c9bb08ec5820cce126f65343622f1f5989f4303b` |
 |  | `experiments/composability_mechanisms_v9/results/predictions.json` | `63fe68719d344daaeae5d02e69f0987127358c2050ddab49363b70f3b09e2fce` |
 | CL37 | `experiments/composability_mechanisms_v9/results/dr.json` | `ca27acb1183320b7d38ca0cf675f17e2e42e1ecc54e350efd78836ee4cc8a012` |
-|  | `paper/generated/predictions_all.json` | `b19e4a9e80241b815b16ae8475e9afc7138869c56a4ee478248df1ff895e8bea` |
+|  | `paper/generated/predictions_all.json` | `cb7ee751b038c3bc3fe63f797be2bc8c412391abf66d21285771aca5ab30ec8d` |
 | CL38 | `experiments/composability_mechanisms_v10/results/dr_bart.json` | `84b115096261ee242cc53618e755c846808aede188c0197eaa68e628b319242f` |
 |  | `experiments/composability_mechanisms_v10/results/dr_t5.json` | `2c9fad2087dce199748f27f54a995b29aaf2f4104080d825b570f640d580413c` |
 |  | `experiments/composability_mechanisms_v10/results/predictions.json` | `78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf` |
@@ -498,7 +508,7 @@ Command: `SCRIPT=scripts/build_claims.py sbatch --parsable --export=ALL paper/jo
 |  | `experiments/composability_mechanisms_v13/results/analysis14.json` | `64a6ca525926527ebf50737cb52c25274464d4329fd114a95c9833afec4e650c` |
 |  | `experiments/composability_mechanisms_v14/results/predictions.json` | `fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a` |
 |  | `experiments/composability_mechanisms_v15/results/predictions.json` | `eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69` |
-|  | `paper/generated/expectations.json` | `cdbabf763010279fd63faa321ce9bc187cedf6f04339667a668adc67f4ba301d` |
+|  | `paper/generated/expectations.json` | `d131ec5087b5e8eb35c96fd74cbe1133d92810e8764efd91c1bad6c85cb69949` |
 | CL39 | `experiments/composability_mechanisms_v10/results/predictions.json` | `78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf` |
 | CL40 | `experiments/composability_mechanisms_v10/results/predictions.json` | `78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf` |
 | CL41 | `experiments/composability_mechanisms_v10/results/predictions.json` | `78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf` |
@@ -574,7 +584,7 @@ Command: `SCRIPT=scripts/build_claims.py sbatch --parsable --export=ALL paper/jo
 |  | `experiments/composability_mechanisms_v14/results/ctrl_t5.json` | `26d5c4c0e66cc7b8467b40710cef49569f2bb14c1798408ebebba87080a3d829` |
 | CL70 | `paper/generated/minus_diag.json` | `f5f48f022b3e720bb41e8be8ffd402fef89c4591297e293fe7e271a81c2e1643` |
 | CL71 | `paper/generated/theory_sim.json` | `5118694dd6040ad8815ecf9d86dda3278f84396e943ff911135eb06e95dbc46b` |
-| CL72 | `paper/generated/seed_ci.json` | `fc9f49c840a57266549a5246084c96260e8c2e53f2ef0a79cf534017c768f6e9` |
+| CL72 | `paper/generated/seed_ci.json` | `7e47803621fb10b5e3614619e2bd6519a43635662ed81d9e226311c41ecb7823` |
 |  | `paper/generated/two_level.json` | `5b38247da23a683f2be638c42bd79678b7f81cc0d0632af415e55317bb8ba632` |
 | CL73 | `experiments/composability_mechanisms_v14/results/ss_t5.json` | `cc46081943c750bdcd52ab6dfeb8631579b539eabb79c205b6bb006df818718a` |
 |  | `experiments/composability_mechanisms_v15/results/ssp_S_bart.json` | `a9e2662f207bfabba8d629a9ce832d9bdd164f825aa91b1ed106858ea48fc202` |
@@ -584,14 +594,20 @@ Command: `SCRIPT=scripts/build_claims.py sbatch --parsable --export=ALL paper/jo
 | CL74 | `experiments/composability_mechanisms_v14/results/predictions.json` | `fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a` |
 |  | `experiments/composability_mechanisms_v15/results/predictions.json` | `eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69` |
 |  | `experiments/composability_mechanisms_v8/results/predictions.json` | `526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09` |
-|  | `paper/generated/predictions_all.json` | `b19e4a9e80241b815b16ae8475e9afc7138869c56a4ee478248df1ff895e8bea` |
+|  | `paper/generated/predictions_all.json` | `cb7ee751b038c3bc3fe63f797be2bc8c412391abf66d21285771aca5ab30ec8d` |
 | CL75 | `paper/generated/theory_sim.json` | `5118694dd6040ad8815ecf9d86dda3278f84396e943ff911135eb06e95dbc46b` |
 | CL76 | `paper/generated/latent_replay.json` | `8909836c781c47895ea5f585f5034b159d33ce0ff5dfcfcc17aa1ee89eae3e47` |
-| CL77 | `paper/generated/amp_profile.json` | `e2a69198eb44f71303e75ffb9172d1c13affec57feb704b15a07b76f01b4e315` |
+| CL77 | `paper/generated/amp_profile.json` | `a4f9e9296ba6b07c99d1f1853d3e87e5471bb48cc14b0bab022afffc4ab7481b` |
 |  | `paper/generated/theory_sim.json` | `5118694dd6040ad8815ecf9d86dda3278f84396e943ff911135eb06e95dbc46b` |
 | CL78 | `paper/generated/readout_nearest.json` | `9768d0e8c0bd4cdd4fb525b67c63076f10040c006aa9a83948086212efd33089` |
 | CL79 | `paper/generated/c1_proj.json` | `8a6c6b61cc72d954e48c0bbf58cc2740cfed352f3ca06526815b70481940b829` |
 | CL80 | `paper/generated/srrr_ridge.json` | `7c1eaa1e46a7d446f4e73ffa4ed1cc135c99ec77811ad29631693262b795ab8c` |
+| CL81 | `experiments/round27/results/e2_subspaces_bart.json` | `fc3db3981fdd4b0b40cf26cc5a81b0eed01a23f58a8dfa8b84bc77ec0a217ad7` |
+|  | `experiments/round27/results/e2_subspaces_t5.json` | `0448d3ecce0b24a69b88ee6c39899a9ec4af6e9801ef275f1908d43995a0b161` |
+|  | `experiments/round27/results/e2_verdicts.json` | `b60795439dbfe3eae48152a92350ac7bcc186812db1d6ca4431e77561632af29` |
+| CL82 | `experiments/round27/results/e1_prep_gemma.json` | `9e0a95f6873f74eaa9721759dd71762ecd67a8cfebd29ed2bf582038a01a66e9` |
+|  | `experiments/round27/results/e1_run_gemma.json.gz` | `e46c79bea92aa26a3bc15356aac5c187c4ae3ccf066ef0ad8fa967d5ae609efb` |
+|  | `experiments/round27/results/e1_verdicts_gemma.json` | `aeadacbd1b63491ea97c84f86b5d0dadab2806f677b6f0414040bd86e17d4fd7` |
 | THEORY | `experiments/composability_mechanisms_v6/results/theory/t_theory.json` | `15a61ef6d419d462df1ea822e87992fa2ff09578777e15b888009d2b2b7647f5` |
 |  | `paper/generated/remark2_check.json` | `ed1cfba2a91577d36ceed0f78eef527d69122bfe6f1a0a46750f272f822f769d` |
 

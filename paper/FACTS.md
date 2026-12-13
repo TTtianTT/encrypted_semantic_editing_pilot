@@ -1013,17 +1013,17 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 476
-   - `\CLthirtyeightDecided` = 195
-   - `\CLthirtyeightAsExpected` = 101
+   - `\CLthirtyeightTotal` = 506
+   - `\CLthirtyeightDecided` = 200
+   - `\CLthirtyeightAsExpected` = 105
    - `\CLthirtyeightAgainst` = 22
-   - `\CLthirtyeightNone` = 72
-   - `\CLthirtyeightConfirmed` = 172
-   - `\CLthirtyeightWritten` = 156 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 128
-   - `\CLthirtyeightRatePublished` = 0.77 — (confirmed + decided) / all
-   - `\CLthirtyeightRateExpected` = 0.57 — (confirmed + decided as expected) / all
-   - `\CLthirtyeightRateExpectedExcl` = 0.68 — as above, without the decided entries that had no expectation
+   - `\CLthirtyeightNone` = 73
+   - `\CLthirtyeightConfirmed` = 187
+   - `\CLthirtyeightWritten` = 180 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 152
+   - `\CLthirtyeightRatePublished` = 0.76 — (confirmed + decided) / all
+   - `\CLthirtyeightRateExpected` = 0.58 — (confirmed + decided as expected) / all
+   - `\CLthirtyeightRateExpectedExcl` = 0.67 — as above, without the decided entries that had no expectation
    - `\CLthirtyeightElevenTests` = 43 — v11: locked tests classified under its rule 8 (analyze11 class_counts)
    - `\CLthirtyeightElevenAsExpected` = 24
    - `\CLthirtyeightElevenAgainst` = 8
@@ -1798,10 +1798,10 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (round 19 B55)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLseventytwoRows` = 92
-   - `\CLseventytwoNonBoundary` = 24
-   - `\CLseventytwoWiderTwice` = 16 — rows whose seed-level interval is at least twice as wide as the world-level one
-   - `\CLseventytwoMedianRatio` = 3.8 — median width ratio over those rows
+   - `\CLseventytwoRows` = 96
+   - `\CLseventytwoNonBoundary` = 28
+   - `\CLseventytwoWiderTwice` = 20 — rows whose seed-level interval is at least twice as wide as the world-level one
+   - `\CLseventytwoMedianRatio` = 4.8 — median width ratio over those rows
    - `\CLseventytwoExPooled` = 0.80 — Table 1, C3-U4, BART-base month, minus, R_2N
    - `\CLseventytwoExWorldLo` = 0.77
    - `\CLseventytwoExWorldHi` = 0.83
@@ -2009,6 +2009,56 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL81
+
+1. **Statement.** Confined to the state subspace, a decoder-trained editor learns a first step that the readout reads as the next state on BART-base, but no chain composes; on T5Gemma, and in a random subspace of the same dimension, it does not learn the step.
+2. **Status.** decided (seventeenth round, E2); C1-P mixed on BART-base weekday and month and on T5Gemma month, H-P-none on T5Gemma weekday (no expectation); C1-R H-P-none in all four cells, as expected
+   - Supporting predictions: v17/E2/C1-R/bart/weekday (decided, H-P-none); v17/E2/C1-R/bart/month (decided, H-P-none); v17/E2/C1-R/t5/weekday (decided, H-P-none); v17/E2/C1-R/t5/month (decided, H-P-none); v17/E2/C1-P/t5/weekday (decided, H-P-none)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightyoneBartPROneMin` = 1.00
+   - `\CLeightyoneBartPDMax` = 0.05
+   - `\CLeightyoneBartPRtwoLo` = 0.14
+   - `\CLeightyoneBartPRtwoHi` = 0.76
+   - `\CLeightyonePRtwoNMax` = 0.00
+   - `\CLeightyoneTfivePROneBothMax` = 0.45 — largest over T5Gemma C1-P seeds of the smaller of R_1 plus and minus
+   - `\CLeightyoneRROneMax` = 0.71
+   - `\CLeightyoneRCellsNone` = 4
+   - `\CLeightyoneAngleMin` = 77.5
+   - `\CLeightyoneAngleMax` = 89.8
+5. **Counter-predictions and failed predictions.** v17/E2/C1-P/bart/weekday (mixed, mixed); v17/E2/C1-P/bart/month (mixed, mixed); v17/E2/C1-P/t5/month (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL82
+
+1. **Statement.** An instruction is not a state the model uses - asked for the day before the one in the edited sentence, Gemma 2 2B answers from a written state but, after a decoder-trained write, mostly names the copied target instead.
+2. **Status.** decided (seventeenth round, E1, Gemma 2 2B); U1, U2 and U3 held in both domains, as expected; U4 (C1-P) mixed, no expectation; U5 failed in both domains, against the authors' expectation (the rule counts a model that ignores the edit as correct at k = 2N)
+   - Supporting predictions: v17/E1/gemma/weekday/U1 (confirmed); v17/E1/gemma/weekday/U2 (confirmed); v17/E1/gemma/weekday/U3 (confirmed); v17/E1/gemma/month/U1 (confirmed); v17/E1/gemma/month/U2 (confirmed); v17/E1/gemma/month/U3 (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLeightytwoLayer` = 10
+   - `\CLeightytwoSRRRUtrajMin` = 1.00
+   - `\CLeightytwoCthreeUoneMin` = 1.00
+   - `\CLeightytwoCOneROneMin` = 1.00
+   - `\CLeightytwoCOneUoneMax` = 0.16
+   - `\CLeightytwoCOneEchoWdLo` = 0.36
+   - `\CLeightytwoCOneEchoWdHi` = 0.67
+   - `\CLeightytwoCOneEchoMoLo` = 0.93
+   - `\CLeightytwoCOneEchoMoHi` = 0.99
+   - `\CLeightytwoCOneSrcMax` = 0.12
+   - `\CLeightytwoNtwoUoneMin` = 1.00
+   - `\CLeightytwoNtwoUtrajMax` = 0.00
+   - `\CLeightytwoNtwoUtwoNmOneMax` = 0.17
+   - `\CLeightytwoNtwoUtwoNWd` = 0.51
+   - `\CLeightytwoNtwoUtwoNMo` = 0.29
+   - `\CLeightytwoCOnePUoneLo` = 0.11
+   - `\CLeightytwoCOnePUoneHi` = 0.54
+   - `\CLeightytwoCOnePRtwoNMax` = 0.00
+5. **Counter-predictions and failed predictions.** v17/E1/gemma/weekday/U5 (failed, False); v17/E1/gemma/month/U5 (failed, False); v17/E1/gemma/weekday/U4 (mixed, mixed); v17/E1/gemma/month/U4 (mixed, mixed)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).
@@ -2075,7 +2125,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
    - `\CLmetaGpuTotal` = 164.2
-   - `\CLmetaRounds` = 16 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaRounds` = 17 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)

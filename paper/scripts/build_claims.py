@@ -14,7 +14,8 @@ LOCK = {r: f'experiments/{d}/protocol_lock.json' for r, d in (('v1', 'symmetry_c
                                                              ('v13', 'composability_mechanisms_v12'),       # round 14 B45: protocol_lock.json from tag v13-lock
                                                              ('v14', 'composability_mechanisms_v13'),       # round 19 B54: protocol_lock.json from tag v14-lock
                                                              ('v15', 'composability_mechanisms_v14'),       # round 20 B60: lock15's protocol_lock.json, lock_commit added from tag v15-lock (ledger15.py)
-                                                             ('v16', 'composability_mechanisms_v15'))}      # round 21 B65: lock16's protocol_lock.json, lock_commit added from tag v16-lock (ledger16.py)
+                                                             ('v16', 'composability_mechanisms_v15'),       # round 21 B65: lock16's protocol_lock.json, lock_commit added from tag v16-lock (ledger16.py)
+                                                             ('v17', 'round27'))}                           # round 28 B103: ledger27.py (first unit lock, E1; every unit's commit inside)
 P = {r: f'experiments/{d}/results/predictions.json' for r, d in (('v2', 'composability_mechanisms_v1'), ('v3', 'composability_mechanisms_v2'), ('v4', 'composability_mechanisms_v3'),
                                                                 ('v5', 'composability_mechanisms_v4'))}
 P['v1'] = 'experiments/symmetry_composability_v1/results/e1_predictions.json'
