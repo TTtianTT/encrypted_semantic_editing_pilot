@@ -19,6 +19,7 @@ lock_commits:
   v17: bae7b372a83d170861e5c8cd508677c8e9323917
   v18: 6a32b33411378d439657fdc073ee8beec673c8b9
   v19: a06b324ccec367e48c65991b1b1c640b31ed3813
+  v20: 2a5612ef4ace5f2bb949263a5b042521b8938589
 claims:
 - id: CL1
   zh: 单步解码正确 ≠ 可组合
@@ -2553,6 +2554,7 @@ claims:
     experiments/round27/protocol_lock.json: 367cc36b4e39f4442d13a2baa2acb0de15d869582066eee36f41b4fd57faa9f9
     experiments/round29/protocol_lock.json: dc9edba9dfc9a950c514a675409281817368594215258e7ce199da174467ba64
     experiments/round30/protocol_lock.json: 8d7d1d8e43810bd09f845d0adbc475eefbda0a9efc178e3c6171706886ba1545
+    experiments/round31/protocol_lock.json: 456ff35063315aa1b60ac768ceb4e2030d384f2608c6ac216f8d087be191b69d
     experiments/symmetry_composability_v1/protocol.json: 34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1
     experiments/symmetry_composability_v1/protocol_lock.json: 5750c199bcdd2e7009f69a2401a3a2086bedfd5a2a517cb9b0357191ce6dcead
     experiments/symmetry_composability_v1/run_ledger.json: 50bdb0b80c0f260c9f873e854483dfd8ce6eb1e9ef787d0836a2fddb7b76ca6f
@@ -2644,8 +2646,8 @@ claims:
     note: null
     pending: false
   - macro: CLmetaRounds
-    value: 19
-    text: '19'
+    value: 20
+    text: '20'
     source: derived:rounds_locked
     path: null
     note: preregistered rounds with a lock commit; regenerate after v8
@@ -6730,7 +6732,7 @@ claims:
   lock_commits: {}
   evidence:
     experiments/composability_mechanisms_v9/results/dr.json: ca27acb1183320b7d38ca0cf675f17e2e42e1ecc54e350efd78836ee4cc8a012
-    paper/generated/predictions_all.json: f1d1c7b80176838d0bab83712761de4c907b016c89fc4849a99a77de49d94e31
+    paper/generated/predictions_all.json: 194fa226708a61f591214f0c06061d4ccaca7c6641303393e37254fa966b7590
   numbers:
   - macro: CLthirtysevenConditions
     value: 17
@@ -6846,11 +6848,11 @@ claims:
     experiments/composability_mechanisms_v13/results/analysis14.json: 64a6ca525926527ebf50737cb52c25274464d4329fd114a95c9833afec4e650c
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
     experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
-    paper/generated/expectations.json: a789f3f510f3dd8c7a459a847095fc0f402aff45b9136273c484dafdf4b6a11f
+    paper/generated/expectations.json: 706ec76d1bed92a9f86a804d559737ca2277c080025ce2271ae57762ada970e0
   numbers:
   - macro: CLthirtyeightTotal
-    value: 549
-    text: '549'
+    value: 552
+    text: '552'
     source: paper/generated/expectations.json
     path: all/total
     note: null
@@ -6884,42 +6886,42 @@ claims:
     note: null
     pending: false
   - macro: CLthirtyeightConfirmed
-    value: 212
-    text: '212'
+    value: 214
+    text: '214'
     source: paper/generated/expectations.json
     path: all/confirmed
     note: null
     pending: false
   - macro: CLthirtyeightWritten
-    value: 221
-    text: '221'
+    value: 224
+    text: '224'
     source: paper/generated/expectations.json
     path: all/written
     note: entries whose plan named a hypothesis (any outcome)
     pending: false
   - macro: CLthirtyeightStrict
-    value: 193
-    text: '193'
+    value: 196
+    text: '196'
     source: paper/generated/expectations.json
     path: all/strict_written
     note: null
     pending: false
   - macro: CLthirtyeightRatePublished
-    value: 0.7577413479052824
+    value: 0.7572463768115942
     text: '0.76'
     source: paper/generated/expectations.json
     path: all/rate_published
     note: (confirmed + decided) / all
     pending: false
   - macro: CLthirtyeightRateExpected
-    value: 0.5792349726775956
+    value: 0.5797101449275363
     text: '0.58'
     source: paper/generated/expectations.json
     path: all/rate_expected
     note: (confirmed + decided as expected) / all
     pending: false
   - macro: CLthirtyeightRateExpectedExcl
-    value: 0.6708860759493671
+    value: 0.6708595387840671
     text: '0.67'
     source: paper/generated/expectations.json
     path: all/rate_expected_excl_none
@@ -10905,7 +10907,7 @@ claims:
     experiments/composability_mechanisms_v14/results/predictions.json: fc1561c43dd17225694c872a9dfa5f2200bebd3492a214f5b5c26f9bb763464a
     experiments/composability_mechanisms_v15/results/predictions.json: eb287cc14b35af270695c98a46fed91f9a1fa8edc18ec2ec21533ebb773d8b69
     experiments/composability_mechanisms_v8/results/predictions.json: 526525ccb7ddf3e5a2045a9d0084255592e8b4a3832a965a0a26baf7c3f98d09
-    paper/generated/predictions_all.json: f1d1c7b80176838d0bab83712761de4c907b016c89fc4849a99a77de49d94e31
+    paper/generated/predictions_all.json: 194fa226708a61f591214f0c06061d4ccaca7c6641303393e37254fa966b7590
   numbers:
   - macro: CLseventyfourAllLocked
     value: 7
@@ -13468,6 +13470,495 @@ claims:
     value: 0
     text: '0'
     source: derived:r30_pb_repro_bad
+    path: null
+    note: null
+    pending: false
+- id: CL94
+  zh: 第二十轮实验 A（锁定，新物品、新模板、新码本，每模型 168 个场景）：同一星期几在第 k 步与第 k+7 步完全相同的输入下，C3-U4 的两张查表在第
+    1 圈全对、第 2 圈出错的场景多于相反情况。Qwen3 确认；Gemma 2 因重复解码改变子集 L/W，按锁定规则只作存在性陈述。S-RRR-6 无此现象。
+  en: With the prompt, codebooks and target day identical at steps k and k+7, trained
+    state writers (C3-U4) lose both lookups between laps in more scenes than they
+    gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence
+    only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write
+    does not.
+  nature: confirmed on Qwen3 32B (as expected); on Gemma 2 2B D > 0 with its interval
+    above 0, but repeat decoding changed the subset counts, so by the locked rule
+    only existence is stated (counted against); most lap-2 errors are other rows of
+    the table
+  predictions:
+  - v20/A/two_laps/qwen3_32b
+  counter_predictions:
+  - v20/A/two_laps/gemma
+  exploratory_sources: []
+  figures:
+  - fig_laps
+  lock_commits:
+    v20: 2a5612ef4ace5f2bb949263a5b042521b8938589
+  evidence:
+    experiments/round31/results/a31_verdicts.json: f2709e0459fdcb8dfe34e8211f464282065924ab8417673167cb57416e02cd62
+    experiments/round31/results/diag31.json: 6b309417e7f451f59cf8f7615e3ee4a0165a7c9565c36c7e8c5f4f4711d79b55
+    paper/generated/r31_audit.json: 9cfabd1d21b405a4f490a97271eb4eaa88782e00158c67a536eea37e77f95954
+  numbers:
+  - macro: CLninetyfourN
+    value: 168
+    text: '168'
+    source: derived:r31_n
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourReps
+    value: 5000
+    text: 5,000
+    source: derived:r31_reps
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourAudit
+    value: 0
+    text: '0'
+    source: derived:r31_audit_mismatches
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQG
+    value: 130
+    text: '130'
+    source: derived:r31_Q_G
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGG
+    value: 123
+    text: '123'
+    source: derived:r31_G_G
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQD
+    value: 0.19642857142857142
+    text: '0.20'
+    source: derived:r31_Q_D
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQDLo
+    value: 0.1626984126984127
+    text: '0.16'
+    source: derived:r31_Q_D_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQDHi
+    value: 0.23015873015873015
+    text: '0.23'
+    source: derived:r31_Q_D_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGD
+    value: 0.10912698412698411
+    text: '0.11'
+    source: derived:r31_G_D
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGDLo
+    value: 0.07936507936507937
+    text: '0.08'
+    source: derived:r31_G_D_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGDHi
+    value: 0.14087301587301587
+    text: '0.14'
+    source: derived:r31_G_D_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQLa
+    value: 75
+    text: '75'
+    source: derived:r31_Q_L_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQLb
+    value: 16
+    text: '16'
+    source: derived:r31_Q_L_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQLc
+    value: 8
+    text: '8'
+    source: derived:r31_Q_L_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQWa
+    value: 0
+    text: '0'
+    source: derived:r31_Q_W_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQWb
+    value: 0
+    text: '0'
+    source: derived:r31_Q_W_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQWc
+    value: 0
+    text: '0'
+    source: derived:r31_Q_W_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGLa
+    value: 10
+    text: '10'
+    source: derived:r31_G_L_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGLb
+    value: 18
+    text: '18'
+    source: derived:r31_G_L_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGLc
+    value: 32
+    text: '32'
+    source: derived:r31_G_L_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGWa
+    value: 0
+    text: '0'
+    source: derived:r31_G_W_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGWb
+    value: 5
+    text: '5'
+    source: derived:r31_G_W_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGWc
+    value: 0
+    text: '0'
+    source: derived:r31_G_W_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQSL
+    value: 0
+    text: '0'
+    source: derived:r31_Q_srrr_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGSL
+    value: 0
+    text: '0'
+    source: derived:r31_G_srrr_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGSW
+    value: 2
+    text: '2'
+    source: derived:r31_G_srrr_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGDiffer
+    value: 14
+    text: '14'
+    source: derived:r31_G_lw_differ
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQDiffer
+    value: 21
+    text: '21'
+    source: derived:r31_Q_lw_differ
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourDifferN
+    value: 5880
+    text: 5,880
+    source: derived:r31_Q_lw_total
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQIntab
+    value: 82.46445497630332
+    text: '82'
+    source: derived:r31_Q_intab_share
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGIntab
+    value: 100.0
+    text: '100'
+    source: derived:r31_G_intab_share
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQSrc
+    value: 93.82621951219512
+    text: '94'
+    source: derived:r31_Q_src_share
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGSrc
+    value: 39.52
+    text: '40'
+    source: derived:r31_G_src_share
+    path: null
+    note: null
+    pending: false
+- id: CL95
+  zh: 第二十轮实验 B（受控复测，第 5 层已见）：Gemma 2 2B weekday，同一 168 个场景、同一配对种子，第 5 层 C3 的 J14 几乎为零而
+    C3-U4 部分保持；第 10 层 C3 全部保持、C3-U4 略低；DiD 0.67。
+  en: On the same scenes and paired seeds, the advantage of unrolled training for
+    keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at
+    layer 10 (controlled re-test; two layers, two recipes; unrolling also costs more
+    compute).
+  nature: as expected (twentieth round, B; a controlled re-test, layer 5 seen before;
+    pass rule written before its outputs)
+  predictions:
+  - v20/B/DiD
+  counter_predictions: []
+  exploratory_sources: []
+  figures: []
+  lock_commits:
+    v20: 2a5612ef4ace5f2bb949263a5b042521b8938589
+  evidence:
+    experiments/round31/results/b31_verdicts.json: 71ec352ac136374f017e2e68bcf25b451570401f8555055920ee42b5f7cfb68b
+  numbers:
+  - macro: CLninetyfiveDiD
+    value: 0.6666666666666666
+    text: '0.67'
+    source: derived:r31_B_did
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveDiDLo
+    value: 0.625
+    text: '0.62'
+    source: derived:r31_B_did_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveDiDHi
+    value: 0.7083333333333334
+    text: '0.71'
+    source: derived:r31_B_did_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveGapFive
+    value: 0.5992063492063492
+    text: '0.60'
+    source: derived:r31_B_gap5
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveGapTen
+    value: -0.06746031746031746
+    text: '-0.07'
+    source: derived:r31_B_gap10
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveCthreeMax
+    value: 2
+    text: '2'
+    source: derived:r31_B_J_L5_C3_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveUMin
+    value: 25
+    text: '25'
+    source: derived:r31_B_J_L5_C3U4_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveUMax
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L5_C3U4_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenCthreeMin
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L10_C3_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenUMin
+    value: 143
+    text: '143'
+    source: derived:r31_B_J_L10_C3U4_min
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenUMax
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L10_C3U4_max
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveCleanFive
+    value: 168
+    text: '168'
+    source: derived:r31_B_clean_L5
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveCleanTen
+    value: 168
+    text: '168'
+    source: derived:r31_B_clean_L10
+    path: null
+    note: null
+    pending: false
+- id: CL96
+  zh: 第二十轮事后分析（第十九轮记录，非确认）：both_new 上同日两圈对比 Qwen3 G 110，L 72/13/3；Gemma G 135，L 18/23/37；P0-B
+    计分勘误（16 token clean 唯一轨迹 123→122）。
+  en: Post hoc, the round-30 records already show the same pattern (lookups right
+    on lap 1 and wrong on lap 2 at the same day) for every C3-U4 seed on both models,
+    and an erratum to the P0-B scoring changes one count.
+  nature: post hoc (records seen before the twentieth round was planned); erratum
+    to a descriptive table; no verdict changes
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures:
+  - fig_laps
+  lock_commits: {}
+  evidence:
+    experiments/round31/results/posthoc31.json: e541cb5264c1c6823e3763d1067b4ea37ff900f34557dc67baaf5f8caf684d15
+  numbers:
+  - macro: CLninetysixQG
+    value: 110
+    text: '110'
+    source: derived:r31_post_Q_G
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixGG
+    value: 135
+    text: '135'
+    source: derived:r31_post_G_G
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQLa
+    value: 72
+    text: '72'
+    source: derived:r31_post_Q_L_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQLb
+    value: 13
+    text: '13'
+    source: derived:r31_post_Q_L_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQLc
+    value: 3
+    text: '3'
+    source: derived:r31_post_Q_L_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixGLa
+    value: 18
+    text: '18'
+    source: derived:r31_post_G_L_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixGLb
+    value: 23
+    text: '23'
+    source: derived:r31_post_G_L_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixGLc
+    value: 37
+    text: '37'
+    source: derived:r31_post_G_L_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQBlocks
+    value: 166
+    text: '166'
+    source: derived:r31_post_Q_srrr_blocks
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQOnlyID
+    value: 35
+    text: '35'
+    source: derived:r31_post_Q_srrr_ID_only
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQJoint
+    value: 127
+    text: '127'
+    source: derived:r31_post_Q_joint
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQJointSRRR
+    value: 118
+    text: '118'
+    source: derived:r31_post_Q_joint_srrr
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixQJointCOne
+    value: 1
+    text: '1'
+    source: derived:r31_post_Q_joint_c1max
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixErrOld
+    value: 123
+    text: '123'
+    source: derived:r31_erratum_clean16_old
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysixErrPlan
+    value: 122
+    text: '122'
+    source: derived:r31_erratum_clean16_plan
     path: null
     note: null
     pending: false

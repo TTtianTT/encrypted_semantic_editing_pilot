@@ -12,7 +12,7 @@ ROUNDS = [('v1', 'symmetry_composability_v1'), ('v2', 'composability_mechanisms_
           ('v5', 'composability_mechanisms_v4'), ('v6', 'composability_mechanisms_v5'), ('v7', 'composability_mechanisms_v6'), ('v8', 'composability_mechanisms_v7'),
           ('v9', 'composability_mechanisms_v8'), ('v10', 'composability_mechanisms_v9'), ('v11', 'composability_mechanisms_v10'), ('v12', 'composability_mechanisms_v11'),
           ('v13', 'composability_mechanisms_v12'), ('v14', 'composability_mechanisms_v13'), ('v15', 'composability_mechanisms_v14'),
-          ('v16', 'composability_mechanisms_v15'), ('v17', 'round27'), ('v18', 'round29'), ('v19', 'round30')]
+          ('v16', 'composability_mechanisms_v15'), ('v17', 'round27'), ('v18', 'round29'), ('v19', 'round30'), ('v20', 'round31')]
 UNITS = {  # one line per round: the units of the plan (from each round's protocol predictions and plan)
     'v1': 'rank threshold, symmetry, write geometry (P1--P8)', 'v2': 'gate, scrambled cycles (A), binding (B), write geometry (M), rank (R), questions Q1--Q4',
     'v3': 'gate, harmonic freezes (H), binding (B), native operations (N), token writes (T)', 'v4': 'gate, spectrum and multi-scale readout (V), allocation (R), unrolled CE (U), attention editors (X), long chains (S)',
@@ -29,6 +29,7 @@ UNITS = {  # one line per round: the units of the plan (from each round's protoc
     'v17': 'C1 confined to the state subspace or a random subspace (E2), use of the edited latent by a question about the attribute (E1, E1b); descriptive: learning-rate and update sweeps (E3)',
     'v18': 'one edited vector read by COPY and two codebook lookups (A; A$^\\prime$ at layer 5 after Amendment 1), state target versus unrolled training in a two-by-two design (B), minimum rank of a shift by $s$ steps (C, C2; Amendment 2); post hoc: long-chain re-reading (D)',
     'v19': 'frozen editors on unseen items and templates before the slot (P0-A, two models), the long-chain counterexample on those scenes (P1-B), state target versus unrolled training at layer 5 with the lookups (P1-A), re-scoring and longer decoding of the Qwen3 PREV test (P0-B, descriptive)',
+    'v20': 'the same weekday on two laps with frozen editors on new items, templates and codebooks (A, two models); state target versus unrolled training at layers 5 and 10 on the same scenes (B, controlled re-test)',
 }
 MEANING = {  # code: (question, meaning of the winning hypothesis)
     'H-slot': 'v2: is symmetry necessary? On a single-token slot every cyclic permutation is implemented and composed by a linear edit. v4: no long-range symmetry effect at a composable rank. v6: a context term does not repair the readout.',
@@ -151,7 +152,7 @@ def thresholds():
          '\\toprule round & id & locked rule \\\\ \\midrule \\endfirsthead', '\\toprule round & id & locked rule \\\\ \\midrule \\endhead']
     n = 0
     for r, d in ROUNDS:
-        if r in ('v17', 'v18', 'v19'): continue   # round 30 v1 (v19: v2): these rounds' locked rules are given in their own appendix sections (app:v17, app:v18)
+        if r in ('v17', 'v18', 'v19', 'v20'): continue   # round 30 v1 (v19: v2): these rounds' locked rules are given in their own appendix sections (app:v17, app:v18)
         pr = read(f'experiments/{d}/protocol.json')
         if r == 'v15': items = [(k, pr['admission'] if k == 'admission' else pr['hypotheses'][k]) for k in RULES[r]]   # v15: no thresholds summary; the hypotheses block
         elif r == 'v16': items = [(k, pr['hypotheses'][k]) for k in RULES[r]]   # round 21 B65: v16, the hypotheses block

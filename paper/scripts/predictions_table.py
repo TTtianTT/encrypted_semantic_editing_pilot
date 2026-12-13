@@ -16,7 +16,8 @@ ROUNDS = [('v1', 'symmetry_composability_v1', 'results/e1_predictions.json'), ('
           ('v15', 'composability_mechanisms_v14', 'results/predictions.json'), ('v16', 'composability_mechanisms_v15', 'results/predictions.json'),
           ('v17', 'round27', 'results/predictions.json'),      # round 28 B103: the seventeenth round (ledger27.py)
           ('v18', 'round29', 'results/predictions.json'),      # round 30 v1: the eighteenth round (ledger29.py)
-          ('v19', 'round30', 'results/predictions.json')]      # round 30 v2: the nineteenth round (ledger30.py)
+          ('v19', 'round30', 'results/predictions.json'),      # round 30 v2: the nineteenth round (ledger30.py)
+          ('v20', 'round31', 'results/predictions.json')]      # round 31 v3: the twentieth round (ledger31.py)
 GATES = {'v4': [('G4_0', 'g40')], 'v5': [('G5_0', 'g50')], 'v6': [('G6_0', 'g60')]}
 # LEAD_ROUND12 B44: the third round's gate is a node of its predictions file whose verdict key is 'pass' (not 'pass_'), so walk() does not
 # pick it up; it is read here and entered as v3/G3_0 in the same form as the other gates.
@@ -60,7 +61,7 @@ NONE_EXACT = {}
 EXPECT[('v11', 'PC/unit')] = ('can', 'v11 plan l. 104-112: implied by the PC-U4 expectation')
 EXCLUDED = {'v11': ('DR/',)}
 EXCLUDED_OUTCOME = 'exploratory (operational choices written after the lock)'
-ORD = {f'v{i}': w for i, w in enumerate(('', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth')) if i}
+ORD = {f'v{i}': w for i, w in enumerate(('', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth')) if i}
 
 
 def render_source(r, pid, s):
@@ -80,7 +81,7 @@ STRICT = ('v3 plan l. 323', 'v10 plan l. 110', 'v10 plan l. 133', 'v11 plan l. 1
           'v13 plan l. 78', 'v13 plan l. 90', 'v13 plan l. 102', 'v13 plan l. 115', 'v13 plan l. 138',
           'v14 plan l. 80', 'v14 plan l. 92', 'v14 plan l. 106', 'v14 plan l. 117', 'v15 plan l. 57', 'v15 plan l. 83', 'v15 plan l. 88', 'v15 plan l. 123',
           'v16 plan l. 32', 'v16 plan l. 47', 'v16 plan l. 69', 'v16 plan l. 74',
-          'v17 plan l. 171', 'v17 plan l. 211', 'v17 plan l. 212', 'v17 plan l. 213', 'v17 plan l. 215', 'v17 plan l. 223', 'v17 plan l. 117', 'v18 plan l. 139', 'v18 plan l. 224', 'v18 plan l. 277', 'v19 plan l. 95', 'v19 plan l. 107', 'v19 plan l. 146')   # round 30 v1: v18; round 28 B103   # round 21 B65: v16; round 20 B60: v14 (omitted in B54) and v15   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
+          'v17 plan l. 171', 'v17 plan l. 211', 'v17 plan l. 212', 'v17 plan l. 213', 'v17 plan l. 215', 'v17 plan l. 223', 'v17 plan l. 117', 'v18 plan l. 139', 'v18 plan l. 224', 'v18 plan l. 277', 'v19 plan l. 95', 'v19 plan l. 107', 'v19 plan l. 146', 'v20 plan l. 66', 'v20 plan l. 98')   # round 30 v1: v18; round 28 B103   # round 21 B65: v16; round 20 B60: v14 (omitted in B54) and v15   # strict reading: the plan line itself says 'expectation' (预期 / 负责人的预期)
 
 
 def expectation(r, pid):
@@ -454,8 +455,8 @@ def main():
         if not p.exists(): continue
         lock = __import__('subprocess').run(['git', '-C', str(REPO), 'show', '-s', '--format=%cs', read(f"experiments/{d}/protocol_lock.json")["lock_commit"]],
                                             capture_output=True, text=True, check=True).stdout.strip()          # B2: the lock date, not the hash
-        if r in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19"):   # one entry per locked prediction, with its kind
-            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows, "v12": v12_rows, "v13": v13_rows, "v14": v14_rows, "v15": v15_rows, "v16": v16_rows, "v17": v17_rows, "v18": v17_rows, "v19": v17_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
+        if r in ("v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20"):   # one entry per locked prediction, with its kind
+            for e in {"v7": v7_rows, "v8": v8_rows, "v9": v9_rows, "v10": v10_rows, "v11": v11_rows, "v12": v12_rows, "v13": v13_rows, "v14": v14_rows, "v15": v15_rows, "v16": v16_rows, "v17": v17_rows, "v18": v17_rows, "v19": v17_rows, "v20": v17_rows}[r](d): rows_.append(dict(round=r, experiment=d, lock=lock, **e))
             continue
         found = []; walk(read(p), "", found)
         for path, node in found:

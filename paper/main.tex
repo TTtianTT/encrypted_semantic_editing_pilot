@@ -30,20 +30,16 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Suppose a model reads ``The box event is scheduled for Monday'' and we edit its internal representation of the day to Tuesday. The model
-may then repeat the sentence with Tuesday, but can other computations use the same edited vector, for example look Tuesday up in two
-codebooks that give it different codes, and can the edited representation be edited again? Edits of internal representations are
-usually accepted when they decode correctly once; pipelines that pass representations on without decoding them need edits that other
-readers can use and that compose. We test both exactly on single-token cyclic attributes (weekdays, months) in two encoder--decoder
-families and four decoder-only models. An editor trained from the identity so that the model repeats the edited sentence does so in every
-world, yet in Qwen3~32B its edited vector supports both lookups in only \CLeightythreeQCOneMOne{} of \CLeightythreeCOneN{} world--seed
-records, against \CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds for a closed-form write of the state; such editors behave as if
-they wrote an instruction to emit a word, and their chains break at the second step. The closed-form step on the attribute's token held on
-every one-way chain we ran over ten cycles at rank $N-1$, the least rank an exact step on $N$ states can have; one rank lower it supports
-the first lookups in most worlds but keeps all three readers right for $2N$ steps in none. In paired two-by-two experiments on Gemma~2~2B,
-learned editors held over $2N$ steps only with a loss toward the next state's encoding, and at one of two layers only if also trained on unrolled chains. One decoded step, or a
-short chain, does not certify composition. The constructions that compose use clean encodings of the candidate states: this is a
-controlled diagnosis on the models, layers, attributes and tasks we tested, not a recipe for the systems that motivate it.
+Suppose we edit a model's representation of the day in ``The box event is scheduled for Monday'' to Tuesday. Pipelines that
+pass representations on undecoded need edits that other computations can read and that compose, yet edits are usually judged by
+one decode. We test both on single-token cyclic attributes in two encoder--decoder families and four decoder-only models, reading one edited
+vector by copying, two codebook lookups and day questions. Editors trained on the decoder objective pass the copy test but
+rarely serve the lookups (Qwen3~32B, layer 28: \CLeightythreeQCOneMOne{} of \CLeightythreeCOneN{} records; a closed-form state write:
+\CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds) and break at the second step. A closed-form step at the least exact rank, $N-1$,
+kept every one-way copy chain we ran correct; one rank lower it serves all readers once and over $2N$ steps in no world. Editors trained
+toward the next state's encoding compose only in part: on new scenes they lost the lookups between two passes over identical inputs more
+often than the reverse (confirmed on Qwen3, existence only on Gemma~2), and whether unrolled training helped depended on the layer. One
+decoded step does not certify composition.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -68,6 +64,7 @@ controlled diagnosis on the models, layers, attributes and tasks we tested, not 
 \input{sections/G_analyses}
 \input{sections/G_v18}
 \input{sections/G_v19}
+\input{sections/G_v20}
 \input{sections/H_related}
 \input{sections/C_figures}
 \input{sections/D_implementation}

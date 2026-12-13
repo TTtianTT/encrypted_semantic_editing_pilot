@@ -1,0 +1,17 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Experiment A, reported alongside (no decision rule). Full sample: lap tables of the three tasks (COPY, LKA, LKB right at every step of the lap) on all 168 scenes, as $L$/$W$; own filter: clean slot and the editor's own COPY right at every step; in-table subset: inside $G$, scenes where every lookup answer of the four editors is a code of the scene's tables (depends on the tested answers). Lap-2 errors of the $L$ scenes by class: in-table wrong code / out-of-table letter / not a single letter / no end of sequence within 8 tokens. Repeat: lookup records of the repeat subset (21 scenes, 14 steps, both lookups, batch size 1 and subset batch) that differ from the main run.}\label{tab:v20-a-extra}
+\begin{tabular}{llrrrrl}\toprule model & editor & full $L$/$W$ & own filter $n$, $L$/$W$ & in-table $n$, $L$/$W$ & k$\to$k+7 $L$/$W$ & lap-2 errors of $L$ scenes \\ \midrule
+Qwen3 32B (L28) & S-RRR-6 & 1/1 & 158, 1/1 & 90, 0/0 & 0/0 & 0/0/0/0 \\
+Qwen3 32B (L28) & C3-U4 s87 & 84/0 & 132, 77/0 & 90, 44/0 & 218/0 & 147/0/10/25 \\
+Qwen3 32B (L28) & C3-U4 s88 & 22/0 & 159, 22/0 & 90, 10/0 & 25/1 & 18/0/0/1 \\
+Qwen3 32B (L28) & C3-U4 s89 & 10/1 & 159, 10/1 & 90, 5/0 & 10/0 & 9/0/0/1 \\
+\multicolumn{7}{p{.95\linewidth}}{\quad repeat: 21 of 5880 lookup records differ; $L$ or $W$ changed: no; clean slot $k$ vs $k{+}7$ identical: 1176 of 1176 per task} \\
+\midrule
+Gemma 2 2B (L5) & S-RRR-6 & 0/3 & 124, 0/2 & 123, 0/2 & 0/2 & 0/0/0/0 \\
+Gemma 2 2B (L5) & C3-U4 s84 & 12/0 & 124, 10/0 & 123, 10/0 & 11/0 & 11/0/0/0 \\
+Gemma 2 2B (L5) & C3-U4 s85 & 20/5 & 124, 18/5 & 123, 18/5 & 19/5 & 19/0/0/0 \\
+Gemma 2 2B (L5) & C3-U4 s86 & 34/1 & 123, 32/0 & 123, 32/0 & 34/0 & 38/0/0/0 \\
+\multicolumn{7}{p{.95\linewidth}}{\quad repeat: 14 of 5880 lookup records differ; $L$ or $W$ changed: yes; clean slot $k$ vs $k{+}7$ identical: 1176 of 1176 per task} \\
+\bottomrule
+\end{tabular}
+\end{table}

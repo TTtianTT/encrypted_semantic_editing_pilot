@@ -21,6 +21,7 @@
   "sections/G_analyses.tex",
   "sections/G_v18.tex",
   "sections/G_v19.tex",
+  "sections/G_v20.tex",
   "sections/H_related.tex"
  ],
  "hits": [
@@ -216,7 +217,7 @@
   },
   {
    "file": "sections/05_state_code.tex",
-   "line": 92,
+   "line": 96,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLeightyeightLrLowMax",
@@ -231,7 +232,7 @@
   },
   {
    "file": "sections/05_state_code.tex",
-   "line": 93,
+   "line": 97,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLeightyeightTfiveAltMax",
@@ -243,6 +244,34 @@
    "claim": "CL88",
    "verdict": "ok",
    "round_matches": true
+  },
+  {
+   "file": "sections/06_detection.tex",
+   "line": 37,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLninetyfourQWa",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "QLa, \\CLninetyfourQLb, \\CLninetyfourQLc{} against at most \\CLninetyfourQWa{} on Qwen",
+   "exact": 0,
+   "printed": "0",
+   "claim": "CL94",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/06_detection.tex",
+   "line": 37,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLninetyfourGWb",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "GLa, \\CLninetyfourGLb, \\CLninetyfourGLc{} against at most \\CLninetyfourGWb{} on Gemm",
+   "exact": 5,
+   "printed": "5",
+   "claim": "CL94",
+   "verdict": "integer"
   },
   {
    "file": "sections/C_theory.tex",
@@ -1284,6 +1313,48 @@
    "claim": "CL90",
    "verdict": "ok",
    "round_matches": false
+  },
+  {
+   "file": "sections/G_v20.tex",
+   "line": 27,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLninetysixQJointCOne",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "okups right in \\CLninetysixQJointSRRR{} and C1 in at most \\CLninetysixQJointCOne, so the g",
+   "exact": 1,
+   "printed": "1",
+   "claim": "CL96",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/G_v20.tex",
+   "line": 84,
+   "bound": "at most",
+   "direction": "upper",
+   "macro": "CLninetyfiveJFiveCthreeMax",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "rs. At layer 5, C3 keeps them right ($J_{2N}$) in at most \\CLninetyfiveJFiveCthreeMax{} scenes",
+   "exact": 2,
+   "printed": "2",
+   "claim": "CL95",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/G_v20.tex",
+   "line": 85,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLninetyfiveJTenCthreeMin",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "eUMin--\\CLninetyfiveJFiveUMax; at layer 10, C3 in at least \\CLninetyfiveJTenCthreeMin{} and C3-",
+   "exact": 168,
+   "printed": "168",
+   "claim": "CL95",
+   "verdict": "integer"
   }
  ],
  "multi_use": {
@@ -1302,7 +1373,7 @@
     {
      "file": "sections/07_scope.tex",
      "line": 9,
-     "context": "\\CLninetyQCOneCopyMid{} of the worlds, below the \\CLninetyCopyThr{} we requ"
+     "context": "\\CLninetyQCOneCopyMid{} of the worlds, below the \\CLninetyCopyThr{} require"
     }
    ]
   }
@@ -1316,7 +1387,7 @@
  "counts": {
   "ok": 71,
   "violates": 0,
-  "integer": 14,
+  "integer": 19,
   "not numeric": 0,
   "macro not in claims.yaml": 0
  }

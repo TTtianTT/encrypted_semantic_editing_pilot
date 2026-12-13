@@ -38,8 +38,8 @@ unless stated. Intervals are 95\% bootstraps over worlds, and over seeds and the
 Appendix~\ref{app:seed-ci}.
 
 \paragraph{What needs clean encodings.}
-The closed-form operators, the state target, the \emph{clean target} (the slot replaced by the clean encoding of the target state, which
-bounds what any slot edit can achieve) and the slot readout below use clean encodings of the candidate states. $\Rk{k}$, $J_k$, $M_1$
+The closed-form operators, the state target, the \emph{clean target} (the slot replaced by the clean encoding of the target state, a
+reference rather than an upper bound) and the slot readout below use clean encodings of the candidate states. $\Rk{k}$, $J_k$, $M_1$
 and $\bar M_k$ use only the model's outputs. To ask what an edit wrote, we read the edited slot against the clean encodings of the same
 world's candidate states, with a vote model over the harmonic planes of the slot code (Section~\ref{sec:fourier}) calibrated once on
 decoded dev probes. The \emph{step-1 disagreement} $D$ is the share of worlds whose readout after one step differs from the decoded
@@ -48,7 +48,7 @@ state; $D\ge\Dhi$ marks an instruction write and $D\le\Dlo$ a readout-consistent
 \paragraph{Protocol.}\claim{CL37}\claim{CL38}
 The work ran in \CLmetaRounds{} rounds, each planned after the previous round's results. Each round committed its predictions,
 thresholds and decision rules to the repository before decoding any of its confirmation chains, mostly on freshly generated worlds, and
-sanity gates had to pass first; two re-analyses used chains decoded earlier, and two amendments of the last round, made after a gate
+sanity gates had to pass first; two re-analyses used chains decoded earlier, and two amendments of the eighteenth round, made after a gate
 failure and a data failure and before the affected decodes, are disclosed with the failed runs (Appendices~\ref{app:protocol}
 and~\ref{app:v18}). The lock is ours, not an external registry's, and it does not protect the choice of what to test next, so the
 appendix lists every locked prediction and cell we ran and the \CLthirtysevenDemotedAll{} conditions removed or demoted before or at their

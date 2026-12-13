@@ -21,21 +21,23 @@ prediction from the first decoded step (Figure~\ref{fig:fig6}); a baseline that 
 it by only \CLthirtyfourDevGainLo--\CLthirtyfourDevGainHi{} (Table~\ref{tab:readout}). The readout needs the clean encodings of every
 candidate state of the same world, which a developer testing an editor can compute and a deployed pipeline does not have.
 
-\paragraph{Short chains miss late failures.}\claim{CL53}\claim{CL59}\claim{CL60}\claim{CL87}\claim{CL84}\claim{CL91}
+\paragraph{Short chains miss late failures.}\claim{CL53}\claim{CL59}\claim{CL60}\claim{CL87}\claim{CL91}\claim{CL94}
 Decoded chains of two cycles do not certify composition (Figure~\ref{fig:lc2main}): of the \CLfiftythreeUnits{} one-way units,
 closed-form or state-supervised, that compose over $2N$ steps, \CLfiftythreeFail{} fail by $4N$ (against our expectation), and of the
 \CLfiftynineUnits{} units that compose on alternating chains over $2N$ steps, \CLfiftynineHold{} hold at $4N$. Re-reading these records
 post hoc with one pairing per editor, of the \CLeightysevenSel{} trained BART-base editors that compose on all three paths at $2N$, only
 \CLeightysevenAlt{} still compose on alternating chains at $4N$, and \CLeightysevenBelow{} of the \CLeightysevenBoth{} that pass both
 one-way paths at $4N$ fall below 90\% when the directions alternate (Appendix~\ref{app:v18}). Copy-only chains can also hide errors of
-other readers. In a post hoc selection on the weekday worlds where the clean target keeps all three readers right for $2N$ steps and
-C3-U4 is repeated correctly at every step with both lookups right at step 1, some later lookup fails in
-\CLeightyfourCEQaEF/\CLeightyfourCEQaE, \CLeightyfourCEQbEF/\CLeightyfourCEQbE{} and \CLeightyfourCEQcEF/\CLeightyfourCEQcE{} worlds for the
-three Qwen3 seeds and \CLeightyfourCEGaEF/\CLeightyfourCEGaE, \CLeightyfourCEGbEF/\CLeightyfourCEGbE{} and
-\CLeightyfourCEGcEF/\CLeightyfourCEGcE{} for the three Gemma~2 seeds. A locked replication on new scenes found such worlds in
-\CLninetyoneHits{} of \CLninetyoneCells{} seed--condition pairs (Appendix~\ref{app:v19}); without the selection, C3-U4 keeps all three readers right to $2N$
-in \CLeightyfourCEQMbarLo--\CLeightyfourCEQMbarHi{} and \CLeightyfourCEGMbarLo--\CLeightyfourCEGMbarHi{} of \CLeightythreeN{} worlds per
-seed. These counts describe particular seeds of one editor on a fixed test set, not a failure rate of the model. Only the slot-only
+other readers: C3-U4 whose copies stay right with both lookups right at step 1 loses a later lookup in some worlds (in \CLninetyoneHits{}
+of \CLninetyoneCells{} seed--condition pairs of a locked test; Appendix~\ref{app:v19}). A cumulative score cannot tell when, so we
+compared the same day on two laps: at steps $k$ and $k+7$ the prompt, both codebooks and the target day are identical. On
+\CLninetyfourN{} scenes with new items, templates and codebooks (locked; Figure~\ref{fig:laps}), among those where the clean target keeps all
+readers right and every editor's copies stay right ($|G|=\CLninetyfourQG$, \CLninetyfourGG), each C3-U4 seed had both lookups right
+throughout lap 1 but not lap 2 in more scenes than the reverse (\CLninetyfourQLa, \CLninetyfourQLb, \CLninetyfourQLc{} against at most
+\CLninetyfourQWa{} on Qwen3; \CLninetyfourGLa, \CLninetyfourGLb, \CLninetyfourGLc{} against at most \CLninetyfourGWb{} on Gemma~2), S-RRR-6
+in none: net share \CLninetyfourQD{} [\CLninetyfourQDLo, \CLninetyfourQDHi] on Qwen3 (confirmed) and \CLninetyfourGD{} [\CLninetyfourGDLo,
+\CLninetyfourGDHi] on Gemma~2, where re-decoding in other batches changed some counts, so only existence is claimed. Most lap-2 errors name
+another row, on Qwen3 mostly the source day (Appendix~\ref{app:v20}); these are particular seeds, not failure rates. Only the slot-only
 operator at rank $N-1$ held nearly everywhere: all \CLfiftythreeSRRRN{} of its one-way units to $10N$, and \CLfiftynineSRRRHold{} of its
 \CLfiftynineSRRRN{} alternating ones to $4N$.
 
@@ -48,7 +50,6 @@ best ending at \CLsixtyCThreeMax{} (descriptive).}\label{fig:lc2main}
 \end{figure}
 
 \paragraph{What to check.}
-An edit that will be applied again should be tested as it will be used: by every reader that will consume it, on both one-way paths and
-on alternating chains, for at least as many steps as it will be applied. The step-1 disagreement cheaply rejects the instruction writes
-of editors trained from the identity on the decoder objective alone, a question or a lookup about the edited attribute does so without
-clean encodings, and a latent screen can rank candidates, but none of them replaces chains of that length read by those readers.
+Test an edit as it will be used: by every reader that will consume it, on one-way and alternating chains, for as many steps as it will be
+applied, comparing repeated states across laps. The step-1 disagreement, a question or lookup about the attribute and a latent screen
+reject or rank candidates; none replaces such chains.

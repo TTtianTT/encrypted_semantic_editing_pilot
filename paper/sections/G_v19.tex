@@ -39,24 +39,26 @@ selection, S-RRR-$(N-1)$ keeps all three readers right over $2N$ steps in \CLnin
 
 \paragraph{P1-A: state target and unrolling at layer 5.}\claim{CL92}
 The two-by-two design of the eighteenth round (Section~\ref{sec:fourier}) was repeated at layer 5 of Gemma~2~2B, where the lookups pass
-the dev gate (the clean slot keeps all three readers right over $2N$ steps in most new worlds), with the same recipe, three new paired seeds
-(90--92), checkpoints at 600 and 1,200 updates and 168 new ID worlds; the primary outcome was $\bar M_{2N}$ at 1,200 updates, with \CLninetytwoLevel\%
+the dev gate (the clean slot keeps all three readers right over $2N$ steps in most new worlds), with the same recipe and the same paired
+seeds as at layer 10 (90--92; with the same training worlds each seed gives the same initialisation, batches and paths), checkpoints at 600 and 1,200 updates and 168 new ID worlds; the primary outcome was $\bar M_{2N}$ at 1,200 updates, with \CLninetytwoLevel\%
 intervals for the two state contrasts (Table~\ref{tab:v19-p1a}). The state target alone did not help (C3 $-$ C1
 \CLninetytwoStateHone{} [\CLninetytwoStateHoneLo, \CLninetytwoStateHoneHi]; against our expectation) and helped with unrolled training
-(\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]; as expected). C3 is usable at step 1 but does not compose
-even on the decoded readers, unlike at layer 10, where it composed in every world. Between 600 and 1,200 updates two C3-U4 seeds keep
+(\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]; as expected). C3 is usable at step 1; one seed even copies right at every step in
+every world, but no seed keeps COPY, PREV and NEXT right to $2N$ in more than two worlds, whereas at layer 10 C3 keeps them right in every
+world (Appendix~\ref{app:v20}). Between 600 and 1,200 updates two C3-U4 seeds keep
 copying right but lose PREV or NEXT in many worlds (descriptive). The cost counters now come from separate caches of prompt and target
 lengths (the eighteenth round shared one): the unrolled arms used about \CLninetytwoCERatio{} times the cross-entropy calls.
 
 \paragraph{P0-B: the Qwen3 PREV test.}\claim{CL93}
-The saved outputs of the seventeenth round's PREV trajectory test were re-scored four ways fixed before any replay, and the 160
-confirmation worlds of the eighteenth round were replayed for S-RRR-$(N-1)$, the clean slot and the true target sentence, first at the
+The test failed in the seventeenth round, which kept only the parsed days; the saved PREV texts of the eighteenth round on its 160
+confirmation worlds were re-scored four ways fixed before any replay, and these worlds were replayed for S-RRR-$(N-1)$, the clean slot and
+the true target sentence, first at the
 original 16 new tokens (every text identical to the saved one: \CLninetythreeReproBad{} differences) and then at \CLninetythreeLim{}
 (Table~\ref{tab:v19-p0b}). Under the locked parser the true sentence, with no edit at all, fails nearly as often as the edit (\CLninetythreeTrueOld{} of 160
 worlds right at every step). At
 \CLninetythreeLim{} tokens no output is cut off, every error of the locked parser is a restatement of Tuesday followed by the right answer,
 and every arm is right in every world at every step when the answer is read as the one other day named, as the last day named or by
-the constrained readout; the strict scoring, which requires a single day word, fails exactly as the locked parser does. The locked verdict
+the constrained readout; the strict scoring, which requires a single day word, fails exactly as the locked parser does (erratum: Appendix~\ref{app:v20}). The locked verdict
 stays failed; we read the failure as one of scoring and length, not of the edit.
 
 \paragraph{Independent re-computation.}

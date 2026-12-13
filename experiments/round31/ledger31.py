@@ -29,7 +29,7 @@ def main():
         tests[f'A/two_laps/{m}'] = dict(verdict=None if cls == 'not evaluable' else cls == 'as expected', expected='holds', cls=cls, source='v20 plan l. 66',
                                         detail=v, D=r['D']['value'] if r.get('D') else None, ci95=r['D']['ci95_item'] if r.get('D') else None)
     B = read('results/b31_verdicts.json'); d = B['DiD']; ok = d['ci95_scene'][0] > 0 and sum(x > 0 for x in d['per_seed']) >= 2
-    tests['B/DiD_layer5_minus_layer10'] = dict(verdict=bool(ok), expected='holds', cls='as expected' if ok else 'against', source='v20 plan l. 98',
+    tests['B/DiD'] = dict(verdict=bool(ok), expected='holds', cls='as expected' if ok else 'against', source='v20 plan l. 98',
                                               note='controlled re-test (layer 5 seen); rule of DEVIATIONS 6', DiD=d['value'], ci95=d['ci95_scene'])
     (ROOT / 'protocol_lock.json').write_text(json.dumps(dict(lock_commit=lock, note='twentieth round (experiments/round31): protocol.json written by lock31.py before any confirmation decode'), indent=1))
     (ROOT / 'results/predictions.json').write_text(json.dumps(dict(round='v20', tests=tests, lock=lock), indent=1))

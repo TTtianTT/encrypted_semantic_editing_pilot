@@ -5,24 +5,23 @@ The lookups are a new use of the edited vector, not a new input: in the decoder-
 all occurred in training (\CLeightythreePrefixSeen{} of the \CLeightythreePrefixConf{} token prefixes up to the slot). With new items,
 new templates or both before the slot (locked; Appendix~\ref{app:v19}), S-RRR-$(N-1)$ still served all three readers at step 1 where C1
 did not (gain in $M_1$ with both new \CLninetyQDelta{} [\CLninetyQDeltaLo, \CLninetyQDeltaHi] on Qwen3, \CLninetyGDelta{}
-[\CLninetyGDeltaLo, \CLninetyGDeltaHi] on Gemma~2); the test held on Gemma~2 and failed on Qwen3, where two C1 seeds copied in only
-\CLninetyQCOneCopyLo{} and \CLninetyQCOneCopyMid{} of the worlds, below the \CLninetyCopyThr{} we required. Over $2N$ steps with both
-new, S-RRR-$(N-1)$ kept all readers right in \CLninetyQSRRRBn{} of \CLninetyN{} worlds on Qwen3, against \CLninetyQSRRRId{} with the
-training template (descriptive). On Qwen3~32B the locked PREV trajectory test after the rank-$(N-1)$ write failed
-($U_1=\CLeightynineUone$, but \CLeightynineUbar{} right at every step to $2N$); the unedited model reading the true sentence fails alike
-(\CLninetythreeTrueOld{} of \CLeightythreeN), restating the day before the answer, and with \CLninetythreeLim{} instead of 16 new tokens
-the edit, the clean slot and the true sentence are right in \CLninetythreeUniqueMin{} of \CLeightythreeN{} worlds at every step when the
-other day named is read (descriptive). We keep the locked verdict; it fails on scoring and length. On
+[\CLninetyGDeltaLo, \CLninetyGDeltaHi] on Gemma~2); the test held on Gemma~2 and failed on Qwen3 (two C1 seeds copied in
+\CLninetyQCOneCopyLo{} and \CLninetyQCOneCopyMid{} of the worlds, below the \CLninetyCopyThr{} required). Over $2N$ steps with both new, it
+kept all readers right in fewer Qwen3 worlds (\CLninetyQSRRRBn{} against \CLninetyQSRRRId{} of \CLninetyN{} with the training
+template; descriptive). On Qwen3~32B the locked PREV trajectory test after the rank-$(N-1)$ write failed
+($U_1=\CLeightynineUone$, but \CLeightynineUbar{} right at every step to $2N$), on scoring and length rather than the edit: the true
+sentence fails alike (\CLninetythreeTrueOld{} of \CLeightythreeN), and with \CLninetythreeLim{} new tokens all three arms are right in
+\CLninetythreeUniqueMin{} of \CLeightythreeN{} worlds at every step (descriptive; the verdict stands). On
 \CLseventeenWorlds{} WikiText-103 sentences that mention one month, the slot-only operator
 composes (one-way plus $\Rk{2N}$ \CLseventeenSRRRBartVal{} and \CLseventeenSRRRTfiveVal) and C1 again writes instructions
 ($\Rk{2}=\CLseventeenCOneRtwoBartVal$); on T5Gemma 9B--9B five of six locked tests hold, and on unseen templates the slot-only operator
 composes and C1 transfers less (Appendix~\ref{app:analyses}).
 
 \paragraph{What this means for latent pipelines.}
-Edits or adapters trained end to end through a decoder see only the decoded output, C1's signal, which here produced writes that one
-reader accepts and others do not, in every form that learned the step. Two remedies helped learned editors in part: a target that
-encodes the next state, needed only in training but unavailable where no encoder of the next state exists, as for a step of latent
-reasoning; and edits confined to the attribute's own state subspace, which the exact step uses. Our results do not show that any real
+Edits or adapters trained end to end through a decoder see only the decoded output, C1's signal, which here gave writes that one reader
+accepts and others do not in every form we tried. Two remedies helped learned editors in part: a target that
+encodes the next state, needed only in training but unavailable where no encoder of the next state exists, as for a step of latent reasoning;
+and edits confined to the attribute's own state subspace, which the exact step uses. Our results do not show that any real
 latent-reasoning, encrypted-computation or cache-transfer system has these failures; they show that the acceptance tests such systems
 would naturally use cannot rule them out.
 

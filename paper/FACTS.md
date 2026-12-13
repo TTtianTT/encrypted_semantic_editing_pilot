@@ -1013,14 +1013,14 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 2. **Status.** descriptive (expectations extracted from each round's plan at its lock)
 3. **Cells and n.** 
 4. **Key numbers.**
-   - `\CLthirtyeightTotal` = 549
+   - `\CLthirtyeightTotal` = 552
    - `\CLthirtyeightDecided` = 204
    - `\CLthirtyeightAsExpected` = 106
    - `\CLthirtyeightAgainst` = 23
    - `\CLthirtyeightNone` = 75
-   - `\CLthirtyeightConfirmed` = 212
-   - `\CLthirtyeightWritten` = 221 — entries whose plan named a hypothesis (any outcome)
-   - `\CLthirtyeightStrict` = 193
+   - `\CLthirtyeightConfirmed` = 214
+   - `\CLthirtyeightWritten` = 224 — entries whose plan named a hypothesis (any outcome)
+   - `\CLthirtyeightStrict` = 196
    - `\CLthirtyeightRatePublished` = 0.76 — (confirmed + decided) / all
    - `\CLthirtyeightRateExpected` = 0.58 — (confirmed + decided as expected) / all
    - `\CLthirtyeightRateExpectedExcl` = 0.67 — as above, without the decided entries that had no expectation
@@ -2345,6 +2345,99 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 6. **Removed or demoted conditions.** none
 7. **Relations.** 
 
+## CL94
+
+1. **Statement.** With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose both lookups between laps in more scenes than they gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write does not.
+2. **Status.** confirmed on Qwen3 32B (as expected); on Gemma 2 2B D > 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table
+   - Supporting predictions: v20/A/two_laps/qwen3_32b (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetyfourN` = 168
+   - `\CLninetyfourReps` = 5,000
+   - `\CLninetyfourAudit` = 0
+   - `\CLninetyfourQG` = 130
+   - `\CLninetyfourGG` = 123
+   - `\CLninetyfourQD` = 0.20
+   - `\CLninetyfourQDLo` = 0.16
+   - `\CLninetyfourQDHi` = 0.23
+   - `\CLninetyfourGD` = 0.11
+   - `\CLninetyfourGDLo` = 0.08
+   - `\CLninetyfourGDHi` = 0.14
+   - `\CLninetyfourQLa` = 75
+   - `\CLninetyfourQLb` = 16
+   - `\CLninetyfourQLc` = 8
+   - `\CLninetyfourQWa` = 0
+   - `\CLninetyfourQWb` = 0
+   - `\CLninetyfourQWc` = 0
+   - `\CLninetyfourGLa` = 10
+   - `\CLninetyfourGLb` = 18
+   - `\CLninetyfourGLc` = 32
+   - `\CLninetyfourGWa` = 0
+   - `\CLninetyfourGWb` = 5
+   - `\CLninetyfourGWc` = 0
+   - `\CLninetyfourQSL` = 0
+   - `\CLninetyfourGSL` = 0
+   - `\CLninetyfourGSW` = 2
+   - `\CLninetyfourGDiffer` = 14
+   - `\CLninetyfourQDiffer` = 21
+   - `\CLninetyfourDifferN` = 5,880
+   - `\CLninetyfourQIntab` = 82
+   - `\CLninetyfourGIntab` = 100
+   - `\CLninetyfourQSrc` = 94
+   - `\CLninetyfourGSrc` = 40
+5. **Counter-predictions and failed predictions.** v20/A/two_laps/gemma (failed, False)
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL95
+
+1. **Statement.** On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10 (controlled re-test; two layers, two recipes; unrolling also costs more compute).
+2. **Status.** as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)
+   - Supporting predictions: v20/B/DiD (confirmed)
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetyfiveDiD` = 0.67
+   - `\CLninetyfiveDiDLo` = 0.62
+   - `\CLninetyfiveDiDHi` = 0.71
+   - `\CLninetyfiveGapFive` = 0.60
+   - `\CLninetyfiveGapTen` = -0.07
+   - `\CLninetyfiveJFiveCthreeMax` = 2
+   - `\CLninetyfiveJFiveUMin` = 25
+   - `\CLninetyfiveJFiveUMax` = 168
+   - `\CLninetyfiveJTenCthreeMin` = 168
+   - `\CLninetyfiveJTenUMin` = 143
+   - `\CLninetyfiveJTenUMax` = 168
+   - `\CLninetyfiveCleanFive` = 168
+   - `\CLninetyfiveCleanTen` = 168
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL96
+
+1. **Statement.** Post hoc, the round-30 records already show the same pattern (lookups right on lap 1 and wrong on lap 2 at the same day) for every C3-U4 seed on both models, and an erratum to the P0-B scoring changes one count.
+2. **Status.** post hoc (records seen before the twentieth round was planned); erratum to a descriptive table; no verdict changes
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetysixQG` = 110
+   - `\CLninetysixGG` = 135
+   - `\CLninetysixQLa` = 72
+   - `\CLninetysixQLb` = 13
+   - `\CLninetysixQLc` = 3
+   - `\CLninetysixGLa` = 18
+   - `\CLninetysixGLb` = 23
+   - `\CLninetysixGLc` = 37
+   - `\CLninetysixQBlocks` = 166
+   - `\CLninetysixQOnlyID` = 35
+   - `\CLninetysixQJoint` = 127
+   - `\CLninetysixQJointSRRR` = 118
+   - `\CLninetysixQJointCOne` = 1
+   - `\CLninetysixErrOld` = 123
+   - `\CLninetysixErrPlan` = 122
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
 ## THEORY
 
 1. **Statement.** Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).
@@ -2411,7 +2504,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLmetaGpuVeight` = 13.6
    - `\CLmetaGpuVnine` = 24.1
    - `\CLmetaGpuTotal` = 164.2
-   - `\CLmetaRounds` = 19 — preregistered rounds with a lock commit; regenerate after v8
+   - `\CLmetaRounds` = 20 — preregistered rounds with a lock commit; regenerate after v8
    - `\CLmetaGpuVten` = 23.9
    - `\CLmetaGpuVeleven` = 30.7
    - `\CLmetaGpuVtwelve` = 6.0 — v12: every c12 job in sacct incl. the post hoc WS screen (round 11 B37)

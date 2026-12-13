@@ -1,0 +1,12 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Erratum to the P0-B scoring (nineteenth round, Table~\ref{tab:v19-p0b}): the locked plan counts an answer without end of sequence as wrong under the strict and unique rules; the round-30 code did not check it. Worlds (of 160) right at step 1 ($U_1$) and at every step to $2N$ ($\bar U$), as computed then and under the plan. Only the 16-token clean slot changes; the locked verdicts are unchanged.}\label{tab:v20-erratum}
+\begin{tabular}{lrrrrr}\toprule arm, limit & strict then & strict plan & unique then & unique plan & errors (old parser): truncated / format / semantic \\ \midrule
+srrr6/16 & 142, 50 & 142, 50 & 151, 114 & 151, 114 & 81 / 119 / 0 \\
+srrr6/64 & 142, 50 & 142, 50 & 160, 160 & 160, 160 & 0 / 200 / 0 \\
+clean/16 & 142, 59 & 142, 59 & 152, 123 & 152, 122 & 76 / 126 / 0 \\
+clean/64 & 142, 59 & 142, 59 & 160, 160 & 160, 160 & 0 / 202 / 0 \\
+true text/16 & 143, 64 & 143, 64 & 152, 122 & 152, 122 & 76 / 116 / 0 \\
+true text/64 & 143, 64 & 143, 64 & 160, 160 & 160, 160 & 0 / 192 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

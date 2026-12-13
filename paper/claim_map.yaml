@@ -2343,6 +2343,91 @@ claims:
       - {macro: CLninetythreeErr, derived: r30_pb_err64, fmt: '{:d}'}
       - {macro: CLninetythreeFmt, derived: r30_pb_fmt64, fmt: '{:d}'}
       - {macro: CLninetythreeReproBad, derived: r30_pb_repro_bad, fmt: '{:d}'}
+  - id: CL94
+    zh: 第二十轮实验 A（锁定，新物品、新模板、新码本，每模型 168 个场景）：同一星期几在第 k 步与第 k+7 步完全相同的输入下，C3-U4 的两张查表在第 1 圈全对、第 2 圈出错的场景多于相反情况。Qwen3 确认；Gemma 2 因重复解码改变子集 L/W，按锁定规则只作存在性陈述。S-RRR-6 无此现象。
+    en: With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose both lookups between laps in more scenes than they gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write does not.
+    nature: 'confirmed on Qwen3 32B (as expected); on Gemma 2 2B D > 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table'
+    predictions: [v20/A/two_laps/qwen3_32b]
+    counter_predictions: [v20/A/two_laps/gemma]
+    figures: [fig_laps]
+    numbers:
+      - {macro: CLninetyfourN, derived: r31_n, fmt: '{:d}'}
+      - {macro: CLninetyfourReps, derived: r31_reps, fmt: '{:,d}'}
+      - {macro: CLninetyfourAudit, derived: r31_audit_mismatches, fmt: '{:d}'}
+      - {macro: CLninetyfourQG, derived: r31_Q_G, fmt: '{:d}'}
+      - {macro: CLninetyfourGG, derived: r31_G_G, fmt: '{:d}'}
+      - {macro: CLninetyfourQD, derived: r31_Q_D, fmt: '{:.2f}'}
+      - {macro: CLninetyfourQDLo, derived: r31_Q_D_lo, fmt: '{:.2f}'}
+      - {macro: CLninetyfourQDHi, derived: r31_Q_D_hi, fmt: '{:.2f}'}
+      - {macro: CLninetyfourGD, derived: r31_G_D, fmt: '{:.2f}'}
+      - {macro: CLninetyfourGDLo, derived: r31_G_D_lo, fmt: '{:.2f}'}
+      - {macro: CLninetyfourGDHi, derived: r31_G_D_hi, fmt: '{:.2f}'}
+      - {macro: CLninetyfourQLa, derived: r31_Q_L_a, fmt: '{:d}'}
+      - {macro: CLninetyfourQLb, derived: r31_Q_L_b, fmt: '{:d}'}
+      - {macro: CLninetyfourQLc, derived: r31_Q_L_c, fmt: '{:d}'}
+      - {macro: CLninetyfourQWa, derived: r31_Q_W_a, fmt: '{:d}'}
+      - {macro: CLninetyfourQWb, derived: r31_Q_W_b, fmt: '{:d}'}
+      - {macro: CLninetyfourQWc, derived: r31_Q_W_c, fmt: '{:d}'}
+      - {macro: CLninetyfourGLa, derived: r31_G_L_a, fmt: '{:d}'}
+      - {macro: CLninetyfourGLb, derived: r31_G_L_b, fmt: '{:d}'}
+      - {macro: CLninetyfourGLc, derived: r31_G_L_c, fmt: '{:d}'}
+      - {macro: CLninetyfourGWa, derived: r31_G_W_a, fmt: '{:d}'}
+      - {macro: CLninetyfourGWb, derived: r31_G_W_b, fmt: '{:d}'}
+      - {macro: CLninetyfourGWc, derived: r31_G_W_c, fmt: '{:d}'}
+      - {macro: CLninetyfourQSL, derived: r31_Q_srrr_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGSL, derived: r31_G_srrr_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGSW, derived: r31_G_srrr_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGDiffer, derived: r31_G_lw_differ, fmt: '{:d}'}
+      - {macro: CLninetyfourQDiffer, derived: r31_Q_lw_differ, fmt: '{:d}'}
+      - {macro: CLninetyfourDifferN, derived: r31_Q_lw_total, fmt: '{:,d}'}
+      - {macro: CLninetyfourQIntab, derived: r31_Q_intab_share, fmt: '{:.0f}'}
+      - {macro: CLninetyfourGIntab, derived: r31_G_intab_share, fmt: '{:.0f}'}
+      - {macro: CLninetyfourQSrc, derived: r31_Q_src_share, fmt: '{:.0f}'}
+      - {macro: CLninetyfourGSrc, derived: r31_G_src_share, fmt: '{:.0f}'}
+  - id: CL95
+    zh: 第二十轮实验 B（受控复测，第 5 层已见）：Gemma 2 2B weekday，同一 168 个场景、同一配对种子，第 5 层 C3 的 J14 几乎为零而 C3-U4 部分保持；第 10 层 C3 全部保持、C3-U4 略低；DiD 0.67。
+    en: On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10 (controlled re-test; two layers, two recipes; unrolling also costs more compute).
+    nature: 'as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)'
+    predictions: [v20/B/DiD]
+    counter_predictions: []
+    figures: []
+    numbers:
+      - {macro: CLninetyfiveDiD, derived: r31_B_did, fmt: '{:.2f}'}
+      - {macro: CLninetyfiveDiDLo, derived: r31_B_did_lo, fmt: '{:.2f}'}
+      - {macro: CLninetyfiveDiDHi, derived: r31_B_did_hi, fmt: '{:.2f}'}
+      - {macro: CLninetyfiveGapFive, derived: r31_B_gap5, fmt: '{:.2f}'}
+      - {macro: CLninetyfiveGapTen, derived: r31_B_gap10, fmt: '{:.2f}'}
+      - {macro: CLninetyfiveJFiveCthreeMax, derived: r31_B_J_L5_C3_max, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveUMin, derived: r31_B_J_L5_C3U4_min, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveUMax, derived: r31_B_J_L5_C3U4_max, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenCthreeMin, derived: r31_B_J_L10_C3_min, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenUMin, derived: r31_B_J_L10_C3U4_min, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenUMax, derived: r31_B_J_L10_C3U4_max, fmt: '{:d}'}
+      - {macro: CLninetyfiveCleanFive, derived: r31_B_clean_L5, fmt: '{:d}'}
+      - {macro: CLninetyfiveCleanTen, derived: r31_B_clean_L10, fmt: '{:d}'}
+  - id: CL96
+    zh: 第二十轮事后分析（第十九轮记录，非确认）：both_new 上同日两圈对比 Qwen3 G 110，L 72/13/3；Gemma G 135，L 18/23/37；P0-B 计分勘误（16 token clean 唯一轨迹 123→122）。
+    en: Post hoc, the round-30 records already show the same pattern (lookups right on lap 1 and wrong on lap 2 at the same day) for every C3-U4 seed on both models, and an erratum to the P0-B scoring changes one count.
+    nature: 'post hoc (records seen before the twentieth round was planned); erratum to a descriptive table; no verdict changes'
+    predictions: []
+    counter_predictions: []
+    figures: [fig_laps]
+    numbers:
+      - {macro: CLninetysixQG, derived: r31_post_Q_G, fmt: '{:d}'}
+      - {macro: CLninetysixGG, derived: r31_post_G_G, fmt: '{:d}'}
+      - {macro: CLninetysixQLa, derived: r31_post_Q_L_a, fmt: '{:d}'}
+      - {macro: CLninetysixQLb, derived: r31_post_Q_L_b, fmt: '{:d}'}
+      - {macro: CLninetysixQLc, derived: r31_post_Q_L_c, fmt: '{:d}'}
+      - {macro: CLninetysixGLa, derived: r31_post_G_L_a, fmt: '{:d}'}
+      - {macro: CLninetysixGLb, derived: r31_post_G_L_b, fmt: '{:d}'}
+      - {macro: CLninetysixGLc, derived: r31_post_G_L_c, fmt: '{:d}'}
+      - {macro: CLninetysixQBlocks, derived: r31_post_Q_srrr_blocks, fmt: '{:d}'}
+      - {macro: CLninetysixQOnlyID, derived: r31_post_Q_srrr_ID_only, fmt: '{:d}'}
+      - {macro: CLninetysixQJoint, derived: r31_post_Q_joint, fmt: '{:d}'}
+      - {macro: CLninetysixQJointSRRR, derived: r31_post_Q_joint_srrr, fmt: '{:d}'}
+      - {macro: CLninetysixQJointCOne, derived: r31_post_Q_joint_c1max, fmt: '{:d}'}
+      - {macro: CLninetysixErrOld, derived: r31_erratum_clean16_old, fmt: '{:d}'}
+      - {macro: CLninetysixErrPlan, derived: r31_erratum_clean16_plan, fmt: '{:d}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).
