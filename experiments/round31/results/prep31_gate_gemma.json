@@ -1,0 +1,125 @@
+{
+  "model": "gemma",
+  "layer": 5,
+  "thresholds": {
+    "COPY": 0.95,
+    "joint": 0.9,
+    "tr_COPY": 0.95,
+    "tr_joint": 0.8
+  },
+  "n": 56,
+  "controls": {
+    "unedited": {
+      "COPY": 1.0,
+      "LKA": 0.9821428571428571,
+      "LKB": 0.9642857142857143,
+      "joint": 0.9464285714285714
+    },
+    "true_target": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    },
+    "refill": {
+      "COPY": 1.0,
+      "LKA": 0.9821428571428571,
+      "LKB": 0.9821428571428571,
+      "joint": 0.9642857142857143
+    },
+    "transplant": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    }
+  },
+  "passes": true,
+  "editors_step1": {
+    "SRRR6": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    },
+    "C3U4_s84": {
+      "COPY": 1.0,
+      "LKA": 0.9821428571428571,
+      "LKB": 1.0,
+      "joint": 0.9821428571428571
+    },
+    "C3U4_s85": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    },
+    "C3U4_s86": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    }
+  },
+  "editor_sha256": {
+    "SRRR6": "2840c01eb8ba5ebc71f079be1d8e5ff82ac7537691781a8ec4424b9dff0617cf",
+    "C3U4_s84": "a5ed308bca75f779a26f7293026236dea04e5f5eb070bb20df31c7b96685b8b9",
+    "C3U4_s85": "e5d6ee287c3cec1a37e0ba60b7d61bc4080a29bbe24031764024df87a53a947b",
+    "C3U4_s86": "c3ba066abdae29f2305f4d8b6416e0900895281a6f3c4680d70df00f68e908ac"
+  },
+  "train_smoke": {
+    "n": 24,
+    "clean": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    },
+    "SRRR6": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    },
+    "C3U4_s84": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    },
+    "C3U4_s85": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    },
+    "C3U4_s86": {
+      "COPY": 1.0,
+      "LKA": 1.0,
+      "LKB": 1.0,
+      "joint": 1.0
+    }
+  },
+  "decoder_equality": {
+    "n": 24,
+    "equal": {
+      "COPY": 24,
+      "PREV": 24,
+      "NEXT": 24,
+      "LKA": 24,
+      "LKB": 24
+    }
+  },
+  "scenes_sha256": "f98a08268c5d27833e4314f264f49938bd0ec5a10269258c33a7848794fe875b",
+  "seconds": 27.777950286865234,
+  "resources": {
+    "max_memory_gb": 8.340235264,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "truncated_lookups": {
+    "unedited": 0,
+    "true_target": 0,
+    "refill": 0,
+    "transplant": 0
+  }
+}

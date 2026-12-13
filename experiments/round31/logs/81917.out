@@ -1,0 +1,15 @@
+=== STEP prep31.py --part gate --model qwen3_32b (05:12:49)
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 7351.84it/s]
+gate qwen3_32b {"unedited": {"COPY": 1.0, "LKA": 1.0, "LKB": 1.0, "joint": 1.0}, "true_target": {"COPY": 1.0, "LKA": 1.0, "LKB": 1.0, "joint": 1.0}, "refill": {"COPY": 1.0, "LKA": 1.0, "LKB": 1.0, "joint": 1.0}, "transplant": {"COPY": 1.0, "LKA": 1.0, "LKB": 1.0, "joint": 1.0}} True {"COPY": 24, "PREV": 24, "NEXT": 24, "LKA": 24, "LKB": 24} {"SRRR6": 0.9464285714285714, "C3U4_s87": 0.875, "C3U4_s88": 0.8928571428571429, "C3U4_s89": 0.9107142857142857}
+=== STEP prep31.py --part encode --model qwen3_32b (05:14:09)
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 8255.06it/s]
+encode qwen3_32b {"conf31": {"path": "local/qwen3_32b_conf31_codes.pt", "sha256": "5550abbdac43d64fe7c3ee4cf8fd217c58b2ca0ba9bd2787994441d3bc115a4d", "n": 168}, "dev31": {"path": "local/qwen3_32b_dev31_codes.pt", "sha256": "169d30ece1e3eb0762b3586e83ea84f46cedc1375e6387b467bba598aa510930", "n": 56}}
+=== STEP a31.py --part run --model qwen3_32b --smoke (05:14:51)
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 578/707 [00:00<00:00, 5776.78it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 5917.79it/s]
+A31 controls qwen3_32b 10
+A31 clean qwen3_32b 51
+A31 qwen3_32b SRRR6 lap1 joint 54 94
+A31 qwen3_32b C3U4_s87 lap1 joint 52 137
+A31 qwen3_32b C3U4_s88 lap1 joint 51 179
+A31 qwen3_32b C3U4_s89 lap1 joint 52 221
+=== DONE (05:19:03)

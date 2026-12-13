@@ -168,7 +168,7 @@ def analyze_model(model, reps):
     clean = lap(F['clean'], 0, 14, TASKS3); G = clean & np.logical_and.reduce([lap(F[e], 0, 14, ('COPY',)) for e in eds])
     res['G'] = int(G.sum()); res['clean_all14'] = int(clean.sum())
     item = np.array([s['item_index'] for s in scs]); fam = np.array([s['family_index'] for s in scs])
-    AB = {e: (lap(F[e], 0, 7, ('LKA', 'LKB')), lap(F[e], 7, 14, ('LKA', 'LKB'))) for e in eds}
+    AB = {e: (lap(F[e], 0, 7, ('LKA', 'LKB')), lap(F[e], 7, 14, ('LKA', 'LKB'))) for e in eds + ['clean']}
     per = {}
     for e in eds:
         A, B = AB[e]; c = cells4(A, B, G); per[e] = dict(cells=c, L=c['10'], W=c['01'], LW_over_n=(c['10'] - c['01']) / n, LW_over_G=(c['10'] - c['01']) / G.sum() if G.sum() else None,
