@@ -28,3 +28,5 @@ Appended in order; nothing earlier is rewritten.
    in-table wrong lookup answer, the day whose code it is (offset from the target day; whether it is the source day of the prompt's
    sentence), on conf31 and on the round-30 both-new records. Prompted by the two worked examples, whose lap-2 answers are the source
    day's codes. Reported as descriptive only.
+8. **Ledger id.** The Experiment B test id in `results/predictions.json` was shortened from `B/DiD_layer5_minus_layer10` to `B/DiD`
+   (an unbreakable id overflowed the claims table); the verdict and values are unchanged.
