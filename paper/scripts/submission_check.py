@@ -16,7 +16,9 @@ Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job
     checked by supplement_check.py (structure, checksums, the 47 protocol and lock files, git commit identifiers, identity strings, Figure 3
     from the ZIP); its result for the same ZIP SHA-256 (generated/supplement_check.json) is reused. (6) generated/fig3_offline.zip is
     unpacked into a fresh directory outside git and run there, plus two tamper tests; the ZIP's fig3_offline/ must be byte-identical.
-    The temporary build directories are removed at the end."""
+    (7) Paper v7.2.1: table captions numbered 1..n without gaps or repeats, continued headers inside their table, every table label on its
+    caption page, every label destination on the page LaTeX recorded, no link to an undefined destination; a FAIL also ends the run with
+    a non-zero exit. The temporary build directories are removed at the end."""
 import codecs
 import gzip
 import hashlib
@@ -47,7 +49,7 @@ def input_files(f, seen):
 
 def build(tmp):
     b = tmp / 'build'; shutil.copytree(PAPER, b, ignore=shutil.ignore_patterns('logs', 'local_review', 'main.pdf', '*.aux', '*.log', '*.bbl', '*.blg', '*.out'))
-    r = subprocess.run([str(TECTONIC), '--keep-logs', 'main.tex'], cwd=b, capture_output=True, text=True)
+    r = subprocess.run([str(TECTONIC), '--keep-logs', '--keep-intermediates', 'main.tex'], cwd=b, capture_output=True, text=True)   # v7.2.1: main.aux for (7)
     undef = sorted({l.strip() for l in (b / 'main.log').read_text(errors='replace').split('\n') if re.search(r'undefined', l, re.I)}) if (b / 'main.log').exists() else ['main.log missing']
     return b / 'main.pdf', r.returncode, undef
 
@@ -99,6 +101,59 @@ def check_pages(R):
             if end is not None:
                 out.update(p8_column=colname, p8_y=end, p8_skip=round(skip, 2), p8_space_pt=round(bottom - end, 1), p8_lines=round((bottom - end) / skip, 1))
     return out, texts
+
+
+CAPTION = re.compile(r'(?m)^\s*(?:\d+\s+)?Table (\d+)\. ')          # a caption line ('Table 14. Every ...'; review mode may prefix a line number)
+CONTINUED = re.compile(r'Table (\d+), continued')
+NEWLABEL = re.compile(r'\\newlabel\{([^}]*)\}\{\{(.*?)\}\{(\d+)\}\{.*\}\{([A-Za-z]+\.[0-9A-Za-z.]+)\}\{')
+
+
+def table_numbers(R, texts, aux):
+    """Paper v7.2.1: table numbering and links. (a) Captions: the lines of the PDF text that start 'Table <n>. ' (a continued panel prints
+    'Table <n>, continued' and does not match); they must read 1, 2, ..., n_max, each once, on non-decreasing pages. (b) Every 'Table <n>, continued'
+    lies between the caption of table n and that of table n + 1. (c) Every tab: label of main.aux names a caption that is on the page LaTeX
+    recorded. (d) Every \\newlabel's PDF destination is on the page LaTeX recorded, and every internal link names a defined destination."""
+    caps = [(int(m.group(1)), i + 1) for i, t in enumerate(texts) for m in CAPTION.finditer(t)]
+    nums = [n for n, _ in caps]; nmax = max(nums, default=0); cap_page = {n: p for n, p in caps}
+    out = dict(captions=len(caps), n_max=nmax, missing=sorted(set(range(1, nmax + 1)) - set(nums)),
+               duplicated=sorted({n for n in nums if nums.count(n) > 1}),
+               in_order=all(p <= q for (_, p), (_, q) in zip(sorted(caps), sorted(caps)[1:])))   # by page: captions on one page may be extracted in any order
+    cont = [(int(m.group(1)), i + 1) for i, t in enumerate(texts) for m in CONTINUED.finditer(t)]
+    out['continued'] = len(cont)
+    out['continued_misplaced'] = [(n, p) for n, p in cont if n not in cap_page or p < cap_page[n] or (n + 1 in cap_page and p > cap_page[n + 1])]
+    nd = R.named_destinations; labs = [m.groups() for m in map(NEWLABEL.match, aux.splitlines()) if m]
+    out['labels'] = len(labs); out['tab_labels'] = 0; out['tab_wrong'] = []; out['dest_wrong'] = []; out['dest_missing'] = []
+    for name, num, page, anc in labs:
+        page = int(page)
+        if name.startswith('tab:'):
+            out['tab_labels'] += 1
+            if not num.isdigit() or cap_page.get(int(num)) != page: out['tab_wrong'].append((name, num, page, cap_page.get(int(num)) if num.isdigit() else None))
+        if anc not in nd: out['dest_missing'].append(name); continue
+        d = R.get_destination_page_number(nd[anc]) + 1
+        if d != page: out['dest_wrong'].append((name, num, page, d))
+    links = undefined = 0
+    for p in R.pages:
+        for a in p.get('/Annots') or []:
+            a = a.get_object()
+            if a.get('/Subtype') != '/Link': continue
+            d = a.get('/Dest') if a.get('/Dest') is not None else (a['/A'].get('/D') if a.get('/A') is not None else None)
+            if d is None: continue
+            links += 1; undefined += str(d) not in nd and not str(d).startswith('[')
+    out['links'] = links; out['links_undefined'] = undefined
+    out['ok'] = bool(caps) and out['tab_labels'] > 0 and not (out['missing'] or out['duplicated'] or out['continued_misplaced'] or out['tab_wrong'] or out['dest_wrong']
+                                    or out['dest_missing'] or undefined) and out['in_order']
+    return out
+
+
+def table_report(t):
+    return ['', '## (7) Table numbering and links (paper v7.2.1)', '',
+            f'- Captions in the PDF text: {t["captions"]}, numbered 1 to {t["n_max"]}; missing numbers: {t["missing"] or "none"}; '
+            f'duplicated: {t["duplicated"] or "none"}; in page order: {"yes" if t["in_order"] else "NO"}.',
+            f'- "Table n, continued" headers: {t["continued"]}; outside their table: {t["continued_misplaced"] or "none"}.',
+            f'- Table labels (tab:) of main.aux: {t["tab_labels"]}; not on their caption page: {t["tab_wrong"] or "none"}.',
+            f'- All {t["labels"]} labels: PDF destination on another page than LaTeX recorded: {t["dest_wrong"] or "none"}; anchor missing: '
+            f'{t["dest_missing"] or "none"}. Internal links: {t["links"]}; to undefined destinations: {t["links_undefined"]}.',
+            f'- Overall: {"PASS" if t["ok"] else "FAIL"}.']
 
 
 def heading_pos(texts, title):
@@ -188,6 +243,7 @@ def main():
     try:
         pdf, rc, undef = build(tmp); R = pypdf.PdfReader(str(pdf)); size = pdf.stat().st_size
         pg, texts = check_pages(R)
+        T = table_numbers(R, texts, (pdf.parent / 'main.aux').read_text(errors='replace') if (pdf.parent / 'main.aux').exists() else '')
         tex = []; input_files('main.tex', tex)
         tex_hits = [h for f in tex for h in scan_text(f, (PAPER / f).read_text())]
         pdf_hits = [dict(file=f'main.pdf p.{i + 1}', line=h['line'], word=h['word']) for i, t in enumerate(texts) for h in scan_text('', t)]
@@ -245,9 +301,11 @@ def main():
           f'- Tamper tests (checksums updated, so only the recomputation can detect them): one expected count changed (G of Qwen3 + 1): exit code '
           f'{tt["expected_G"]["rc"]}; the EOS flag of one repeated COPY record of Gemma 2 flipped: exit code {tt["repeat_text"]["rc"]} (both must be non-zero).',
           f'- Overall: {"PASS" if ok else "FAIL"}.', '', '```'] + f3['out'] + f3['err'] + ['```', '', f'Final supplement ZIP, all checks of supplement_check.py: {"PASS" if ck["ok"] else "FAIL"} (regression tests: generated/supplement_check.md).']
+    L += table_report(T)
     if undef: L += ['', '## Undefined references (main.log)', ''] + [f'- `{u}`' for u in undef]
     (PAPER / 'generated/submission_check.md').write_text('\n'.join(L) + '\n')
     print('\n'.join(L), flush=True)
+    if not T['ok']: raise SystemExit('table numbering or table links: FAIL (generated/submission_check.md, section 7)')
 
 
 if __name__ == '__main__':
