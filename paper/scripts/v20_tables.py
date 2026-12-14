@@ -26,7 +26,7 @@ def ci(c): return f'[{c[0]:.3f}, {c[1]:.3f}]'
 def table_a(V):
     L = ['\\begin{table}[H]\\centering\\footnotesize', '\\caption{Experiment A (locked; new items, templates and codebooks; 168 scenes per model). Inside $G$ (clean slot right '
          'on COPY and both lookups at every step 1--14, and S-RRR-6 and the three C3-U4 seeds copying right at every step), the scenes by whether both lookups are right at every '
-         'step of lap 1 (steps 1--7) and of lap 2 (8--14). $L$ = lap 1 right, lap 2 wrong; $W$ = the reverse; cond.\\ = $L/(\\#(1,1)+L)$. $D$ = mean over the C3-U4 seeds of '
+         'step of lap 1 (steps 1--7) and of lap 2 (8--14). $L$ = lap 1 right, lap 2 wrong; $W$ = the reverse; cond.\\ = $L/(\\#(1,1)+L)$. $\\Delta_{\\mathrm{lap}}$ (result-file key \\texttt{D}) = mean over the C3-U4 seeds of '
          '$(L-W)/168$ with the item-bootstrap 95\\% interval (5,000 replicates).}\\label{tab:v20-a}',
          '\\begin{tabular}{llrrrrrrr}\\toprule model & editor & $|G|$ & (1,1) & $L$ & $W$ & (0,0) & cond. & $(L-W)/168$ \\\\ \\midrule']
     for m in ('qwen3_32b', 'gemma'):
@@ -35,7 +35,7 @@ def table_a(V):
             c = x['cells']; L.append(f"{MN[m]} & {ed_name(e)} & {r['G']} & {c['11']} & {c['10']} & {c['01']} & {c['00']} & {f2(x['cond_rate_L'])} & {f3(x['LW_over_n'])} \\\\")
         d = r.get('D')
         if d:
-            L.append(f"\\multicolumn{{9}}{{p{{.95\\linewidth}}}}{{\\quad $D={d['value']:.3f}$ {ci(d['ci95_item'])}; two-way {ci(d['ci95_twoway'])}; leave one family out "
+            L.append(f"\\multicolumn{{9}}{{p{{.95\\linewidth}}}}{{\\quad $\\Delta_{{\\mathrm{{lap}}}}={d['value']:.3f}$ {ci(d['ci95_item'])}; two-way {ci(d['ci95_twoway'])}; leave one family out "
                      f"{min(d['leave_one_family_out'].values()):.3f}--{max(d['leave_one_family_out'].values()):.3f}; $D$ minus S-RRR-6 "
                      f"{r['D_minus_SRRR6']['value']:.3f} {ci(r['D_minus_SRRR6']['ci95_item'])}; gate {'passed' if r['gate']['passes'] else 'failed'}; verdict: {r['verdict']}}} \\\\")
         L.append('\\midrule' if m == 'qwen3_32b' else '\\bottomrule')

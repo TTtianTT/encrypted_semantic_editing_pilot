@@ -1658,7 +1658,7 @@ claims:
       - {macro: CLfiftynineBaseHourDec, derived: v14_lc2a_base_bart_hour_dec, fmt: '{:.2f}'}
   - id: CL60
     zh: 单向链到 10N（v14 LC2(b)(c)）：槽位上的 N−1 闭式算子 16 个单元全部保持（锁定，符合预期）；基算子在 8 个组合中的 4 个、表 1 的 C3-U4 全部 10 个单元在 10N 内失败（描述性）
-    en: On one-way chains the slot-only operator at rank N-1 holds over ten cycles in all 16 units, whereas by 10N the base operator fails in four of eight combinations and every C3-U4 unit of Table 1.
+    en: On the copy metric and in the original settings, the slot-only operator at rank N-1 holds over ten cycles in all 16 one-way units, whereas by 10N the base operator falls below 90% in four of eight combinations, as does every C3-U4 unit of Table 1.
     nature: decided (fourteenth round, LC2 b, S-RRR); H-exact-holds (as the authors expected); the base operator, the Table-1 C3-U4 units and the drift curves (LC2 c) are descriptive
     predictions: [v14/LC2b/S-RRR]
     counter_predictions: []
@@ -2330,7 +2330,7 @@ claims:
       - {macro: CLninetytwoLevel, derived: r30_p1a_state_level, fmt: '{:.1f}'}
   - id: CL93
     zh: 第十九轮 P0-B（描述性，计分规则在重放前固定）：Qwen3 32B 第十七轮 U1′ 失败的 PREV 题，在 confirm29 的 160 个世界上重放。16 token 重放与保存文本逐条一致；未编辑模型读真实句子同样失败（锁定解析器下 64/160 全程正确）；64 token 时无截断，旧解析器的全部错误都是“先复述星期二再答星期一”的格式问题，三种语义计分下三条臂都 160/160。锁定裁决保持失败。
-    en: The failed Qwen3 PREV trajectory test is a scoring and length artifact, shared by the unedited model reading the true sentence; at 64 new tokens every arm is right in every world at every step under semantic scoring (descriptive; the locked verdict stays failed).
+    en: The failed Qwen3 PREV trajectory test points to scoring and length rather than the edit - the unedited model reading the true sentence fails alike, and at 64 new tokens every arm names the right day in every world at every step under a semantic reading, which is not the strict format (descriptive; the locked verdict stays failed).
     nature: 'descriptive (nineteenth round, P0-B: no expectation; scorings fixed before the replay); the locked U1'' verdict of the seventeenth round stays failed'
     predictions: []
     counter_predictions: [v17/E1b/qwen3_32b/weekday/U1']
@@ -2346,7 +2346,7 @@ claims:
   - id: CL94
     zh: 第二十轮实验 A（锁定，新物品、新模板、新码本，每模型 168 个场景）：同一星期几在第 k 步与第 k+7 步完全相同的输入下，C3-U4 的两张查表在第 1 圈全对、第 2 圈出错的场景多于相反情况。Qwen3 确认；Gemma 2 因重复解码改变子集 L/W，按锁定规则只作存在性陈述。S-RRR-6 无此现象。
     en: With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose both lookups between laps in more scenes than they gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write does not.
-    nature: 'confirmed on Qwen3 32B (as expected); on Gemma 2 2B D > 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table'
+    nature: 'confirmed on Qwen3 32B (as expected); on Gemma 2 2B the net lap loss (result key D) is above 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table'
     predictions: [v20/A/two_laps/qwen3_32b]
     counter_predictions: [v20/A/two_laps/gemma]
     figures: [fig_laps]
@@ -2428,6 +2428,47 @@ claims:
       - {macro: CLninetysixQJointCOne, derived: r31_post_Q_joint_c1max, fmt: '{:d}'}
       - {macro: CLninetysixErrOld, derived: r31_erratum_clean16_old, fmt: '{:d}'}
       - {macro: CLninetysixErrPlan, derived: r31_erratum_clean16_plan, fmt: '{:d}'}
+  - id: CL97
+    zh: 论文 v4 事后核对（只读第二十轮已保存文本，非确认）：Qwen3 S-RRR-6 在 168 个新场景上 14 步复述全对 164 个、复述及两张表全对 120 个；四个例外共 12 条写错星期的复述，均正常结束；G 内 29 个场景两圈都有查表错误；去掉 seed 87 后跨圈净下降 7.1 个百分点；G 内 L 场景第二圈 211 个查表错误中 174 个为表内错码、152 个为源日码；实验 B 中第 5 层提高、第 10 层降低；10 个 NEXT 回答只给出缩写，原解析器不识别。
+    en: Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive; no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3 scenes, the net lap loss without seed 87, the source-day share of lap-2 errors, the per-layer gains of Experiment B, and NEXT answers given only as abbreviations.
+    nature: 'post hoc, descriptive (re-scoring of saved texts after the results were seen); no verdict changes'
+    predictions: []
+    counter_predictions: []
+    figures: [fig_laps_main]
+    numbers:
+      - {macro: CLninetysevenCopy, derived: r31v4_Q_copy14, fmt: '{:d}'}
+      - {macro: CLninetysevenFull, derived: r31v4_Q_full14, fmt: '{:d}'}
+      - {macro: CLninetysevenCopyOnly, derived: r31v4_Q_copyonly, fmt: '{:d}'}
+      - {macro: CLninetysevenCopyPct, derived: r31v4_Q_copy_pct, fmt: '{:.1f}'}
+      - {macro: CLninetysevenExcScenes, derived: r31v4_Q_exc_scenes, fmt: '{:d}'}
+      - {macro: CLninetysevenExcRecords, derived: r31v4_Q_exc_records, fmt: '{:d}'}
+      - {macro: CLninetysevenExcEnded, derived: r31v4_Q_exc_ended, fmt: '{:d}'}
+      - {macro: CLninetysevenExcDayOnly, derived: r31v4_Q_exc_dayonly, fmt: '{:d}'}
+      - {macro: CLninetysevenGBoth, derived: r31v4_Q_G_both, fmt: '{:d}'}
+      - {macro: CLninetysevenDrop, derived: r31v4_Q_drop87, fmt: '{:.1f}'}
+      - {macro: CLninetysevenDropLo, derived: r31v4_Q_drop87_lo, fmt: '{:.1f}'}
+      - {macro: CLninetysevenDropHi, derived: r31v4_Q_drop87_hi, fmt: '{:.1f}'}
+      - {macro: CLninetysevenCondA, derived: r31v4_Q_cond87, fmt: '{:.0f}'}
+      - {macro: CLninetysevenCondC, derived: r31v4_Q_cond89, fmt: '{:.0f}'}
+      - {macro: CLninetysevenSrcAll, derived: r31v4_Q_src_all, fmt: '{:,d}'}
+      - {macro: CLninetysevenIntabAll, derived: r31v4_Q_intab_all, fmt: '{:,d}'}
+      - {macro: CLninetysevenGLErr, derived: r31v4_Q_GL_err, fmt: '{:d}'}
+      - {macro: CLninetysevenGLIntab, derived: r31v4_Q_GL_intab, fmt: '{:d}'}
+      - {macro: CLninetysevenGLSrc, derived: r31v4_Q_GL_src, fmt: '{:d}'}
+      - {macro: CLninetysevenGLTrunc, derived: r31v4_Q_GL_trunc, fmt: '{:d}'}
+      - {macro: CLninetysevenBGainFive, derived: r31v4_B_gain5, fmt: '{:.1f}'}
+      - {macro: CLninetysevenBLossTen, derived: r31v4_B_loss10, fmt: '{:.1f}'}
+      - {macro: CLninetysevenBDiD, derived: r31v4_B_did, fmt: '{:.1f}'}
+      - {macro: CLninetysevenBDiDLo, derived: r31v4_B_did_lo, fmt: '{:.1f}'}
+      - {macro: CLninetysevenBDiDHi, derived: r31v4_B_did_hi, fmt: '{:.1f}'}
+      - {macro: CLninetysevenBAbbr, derived: r31v4_B_abbr, fmt: '{:d}'}
+      - {macro: CLninetysevenBAbbrRight, derived: r31v4_B_abbr_right, fmt: '{:d}'}
+      - {macro: CLninetysevenQDpt, derived: r31v4_Q_D_pt, fmt: '{:.1f}'}
+      - {macro: CLninetysevenQDptLo, derived: r31v4_Q_D_pt_lo, fmt: '{:.1f}'}
+      - {macro: CLninetysevenQDptHi, derived: r31v4_Q_D_pt_hi, fmt: '{:.1f}'}
+      - {macro: CLninetysevenGDpt, derived: r31v4_G_D_pt, fmt: '{:.1f}'}
+      - {macro: CLninetysevenGDptLo, derived: r31v4_G_D_pt_lo, fmt: '{:.1f}'}
+      - {macro: CLninetysevenGDptHi, derived: r31v4_G_D_pt_hi, fmt: '{:.1f}'}
   - id: THEORY
     zh: 命题 1–3 与附注 1 的数值核对（v7 T 单元；T1 为已知答案的核对，T2 为探索性）
     en: Numerical checks of Propositions 1-3 and Remark 1 (seventh round) and of Remark 2 on the ideal code (round 26).

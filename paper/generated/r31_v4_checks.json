@@ -1,0 +1,595 @@
+{
+ "note": "post hoc, descriptive; read only; no verdict changes",
+ "models": {
+  "qwen3_32b": {
+   "srrr6": {
+    "n": 168,
+    "copy14": 164,
+    "copy_and_lookups14": 120,
+    "copy14_with_lookup_error": 44,
+    "copy_exception_scenes": [
+     {
+      "scene": "wd_conf31_b093_both_new",
+      "block": 93,
+      "source": "Wednesday",
+      "errors": [
+       {
+        "step": 1,
+        "target": "Thursday",
+        "written": "Wednesday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 5,
+        "target": "Monday",
+        "written": "Sunday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 8,
+        "target": "Thursday",
+        "written": "Wednesday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 12,
+        "target": "Monday",
+        "written": "Sunday",
+        "ended": true,
+        "only_day_word_differs": true
+       }
+      ]
+     },
+     {
+      "scene": "wd_conf31_b122_both_new",
+      "block": 122,
+      "source": "Thursday",
+      "errors": [
+       {
+        "step": 5,
+        "target": "Tuesday",
+        "written": "Sunday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 12,
+        "target": "Tuesday",
+        "written": "Sunday",
+        "ended": true,
+        "only_day_word_differs": true
+       }
+      ]
+     },
+     {
+      "scene": "wd_conf31_b125_both_new",
+      "block": 125,
+      "source": "Sunday",
+      "errors": [
+       {
+        "step": 4,
+        "target": "Thursday",
+        "written": "Saturday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 5,
+        "target": "Friday",
+        "written": "Sunday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 11,
+        "target": "Thursday",
+        "written": "Saturday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 12,
+        "target": "Friday",
+        "written": "Sunday",
+        "ended": true,
+        "only_day_word_differs": true
+       }
+      ]
+     },
+     {
+      "scene": "wd_conf31_b149_both_new",
+      "block": 149,
+      "source": "Wednesday",
+      "errors": [
+       {
+        "step": 1,
+        "target": "Thursday",
+        "written": "Wednesday",
+        "ended": true,
+        "only_day_word_differs": true
+       },
+       {
+        "step": 8,
+        "target": "Thursday",
+        "written": "Wednesday",
+        "ended": true,
+        "only_day_word_differs": true
+       }
+      ]
+     }
+    ],
+    "copy_error_records": 12,
+    "copy_error_records_ended": 12,
+    "copy_error_records_only_day": 12,
+    "G": 130,
+    "G_both_laps_lookup_error": 29,
+    "G_both_laps_right": 101,
+    "G_L": 0,
+    "G_W": 0
+   },
+   "drop_seed": {
+    "D_all": 0.19642857142857142,
+    "D_all_ci": [
+     0.1626984126984127,
+     0.23015873015873015
+    ],
+    "without_C3U4_s87": {
+     "value": 0.07142857142857142,
+     "ci95_item": [
+      0.041666666666666664,
+      0.10119047619047619
+     ]
+    },
+    "without_C3U4_s88": {
+     "value": 0.24702380952380953,
+     "ci95_item": [
+      0.20833333333333334,
+      0.2857142857142857
+     ]
+    },
+    "without_C3U4_s89": {
+     "value": 0.2708333333333333,
+     "ci95_item": [
+      0.22321428571428573,
+      0.31845238095238093
+     ]
+    },
+    "condit_fail": {
+     "SRRR6": {
+      "L": 0,
+      "both": 101,
+      "rate": 0.0
+     },
+     "C3U4_s87": {
+      "L": 75,
+      "both": 20,
+      "rate": 0.7894736842105263
+     },
+     "C3U4_s88": {
+      "L": 16,
+      "both": 95,
+      "rate": 0.14414414414414414
+     },
+     "C3U4_s89": {
+      "L": 8,
+      "both": 108,
+      "rate": 0.06896551724137931
+     }
+    }
+   },
+   "source_day": {
+    "all_editors_all_scenes": {
+     "in_table_wrong": 1312,
+     "source": 1231
+    },
+    "per_editor": {
+     "SRRR6": {
+      "in_table_wrong": 196,
+      "source": 175
+     },
+     "C3U4_s87": {
+      "in_table_wrong": 755,
+      "source": 708
+     },
+     "C3U4_s88": {
+      "in_table_wrong": 201,
+      "source": 193
+     },
+     "C3U4_s89": {
+      "in_table_wrong": 160,
+      "source": 155
+     }
+    },
+    "G_L_scenes_lap2": {
+     "errors": 211,
+     "in_table_wrong": 174,
+     "source": 152,
+     "truncated": 27
+    }
+   }
+  },
+  "gemma": {
+   "srrr6": {
+    "n": 168,
+    "copy14": 168,
+    "copy_and_lookups14": 122,
+    "copy14_with_lookup_error": 46,
+    "copy_exception_scenes": [],
+    "copy_error_records": 0,
+    "copy_error_records_ended": 0,
+    "copy_error_records_only_day": 0,
+    "G": 123,
+    "G_both_laps_lookup_error": 2,
+    "G_both_laps_right": 119,
+    "G_L": 0,
+    "G_W": 2
+   },
+   "drop_seed": {
+    "D_all": 0.10912698412698411,
+    "D_all_ci": [
+     0.07936507936507937,
+     0.14087301587301587
+    ],
+    "without_C3U4_s84": {
+     "value": 0.13392857142857142,
+     "ci95_item": [
+      0.09226190476190477,
+      0.17261904761904762
+     ]
+    },
+    "without_C3U4_s85": {
+     "value": 0.125,
+     "ci95_item": [
+      0.08928571428571429,
+      0.16071428571428573
+     ]
+    },
+    "without_C3U4_s86": {
+     "value": 0.06845238095238096,
+     "ci95_item": [
+      0.03571428571428571,
+      0.10416666666666667
+     ]
+    },
+    "condit_fail": {
+     "SRRR6": {
+      "L": 0,
+      "both": 119,
+      "rate": 0.0
+     },
+     "C3U4_s84": {
+      "L": 10,
+      "both": 104,
+      "rate": 0.08771929824561403
+     },
+     "C3U4_s85": {
+      "L": 18,
+      "both": 90,
+      "rate": 0.16666666666666666
+     },
+     "C3U4_s86": {
+      "L": 32,
+      "both": 77,
+      "rate": 0.29357798165137616
+     }
+    }
+   },
+   "source_day": {
+    "all_editors_all_scenes": {
+     "in_table_wrong": 625,
+     "source": 247
+    },
+    "per_editor": {
+     "SRRR6": {
+      "in_table_wrong": 117,
+      "source": 35
+     },
+     "C3U4_s84": {
+      "in_table_wrong": 151,
+      "source": 60
+     },
+     "C3U4_s85": {
+      "in_table_wrong": 153,
+      "source": 58
+     },
+     "C3U4_s86": {
+      "in_table_wrong": 204,
+      "source": 94
+     }
+    },
+    "G_L_scenes_lap2": {
+     "errors": 68,
+     "in_table_wrong": 68,
+     "source": 37,
+     "truncated": 0
+    }
+   }
+  }
+ },
+ "example": {
+  "model": "qwen3_32b",
+  "scene": "wd_conf31_b114_both_new",
+  "editor": "C3U4_s87",
+  "source": "Wednesday",
+  "steps": [
+   {
+    "step": 1,
+    "lap": 1,
+    "target": "Thursday",
+    "COPY_right": true,
+    "COPY_text": "The gazebo class meets on Thursday. Its status is planned. The gazebo is red. There are 4 copies.",
+    "LKA": "R",
+    "LKA_day": "Thursday",
+    "LKA_right_code": "R",
+    "clean_LKA": "R",
+    "SRRR6_LKA": "R",
+    "LKB": "Z",
+    "LKB_day": "Thursday",
+    "LKB_right_code": "Z",
+    "clean_LKB": "Z",
+    "SRRR6_LKB": "Z",
+    "repeat": {
+     "alone": {
+      "COPY": "The gazebo class meets on Thursday. Its status is planned. The gazebo is red. There are 4 copies.",
+      "LKA": "R",
+      "LKB": "Z"
+     },
+     "batch": {
+      "COPY": "The gazebo class meets on Thursday. Its status is planned. The gazebo is red. There are 4 copies.",
+      "LKA": "R",
+      "LKB": "Z"
+     }
+    },
+    "repeat_equal": true
+   },
+   {
+    "step": 8,
+    "lap": 2,
+    "target": "Thursday",
+    "COPY_right": true,
+    "COPY_text": "The gazebo class meets on Thursday. Its status is planned. The gazebo is red. There are 4 copies.",
+    "LKA": "C",
+    "LKA_day": "Wednesday",
+    "LKA_right_code": "R",
+    "clean_LKA": "R",
+    "SRRR6_LKA": "R",
+    "LKB": "U",
+    "LKB_day": "Wednesday",
+    "LKB_right_code": "Z",
+    "clean_LKB": "Z",
+    "SRRR6_LKB": "Z",
+    "repeat": {
+     "alone": {
+      "COPY": "The gazebo class meets on Thursday. Its status is planned. The gazebo is red. There are 4 copies.",
+      "LKA": "C",
+      "LKB": "U"
+     },
+     "batch": {
+      "COPY": "The gazebo class meets on Thursday. Its status is planned. The gazebo is red. There are 4 copies.",
+      "LKA": "C",
+      "LKB": "U"
+     }
+    },
+    "repeat_equal": true
+   }
+  ]
+ },
+ "B": {
+  "n": 168,
+  "gain_L5": 0.5992063492063492,
+  "gain_L10": -0.06746031746031746,
+  "gain_per_seed": {
+   "L5": [
+    1.0,
+    0.6488095238095238,
+    0.1488095238095238
+   ],
+   "L10": [
+    -0.05357142857142857,
+    -0.1488095238095238,
+    0.0
+   ]
+  },
+  "DiD": 0.6666666666666666,
+  "DiD_ci": [
+   0.625,
+   0.7083333333333334
+  ],
+  "errors": {
+   "L5/C3/s90": {
+    "counts": {
+     "PREV": {
+      "other_day": 1330,
+      "echo": 2
+     },
+     "NEXT": {
+      "echo": 82,
+      "other_day": 932
+     }
+    },
+    "abbreviation_examples": []
+   },
+   "L5/C3/s91": {
+    "counts": {
+     "PREV": {
+      "other_day": 388,
+      "echo": 8
+     },
+     "NEXT": {
+      "other_day": 102,
+      "echo": 152,
+      "abbreviation": 2
+     }
+    },
+    "abbreviation_examples": [
+     {
+      "step": 1,
+      "task": "NEXT",
+      "text": "Sun",
+      "wanted": "Monday"
+     },
+     {
+      "step": 2,
+      "task": "NEXT",
+      "text": "Sun",
+      "wanted": "Monday"
+     }
+    ]
+   },
+   "L5/C3/s92": {
+    "counts": {
+     "PREV": {
+      "other_day": 1552,
+      "echo": 6
+     },
+     "NEXT": {
+      "other_day": 1238,
+      "echo": 226,
+      "abbreviation": 7,
+      "abbreviation_of_right_day": 1
+     }
+    },
+    "abbreviation_examples": [
+     {
+      "step": 2,
+      "task": "NEXT",
+      "text": "Sun",
+      "wanted": "Monday"
+     },
+     {
+      "step": 3,
+      "task": "NEXT",
+      "text": "sun",
+      "wanted": "Monday"
+     },
+     {
+      "step": 3,
+      "task": "NEXT",
+      "text": "sun",
+      "wanted": "Monday"
+     },
+     {
+      "step": 3,
+      "task": "NEXT",
+      "text": "Sun",
+      "wanted": "Monday"
+     },
+     {
+      "step": 5,
+      "task": "NEXT",
+      "text": "Sun",
+      "wanted": "Tuesday"
+     },
+     {
+      "step": 5,
+      "task": "NEXT",
+      "text": "Sun",
+      "wanted": "Wednesday"
+     },
+     {
+      "step": 5,
+      "task": "NEXT",
+      "text": "Wed",
+      "wanted": "Wednesday"
+     },
+     {
+      "step": 5,
+      "task": "NEXT",
+      "text": "Sun",
+      "wanted": "Wednesday"
+     }
+    ]
+   },
+   "L5/C3U4/s90": {
+    "counts": {
+     "PREV": {},
+     "NEXT": {}
+    },
+    "abbreviation_examples": []
+   },
+   "L5/C3U4/s91": {
+    "counts": {
+     "PREV": {
+      "other_day": 57
+     },
+     "NEXT": {}
+    },
+    "abbreviation_examples": []
+   },
+   "L5/C3U4/s92": {
+    "counts": {
+     "PREV": {
+      "other_day": 185
+     },
+     "NEXT": {
+      "echo": 6
+     }
+    },
+    "abbreviation_examples": []
+   },
+   "L10/C3/s90": {
+    "counts": {
+     "PREV": {},
+     "NEXT": {}
+    },
+    "abbreviation_examples": []
+   },
+   "L10/C3/s91": {
+    "counts": {
+     "PREV": {},
+     "NEXT": {}
+    },
+    "abbreviation_examples": []
+   },
+   "L10/C3/s92": {
+    "counts": {
+     "PREV": {},
+     "NEXT": {}
+    },
+    "abbreviation_examples": []
+   },
+   "L10/C3U4/s90": {
+    "counts": {
+     "PREV": {
+      "other_day": 3
+     },
+     "NEXT": {
+      "other_day": 6
+     }
+    },
+    "abbreviation_examples": []
+   },
+   "L10/C3U4/s91": {
+    "counts": {
+     "PREV": {
+      "other_day": 25
+     },
+     "NEXT": {}
+    },
+    "abbreviation_examples": []
+   },
+   "L10/C3U4/s92": {
+    "counts": {
+     "PREV": {},
+     "NEXT": {}
+    },
+    "abbreviation_examples": []
+   }
+  },
+  "errors_total": {
+   "PREV": {
+    "other_day": 3540,
+    "echo": 16
+   },
+   "NEXT": {
+    "echo": 466,
+    "other_day": 2278,
+    "abbreviation": 9,
+    "abbreviation_of_right_day": 1
+   }
+  }
+ }
+}

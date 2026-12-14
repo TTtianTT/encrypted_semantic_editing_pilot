@@ -9717,9 +9717,10 @@ claims:
 - id: CL60
   zh: 单向链到 10N（v14 LC2(b)(c)）：槽位上的 N−1 闭式算子 16 个单元全部保持（锁定，符合预期）；基算子在 8 个组合中的 4 个、表
     1 的 C3-U4 全部 10 个单元在 10N 内失败（描述性）
-  en: On one-way chains the slot-only operator at rank N-1 holds over ten cycles in
-    all 16 units, whereas by 10N the base operator fails in four of eight combinations
-    and every C3-U4 unit of Table 1.
+  en: On the copy metric and in the original settings, the slot-only operator at rank
+    N-1 holds over ten cycles in all 16 one-way units, whereas by 10N the base operator
+    falls below 90% in four of eight combinations, as does every C3-U4 unit of Table
+    1.
   nature: decided (fourteenth round, LC2 b, S-RRR); H-exact-holds (as the authors
     expected); the base operator, the Table-1 C3-U4 units and the drift curves (LC2
     c) are descriptive
@@ -13408,10 +13409,11 @@ claims:
   zh: 第十九轮 P0-B（描述性，计分规则在重放前固定）：Qwen3 32B 第十七轮 U1′ 失败的 PREV 题，在 confirm29 的 160 个世界上重放。16
     token 重放与保存文本逐条一致；未编辑模型读真实句子同样失败（锁定解析器下 64/160 全程正确）；64 token 时无截断，旧解析器的全部错误都是“先复述星期二再答星期一”的格式问题，三种语义计分下三条臂都
     160/160。锁定裁决保持失败。
-  en: The failed Qwen3 PREV trajectory test is a scoring and length artifact, shared
-    by the unedited model reading the true sentence; at 64 new tokens every arm is
-    right in every world at every step under semantic scoring (descriptive; the locked
-    verdict stays failed).
+  en: The failed Qwen3 PREV trajectory test points to scoring and length rather than
+    the edit - the unedited model reading the true sentence fails alike, and at 64
+    new tokens every arm names the right day in every world at every step under a
+    semantic reading, which is not the strict format (descriptive; the locked verdict
+    stays failed).
   nature: 'descriptive (nineteenth round, P0-B: no expectation; scorings fixed before
     the replay); the locked U1'' verdict of the seventeenth round stays failed'
   predictions: []
@@ -13481,10 +13483,10 @@ claims:
     gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence
     only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write
     does not.
-  nature: confirmed on Qwen3 32B (as expected); on Gemma 2 2B D > 0 with its interval
-    above 0, but repeat decoding changed the subset counts, so by the locked rule
-    only existence is stated (counted against); most lap-2 errors are other rows of
-    the table
+  nature: confirmed on Qwen3 32B (as expected); on Gemma 2 2B the net lap loss (result
+    key D) is above 0 with its interval above 0, but repeat decoding changed the subset
+    counts, so by the locked rule only existence is stated (counted against); most
+    lap-2 errors are other rows of the table
   predictions:
   - v20/A/two_laps/qwen3_32b
   counter_predictions:
@@ -13959,6 +13961,257 @@ claims:
     value: 122
     text: '122'
     source: derived:r31_erratum_clean16_plan
+    path: null
+    note: null
+    pending: false
+- id: CL97
+  zh: 论文 v4 事后核对（只读第二十轮已保存文本，非确认）：Qwen3 S-RRR-6 在 168 个新场景上 14 步复述全对 164 个、复述及两张表全对
+    120 个；四个例外共 12 条写错星期的复述，均正常结束；G 内 29 个场景两圈都有查表错误；去掉 seed 87 后跨圈净下降 7.1 个百分点；G
+    内 L 场景第二圈 211 个查表错误中 174 个为表内错码、152 个为源日码；实验 B 中第 5 层提高、第 10 层降低；10 个 NEXT 回答只给出缩写，原解析器不识别。
+  en: Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive;
+    no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3
+    scenes, the net lap loss without seed 87, the source-day share of lap-2 errors,
+    the per-layer gains of Experiment B, and NEXT answers given only as abbreviations.
+  nature: post hoc, descriptive (re-scoring of saved texts after the results were
+    seen); no verdict changes
+  predictions: []
+  counter_predictions: []
+  exploratory_sources: []
+  figures:
+  - fig_laps_main
+  lock_commits: {}
+  evidence:
+    experiments/round31/results/a31_verdicts.json: f2709e0459fdcb8dfe34e8211f464282065924ab8417673167cb57416e02cd62
+    paper/generated/r31_v4_checks.json: 14f144228428e14c497b22e0323cb53587481322a56f19d873db34a08d372f07
+  numbers:
+  - macro: CLninetysevenCopy
+    value: 164
+    text: '164'
+    source: derived:r31v4_Q_copy14
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenFull
+    value: 120
+    text: '120'
+    source: derived:r31v4_Q_full14
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenCopyOnly
+    value: 44
+    text: '44'
+    source: derived:r31v4_Q_copyonly
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenCopyPct
+    value: 97.61904761904762
+    text: '97.6'
+    source: derived:r31v4_Q_copy_pct
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenExcScenes
+    value: 4
+    text: '4'
+    source: derived:r31v4_Q_exc_scenes
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenExcRecords
+    value: 12
+    text: '12'
+    source: derived:r31v4_Q_exc_records
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenExcEnded
+    value: 12
+    text: '12'
+    source: derived:r31v4_Q_exc_ended
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenExcDayOnly
+    value: 12
+    text: '12'
+    source: derived:r31v4_Q_exc_dayonly
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGBoth
+    value: 29
+    text: '29'
+    source: derived:r31v4_Q_G_both
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenDrop
+    value: 7.142857142857142
+    text: '7.1'
+    source: derived:r31v4_Q_drop87
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenDropLo
+    value: 4.166666666666666
+    text: '4.2'
+    source: derived:r31v4_Q_drop87_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenDropHi
+    value: 10.119047619047619
+    text: '10.1'
+    source: derived:r31v4_Q_drop87_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenCondA
+    value: 78.94736842105263
+    text: '79'
+    source: derived:r31v4_Q_cond87
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenCondC
+    value: 6.896551724137931
+    text: '7'
+    source: derived:r31v4_Q_cond89
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenSrcAll
+    value: 1231
+    text: 1,231
+    source: derived:r31v4_Q_src_all
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenIntabAll
+    value: 1312
+    text: 1,312
+    source: derived:r31v4_Q_intab_all
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGLErr
+    value: 211
+    text: '211'
+    source: derived:r31v4_Q_GL_err
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGLIntab
+    value: 174
+    text: '174'
+    source: derived:r31v4_Q_GL_intab
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGLSrc
+    value: 152
+    text: '152'
+    source: derived:r31v4_Q_GL_src
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGLTrunc
+    value: 27
+    text: '27'
+    source: derived:r31v4_Q_GL_trunc
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenBGainFive
+    value: 59.92063492063492
+    text: '59.9'
+    source: derived:r31v4_B_gain5
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenBLossTen
+    value: 6.746031746031746
+    text: '6.7'
+    source: derived:r31v4_B_loss10
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenBDiD
+    value: 66.66666666666666
+    text: '66.7'
+    source: derived:r31v4_B_did
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenBDiDLo
+    value: 62.5
+    text: '62.5'
+    source: derived:r31v4_B_did_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenBDiDHi
+    value: 70.83333333333334
+    text: '70.8'
+    source: derived:r31v4_B_did_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenBAbbr
+    value: 10
+    text: '10'
+    source: derived:r31v4_B_abbr
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenBAbbrRight
+    value: 1
+    text: '1'
+    source: derived:r31v4_B_abbr_right
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQDpt
+    value: 19.642857142857142
+    text: '19.6'
+    source: derived:r31v4_Q_D_pt
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQDptLo
+    value: 16.26984126984127
+    text: '16.3'
+    source: derived:r31v4_Q_D_pt_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQDptHi
+    value: 23.015873015873016
+    text: '23.0'
+    source: derived:r31v4_Q_D_pt_hi
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGDpt
+    value: 10.912698412698411
+    text: '10.9'
+    source: derived:r31v4_G_D_pt
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGDptLo
+    value: 7.936507936507938
+    text: '7.9'
+    source: derived:r31v4_G_D_pt_lo
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGDptHi
+    value: 14.087301587301587
+    text: '14.1'
+    source: derived:r31v4_G_D_pt_hi
     path: null
     note: null
     pending: false

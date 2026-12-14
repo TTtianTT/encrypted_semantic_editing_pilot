@@ -15,13 +15,15 @@ lookups are right at every step of lap 1 (steps 1--7) and wrong at some step of 
 edited vector has changed what it tells the lookups while still being repeated correctly; a cumulative score $\bar M_k$ cannot separate
 this from an early failure. We count such scenes ($L$) and the reverse ($W$) inside $G$: the scenes where the clean slot keeps COPY and
 both lookups right at every step and S-RRR-6 and the three C3-U4 seeds copy right at every step (no lookup of a tested editor enters
-$G$). $L/|G|$ is a share of scenes, not a failure rate; the rate conditional on a correct first lap is $L/(\#(1,1)+L)$.
+$G$). $L/|G|$ is a share of scenes, not a failure rate; the rate conditional on a correct first lap is $L/(\#(1,1)+L)$. We write the
+primary measure as $\Delta_{\mathrm{lap}}$; the protocol and result files keep its original key \texttt{D}, which is unrelated to the step-1
+disagreement $D$ of Section~\ref{sec:setup}.
 
 \paragraph{Post hoc: the nineteenth round's records.}\claim{CL96}
 Re-scored from the saved texts (Table~\ref{tab:v20-post}), on the scenes with a new item and a new template before the slot, $|G|$ is
 \CLninetysixQG{} on Qwen3~32B and \CLninetysixGG{} on Gemma~2~2B; the three C3-U4 seeds have $L$ = \CLninetysixQLa, \CLninetysixQLb{} and
 \CLninetysixQLc{} on Qwen3 and \CLninetysixGLa, \CLninetysixGLb{} and \CLninetysixGLc{} on Gemma~2, with $W$ at most 2, and S-RRR-6
-has at most one such scene. Figure~\ref{fig:laps} (top) shows one scene per model, selected from these records: the same day is copied
+has at most one such scene. Figure~\ref{fig:laps} shows one scene per model, selected from these records after they were seen: the same day is copied
 right at both steps, the codes are right in lap 1 and in lap 2 are the codes of the source day. Three corrections to how we described
 the nineteenth round. (i) On the \CLninetysixQJoint{} Qwen3 scenes where S-RRR-6 and all three C1 seeds copy right at step 1, S-RRR-6
 has both lookups right in \CLninetysixQJointSRRR{} and C1 in at most \CLninetysixQJointCOne, so the gap in $M_1$ is not a copying
@@ -46,7 +48,7 @@ no token prefix up to the slot occurs among the editors' training worlds. The ne
 the slot sits at positions 8--11 (Qwen3) and 9--12 (Gemma~2), overlapping the training template's position rather than the earlier new
 templates'. Qwen3~32B at layer 28 and Gemma~2~2B at layer 5 with the nineteenth round's frozen S-RRR-6 and all three C3-U4 seeds; COPY
 and both lookups at every step, at most 8 new tokens for a lookup, with the text, tokens, end of sequence and stop reason kept. Gates (the
-nineteenth round's thresholds) passed on dev and on the confirmation controls of both models. Primary measure $D$: the mean over the three
+nineteenth round's thresholds) passed on dev and on the confirmation controls of both models. Primary measure $\Delta_{\mathrm{lap}}$: the mean over the three
 C3-U4 seeds of $(L-W)/\CLninetyfourN$, with a 95\% interval from \CLninetyfourReps{} bootstrap replicates over items (each with its eight
 scenes); the confirmation rule asked for the gates, an interval above zero and $L>W$ for at least two seeds on each model. Pre-fixed
 checks: on 21 scenes (one per item), every vector re-computed and decoded again alone and in another batch, with the claim restricted to
@@ -54,26 +56,43 @@ existence if more than 2\% of the lookups differed or any editor's $L$ or $W$ on
 lookup if more than half of the lap-2 errors of the $L$ scenes were cut off.
 
 \paragraph{Experiment A: results.}
-Table~\ref{tab:v20-a} and Figure~\ref{fig:laps} (bottom). On Qwen3, $|G|=\CLninetyfourQG$, $L$ = \CLninetyfourQLa, \CLninetyfourQLb{} and
-\CLninetyfourQLc{} against $W$ = \CLninetyfourQWa, \CLninetyfourQWb{} and \CLninetyfourQWc, and $D=\CLninetyfourQD$
-[\CLninetyfourQDLo, \CLninetyfourQDHi]: confirmed. On Gemma~2, $|G|=\CLninetyfourGG$, $L$ = \CLninetyfourGLa, \CLninetyfourGLb{} and
-\CLninetyfourGLc{} against $W$ = \CLninetyfourGWa, \CLninetyfourGWb{} and \CLninetyfourGWc, and $D=\CLninetyfourGD$
-[\CLninetyfourGDLo, \CLninetyfourGDHi], but decoding the repeat subset again changed two seeds' $L$ or $W$ there (\CLninetyfourGDiffer{} of
+Table~\ref{tab:v20-a} and Figure~\ref{fig:laps-main}. On Qwen3, $|G|=\CLninetyfourQG$, $L$ = \CLninetyfourQLa, \CLninetyfourQLb{} and
+\CLninetyfourQLc{} against $W$ = \CLninetyfourQWa, \CLninetyfourQWb{} and \CLninetyfourQWc, and $\Delta_{\mathrm{lap}}=\CLninetysevenQDpt$ points
+[\CLninetysevenQDptLo, \CLninetysevenQDptHi] (Table~\ref{tab:v20-a} gives fractions): confirmed. On Gemma~2, $|G|=\CLninetyfourGG$, $L$ = \CLninetyfourGLa, \CLninetyfourGLb{} and
+\CLninetyfourGLc{} against $W$ = \CLninetyfourGWa, \CLninetyfourGWb{} and \CLninetyfourGWc, and $\Delta_{\mathrm{lap}}=\CLninetysevenGDpt$ points
+[\CLninetysevenGDptLo, \CLninetysevenGDptHi], but decoding the repeat subset again changed two seeds' $L$ or $W$ there (\CLninetyfourGDiffer{} of
 \CLninetyfourDifferN{} lookup records differed, against \CLninetyfourQDiffer{} on Qwen3, without any change of $L$ or $W$), so by our rule
 the loss is stated to exist on Gemma~2 and the directional claim across both models is not confirmed. S-RRR-6 has $L=\CLninetyfourQSL$
 on Qwen3 and $L=\CLninetyfourGSL$, $W=\CLninetyfourGSW$ on Gemma~2. The truncation rule was not triggered; of the lap-2 lookup errors in the
 $L$ scenes, \CLninetyfourQIntab\% (Qwen3) and \CLninetyfourGIntab\% (Gemma~2) are codes of another row of the scene's table, so the
-change is in what the lookups read, not only in the output format. Descriptively, after unblinding, \CLninetyfourQSrc\% of all wrong
-in-table codes on Qwen3 and \CLninetyfourGSrc\% on Gemma~2 are the source day's (a uniform wrong row would give about 17\%). The results
-hold for these frozen weights, layers and scenes; the interval does not cover other training runs. Leave-one-family-out values, the
-two-way bootstrap, the full sample, per-editor filters, the in-table subset and the repeat checks are in Table~\ref{tab:v20-a-extra}.
+change is in what the lookups return, not only in the output format. The results hold for these frozen weights, layers and scenes; the
+interval does not cover other training runs. Leave-one-family-out values, the two-way bootstrap, the full sample, per-editor filters,
+the in-table subset and the repeat checks are in Table~\ref{tab:v20-a-extra}.
+
+\paragraph{Experiment A: post hoc reading.}\claim{CL97}
+These counts were computed by a read-only script from the saved texts after the locked results were seen; none
+changes a verdict. (i) Seeds. Given a passed first lap, the Qwen3 seeds 87 and 89 failed the second in \CLninetysevenCondA\% and
+\CLninetysevenCondC\% of the scenes of $G$; with $G$ fixed and seed 87 left out of the mean, $\Delta_{\mathrm{lap}}$ is
+\CLninetysevenDrop{} points [\CLninetysevenDropLo, \CLninetysevenDropHi] (same item bootstrap). The $L$ counts are scene--seed pairs, not
+independent scenes. (ii) Source day. Over all four Qwen3 editors, both laps and all \CLninetyfourN{} scenes, \CLninetysevenSrcAll{} of
+the \CLninetysevenIntabAll{} wrong answers that are a code of the table are the source day's code (\CLninetyfourGSrc\% on Gemma~2; a
+uniform wrong row would give about 17\%); these are answers, not independent scenes. Restricted to the lap-2 errors of the $L$ scenes of
+the C3-U4 seeds in $G$ on Qwen3, \CLninetysevenGLIntab{} of the \CLninetysevenGLErr{} errors are wrong codes of the table, and
+\CLninetysevenGLSrc{} of these are the source day's (\CLninetysevenGLTrunc{} of the errors were cut off at 8 tokens). This describes
+what the lookups output, not a measured reversion of an internal state. (iii) S-RRR-6 on Qwen3. Its $L=\CLninetyfourQSL$ does not mean
+every lookup is right: \CLninetysevenGBoth{} of its scenes in $G$ have lookup errors in both laps. Over all \CLninetyfourN{} scenes it
+copied right at all 14 steps in \CLninetysevenCopy{} and kept both lookups right as well in \CLninetysevenFull; the
+\CLninetysevenExcScenes{} exceptions (blocks 93, 122, 125 and 149) write a wrong day in \CLninetysevenExcRecords{} records, every one
+otherwise identical to the target sentence and ended by the end-of-sequence token (in block 93 the target at steps 1 and 8 is Thursday
+and the copy says Wednesday). (iv) The example of Figure~\ref{fig:laps-main} (block 114, seed 87) was chosen after the results were
+seen; its repeat decoding, alone and in another batch, gives the same COPY and lookup outputs at steps 1 and 8 (this holds for these
+two steps of this scene).
 
 \begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig_laps.pdf}
-\caption{\textbf{The same day, two laps.} Top: two scenes of the nineteenth round's records (examples selected from existing data,
-post hoc): at steps $k$ and $k+7$ the prompt, both codebooks and the target day are identical and COPY is right both times; the lookups
-are right in lap 1 and in lap 2 return the source day's codes, while the clean slot is right at both steps. Bottom: Experiment A (locked,
-new items, templates and codebooks): per editor, the scenes of $G$ whose lookups are right at every step of lap 1 and wrong at some step
-of lap 2 ($L$, up) and the reverse ($W$, down, hatched).}\label{fig:laps}
+\caption{\textbf{The same day, two laps, in the nineteenth round's records.} Two scenes selected from those records after they were
+seen (post hoc; the locked counts of the twentieth round are in Figure~\ref{fig:laps-main}): at steps $k$ and $k+7$ the prompt, both
+codebooks and the target day are identical and COPY is right both times; the lookups are right in lap 1 and in lap 2 return the source
+day's codes, while the clean slot is right at both steps.}\label{fig:laps}
 \end{figure*}
 
 \paragraph{Experiment B: two layers on the same scenes.}\claim{CL95}
@@ -82,11 +101,15 @@ editors) and layer 10 (the eighteenth round's), the clean slot at both layers an
 step to $2N$ (Table~\ref{tab:v20-b}). The layer-5 editors were decoded again with the same code, and every text equals the nineteenth
 round's. The clean slot and the true sentence keep all three readers right in every scene at both layers. At layer 5, C3 keeps them right
 ($J_{2N}$) in at most \CLninetyfiveJFiveCthreeMax{} scenes per seed and C3-U4 in \CLninetyfiveJFiveUMin--\CLninetyfiveJFiveUMax; at
-layer 10, C3 in at least \CLninetyfiveJTenCthreeMin{} and C3-U4 in \CLninetyfiveJTenUMin--\CLninetyfiveJTenUMax. The gain of unrolled
-training is \CLninetyfiveGapFive{} at layer 5 and \CLninetyfiveGapTen{} at layer 10, a difference of \CLninetyfiveDiD{}
-[\CLninetyfiveDiDLo, \CLninetyfiveDiDHi] (as expected; the layer-5 data had been seen). No PREV or NEXT answer was cut off; the errors
-name a wrong day or repeat the queried one. This compares two chosen layers and two recipes, and the unrolled arms cost about \CLninetytwoCERatio{} times the
-cross-entropy calls, so it is not a pure effect of unrolling length and does not show that unrolling is needed elsewhere.
+layer 10, C3 in at least \CLninetyfiveJTenCthreeMin{} and C3-U4 in \CLninetyfiveJTenUMin--\CLninetyfiveJTenUMax. Unrolled
+training raises $J_{2N}$ by \CLninetysevenBGainFive{} points at layer 5 and lowers it by \CLninetysevenBLossTen{} points at layer 10, where
+C3 is already right in every scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi] (paired
+over scenes; as expected; the layer-5 data had been seen; the protocol and result files hold the same values as fractions). No PREV or
+NEXT answer was cut off. The parsed errors name a wrong day or repeat the queried one, except \CLninetysevenBAbbr{} NEXT answers of C3 at
+layer 5 that give only an abbreviated day (\CLninetysevenBAbbrRight{} of them the right day), which the first-full-word parser does not
+read (post hoc count; the parser and the verdict are unchanged). This compares two chosen
+layers and two recipes, and the unrolled arms cost about \CLninetytwoCERatio{} times the cross-entropy calls, so it is not a pure effect
+of unrolling length and does not show that unrolling is needed elsewhere.
 
 \input{generated/v20_a}
 \input{generated/v20_a_extra}
@@ -96,5 +119,5 @@ cross-entropy calls, so it is not a pure effect of unrolling length and does not
 
 \paragraph{Independent re-computation.}
 A separate script that does not import the round's code rebuilt every flag from the texts and the scene files and recomputed $G$, the four
-cells, $L$, $W$ and $D$ of Experiment A, the $J_{2N}$ counts and the difference of Experiment B, and the post hoc counts; it found
+cells, $L$, $W$ and $\Delta_{\mathrm{lap}}$ of Experiment A, the $J_{2N}$ counts and the difference of Experiment B, and the post hoc counts; it found
 \CLninetyfourAudit{} mismatches.

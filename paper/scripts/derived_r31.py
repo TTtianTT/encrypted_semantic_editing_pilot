@@ -73,3 +73,49 @@ for L in (5, 10):
             DERIVED_R31[f'r31_B_J_L{L}_{arm}_{f.__name__}'] = ((lambda L=L, arm=arm, f=f: f(read(B)['J14'][f'L{L}/{arm}'])), [B])
     DERIVED_R31[f'r31_B_clean_L{L}'] = ((lambda L=L: read(B)[f'clean_L{L}']['J']), [B])
 DERIVED_R31['r31_B_true'] = (lambda: read(B)['true_target']['J'], [B])
+
+# ---- paper v4 (post hoc, descriptive; scripts/r31_v4_checks.py re-scores the saved texts) ----
+CK = 'paper/generated/r31_v4_checks.json'
+
+
+def ck(*path):
+    v = read(CK)
+    for p in path: v = v[p]
+    return v
+
+
+_Q = ('models', 'qwen3_32b')
+DERIVED_R31.update({
+    'r31v4_Q_copy14': (lambda: ck(*_Q, 'srrr6', 'copy14'), [CK]),
+    'r31v4_Q_full14': (lambda: ck(*_Q, 'srrr6', 'copy_and_lookups14'), [CK]),
+    'r31v4_Q_copyonly': (lambda: ck(*_Q, 'srrr6', 'copy14_with_lookup_error'), [CK]),
+    'r31v4_Q_copy_pct': (lambda: 100 * ck(*_Q, 'srrr6', 'copy14') / ck(*_Q, 'srrr6', 'n'), [CK]),
+    'r31v4_Q_exc_scenes': (lambda: len(ck(*_Q, 'srrr6', 'copy_exception_scenes')), [CK]),
+    'r31v4_Q_exc_records': (lambda: ck(*_Q, 'srrr6', 'copy_error_records'), [CK]),
+    'r31v4_Q_exc_ended': (lambda: ck(*_Q, 'srrr6', 'copy_error_records_ended'), [CK]),
+    'r31v4_Q_exc_dayonly': (lambda: ck(*_Q, 'srrr6', 'copy_error_records_only_day'), [CK]),
+    'r31v4_Q_G_both': (lambda: ck(*_Q, 'srrr6', 'G_both_laps_lookup_error'), [CK]),
+    'r31v4_Q_drop87': (lambda: 100 * ck(*_Q, 'drop_seed', 'without_C3U4_s87', 'value'), [CK]),
+    'r31v4_Q_drop87_lo': (lambda: 100 * ck(*_Q, 'drop_seed', 'without_C3U4_s87', 'ci95_item')[0], [CK]),
+    'r31v4_Q_drop87_hi': (lambda: 100 * ck(*_Q, 'drop_seed', 'without_C3U4_s87', 'ci95_item')[1], [CK]),
+    'r31v4_Q_cond87': (lambda: 100 * ck(*_Q, 'drop_seed', 'condit_fail', 'C3U4_s87', 'rate'), [CK]),
+    'r31v4_Q_cond89': (lambda: 100 * ck(*_Q, 'drop_seed', 'condit_fail', 'C3U4_s89', 'rate'), [CK]),
+    'r31v4_Q_src_all': (lambda: ck(*_Q, 'source_day', 'all_editors_all_scenes', 'source'), [CK]),
+    'r31v4_Q_intab_all': (lambda: ck(*_Q, 'source_day', 'all_editors_all_scenes', 'in_table_wrong'), [CK]),
+    'r31v4_Q_GL_err': (lambda: ck(*_Q, 'source_day', 'G_L_scenes_lap2', 'errors'), [CK]),
+    'r31v4_Q_GL_intab': (lambda: ck(*_Q, 'source_day', 'G_L_scenes_lap2', 'in_table_wrong'), [CK]),
+    'r31v4_Q_GL_src': (lambda: ck(*_Q, 'source_day', 'G_L_scenes_lap2', 'source'), [CK]),
+    'r31v4_Q_GL_trunc': (lambda: ck(*_Q, 'source_day', 'G_L_scenes_lap2', 'truncated'), [CK]),
+    'r31v4_B_gain5': (lambda: 100 * ck('B', 'gain_L5'), [CK]),
+    'r31v4_B_loss10': (lambda: -100 * ck('B', 'gain_L10'), [CK]),
+    'r31v4_B_did': (lambda: 100 * ck('B', 'DiD'), [CK]),
+    'r31v4_B_did_lo': (lambda: 100 * ck('B', 'DiD_ci')[0], [CK]),
+    'r31v4_B_did_hi': (lambda: 100 * ck('B', 'DiD_ci')[1], [CK]),
+    'r31v4_B_abbr': (lambda: sum(v for k, v in ck('B', 'errors_total', 'NEXT').items() if k.startswith('abbreviation')), [CK]),
+    'r31v4_B_abbr_right': (lambda: ck('B', 'errors_total', 'NEXT').get('abbreviation_of_right_day', 0), [CK]),
+    'r31v4_B_abbr_prev': (lambda: sum(v for k, v in ck('B', 'errors_total', 'PREV').items() if k.startswith('abbreviation')), [CK]),
+})
+for m in 'QG':
+    DERIVED_R31[f'r31v4_{m}_D_pt'] = ((lambda m=m: 100 * a(m)['D']['value']), [A])
+    DERIVED_R31[f'r31v4_{m}_D_pt_lo'] = ((lambda m=m: 100 * a(m)['D']['ci95_item'][0]), [A])
+    DERIVED_R31[f'r31v4_{m}_D_pt_hi'] = ((lambda m=m: 100 * a(m)['D']['ci95_item'][1]), [A])

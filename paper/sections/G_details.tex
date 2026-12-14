@@ -1,0 +1,74 @@
+\subsection{Details moved from the main text}\label{app:main-details}
+
+In version 4 these passages moved here from Sections~\ref{sec:instructions}--\ref{sec:scope} to make room for the two-lap comparison;
+their numbers and status are unchanged.
+
+\paragraph{Section~\ref{sec:instructions}: other readers.}
+Scoring a lookup only when the whole stripped output is the right letter, instead of the locked first stand-alone capital, C1's counts
+of worlds with both lookups right become \CLeightythreeQCOneMOneStrict{} (Qwen3), \CLeightythreeGWCOneMOneStrict{} and
+\CLeightythreeGMCOneMOneStrict{} (Gemma~2 weekday and month), and those of S-RRR-$(N-1)$ do not change. Reversing the edit direction,
+S-RRR-$(N-1)$ answers both tables right in both directions in at least \CLeightythreeSRRRCFMin{} worlds and C1 in none; C1's answer to
+table~A does change with the direction in \CLeightythreeCOneChangeMin--\CLeightythreeCOneChangeMax{} worlds per seed, so its lookups are
+not fixed, they are wrong. On Qwen3, \CLeightythreeQSrcLo--\CLeightythreeQSrcHi{} of C1's wrong answers to table~A are the source day's
+code; on Gemma~2 the wrong answers spread over other codes, the source and unparsable outputs (source
+\CLeightythreeGSrcLo--\CLeightythreeGSrcHi). Gemma~2's PREV answers after C1 give $U_1\le\CLeightytwoCOneUoneMax$
+(Appendix~\ref{app:v17}). Nothing in C1's objective rewards a write the decoder would accept again as input: one nearly constant write
+changes what the decoder emits from every source, whereas a state write must depend on the source and move every harmonic plane of the
+slot code (Section~\ref{sec:fourier}).
+
+\paragraph{Section~\ref{sec:instructions}: the layer of the edit.}
+At layer 10 of Gemma~2~2B, with the slot replaced by the clean encoding of the next state, COPY, PREV and NEXT are right in every dev
+world, but both lookups in \CLeightythreeTenOracleWd{} of \CLeightythreeTenDevWd{} (weekday) and \CLeightythreeTenOracleMo{} of
+\CLeightythreeTenDevMo{} (month), where the tables mostly return the original day's code. A dev sweep of the clean target over layers put
+the last layer at which the lookups pass at \CLeightythreeSweepPassMax{} and found none from layer \CLeightythreeSweepZeroFrom{} on, while
+COPY stays right at every layer up to \CLeightythreeSweepMaxLayer. Usability depends on where the edit is made relative to the readers;
+the sweep shows that the task is sensitive to the depth of a single-slot replacement, not which positions read the state at which layer.
+
+\paragraph{Section~\ref{sec:instructions}: editor forms and constraints.}
+Restricted to the slot, at least \CLsixtysixSlotOffMin{} of C1's write lies outside the span of the clean codes; confined to that span
+(C1-P), it learns on BART-base a first step that the readout reads as the next state ($D\le\CLeightyoneBartPDMax$). Started from RRR-16
+instead of the identity, \CLfiftyeightAllAgainst{} of the \CLfiftyeightAllTests{} verdicts went against our expectation.
+
+\paragraph{Section~\ref{sec:fourier}: harmonic planes.}
+Measured planes are not exactly orthogonal (cosines up to \CLfiftysixCosMax{} and \CLfiftysixCosMaxDec{} on the decoder-only models;
+descriptive). The one-step change of plane $k$ is $s_k\propto a_k\sin(\pi k/N)$ for amplitude $a_k$, and measured $s_1$ is the smallest in
+all \CLsevenCellsAll{} cells of the two main backbones (\CLsevenSoneSmallest{} of them in a locked test), though not on Gemma~3 month.
+Any $N$ centred points decompose so; the account claims which planes carry the state and how edits treat them.
+
+\paragraph{Section~\ref{sec:fourier}: rank.}
+For shifts by $s$ steps on BART-base month, the decoded thresholds follow the non-monotone shape of $N-\gcd(N,s)$ (higher at $s=5$ than at
+$s=6$, as locked), but lie at or below the exact rank and equal it only at $s=1$ (at $s=6$ the lowest rank tested, \CLeightysixRdecSix,
+already passes, against an exact rank of \CLeightysixRminSix). On an ideal code, a least-squares fit short of rank keeps the planes in
+order of their one-step change per dimension (Proposition~2); with the measured amplitudes, which decay far more slowly than $1/k$
+($a_k\propto k^{-\alpha}$, $\alpha$ from \CLseventysevenAlphaLo{} to \CLseventysevenAlphaHi), the plane it gives up at rank $N-2$ is the
+fundamental in \CLseventysevenFundLeast{} of the \CLseventysevenCells{} combinations measured, and the real fits, whose ridge is
+negligible, cut the fundamental in \CLeightyNtwoDropFund{} of \CLeightyNtwoFits{} fits (descriptive). Fitted on all tokens, the
+operators spend directions on the context (\CLfortyoneHfit{} of \CLfortyoneCombos{} combinations); at rank $N-1$ they give up the
+fundamental first, as Proposition~2 predicts (all \CLthirtytwoCells{} combinations judged), and freezing the fundamental breaks one-way
+chains at large displacements while alternating chains survive, as Proposition~3 predicts (all \CLfiveVoneN{} cells of its first test).
+
+\paragraph{Section~\ref{sec:fourier}: the two-by-two designs and learned state writes.}
+At layer 10 the interval of the state-target effect with unrolled training is [\CLeightyfiveStateHfourLo, \CLeightyfiveStateHfourHi]
+(\CLeightythreeN{} new worlds); at layer 5 (\CLninetyN{} new worlds) C3 keeps even COPY, PREV and NEXT right to $2N$ in at most
+\CLninetytwoCthreeJMax{} worlds. In a descriptive sweep, C3-U4 at three tenths of its default learning rate reached one-way $\Rk{2N}$ of
+at most \CLeightyeightLrLowMax, and on T5Gemma its alternating $\Rk{2N}$ was at most \CLeightyeightTfiveAltMax{} in every setting
+(Appendix~\ref{app:v17}); the closed form needs no such setting. The editors that fail on the minus path turn some harmonic plane with the
+wrong gain or angle in a single step (descriptive; Appendix~\ref{app:minus-diag}).
+
+\paragraph{Section~\ref{sec:prediction}: one-step checks and short chains.}
+In the fifth round's locked tests, the smallest $D$ over the \CLnineCEDCells{} decoder-trained cells is \CLnineCEDMin{} and the largest
+over the \CLnineStateDCells{} state-supervised cells \CLnineStateDMax, also at 9B--9B; the nearest clean code as readout gives the same
+$D$ in all \CLseventyeightCells{} cells of that round (descriptive). C1 started from a state write passes $D$ although most of its chains
+break, \CLthirtysixFalseAccept{} of the \CLthirtysixFalseAcceptN{} cells of one round's full grid with $D\le\Dlo$ do not compose, and
+neither does C1 confined to the state subspace. Re-reading the long-chain records post hoc with one pairing per editor, of the
+\CLeightysevenSel{} trained BART-base editors that compose on all three paths at $2N$, only \CLeightysevenAlt{} still compose on
+alternating chains at $4N$, and \CLeightysevenBelow{} of the \CLeightysevenBoth{} that pass both one-way paths at $4N$ fall below 90\%
+when the directions alternate (Appendix~\ref{app:v18}).
+
+\paragraph{Section~\ref{sec:scope}: coverage.}
+With new items, new templates or both before the slot, the gain in $M_1$ of S-RRR-$(N-1)$ over C1 with both new is \CLninetyQDelta{}
+[\CLninetyQDeltaLo, \CLninetyQDeltaHi] on Qwen3 and \CLninetyGDelta{} [\CLninetyGDeltaLo, \CLninetyGDeltaHi] on Gemma~2; on Qwen3 two C1
+seeds copied in only \CLninetyQCOneCopyLo{} and \CLninetyQCOneCopyMid{} of the worlds, below the \CLninetyCopyThr{} required. On the
+WikiText-103 sentences, one-way plus $\Rk{2N}$ of the slot-only operator is \CLseventeenSRRRBartVal{} and \CLseventeenSRRRTfiveVal, and
+C1 has $\Rk{2}=\CLseventeenCOneRtwoBartVal$; on unseen templates the slot-only operator composes and C1 transfers less. On number words,
+which have no cycle, C1 again writes an instruction and C3-U4 composes (Appendix~\ref{app:analyses}).

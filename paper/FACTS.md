@@ -1574,7 +1574,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL60
 
-1. **Statement.** On one-way chains the slot-only operator at rank N-1 holds over ten cycles in all 16 units, whereas by 10N the base operator fails in four of eight combinations and every C3-U4 unit of Table 1.
+1. **Statement.** On the copy metric and in the original settings, the slot-only operator at rank N-1 holds over ten cycles in all 16 one-way units, whereas by 10N the base operator falls below 90% in four of eight combinations, as does every C3-U4 unit of Table 1.
 2. **Status.** decided (fourteenth round, LC2 b, S-RRR); H-exact-holds (as the authors expected); the base operator, the Table-1 C3-U4 units and the drift curves (LC2 c) are descriptive
    - Supporting predictions: v14/LC2b/S-RRR (decided, H-exact-holds)
 3. **Cells and n.** 
@@ -2330,7 +2330,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL93
 
-1. **Statement.** The failed Qwen3 PREV trajectory test is a scoring and length artifact, shared by the unedited model reading the true sentence; at 64 new tokens every arm is right in every world at every step under semantic scoring (descriptive; the locked verdict stays failed).
+1. **Statement.** The failed Qwen3 PREV trajectory test points to scoring and length rather than the edit - the unedited model reading the true sentence fails alike, and at 64 new tokens every arm names the right day in every world at every step under a semantic reading, which is not the strict format (descriptive; the locked verdict stays failed).
 2. **Status.** descriptive (nineteenth round, P0-B: no expectation; scorings fixed before the replay); the locked U1' verdict of the seventeenth round stays failed
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -2348,7 +2348,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL94
 
 1. **Statement.** With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose both lookups between laps in more scenes than they gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write does not.
-2. **Status.** confirmed on Qwen3 32B (as expected); on Gemma 2 2B D > 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table
+2. **Status.** confirmed on Qwen3 32B (as expected); on Gemma 2 2B the net lap loss (result key D) is above 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table
    - Supporting predictions: v20/A/two_laps/qwen3_32b (confirmed)
 3. **Cells and n.** 
 4. **Key numbers.**
@@ -2434,6 +2434,49 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLninetysixQJointCOne` = 1
    - `\CLninetysixErrOld` = 123
    - `\CLninetysixErrPlan` = 122
+5. **Counter-predictions and failed predictions.** none listed
+6. **Removed or demoted conditions.** none
+7. **Relations.** 
+
+## CL97
+
+1. **Statement.** Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive; no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3 scenes, the net lap loss without seed 87, the source-day share of lap-2 errors, the per-layer gains of Experiment B, and NEXT answers given only as abbreviations.
+2. **Status.** post hoc, descriptive (re-scoring of saved texts after the results were seen); no verdict changes
+3. **Cells and n.** 
+4. **Key numbers.**
+   - `\CLninetysevenCopy` = 164
+   - `\CLninetysevenFull` = 120
+   - `\CLninetysevenCopyOnly` = 44
+   - `\CLninetysevenCopyPct` = 97.6
+   - `\CLninetysevenExcScenes` = 4
+   - `\CLninetysevenExcRecords` = 12
+   - `\CLninetysevenExcEnded` = 12
+   - `\CLninetysevenExcDayOnly` = 12
+   - `\CLninetysevenGBoth` = 29
+   - `\CLninetysevenDrop` = 7.1
+   - `\CLninetysevenDropLo` = 4.2
+   - `\CLninetysevenDropHi` = 10.1
+   - `\CLninetysevenCondA` = 79
+   - `\CLninetysevenCondC` = 7
+   - `\CLninetysevenSrcAll` = 1,231
+   - `\CLninetysevenIntabAll` = 1,312
+   - `\CLninetysevenGLErr` = 211
+   - `\CLninetysevenGLIntab` = 174
+   - `\CLninetysevenGLSrc` = 152
+   - `\CLninetysevenGLTrunc` = 27
+   - `\CLninetysevenBGainFive` = 59.9
+   - `\CLninetysevenBLossTen` = 6.7
+   - `\CLninetysevenBDiD` = 66.7
+   - `\CLninetysevenBDiDLo` = 62.5
+   - `\CLninetysevenBDiDHi` = 70.8
+   - `\CLninetysevenBAbbr` = 10
+   - `\CLninetysevenBAbbrRight` = 1
+   - `\CLninetysevenQDpt` = 19.6
+   - `\CLninetysevenQDptLo` = 16.3
+   - `\CLninetysevenQDptHi` = 23.0
+   - `\CLninetysevenGDpt` = 10.9
+   - `\CLninetysevenGDptLo` = 7.9
+   - `\CLninetysevenGDptHi` = 14.1
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 

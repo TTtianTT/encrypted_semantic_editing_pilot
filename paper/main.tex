@@ -30,16 +30,16 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Suppose we edit a model's representation of the day in ``The box event is scheduled for Monday'' to Tuesday. Pipelines that
-pass representations on undecoded need edits that other computations can read and that compose, yet edits are usually judged by
-one decode. We test both on single-token cyclic attributes in two encoder--decoder families and four decoder-only models, reading one edited
-vector by copying, two codebook lookups and day questions. Editors trained on the decoder objective pass the copy test but
-rarely serve the lookups (Qwen3~32B, layer 28: \CLeightythreeQCOneMOne{} of \CLeightythreeCOneN{} records; a closed-form state write:
-\CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds) and break at the second step. A closed-form step at the least exact rank, $N-1$,
-kept every one-way copy chain we ran correct; one rank lower it serves all readers once and over $2N$ steps in no world. Editors trained
-toward the next state's encoding compose only in part: on new scenes they lost the lookups between two passes over identical inputs more
-often than the reverse (confirmed on Qwen3, existence only on Gemma~2), and whether unrolled training helped depended on the layer. One
-decoded step does not certify composition.
+An edit can change what a model repeats while leaving other computations tied to the original state. Across two encoder--decoder
+families and four decoder-only models, we edit single-token weekdays and months and apply each edit to its own output without
+re-encoding. At layer 28 of Qwen3~32B, a decoder-trained editor was copied correctly in all \CLeightythreeQCOneCopy{} trials over three
+seeds, yet both randomized codebook lookups were right in only \CLeightythreeQCOneMOne; a closed-form state edit passed all three tasks in
+\CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds. For $N$ affinely independent codes, an exact affine cyclic step needs residual rank
+at least $N-1$. At this rank the closed form copied correctly through ten cycles in all \CLfiftythreeSRRRN{} original
+one-way settings; one rank lower, most first steps passed all three tasks, but no trajectory did throughout two cycles in the three
+settings tested. On new scenes, we asked identical questions about the same weekday one cycle apart. Although copying stayed right, each of
+three Qwen3 seeds of a state-supervised editor lost perfect lookups more often than it regained them; Gemma~2 showed the same pattern, but
+repeat decoding changed the counts, so we claim only its existence.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -65,6 +65,7 @@ decoded step does not certify composition.
 \input{sections/G_v18}
 \input{sections/G_v19}
 \input{sections/G_v20}
+\input{sections/G_details}
 \input{sections/H_related}
 \input{sections/C_figures}
 \input{sections/D_implementation}
