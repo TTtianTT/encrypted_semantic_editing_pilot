@@ -66,7 +66,7 @@ def main():
                 rows.append(' & '.join([name.split(',')[0] if (c == 'ID' and j == 0) else '', CN[c] if j == 0 else '', lab, str(x['clean_all']), str(x['E']), str(x['E_and_F']),
                                         str(x['R14_unfiltered']), str(x['Mbar14_unfiltered']), fe]) + ' \\\\')
             rows.append('\\addlinespace')
-    L += ['\\begin{table}[H]', '\\centering', '\\caption{Nineteenth round, P1-B (pre-registered): the long-chain counterexample on the P0-A scenes, 168 blocks, '
+    L += ['\\begin{table}[H]', '\\centering', '\\caption{Nineteenth round, P1-B (locked): the long-chain counterexample on the P0-A scenes, 168 blocks, '
           'plus path, 14 steps. Clean: blocks where the clean slot keeps COPY and both lookups right at every step; $E$: of these, blocks where the editor '
           'is COPY-correct at every step and both its lookups are right at step 1; $|E\\cap F|$: of $E$, blocks with a later step where the lookups are '
           'not both right; unfiltered $\\Rk{14}$ and $\\bar M_{14}$; first error: step of the first failed lookup in $E\\cap F$ (step: count).}\\label{tab:v19-p1b}',

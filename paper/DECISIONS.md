@@ -574,3 +574,19 @@
 5. **区间**：合并种子的行一律用两级 bootstrap，latent/naive 一致率两行也改。锁定时的按世界区间保留在附录。
 6. **第二个 E1 模型**：Qwen3 32B weekday，不过门槛则换 Gemma 3 12B；只训 S-RRR、C1、C3-U4。
 7. **R9**：E3 与第二个 E1 模型的结果接入、并完成第 4–5 节的改写之后再做。
+
+## 第 32 轮：核对第 29–31 轮并修正文字（2026-12-14）
+
+1. **合并**：`cc/round31` 并入 `lead/round32`。实验 A、实验 B 与事后统计都已从原始文本独立重算，结果与报告逐项一致。
+   - 实验 A：Qwen3 证实，Gemma 2 按噪声规则只陈述存在性。
+   - 实验 B：DiD 为 0.67 [0.62, 0.71]。
+2. **"kept every one-way copy chain we ran correct" 改为 "composed in every one-way test we ran"**：
+   - 原句按字面不成立：conf31 的 Qwen3 上 S-RRR-6 在 4/168 个场景复述出错；第 30 轮 both-new 的 Gemma 2 上为 161/168。
+   - 在定义（R_2N ≥ 0.90）下仍然组合。
+3. **"two passes over identical inputs" 改为 "two passes through the same day"**：两圈之间提示相同，但编辑后的向量不同。
+4. **小修**：
+   - −0.07 改用数学负号，"raised by −0.07" 改为 "changed by"；
+   - 表注 "pre-registered" 改为 "locked"；
+   - 附录 A 补 v18（两个修正案）与 v20（实验 B 的规则在锁定后、产出前写下）。
+5. **AI Disclosure**：改写为 "Claude (Anthropic), used through Claude Code and the Claude app"，由用户最终确认。
+6. **不再做实验**。下一步由 Claude Code 在集群上用 tectonic 重建 v3.1 并跑全部检查，同时核对 S-RRR-(N−1) 的全部单向单元。

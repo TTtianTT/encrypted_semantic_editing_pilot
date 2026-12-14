@@ -83,7 +83,7 @@ step to $2N$ (Table~\ref{tab:v20-b}). The layer-5 editors were decoded again wit
 round's. The clean slot and the true sentence keep all three readers right in every scene at both layers. At layer 5, C3 keeps them right
 ($J_{2N}$) in at most \CLninetyfiveJFiveCthreeMax{} scenes per seed and C3-U4 in \CLninetyfiveJFiveUMin--\CLninetyfiveJFiveUMax; at
 layer 10, C3 in at least \CLninetyfiveJTenCthreeMin{} and C3-U4 in \CLninetyfiveJTenUMin--\CLninetyfiveJTenUMax. The gain of unrolled
-training is \CLninetyfiveGapFive{} at layer 5 and \CLninetyfiveGapTen{} at layer 10, a difference of \CLninetyfiveDiD{}
+training is \CLninetyfiveGapFive{} at layer 5 and $\CLninetyfiveGapTen$ at layer 10, a difference of \CLninetyfiveDiD{}
 [\CLninetyfiveDiDLo, \CLninetyfiveDiDHi] (as expected; the layer-5 data had been seen). No PREV or NEXT answer was cut off; the errors
 name a wrong day or repeat the queried one. This compares two chosen layers and two recipes, and the unrolled arms cost about \CLninetytwoCERatio{} times the
 cross-entropy calls, so it is not a pure effect of unrolling length and does not show that unrolling is needed elsewhere.

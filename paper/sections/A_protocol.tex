@@ -102,6 +102,14 @@ earlier round had decoded with these models.
 match the model's own chat format token for token (Appendix~\ref{app:v16}); the pre-check removed two decoder-only conditions. The
 projected slot editors reused the worlds and seeds of v15's slot-restricted ones, so that every seed can be compared with its
 unprojected counterpart, and the decoder-only units used new seeds on the ninth round's confirmation worlds.
+\item v18: two amendments after the lock, each before the decodes it affected, with the failed runs kept: the lookup gate failed at
+layer 10, and a rule written before the layer sweep moved the use test on Gemma~2~2B to layer 5 (Amendment~1); BART-base did not
+reconstruct the new worlds of unit C, whose decodes moved to the seventh round's confirmation worlds with the same fits (Amendment~2;
+Appendix~\ref{app:v18}).
+\item v20: Experiment B re-used the nineteenth round's test scenes, whose layer-5 outputs had been seen, so it is a controlled re-test
+rather than a blind one; its pass rule (an interval above zero and a positive difference in at least two of the three seeds) was written
+down after the lock but before any of its outputs existed. A descriptive count of which day each wrong lookup code belongs to was added
+after unblinding (Appendix~\ref{app:v20}).
 \item Counting a mixed verdict against expectation where the plan named one and as without an expectation otherwise, as the
 round analyses did, the eleventh round's
 \CLthirtyeightElevenTests{} locked tests split into \CLthirtyeightElevenAsExpected{} as expected, \CLthirtyeightElevenAgainst{} against

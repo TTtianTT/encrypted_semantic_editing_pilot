@@ -41,14 +41,14 @@ makes an editor trained this way from the identity compose, in two encoder--deco
 
 \paragraph{What composes is a write of the state (Section~\ref{sec:fourier}).}\claim{CL94}\claim{CL95}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}\claim{CL57}\claim{CL84}\claim{CL85}
 A closed-form step fitted on the attribute's token composes from rank $N-1$, the least rank an exact step on $N$ states can have, and
-fails one rank below in all \CLseventysixCombos{} model--domain combinations; at rank $N-1$ its copies stayed right on every one-way
-chain we ran (to ten cycles in the original configuration). One rank lower the write is usable once but does not compose: all three readers are right at the first step in
+fails one rank below in all \CLseventysixCombos{} model--domain combinations; at rank $N-1$ it composed in every one-way
+test we ran (to ten cycles in the original configuration). One rank lower the write is usable once but does not compose: all three readers are right at the first step in
 \CLeightyfourQNtwoMOne, \CLeightyfourGWNtwoMOne{} and \CLeightyfourGMNtwoMOne{} of \CLeightythreeN{} worlds, and at every step up to
 $2N$ in none (Figure~\ref{fig:fig1}c,d). Learned editors write the state when a loss pulls their output toward the next state's
 encoding; in paired two-by-two experiments on Gemma~2~2B this loss was needed for the gain over $2N$ steps, and at layer 5, unlike layer 10, so was
 training on unrolled chains (against our expectation; the same contrast held on identical scenes). Learned state writes still compose only
 in part: \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} that compose on one-way chains over two cycles fail within four (against our
-expectation), alternating chains decay further, and on new scenes they lose lookups between two passes over identical inputs.
+expectation), alternating chains decay further, and on new scenes they lose lookups between two passes through the same day.
 
 \paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL94}\claim{CL9}\claim{CL36}\claim{CL59}\claim{CL8}\claim{CL87}
 Comparing a readout of the edited token with the decoded output, or asking a question about the edited attribute, flags the instruction
