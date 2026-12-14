@@ -662,10 +662,19 @@ exact inverse. For the template-0 RRR-16 control the plus and minus gains are cl
 \CLeoneCtlMLo{}--\CLeoneCtlMHi{}). This is an explanation, not a tested prediction.
 
 \paragraph{Shape of the planes and the rotation edit.}\claim{CL23}
-The harmonic description is not only a decomposition. Each plane is close to a circle (ellipticity at least \CLtwentythreeEllLo{}; the
-angle between successive states departs from $2\pi k/N$ by at most \CLtwentythreeAngHi{} rad in the fundamental), whereas under the
-scrambled order the angular steps are irregular (at least \CLtwentythreeScrAngLo{} rad); the fundamental carries
-\CLtwentythreeFundLo{}--\CLtwentythreeFundHi{} of the centred energy (exploratory). An editor that only rotates the slot inside every
+The harmonic description is not only a decomposition. We measured the planes in seven settings: BART-base and T5Gemma on weekday,
+month and natural-text month, and T5Gemma 9B--9B on month, on the training worlds (exploratory). For each world the centred slot
+codes are projected onto each plane, and three quantities are computed: the ellipticity of a two-dimensional plane (the smaller over
+the larger singular value of the projected codes); for the fundamental, the absolute circular deviation of each angular step between
+successive states, including the step from the last state back to the first, from $2\pi/N$, averaged over the $N$ steps in each
+orientation ($\pm2\pi/N$) and taking the orientation with the smaller mean; and the plane's share of the centred energy. Each is
+summarised per setting and plane by its median over worlds. Under the natural order, every two-dimensional plane has a median
+ellipticity of at least \CLtwentythreeEllLo{}, the median mean deviation of the fundamental is at most \CLtwentythreeAngHi{} rad in
+every setting (the largest of the seven medians, rounded up; it does not bound single steps, single worlds or the absolute phases),
+and the fundamental's median energy share lies between \CLtwentythreeFundLo{} and \CLtwentythreeFundHi{}. Under the scrambled
+order $\sigma_{\max}$ the same median deviation is at least \CLtwentythreeScrAngLo{} rad in every setting (the smallest of the seven
+medians, rounded down), so the angular steps are irregular there. These measurements cover the two encoder--decoder families only.
+An editor that only rotates the slot inside every
 plane, after whitening each plane with the world's clean codes, and leaves everything else unchanged, composes for $2N$ steps
 (\CLtwentythreeRotTzero{} on templates, $n=\CLtwentythreeRotTzeroN$ worlds per cell, and \CLtwentythreeRotNat{} on natural text,
 $n=\CLtwentythreeRotNatN$; descriptive, since the readout is exact by construction;

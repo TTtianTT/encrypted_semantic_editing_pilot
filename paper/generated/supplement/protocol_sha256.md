@@ -26,8 +26,14 @@ used during the work:
 | v19 | `experiments/round30/` |
 | v20 | `experiments/round31/` |
 
-Each round froze its predictions, thresholds and decision rules in `protocol.json` (v17 and v18: one `protocol_<unit>.json` per
-unit, each locked by its own commit) and recorded the lock in `protocol_lock.json`.
+Each round fixed its predictions, thresholds and decision rules in `protocol.json` (v17 and v18: one `protocol_<unit>.json` per
+unit, each locked by its own commit) and recorded the lock in `protocol_lock.json`. Changes after a lock were recorded as
+amendments, errata or documented deviations in the round's own records, which are not part of this package (paper, Appendices A
+and B). One decision rule is not in a protocol file: for Experiment B of v20 (`experiments/round31/`), `protocol.json` fixes the
+expected direction (difference in differences > 0) and the bootstrap analysis, but the pass rule (the paired scene-bootstrap 95%
+interval of the difference in differences entirely above zero, and at least two of the three seed-wise differences in differences
+positive) was recorded after the lock and before any Experiment B output was generated, in the round's deviation log (entry 6).
+Experiment B is a controlled re-test on scenes whose layer-5 results had been seen; see Appendix D.15 of the paper.
 
 *Lock date*: the date of the commit that locked the file (for a unit file, that unit's lock; for the lock files of v17 and v18, the
 date of each unit). *Original*: the SHA-256 of the file as locked in the repository. *Package*: the SHA-256 of the file in this

@@ -6,7 +6,7 @@ earlier round, checked by its hash. Its post hoc part re-reads the nineteenth ro
 new items, templates and codebooks; its layer comparison (Experiment B) re-uses the nineteenth round's test scenes and is a controlled
 re-test, not a blind one. One protocol file fixed, before any confirmation output, the predictions, the metrics, the gates, the
 noise and truncation rules and the hashes of code, data and editors. For Experiment B, the expected direction of the effect and the
-bootstrap analysis were fixed at the lock; its pass rule was recorded after the lock and before
+bootstrap analysis were fixed at the lock; its pass rule, stated with the experiment below, was recorded after the lock and before
 any Experiment B output was generated (Appendix~\ref{app:protocol}), and its verdict (confirmed under that rule) is unchanged.
 
 \paragraph{Why two laps.}
@@ -121,8 +121,15 @@ round's. The clean slot and the true sentence keep all three readers right in ev
 ($J_{2N}$) in \CLninetyfiveJFiveCthreeSeeda/\CLninetyfiveJFiveCthreeSeedb/\CLninetyfiveJFiveCthreeSeedc{} scenes at layer 5 and C3-U4 in \CLninetyfiveJFiveUSeeda/\CLninetyfiveJFiveUSeedb/\CLninetyfiveJFiveUSeedc; at
 layer 10, C3 in \CLninetyfiveJTenCthreeSeeda/\CLninetyfiveJTenCthreeSeedb/\CLninetyfiveJTenCthreeSeedc{} and C3-U4 in \CLninetyfiveJTenUSeeda/\CLninetyfiveJTenUSeedb/\CLninetyfiveJTenUSeedc. Unrolled
 training raises $J_{2N}$ by \CLninetysevenBGainFive{} points at layer 5 and lowers it by \CLninetysevenBLossTen{} points at layer 10, where
-C3 is already right in every scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi] (paired
-over scenes; as expected; the layer-5 data had been seen; the protocol and result files hold the same values as fractions). No PREV or
+C3 is already right in every scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi] (the
+protocol and result files hold the same values as fractions). This difference in differences (DiD) is the layer-5 gain of C3-U4 over C3
+minus the same gain at layer 10, per seed and averaged over the three seeds; its 95\% interval comes from 5,000 bootstrap resamples of
+scenes, which every arm and layer share. The expected direction (DiD $>0$) and the bootstrap analysis were specified at the lock. The
+pass rule, recorded after the lock and before any Experiment B output was generated (the round's deviation log, entry 6), required the
+paired scene-bootstrap 95\% interval for the DiD to lie entirely above zero and at least two of the three seed-wise DiDs to be
+positive. Both held (the seed-wise DiDs follow from the per-seed counts above and are positive in all three seeds), so the prediction is
+confirmed under that rule. The layer-5 results had been seen before this round, so it is a controlled re-test, not an independent
+preregistered confirmation. No PREV or
 NEXT answer was cut off. The parsed errors name a wrong day or repeat the queried one, except \CLninetysevenBAbbr{} NEXT answers of C3 at
 layer 5 that give only an abbreviated day (\CLninetysevenBAbbrRight{} of them the right day), which the first-full-word parser does not
 read (post hoc count; the parser and the verdict are unchanged). This compares two chosen

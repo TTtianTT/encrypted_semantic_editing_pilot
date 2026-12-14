@@ -20,13 +20,13 @@ question after it in every world ($U_1=\CLeightyfourGNtwoPrevOne$ in both domain
 ($\bar M_{2N}=\CLeightyfourQNtwoMbar$ in all three cells; Figure~\ref{fig:fig1}c,d).
 
 \paragraph{The slot's states lie on harmonic planes.}\claim{CL7}\claim{CL56}\claim{CL11}\claim{CL23}
-Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$; their discrete Fourier
-components, orthonormalized in increasing order of $k$, span \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), as found for
-cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}. In the ideal harmonic model mode $k$ has phase
-$2\pi kx/N$; the measured projected angles deviate from it (up to \CLtwentythreeAngHi{} rad per step in the fundamental;
-Appendices~\ref{app:implementation} and~\ref{app:further}). The \emph{fundamental} ($k=1$) fixes
+Averaging the world-centred clean slot encodings over worlds gives $N$ points $\bar c(x)$; their discrete Fourier
+components, orthonormalized in increasing order of $k$, span \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), as for
+cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}. Ideally mode $k$ has phase $2\pi kx/N$; measured,
+the median over training worlds of the mean absolute deviation of the fundamental's angular steps from $2\pi/N$ is at most
+\CLtwentythreeAngHi{} rad in each of seven settings (exploratory; Appendix~\ref{app:further}). The \emph{fundamental} ($k=1$) fixes
 the position on the whole cycle; higher harmonics separate neighbouring states. Its one-step change $s_1$ is the smallest of all planes
-in all \CLsevenCellsAll{} cells of the two main backbones (Appendix~\ref{app:main-details}).
+in all \CLsevenCellsAll{} cells of both main backbones (Appendix~\ref{app:main-details}).
 
 \paragraph{Rank $N-1$.}\claim{CL5}\claim{CL31}\claim{CL76}\claim{CL75}\claim{CL77}\claim{CL80}\claim{CL86}\claim{CL41}\claim{CL32}\claim{CL10}\claim{CL12}
 Write the clean slot code as $c(x)=\mu+\tilde c(x)$, with $\mu$ the mean of the $N$ codes and the centred states spanning a subspace

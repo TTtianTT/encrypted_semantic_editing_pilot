@@ -83,6 +83,6 @@ author words (`anon_words.py`, `fig3_offline.py`, `submission_check.py`, `supple
 | `paper/scripts/derived_v14.py` | 1 other commit identifier(s) -> <git-commit> | `c4f1031ba51622c4ebb09b5e23d75408d89fbce90e8feb5d91968115167aca33` | `b8cb2a1a35c5c737456002168dfd4f38b8f4eed5ea0d6153ab53e4a38056e319` |
 | `paper/scripts/derived_v15.py` | 2 other commit identifier(s) -> <git-commit> | `e9466f7426ccdb2882a151e8de89a83d55f4f7af165afbd884b8000233692888` | `9964664ee27223bbcd742b1e2ca5bfd9c70d9cfdcfd73e5fc295eea7bef3dc97` |
 | `paper/scripts/derived_v16.py` | 2 other commit identifier(s) -> <git-commit> | `9aae2a7c5f04dc4252e89387c538e7d2f963ece68d2695713ef2d3a226263502` | `623f9347ee6b4e9802c93181267bbaaad5199eb7c506ff20ae70d31786660c2d` |
-| `paper/scripts/predictions_table.py` | 1 other commit identifier(s) -> <git-commit> | `b03d4fa22455cd7f86d161d7946a1094b819274d464e92c5cf64868f3ff3cf1d` | `ea2dec4135068fc50e3f0e6b9c2ddf3048b3cdd42ab9a7ccbfd23d3baee29f07` |
+| `paper/scripts/predictions_table.py` | 1 other commit identifier(s) -> <git-commit> | `aef0584bbbef1277df388e065361ebc69551058b0a5fb57e457b8f7c5922ae5e` | `785b38a8fbc7236ff7208116d3b35beabfd54f6f695165233ea82659936fd0b3` |
 
 71 of 640 files changed.

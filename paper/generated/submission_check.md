@@ -22,7 +22,7 @@ Self-test of the hashed matcher on the absolute path of the local repository (a 
 
 ## (3) Fonts and file size
 
-PDF size: 1,100,552 bytes (1.05 MiB). 82 fonts; not embedded: 0.
+PDF size: 1,103,855 bytes (1.05 MiB). 82 fonts; not embedded: 0.
 
 | font | type | embedded |
 | --- | --- | --- |
@@ -115,9 +115,9 @@ PDF size: 1,100,552 bytes (1.05 MiB). 82 fonts; not embedded: 0.
 - AI Disclosure Statement: present, page 9, before the References.
 - References heading: page 9.
 
-## (5) Anonymous supplement: the final ZIP `supplement_anon_v7_1.zip` as uploaded (`supplement_check.py`)
+## (5) Anonymous supplement: the final ZIP `supplement_anon_v7_2.zip` as uploaded (`supplement_check.py`)
 
-- 670 files, 10,035,483 bytes unpacked (9.57 MiB); ZIP 2,765,007 bytes (2.64 MiB), SHA-256 `f70e3ed5446bab735fc665171c874f8e5439e1af0bb4f1cdcfb41ed1c121b128`.
+- 670 files, 10,037,092 bytes unpacked (9.57 MiB); ZIP 2,765,743 bytes (2.64 MiB), SHA-256 `01b6536cb60d75969dbfc58f7fbd8f955409b5cb2a28a53e3247c19776bc7040`.
 - Structure: PASS; checksums (SHA256SUMS, 669 files): PASS.
 - Protocol and lock files: 47 of 47 present at `experiments/<directory>/`, 47 in PROTOCOLS.md, content and lock dates checked against the repository: PASS.
 - Git commit identifiers of the repository (full or abbreviated): 0: PASS.
@@ -148,7 +148,7 @@ gemma G 123 L/W {'SRRR6': (0, 2), 'C3U4_s84': (10, 0), 'C3U4_s85': (18, 5), 'C3U
 records: main 70560, repeat lookup 11760, repeat COPY 5880
 example step 1 Thursday COPY True A R Thursday B Z Thursday
 example step 8 Thursday COPY True A C Wednesday B U Wednesday
-wrote /tmp/fig3-gln00y22/fig3_offline/fig3.pdf
+wrote /tmp/fig3-25ojxmeu/fig3_offline/fig3.pdf
 mismatches 0
 ```
 
