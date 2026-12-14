@@ -31,9 +31,9 @@
 
 \begin{abstract}
 Can an edited representation be read by other computations and edited again? We separate decodability (the model repeats the edit),
-usability (other computations read the new state) and composability (repeated edits keep a given set of readers right). In two
+usability (other computations read the new state) and composability (repeated edits keep chosen readers right). In two
 encoder--decoder families and four decoder-only models, we edit weekdays and months, applying each edit to its own output without
-re-encoding. At layer 28 of Qwen3~32B, an edit trained only on decoder output let the model copy the target sentence in all
+re-encoding. In Qwen3~32B, an edit trained only on decoder output let the model copy the target sentence in all
 \CLeightythreeQCOneCopy{} trials (three seeds), yet both codebook lookups were right in only \CLeightythreeQCOneMOne; a closed-form state
 edit got the copy and both lookups right in \CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds. On BART-base, the same objective confined to the
 clean-state subspace copied perfectly and agreed with a state readout at step 1, yet no trajectory survived two cycles. For $N$ affinely

@@ -18,7 +18,7 @@ def main():
     out = dict(examples=[])
     for col, m in zip((0.0, 0.51), ('qwen3_32b', 'gemma')):
         e = ex[m]; s1, s2 = e['steps']; y = 0.95
-        axt.text(col, y, f"{MN[m]}, C3-U4 seed {e['editor'].split('_s')[1]} (nineteenth-round scene, new item and template)", fontsize=8, weight='bold', va='top'); y -= 0.17
+        axt.text(col, y, f"{MN[m]}, C3-U4 seed {e['editor'].split('_s')[1]} (new item and template)", fontsize=8, weight='bold', va='top'); y -= 0.17
         axt.text(col, y, f"source day {e['source_day']}; target {s1['target_day']} at steps {s1['step']} and {s2['step']}", fontsize=8, va='top'); y -= 0.15
         for s in (s1, s2):
             ok = s['LKA'] == s['right_LKA'] and s['LKB'] == s['right_LKB']
