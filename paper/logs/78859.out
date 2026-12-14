@@ -1,0 +1,68 @@
+=== scripts/bound_audit.py
+bound_audit hits 60 {'ok': 41, 'violates': 16, 'integer': 3, 'not numeric': 0, 'macro not in claims.yaml': 0} violations ['CLfiftyfourTfiveMonthMax', 'CLfortythreeCOneBeamMax', 'CLfortytwoUnadmittedROneMax', 'CLseventeenDMin', 'CLseventyfourAllCOneDMin', 'CLseventysixNtwoLatentMax', 'CLsixtysixCtxRtwoMax', 'CLthirteenHundredMax', 'CLthirtyfiveStateMax', 'CLthirtythreeRRRBart', 'CLtwentynineBestROneMin', 'CLtwentynineDefPlusMax', 'CLtwentynineDefTfiveMax', 'CLtwentysevenVfiveLo', 'CLtwentythreeAngHi', 'CLtwentythreeEllLo']
+violations outside multi-use ['CLfiftyfourTfiveMonthMax', 'CLfortythreeCOneBeamMax', 'CLfortytwoUnadmittedROneMax', 'CLseventeenDMin', 'CLseventyfourAllCOneDMin', 'CLseventysixNtwoLatentMax', 'CLsixtysixCtxRtwoMax', 'CLthirteenHundredMax', 'CLthirtyfiveStateMax', 'CLthirtythreeRRRBart', 'CLtwentynineBestROneMin', 'CLtwentynineDefPlusMax', 'CLtwentynineDefTfiveMax', 'CLtwentysevenVfiveLo', 'CLtwentythreeAngHi', 'CLtwentythreeEllLo'] round mismatch ['CLfiftyReadMonthStateMin', 'CLfiftyeightWsAltBartHi', 'CLfiftyfourTfiveMonthMax', 'CLfiftysevenAltHi', 'CLfortyoneAsMax', 'CLfortysevenCOneInplaneMax', 'CLfortysixBartDevROne', 'CLfortythreeCOneBeamMax', 'CLfortytwoDMin', 'CLfortytwoROneMin', 'CLfortytwoUnadmittedROneMax', 'CLseventeenDMin', 'CLseventyfiveOffsetOtherMax', 'CLseventyfourAllCOneDMin', 'CLseventyfourAllNtwoMax', 'CLseventyfourCOneDMin', 'CLseventyfourSRRRBelowMax', 'CLseventysixNtwoDecodedMax', 'CLseventysixNtwoLatentMax', 'CLseventythreeOffMax', 'CLseventythreeShareMin', 'CLsixtyfiveOneWayMin', 'CLsixtynineDMin', 'CLsixtynineRtwoMax', 'CLsixtysevenOffBartMax', 'CLsixtysixCtxRtwoMax', 'CLsixtysixSlotOffMin', 'CLsixtythreeAuAltAgree', 'CLtenOtherFFMax', 'CLtenRRRMax', 'CLthirteenEtwoDirMin', 'CLthirteenEtwoRthirtyMax', 'CLthirteenHundredMax', 'CLthirtyDMin', 'CLthirtyResidMax', 'CLthirtyfiveLoReFTBartLow', 'CLthirtyfiveStateMax', 'CLthirtynineDTenMax', 'CLthirtyoneRuleBound', 'CLthirtyoneSlotNminusTwoMax', 'CLthirtysixInstrDMin', 'CLthirtythreeRRRBart', 'CLthirtytwoRhoOtherMin', 'CLtwentyfourCThreeMin', 'CLtwentynineBestROneMin', 'CLtwentynineDefPlusMax', 'CLtwentynineDefTfiveMax', 'CLtwentysevenVfiveLo', 'CLtwentythreeAngHi', 'CLtwentythreeEllLo', 'CLtwentythreeScrAngLo', 'CLtwobRelOtherMax'] both directions []
+  ok CLsixtysixSlotOffMin lower exact 0.9843103036068342 printed 0.98 fmt {:.2f} round None sections/04_instructions.tex 39
+  ok CLsixtynineRtwoMax upper exact 0.0125 printed 0.013 fmt {:.3f} round None sections/04_instructions.tex 42
+  violates CLtwentynineBestROneMin lower exact 0.9875 printed 0.988 fmt {:.3f} round None sections/04_instructions.tex 49
+  ok CLthirtyResidMax upper exact 0.4708990454673767 printed 0.471 fmt {:.3f} round None sections/04_instructions.tex 58
+  ok CLthirtyDMin lower exact 0.975 printed 0.97 fmt {:.2f} round None sections/04_instructions.tex 59
+  ok CLthirtynineDTenMax upper exact 0.021875 printed 0.022 fmt {:.3f} round None sections/04_instructions.tex 67
+  ok CLtwentyfourCThreeMin lower exact 0.98125 printed 0.98 fmt {:.2f} round None sections/04_instructions.tex 77
+  violates CLfiftyfourTfiveMonthMax upper exact 0.34375 printed 0.34 fmt {:.2f} round None sections/04_instructions.tex 84
+  ok CLfiftysevenAltHi upper exact 0.11875 printed 0.12 fmt {:.2f} round None sections/04_instructions.tex 86
+  ok CLthirtyoneSlotNminusTwoMax upper exact 0.16875 printed 0.17 fmt {:.2f} round None sections/05_state_code.tex 20
+  ok CLthirtyoneRuleBound upper exact 0.5 printed 0.50 fmt {:.2f} round None sections/05_state_code.tex 26
+  ok CLfortyoneAsMax upper exact 0.1 printed 0.10 fmt {:.2f} round None sections/05_state_code.tex 29
+  ok CLthirtytwoRhoOtherMin lower exact 0.5260129036479497 printed 0.526 fmt {:.3f} round None sections/05_state_code.tex 35
+  ok CLthirtynineDTenMax upper exact 0.021875 printed 0.022 fmt {:.3f} round None sections/06_detection.tex 17
+  violates CLseventeenDMin lower exact 0.9665271966527197 printed 0.967 fmt {:.3f} round None sections/07_scope.tex 6
+  ok CLseventyfourAllNtwoMax upper exact 0.1375 printed 0.14 fmt {:.2f} round None sections/07_scope.tex 18
+  violates CLseventyfourAllCOneDMin lower exact 0.8375 printed 0.838 fmt {:.3f} round None sections/07_scope.tex 19
+  violates CLfortythreeCOneBeamMax upper exact 0.00625 printed 0.006 fmt {:.3f} round None sections/07_scope.tex 32
+  ok CLseventythreeShareMin lower exact 0.9893014238842909 printed 0.989 fmt {:.3f} round None sections/D_implementation.tex 70
+  violates CLtwentynineDefPlusMax upper exact 0.19375 printed 0.19 fmt {:.2f} round None sections/G_analyses.tex 25
+  violates CLtwentynineDefTfiveMax upper exact 0.38125 printed 0.38 fmt {:.2f} round None sections/G_analyses.tex 26
+  ok CLfortytwoROneMin lower exact 0.971875 printed 0.97 fmt {:.2f} round None sections/G_analyses.tex 41
+  ok CLfortytwoDMin lower exact 0.971875 printed 0.97 fmt {:.2f} round None sections/G_analyses.tex 41
+  violates CLfortytwoUnadmittedROneMax upper exact 0.553125 printed 0.553 fmt {:.3f} round None sections/G_analyses.tex 42
+  violates CLthirtythreeRRRBart lower exact 0.9888888888888889 printed 0.989 fmt {:.3f} round None sections/G_analyses.tex 51
+  ok CLtenRRRMax upper exact 0.6125 printed 0.613 fmt {:.3f} round None sections/G_analyses.tex 67
+  ok CLtenOtherFFMax upper exact 0.45 printed 0.45 fmt {:.2f} round None sections/G_analyses.tex 69
+  violates CLthirtyfiveStateMax upper exact 0.532370665784249 printed 0.53 fmt {:.2f} round None sections/G_analyses.tex 76
+  ok CLthirtyfiveLoReFTBartLow upper exact 0.2580918464129389 printed 0.26 fmt {:.2f} round None sections/G_analyses.tex 77
+  ok CLfortyReaderRRRMin lower exact 0.9750000238418579 printed 0.975 fmt {:.3f} round None sections/G_analyses.tex 114
+  ok CLthirtysixInstrDMin lower exact 0.95 printed 0.95 fmt {:.2f} round None sections/G_analyses.tex 136
+  ok CLfortysixBartDevROne upper exact 0.15625 printed 0.16 fmt {:.2f} round None sections/G_analyses.tex 148
+  ok CLfortysevenCOneInplaneMax upper exact 0.06796628816498343 printed 0.07 fmt {:.2f} round None sections/G_analyses.tex 167
+  ok CLfiftyReadMonthStateMin lower exact 1.0 printed 1.00 fmt {:.2f} round None sections/G_analyses.tex 191
+  ok CLfiftyeightWsAltBartHi upper exact 0.825 printed 0.825 fmt {:.3f} round None sections/G_analyses.tex 262
+  ok CLsixtythreeAuAltAgree lower exact 0.94375 printed 0.94 fmt {:.2f} round None sections/G_analyses.tex 306
+  ok CLsixtysixSlotOffMin lower exact 0.9843103036068342 printed 0.98 fmt {:.2f} round None sections/G_analyses.tex 324
+  violates CLsixtysixCtxRtwoMax upper exact 0.03125 printed 0.031 fmt {:.3f} round None sections/G_analyses.tex 326
+  ok CLsixtynineRtwoMax upper exact 0.0125 printed 0.013 fmt {:.3f} round None sections/G_analyses.tex 335
+  ok CLsixtynineDMin lower exact 0.9625 printed 0.96 fmt {:.2f} round None sections/G_analyses.tex 335
+  ok CLsixtyfiveOneWayMin lower exact 0.99375 printed 0.99 fmt {:.2f} round None sections/G_analyses.tex 342
+  ok CLsixtysevenOffBartMax upper exact 0.006500652361721787 printed 0.01 fmt {:.2f} round None sections/G_analyses.tex 346
+  ok CLseventythreeShareMin lower exact 0.9893014238842909 printed 0.989 fmt {:.3f} round None sections/G_analyses.tex 373
+  ok CLseventythreeOffMax upper exact 0.010665729235269782 printed 0.011 fmt {:.3f} round None sections/G_analyses.tex 374
+  ok CLseventyfourSRRRBelowMax upper exact 0.075 printed 0.075 fmt {:.3f} round None sections/G_analyses.tex 388
+  ok CLseventyfourCOneDMin lower exact 0.90625 printed 0.906 fmt {:.3f} round None sections/G_analyses.tex 389
+  ok CLseventyfiveOffsetOtherMax upper exact 0.07054662148340671 printed 0.071 fmt {:.3f} round None sections/G_analyses.tex 427
+  violates CLseventysixNtwoLatentMax upper exact 0.1625 printed 0.16 fmt {:.2f} round None sections/G_analyses.tex 432
+  ok CLseventysixNtwoDecodedMax upper exact 0.16875 printed 0.17 fmt {:.2f} round None sections/G_analyses.tex 432
+  violates CLtwentysevenVfiveLo lower exact 0.028583499527608806 printed 0.029 fmt {:.3f} round None sections/G_analyses.tex 478
+  ok CLtwobRelOtherMax upper exact 0.16979166666666667 printed 0.17 fmt {:.2f} round None sections/G_analyses.tex 486
+  violates CLtwentythreeEllLo lower exact 0.8487512688996072 printed 0.849 fmt {:.3f} round None sections/G_analyses.tex 558
+  violates CLtwentythreeAngHi upper exact 0.14337477218822006 printed 0.143 fmt {:.3f} round None sections/G_analyses.tex 559
+  ok CLtwentythreeScrAngLo lower exact 0.2529875344640006 printed 0.25 fmt {:.2f} round None sections/G_analyses.tex 560
+  violates CLthirteenHundredMax upper exact 0.0625 printed 0.062 fmt {:.3f} round None sections/G_analyses.tex 582
+  ok CLthirteenEtwoRthirtyMax upper exact 0.0375 printed 0.04 fmt {:.2f} round None sections/G_analyses.tex 591
+  ok CLthirteenEtwoDirMin lower exact 0.99375 printed 0.99 fmt {:.2f} round None sections/G_analyses.tex 594
+ other up to CLfiftysixCosMax sections/05_state_code.tex 7 | ulant) code but not in general (measured, cosines up to \CLfiftysixCosMax), so we o
+ other up to CLthirtyoneRstarTfiveHour sections/05_state_code.tex 23 | tokens, the operators often need more ($r^\star$ up to \CLthirtyoneRstarTfiveHour{} for hou
+ other within CLthirtyfourProbeAbsMax sections/06_detection.tex 35 | inear probe on clean slot encodings does as well (within \CLthirtyfourProbeAbsMax{} on the
+ other within CLthirtyfourDevGainLo sections/06_detection.tex 37 | success rate of the same cell's dev chains comes within \CLthirtyfourDevGainLo--\CLthirt
+ other up to CLthirtyfiveLoReFTBartHigh sections/G_analyses.tex 78 | TBartLow) and letting the higher harmonics drift (up to \CLthirtyfiveLoReFTBartHigh); on T5Ge
+ other less than CLfortyReaderRRRMin sections/G_analyses.tex 116 | C3-U4, whose decoded chains are all correct, and less than \CLfortyReaderRRRMin{} for the
+ other within CLsixtySRRRDistMax sections/G_analyses.tex 278 | stance to the gold state's clean encoding staying within \CLsixtySRRRDistMax{} chords
+ multi CLfortyReaderRRRMin -> CLfortyReaderRRRMinBd bound at [('sections/G_analyses.tex', 114)] plain at [('sections/G_analyses.tex', 116)]

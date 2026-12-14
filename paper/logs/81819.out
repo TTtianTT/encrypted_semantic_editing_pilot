@@ -1,0 +1,20 @@
+=== STEP experiments/round29/ledger29.py (00:46:12)
+ledger29 locks {'A': '6a32b3341', 'A2': 'e0fe91627', 'B': '525f1956c', 'C': 'c110ed4d3', 'C2': '500d8399a'} tests 35 {'as expected': 20, 'not evaluable': 13, 'no expectation': 2}
+=== STEP paper/scripts/predictions_table.py (00:46:14)
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/predictions_table.py", line 514, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/predictions_table.py", line 486, in main
+    ex = x['expected'] + (f" ({render_source(x['round'], x['id'], x['expected_source'])})" if x['expected'] not in ('prediction',) and x['expected_source'] else '')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/predictions_table.py", line 69, in render_source
+    s = re.sub(r'\b(v\d+) plan l\. [\d, \-]+(:?)', lambda m: f'{ORD[m[1]]}-round plan, unit {unit}' + m[2], s)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/re/__init__.py", line 186, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/predictions_table.py", line 69, in <lambda>
+    s = re.sub(r'\b(v\d+) plan l\. [\d, \-]+(:?)', lambda m: f'{ORD[m[1]]}-round plan, unit {unit}' + m[2], s)
+                                                                ~~~^^^^^^
+KeyError: 'v18'
+srun: error: node01: task 0: Exited with exit code 1

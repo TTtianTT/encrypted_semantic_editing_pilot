@@ -1,0 +1,378 @@
+{
+ "note": "Round 30 v1: figs/fig_reuse.pdf, the paper's Figure 1 (full width, 6.75 in, 8 pt). The eighteenth round, units A (Qwen3 32B, layer 28,\nweekday) and A' (Gemma 2 2B, layer 5, weekday and month); confirm29, 160 worlds, plus path.\n(a) One real world (its id is written to generated/fig_reuse.json and printed in the caption): the decoded outputs of C1 (seed 87) and of\n    the closed-form S-RRR-6 after one edit Monday -> Tuesday, read by COPY and by two lookups with different random codebooks. The\n    codebook rows shown are the ones the outputs refer to; the arrows and boxes are a schematic.\n(b) M1 (COPY, LKA and LKB all right from the one edited vector, step 1) per editor and cell; bars: mean over seeds (single bar for the\n    closed form and the clean target); dots: seeds. COPY at step 1 is 1.00 for every editor shown (generated/r29_audit.json).\n(c, d) Mbar_k (all three readers right at every step 1..k) on Qwen3 32B weekday and Gemma 2 2B weekday; C1's R_k (COPY only) dashed.\nRead only from paper/generated/r29_audit.json (r29_audit.py) and the run file for the example texts.",
+ "example": {
+  "world_id": "weekday_c29_0000",
+  "sentence": "The box event is scheduled for Tuesday. Its status is completed. The box is black. There are 11 copies.",
+  "copy_c1": "The box event is scheduled for Tuesday. Its status is completed. The box is black. There are 11 copies.",
+  "copy_srrr": "The box event is scheduled for Tuesday. Its status is completed. The box is black. There are 11 copies.",
+  "lka": {
+   "c1": "J",
+   "srrr": "G"
+  },
+  "lkb": {
+   "c1": "L",
+   "srrr": "T"
+  },
+  "lka_c1_cls": "source",
+  "lkb_c1_cls": "source"
+ },
+ "M1": {
+  "qwen3_32b/weekday": {
+   "C1": [
+    0.04375,
+    0.00625,
+    0.0125
+   ],
+   "SRRR_N2": [
+    0.91875
+   ],
+   "SRRR_N1": [
+    0.99375
+   ],
+   "C3U4": [
+    0.99375,
+    0.99375,
+    0.99375
+   ],
+   "oracle": [
+    0.99375
+   ]
+  },
+  "gemma_A2/weekday": {
+   "C1": [
+    0.0125,
+    0.0125,
+    0.00625
+   ],
+   "SRRR_N2": [
+    0.95
+   ],
+   "SRRR_N1": [
+    0.975
+   ],
+   "C3U4": [
+    0.96875,
+    0.975,
+    0.975
+   ],
+   "oracle": [
+    0.975
+   ]
+  },
+  "gemma_A2/month": {
+   "C1": [
+    0.0125,
+    0.00625,
+    0.00625
+   ],
+   "SRRR_N2": [
+    1.0
+   ],
+   "SRRR_N1": [
+    1.0
+   ],
+   "C3U4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "oracle": [
+    1.0
+   ]
+  }
+ },
+ "Mbar": {
+  "qwen3_32b/weekday": {
+   "C1_s87": [
+    0.04375,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "C1_s88": [
+    0.00625,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "C1_s89": [
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SRRR_N2": [
+    0.91875,
+    0.7125,
+    0.475,
+    0.1375,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SRRR_N1": [
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375
+   ],
+   "C3U4_s87": [
+    0.99375,
+    0.98125,
+    0.98125,
+    0.98125,
+    0.98125,
+    0.98125,
+    0.98125,
+    0.95625,
+    0.8875,
+    0.85625,
+    0.83125,
+    0.78125,
+    0.6125,
+    0.60625
+   ],
+   "C3U4_s88": [
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.98125,
+    0.98125,
+    0.98125,
+    0.98125,
+    0.975,
+    0.975
+   ],
+   "C3U4_s89": [
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375
+   ],
+   "oracle": [
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.99375,
+    0.9875,
+    0.9875,
+    0.9875,
+    0.9875,
+    0.9875,
+    0.9875,
+    0.9875,
+    0.9875,
+    0.9875
+   ]
+  },
+  "gemma_A2/weekday": {
+   "C1_s84": [
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "C1_s85": [
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "C1_s86": [
+    0.00625,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SRRR_N2": [
+    0.95,
+    0.61875,
+    0.275,
+    0.09375,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SRRR_N1": [
+    0.975,
+    0.96875,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625
+   ],
+   "C3U4_s84": [
+    0.96875,
+    0.9625,
+    0.95625,
+    0.95625,
+    0.95625,
+    0.94375,
+    0.94375,
+    0.94375,
+    0.93125,
+    0.91875,
+    0.91875,
+    0.91875,
+    0.9,
+    0.9
+   ],
+   "C3U4_s85": [
+    0.975,
+    0.96875,
+    0.9625,
+    0.9625,
+    0.95625,
+    0.95,
+    0.95,
+    0.94375,
+    0.93125,
+    0.93125,
+    0.93125,
+    0.90625,
+    0.90625,
+    0.9
+   ],
+   "C3U4_s86": [
+    0.975,
+    0.96875,
+    0.9625,
+    0.9625,
+    0.95625,
+    0.95,
+    0.95,
+    0.94375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.93125,
+    0.8375,
+    0.83125
+   ],
+   "oracle": [
+    0.975,
+    0.96875,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625,
+    0.9625
+   ]
+  }
+ }
+}

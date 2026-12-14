@@ -1,0 +1,291 @@
+{
+  "models": [
+    "qwen3_32b",
+    "gemma"
+  ],
+  "renderer_equivalence": {
+    "train_worlds": 96,
+    "mismatches": 0
+  },
+  "replacements": [],
+  "items": {
+    "dev": [
+      "kettle",
+      "violin",
+      "helmet",
+      "ladder",
+      "compass",
+      "blanket",
+      "trophy",
+      "bucket",
+      "candle",
+      "mirror",
+      "wallet",
+      "hammer"
+    ],
+    "conf": [
+      "anchor",
+      "basket",
+      "blender",
+      "cabinet",
+      "camera",
+      "carpet",
+      "drone",
+      "guitar",
+      "jacket",
+      "kayak",
+      "lantern",
+      "magnet",
+      "microscope",
+      "notebook",
+      "pillow",
+      "printer",
+      "rocket",
+      "saddle",
+      "scooter",
+      "telescope",
+      "toaster",
+      "trumpet",
+      "umbrella",
+      "whistle"
+    ]
+  },
+  "families": {
+    "dev": [
+      "The {item} meeting has been booked for",
+      "We expect the {item} shipment to arrive on",
+      "Last week the {item} training was set for",
+      "The team scheduled the {item} launch for"
+    ],
+    "conf": [
+      "Our records show that the {item} review falls on",
+      "According to the newsletter, the {item} workshop takes place on",
+      "After several delays, the {item} inspection was moved to",
+      "The committee agreed to hold the {item} auction on",
+      "In the shared calendar, the {item} demonstration appears on",
+      "Everyone was told that the {item} pickup would happen on",
+      "The final rehearsal with the {item} is planned for",
+      "As noted in the logbook, the {item} repair is due on"
+    ]
+  },
+  "novelty": {
+    "world_files": 64,
+    "item_in_history": [],
+    "family_text_in_history": {
+      "The {item} meeting has been booked for": [],
+      "We expect the {item} shipment to arrive on": [],
+      "Last week the {item} training was set for": [],
+      "The team scheduled the {item} launch for": [],
+      "Our records show that the {item} review falls on": [],
+      "According to the newsletter, the {item} workshop takes place on": [],
+      "After several delays, the {item} inspection was moved to": [],
+      "The committee agreed to hold the {item} auction on": [],
+      "In the shared calendar, the {item} demonstration appears on": [],
+      "Everyone was told that the {item} pickup would happen on": [],
+      "The final rehearsal with the {item} is planned for": [],
+      "As noted in the logbook, the {item} repair is due on": []
+    },
+    "passes": true
+  },
+  "context_overlap_any_earlier_file": {
+    "dev30": 83,
+    "conf30": 163,
+    "test30": 165
+  },
+  "prefix": {
+    "qwen3_32b": {
+      "train_prefixes": 8,
+      "dev30": {
+        "ID": {
+          "scenes": 84,
+          "prefixes": 8,
+          "seen_in_train": 8,
+          "slot_positions": [
+            9
+          ]
+        },
+        "new_item": {
+          "scenes": 84,
+          "prefixes": 12,
+          "seen_in_train": 0,
+          "slot_positions": [
+            9
+          ]
+        },
+        "new_template": {
+          "scenes": 84,
+          "prefixes": 8,
+          "seen_in_train": 0,
+          "slot_positions": [
+            10,
+            11
+          ]
+        },
+        "both_new": {
+          "scenes": 84,
+          "prefixes": 12,
+          "seen_in_train": 0,
+          "slot_positions": [
+            10,
+            11
+          ]
+        }
+      },
+      "conf30": {
+        "ID": {
+          "scenes": 168,
+          "prefixes": 8,
+          "seen_in_train": 8,
+          "slot_positions": [
+            9
+          ]
+        },
+        "new_item": {
+          "scenes": 168,
+          "prefixes": 24,
+          "seen_in_train": 0,
+          "slot_positions": [
+            9
+          ]
+        },
+        "new_template": {
+          "scenes": 168,
+          "prefixes": 8,
+          "seen_in_train": 0,
+          "slot_positions": [
+            12,
+            13,
+            14,
+            16
+          ]
+        },
+        "both_new": {
+          "scenes": 168,
+          "prefixes": 24,
+          "seen_in_train": 0,
+          "slot_positions": [
+            12,
+            13,
+            14,
+            16
+          ]
+        }
+      },
+      "test30": {
+        "ID": {
+          "scenes": 168,
+          "prefixes": 8,
+          "seen_in_train": 8,
+          "slot_positions": [
+            9
+          ]
+        }
+      }
+    },
+    "gemma": {
+      "train_prefixes": 8,
+      "dev30": {
+        "ID": {
+          "scenes": 84,
+          "prefixes": 8,
+          "seen_in_train": 8,
+          "slot_positions": [
+            10
+          ]
+        },
+        "new_item": {
+          "scenes": 84,
+          "prefixes": 12,
+          "seen_in_train": 0,
+          "slot_positions": [
+            10
+          ]
+        },
+        "new_template": {
+          "scenes": 84,
+          "prefixes": 8,
+          "seen_in_train": 0,
+          "slot_positions": [
+            11,
+            12
+          ]
+        },
+        "both_new": {
+          "scenes": 84,
+          "prefixes": 12,
+          "seen_in_train": 0,
+          "slot_positions": [
+            11,
+            12
+          ]
+        }
+      },
+      "conf30": {
+        "ID": {
+          "scenes": 168,
+          "prefixes": 8,
+          "seen_in_train": 8,
+          "slot_positions": [
+            10
+          ]
+        },
+        "new_item": {
+          "scenes": 168,
+          "prefixes": 24,
+          "seen_in_train": 0,
+          "slot_positions": [
+            10
+          ]
+        },
+        "new_template": {
+          "scenes": 168,
+          "prefixes": 8,
+          "seen_in_train": 0,
+          "slot_positions": [
+            13,
+            14,
+            15,
+            17
+          ]
+        },
+        "both_new": {
+          "scenes": 168,
+          "prefixes": 24,
+          "seen_in_train": 0,
+          "slot_positions": [
+            13,
+            14,
+            15,
+            17
+          ]
+        }
+      },
+      "test30": {
+        "ID": {
+          "scenes": 168,
+          "prefixes": 8,
+          "seen_in_train": 8,
+          "slot_positions": [
+            10
+          ]
+        }
+      }
+    }
+  },
+  "sha256": {
+    "dev30": "8a4d53b0a70ecb3aea1c25323965ac4f37b7fccda39e9e4d8ee686f55dd8f77e",
+    "conf30": "ae30e05d813195b72b2377f7f0ec668778c0d5428dee425e89091f7e0f36818a",
+    "test30": "638c7204f96b5d1e407f6369b730b99389a3a6e52cd94e8b3eb682215b79d6d3"
+  },
+  "counts": {
+    "dev30": 336,
+    "conf30": 672,
+    "test30": 168
+  },
+  "examples": {
+    "ID": "The book event is scheduled for Monday. Its status is planned. The book is green. There are 9 copies.",
+    "new_item": "The anchor event is scheduled for Monday. Its status is planned. The anchor is green. There are 9 copies.",
+    "new_template": "Our records show that the book review falls on Monday. Its status is planned. The book is green. There are 9 copies.",
+    "both_new": "Our records show that the anchor review falls on Monday. Its status is planned. The anchor is green. There are 9 copies."
+  }
+}

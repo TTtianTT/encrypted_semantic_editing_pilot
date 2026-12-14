@@ -70,6 +70,21 @@ def lock_e1(models=('gemma',)):
                        'Every trained seed counts in U3 / U4 whether admitted or not; U2 counts the seeds with plus R_1 >= 0.90 on the confirmation worlds.'])
 
 
+def lock_e1b(models):
+    body = lock_e1(models)
+    body.update(unit='E1b', plan='paper/LEAD_ROUND28.md section 5, B101 (second E1 model; prompts, gate and layer rule as E1)',
+                paths='one-way plus and one-way minus, 2N steps, every cell; the rules use the plus path',
+                hypotheses={"U1'": dict(editor='S-RRR-(N-1)', rule='plus path: U_1 >= 0.90 and trajectory share Ubar_2N >= 0.90 (worlds whose PREV answer is pred(x0 + k) at every step k = 1..2N)', expectation='holds'),
+                            'U2': dict(editor='C1 (seeds 87-89)', rule='among the seeds with plus R_1 >= 0.90: U_1 <= 0.20 (plus) in a majority of them (more than half); no such seed: not evaluable', expectation='holds',
+                                       descriptive='source vs echo share of the wrong step-1 answers'),
+                            'U3': dict(editor='C3-U4 (seeds 87-89)', rule='plus path: U_1 >= 0.90 in >= 2 of 3 seeds', expectation='holds'),
+                            "U5'": dict(editor='S-RRR-(N-2)', rule='plus path: trajectory share Ubar_2N <= 0.20', expectation='holds')},
+                descriptive=['U_{2N-1} (per step) for every cell', 'NEXT accuracy (answer = x0 + k + 1) per step'],
+                notes=['Ubar_k replaces U_2N in U1 / U5 because at k = 2N the state answer equals the source answer (round-27 U5).',
+                       'Every trained seed counts in U3; U2 counts the seeds with plus R_1 >= 0.90 on the confirmation worlds.'])
+    return body
+
+
 def lock_e3():
     eds = {}
     for f in sorted((ROOT / 'results/train27/e3').glob('*.json')):
@@ -84,7 +99,7 @@ def lock_e3():
 def main():
     require_slurm(); unit = sys.argv[sys.argv.index('--unit') + 1]; f = ROOT / f'protocol_{unit}.json'
     assert not f.exists(), f'{f.name} exists: a lock is written once'
-    body = {'E2': lock_e2, 'E1': lock_e1, 'E1b': lambda: lock_e1(tuple(sys.argv[sys.argv.index('--models') + 1].split('+'))) | dict(unit='E1b'), 'E3': lock_e3}[unit]()
+    body = {'E2': lock_e2, 'E1': lock_e1, 'E1b': lambda: lock_e1b(tuple(sys.argv[sys.argv.index('--models') + 1].split('+'))), 'E3': lock_e3}[unit]()
     out = dict(locked=True, created=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), **body, sources=sources())
     dump(f, out); print('locked', unit, json.dumps({k: v for k, v in out.items() if k not in ('editors', 'sources', 'models')})[:3000], flush=True)
 

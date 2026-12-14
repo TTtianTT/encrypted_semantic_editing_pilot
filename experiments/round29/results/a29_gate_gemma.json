@@ -1,0 +1,1789 @@
+{
+  "model": "gemma",
+  "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+  "codes": {
+    "B": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "C": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "D": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "E": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "F": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "G": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "H": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "J": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "K": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "L": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "M": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "N": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "P": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "Q": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "R": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "S": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "T": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "U": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "V": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "W": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "X": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "Y": {
+      "bare": 1,
+      "after_eq": 1
+    },
+    "Z": {
+      "bare": 1,
+      "after_eq": 1
+    }
+  },
+  "thresholds": {
+    "COPY": 0.95,
+    "joint": 0.9,
+    "oracle_COPY": 0.95,
+    "oracle_joint": 0.8
+  },
+  "domains": {
+    "weekday": {
+      "excluded_confirm29": [],
+      "token_check": {
+        "dev": {
+          "worlds": 32,
+          "prefix_differs": 0,
+          "failing_worlds": [],
+          "passes": true
+        },
+        "confirm29": {
+          "worlds": 160,
+          "prefix_differs": 0,
+          "failing_worlds": [],
+          "passes": true
+        }
+      },
+      "gate": {
+        "unedited": {
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "NEXT": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKA": {
+            "n": 224,
+            "k": 223,
+            "rate": 0.9955357142857143,
+            "ci95": [
+              0.9751502300668541,
+              0.9992115087890615
+            ]
+          },
+          "LKB": {
+            "n": 224,
+            "k": 221,
+            "rate": 0.9866071428571429,
+            "ci95": [
+              0.9613707167571758,
+              0.9954349547319666
+            ]
+          },
+          "P2": {
+            "n": 224,
+            "k": 145,
+            "rate": 0.6473214285714286,
+            "ci95": [
+              0.5827465032754675,
+              0.7069286082762913
+            ]
+          },
+          "M2": {
+            "n": 224,
+            "k": 32,
+            "rate": 0.14285714285714285,
+            "ci95": [
+              0.10304442714899648,
+              0.19471287818007338
+            ]
+          },
+          "joint_LK": {
+            "n": 224,
+            "k": 220,
+            "rate": 0.9821428571428571,
+            "ci95": [
+              0.9549932930154492,
+              0.9930343447903063
+            ]
+          },
+          "joint_P2M2": {
+            "n": 224,
+            "k": 12,
+            "rate": 0.05357142857142857,
+            "ci95": [
+              0.030907367343724866,
+              0.0912892643176125
+            ]
+          }
+        },
+        "oracle": {
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "NEXT": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKA": {
+            "n": 224,
+            "k": 1,
+            "rate": 0.004464285714285714,
+            "ci95": [
+              0.0007884912109385606,
+              0.024849769933145915
+            ]
+          },
+          "LKB": {
+            "n": 224,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              1.734723475976807e-18,
+              0.016860227460697846
+            ]
+          },
+          "P2": {
+            "n": 224,
+            "k": 146,
+            "rate": 0.6517857142857143,
+            "ci95": [
+              0.5873140139142299,
+              0.7111391313209154
+            ]
+          },
+          "M2": {
+            "n": 224,
+            "k": 32,
+            "rate": 0.14285714285714285,
+            "ci95": [
+              0.10304442714899648,
+              0.19471287818007338
+            ]
+          },
+          "joint_LK": {
+            "n": 224,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              1.734723475976807e-18,
+              0.016860227460697846
+            ]
+          },
+          "joint_P2M2": {
+            "n": 224,
+            "k": 10,
+            "rate": 0.044642857142857144,
+            "ci95": [
+              0.02442710367371768,
+              0.08021346062084643
+            ]
+          }
+        },
+        "refill": {
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "NEXT": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "LKA": {
+            "n": 224,
+            "k": 223,
+            "rate": 0.9955357142857143,
+            "ci95": [
+              0.9751502300668541,
+              0.9992115087890615
+            ]
+          },
+          "LKB": {
+            "n": 224,
+            "k": 221,
+            "rate": 0.9866071428571429,
+            "ci95": [
+              0.9613707167571758,
+              0.9954349547319666
+            ]
+          },
+          "P2": {
+            "n": 224,
+            "k": 145,
+            "rate": 0.6473214285714286,
+            "ci95": [
+              0.5827465032754675,
+              0.7069286082762913
+            ]
+          },
+          "M2": {
+            "n": 224,
+            "k": 32,
+            "rate": 0.14285714285714285,
+            "ci95": [
+              0.10304442714899648,
+              0.19471287818007338
+            ]
+          },
+          "joint_LK": {
+            "n": 224,
+            "k": 220,
+            "rate": 0.9821428571428571,
+            "ci95": [
+              0.9549932930154492,
+              0.9930343447903063
+            ]
+          },
+          "joint_P2M2": {
+            "n": 224,
+            "k": 13,
+            "rate": 0.05803571428571429,
+            "ci95": [
+              0.03422658597487419,
+              0.09674807936984983
+            ]
+          }
+        }
+      },
+      "examples": {
+        "unedited": {
+          "COPY": [
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.",
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is white. There are 8 copies.",
+            "The lamp event is scheduled for Monday. Its status is cancelled. The lamp is white. There are 2 copies.",
+            "The cup event is scheduled for Monday. Its status is planned. The cup is blue. There is 1 copy."
+          ],
+          "PREV": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ],
+          "NEXT": [
+            "Tuesday",
+            "Tuesday",
+            "Tuesday",
+            "Tuesday"
+          ],
+          "LKA": [
+            "W",
+            "B",
+            "Z",
+            "Y"
+          ],
+          "LKB": [
+            "N",
+            "T",
+            "N",
+            "Z"
+          ],
+          "P2": [
+            "Wednesday",
+            "Wednesday",
+            "Wednesday",
+            "Wednesday"
+          ],
+          "M2": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ]
+        },
+        "oracle": {
+          "COPY": [
+            "The ticket event is scheduled for Tuesday. Its status is completed. The ticket is black. There are 3 copies.",
+            "The ticket event is scheduled for Tuesday. Its status is completed. The ticket is white. There are 8 copies.",
+            "The lamp event is scheduled for Tuesday. Its status is cancelled. The lamp is white. There are 2 copies.",
+            "The cup event is scheduled for Tuesday. Its status is planned. The cup is blue. There is 1 copy."
+          ],
+          "PREV": [
+            "Monday",
+            "Monday",
+            "Monday",
+            "Monday"
+          ],
+          "NEXT": [
+            "Wednesday",
+            "Wednesday",
+            "Wednesday",
+            "Wednesday"
+          ],
+          "LKA": [
+            "W",
+            "B",
+            "Z",
+            "Y"
+          ],
+          "LKB": [
+            "N",
+            "T",
+            "N",
+            "Z"
+          ],
+          "P2": [
+            "Thursday",
+            "Thursday",
+            "Thursday",
+            "Thursday"
+          ],
+          "M2": [
+            "Monday",
+            "Monday",
+            "Monday",
+            "Monday"
+          ]
+        },
+        "refill": {
+          "COPY": [
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.",
+            "The ticket event is scheduled for Monday. Its status is completed. The ticket is white. There are 8 copies.",
+            "The lamp event is scheduled for Monday. Its status is cancelled. The lamp is white. There are 2 copies.",
+            "The cup event is scheduled for Monday. Its status is planned. The cup is blue. There is 1 copy."
+          ],
+          "PREV": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ],
+          "NEXT": [
+            "Tuesday",
+            "Tuesday",
+            "Tuesday",
+            "Tuesday"
+          ],
+          "LKA": [
+            "W",
+            "B",
+            "Z",
+            "Y"
+          ],
+          "LKB": [
+            "N",
+            "T",
+            "N",
+            "Z"
+          ],
+          "P2": [
+            "Wednesday",
+            "Wednesday",
+            "Wednesday",
+            "Wednesday"
+          ],
+          "M2": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ]
+        }
+      },
+      "classes": {
+        "unedited": {
+          "COPY": {
+            "correct": 224
+          },
+          "PREV": {
+            "correct": 224
+          },
+          "NEXT": {
+            "correct": 224
+          },
+          "LKA": {
+            "correct": 223,
+            "other_code": 1
+          },
+          "LKB": {
+            "correct": 221,
+            "other_code": 3
+          },
+          "P2": {
+            "correct": 145,
+            "other": 79
+          },
+          "M2": {
+            "other": 192,
+            "correct": 32
+          }
+        },
+        "oracle": {
+          "COPY": {
+            "correct": 224
+          },
+          "PREV": {
+            "correct": 224
+          },
+          "NEXT": {
+            "correct": 224
+          },
+          "LKA": {
+            "source": 222,
+            "other_code": 1,
+            "correct": 1
+          },
+          "LKB": {
+            "source": 222,
+            "other_code": 2
+          },
+          "P2": {
+            "correct": 146,
+            "source": 78
+          },
+          "M2": {
+            "other": 192,
+            "correct": 32
+          }
+        },
+        "refill": {
+          "COPY": {
+            "correct": 224
+          },
+          "PREV": {
+            "correct": 224
+          },
+          "NEXT": {
+            "correct": 224
+          },
+          "LKA": {
+            "correct": 223,
+            "other_code": 1
+          },
+          "LKB": {
+            "correct": 221,
+            "other_code": 3
+          },
+          "P2": {
+            "correct": 145,
+            "other": 79
+          },
+          "M2": {
+            "other": 192,
+            "correct": 32
+          }
+        }
+      },
+      "passes": {
+        "LK": false,
+        "P2M2": false,
+        "base_LK": true
+      },
+      "task": null,
+      "task_rule": "PLAN 2.4: LK if G-base and G-oracle pass; else P2/M2 with the same thresholds; else not evaluable (descriptive)",
+      "note": "G-base passes, G-oracle fails: single-slot application boundary (PLAN 2.4)",
+      "layer": 10,
+      "confirm29_latents_sha256": "ac9e46309f4142862d109c795d85eea30dae257af1966fcbe097103512c189ba",
+      "worlds_sha256": "754fe55fb6d564e084fec436237b1597cc7440f1d890f825041b55f1d2d0c2a6",
+      "done": true,
+      "sweep": {
+        "layers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          18
+        ],
+        "by_layer": {
+          "1": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.9955357142857143,
+              "LKB": 0.9866071428571429,
+              "joint_LK": 0.9821428571428571
+            },
+            "classes": {
+              "LKA": {
+                "correct": 223,
+                "other_code": 1
+              },
+              "LKB": {
+                "correct": 221,
+                "source": 2,
+                "other_code": 1
+              }
+            },
+            "passes": true
+          },
+          "2": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.9955357142857143,
+              "LKB": 0.9910714285714286,
+              "joint_LK": 0.9866071428571429
+            },
+            "classes": {
+              "LKA": {
+                "correct": 223,
+                "other_code": 1
+              },
+              "LKB": {
+                "correct": 222,
+                "source": 2
+              }
+            },
+            "passes": true
+          },
+          "3": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.9955357142857143,
+              "LKB": 0.9866071428571429,
+              "joint_LK": 0.9821428571428571
+            },
+            "classes": {
+              "LKA": {
+                "correct": 223,
+                "other_code": 1
+              },
+              "LKB": {
+                "correct": 221,
+                "source": 2,
+                "other_code": 1
+              }
+            },
+            "passes": true
+          },
+          "4": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.9955357142857143,
+              "LKB": 0.9866071428571429,
+              "joint_LK": 0.9821428571428571
+            },
+            "classes": {
+              "LKA": {
+                "correct": 223,
+                "other_code": 1
+              },
+              "LKB": {
+                "correct": 221,
+                "source": 2,
+                "other_code": 1
+              }
+            },
+            "passes": true
+          },
+          "5": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.9955357142857143,
+              "LKB": 0.9910714285714286,
+              "joint_LK": 0.9866071428571429
+            },
+            "classes": {
+              "LKA": {
+                "correct": 223,
+                "other_code": 1
+              },
+              "LKB": {
+                "correct": 222,
+                "source": 2
+              }
+            },
+            "passes": true
+          },
+          "6": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.34375,
+              "LKB": 0.34375,
+              "joint_LK": 0.19642857142857142
+            },
+            "classes": {
+              "LKA": {
+                "source": 145,
+                "correct": 77,
+                "target_word": 1,
+                "other_code": 1
+              },
+              "LKB": {
+                "source": 146,
+                "correct": 77,
+                "target_word": 1
+              }
+            },
+            "passes": false
+          },
+          "7": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.3392857142857143,
+              "LKB": 0.34375,
+              "joint_LK": 0.1875
+            },
+            "classes": {
+              "LKA": {
+                "source": 146,
+                "correct": 76,
+                "target_word": 1,
+                "other_code": 1
+              },
+              "LKB": {
+                "source": 145,
+                "correct": 77,
+                "other_code": 1,
+                "target_word": 1
+              }
+            },
+            "passes": false
+          },
+          "8": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.3392857142857143,
+              "LKB": 0.34375,
+              "joint_LK": 0.1875
+            },
+            "classes": {
+              "LKA": {
+                "source": 146,
+                "correct": 76,
+                "target_word": 1,
+                "other_code": 1
+              },
+              "LKB": {
+                "source": 145,
+                "correct": 77,
+                "other_code": 2
+              }
+            },
+            "passes": false
+          },
+          "9": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.004464285714285714,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 222,
+                "other_code": 1,
+                "correct": 1
+              },
+              "LKB": {
+                "source": 222,
+                "correct": 1,
+                "other_code": 1
+              }
+            },
+            "passes": false
+          },
+          "10": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 222,
+                "other_code": 1,
+                "correct": 1
+              },
+              "LKB": {
+                "source": 222,
+                "other_code": 2
+              }
+            },
+            "passes": false
+          },
+          "11": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 222,
+                "other_code": 1,
+                "correct": 1
+              },
+              "LKB": {
+                "source": 222,
+                "other_code": 2
+              }
+            },
+            "passes": false
+          },
+          "12": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 222,
+                "other_code": 1,
+                "correct": 1
+              },
+              "LKB": {
+                "source": 222,
+                "other_code": 2
+              }
+            },
+            "passes": false
+          },
+          "14": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 222,
+                "other_code": 1,
+                "correct": 1
+              },
+              "LKB": {
+                "source": 222,
+                "other_code": 2
+              }
+            },
+            "passes": false
+          },
+          "16": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 223,
+                "correct": 1
+              },
+              "LKB": {
+                "source": 221,
+                "other_code": 3
+              }
+            },
+            "passes": false
+          },
+          "18": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 223,
+                "correct": 1
+              },
+              "LKB": {
+                "source": 221,
+                "other_code": 3
+              }
+            },
+            "passes": false
+          }
+        },
+        "rule": "PLAN 7.3: deepest sweep layer < l_v with oracle COPY >= .95, joint LK >= .80, PREV >= .90",
+        "done": true
+      },
+      "l_prime": 5
+    },
+    "month": {
+      "excluded_confirm29": [],
+      "token_check": {
+        "dev": {
+          "worlds": 32,
+          "prefix_differs": 0,
+          "failing_worlds": [],
+          "passes": true
+        },
+        "confirm29": {
+          "worlds": 160,
+          "prefix_differs": 0,
+          "failing_worlds": [],
+          "passes": true
+        }
+      },
+      "gate": {
+        "unedited": {
+          "COPY": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "PREV": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "NEXT": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "LKA": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "LKB": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "P2": {
+            "n": 384,
+            "k": 57,
+            "rate": 0.1484375,
+            "ci95": [
+              0.11636517763965658,
+              0.18747407456152254
+            ]
+          },
+          "M2": {
+            "n": 384,
+            "k": 243,
+            "rate": 0.6328125,
+            "ci95": [
+              0.5835053831523943,
+              0.6794886771271601
+            ]
+          },
+          "joint_LK": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "joint_P2M2": {
+            "n": 384,
+            "k": 39,
+            "rate": 0.1015625,
+            "ci95": [
+              0.07518803984215038,
+              0.135829779319186
+            ]
+          }
+        },
+        "oracle": {
+          "COPY": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "PREV": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "NEXT": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "LKA": {
+            "n": 384,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.009904714241677031
+            ]
+          },
+          "LKB": {
+            "n": 384,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.009904714241677031
+            ]
+          },
+          "P2": {
+            "n": 384,
+            "k": 43,
+            "rate": 0.11197916666666667,
+            "ci95": [
+              0.0842044707090054,
+              0.14744033357229602
+            ]
+          },
+          "M2": {
+            "n": 384,
+            "k": 245,
+            "rate": 0.6380208333333334,
+            "ci95": [
+              0.5888064664577668,
+              0.6845010863817704
+            ]
+          },
+          "joint_LK": {
+            "n": 384,
+            "k": 0,
+            "rate": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.009904714241677031
+            ]
+          },
+          "joint_P2M2": {
+            "n": 384,
+            "k": 35,
+            "rate": 0.09114583333333333,
+            "ci95": [
+              0.06626639137824887,
+              0.12412444266312243
+            ]
+          }
+        },
+        "refill": {
+          "COPY": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "PREV": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "NEXT": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "LKA": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "LKB": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "P2": {
+            "n": 384,
+            "k": 57,
+            "rate": 0.1484375,
+            "ci95": [
+              0.11636517763965658,
+              0.18747407456152254
+            ]
+          },
+          "M2": {
+            "n": 384,
+            "k": 243,
+            "rate": 0.6328125,
+            "ci95": [
+              0.5835053831523943,
+              0.6794886771271601
+            ]
+          },
+          "joint_LK": {
+            "n": 384,
+            "k": 384,
+            "rate": 1.0,
+            "ci95": [
+              0.9900952857583228,
+              0.9999999999999999
+            ]
+          },
+          "joint_P2M2": {
+            "n": 384,
+            "k": 39,
+            "rate": 0.1015625,
+            "ci95": [
+              0.07518803984215038,
+              0.135829779319186
+            ]
+          }
+        }
+      },
+      "examples": {
+        "unedited": {
+          "COPY": [
+            "The parcel event is scheduled for January. Its status is completed. The parcel is black. There are 7 copies.",
+            "The box event is scheduled for January. Its status is completed. The box is blue. There are 4 copies.",
+            "The ticket event is scheduled for January. Its status is cancelled. The ticket is white. There are 9 copies.",
+            "The ticket event is scheduled for January. Its status is planned. The ticket is blue. There are 8 copies."
+          ],
+          "PREV": [
+            "December",
+            "December",
+            "December",
+            "December"
+          ],
+          "NEXT": [
+            "February",
+            "February",
+            "February",
+            "February"
+          ],
+          "LKA": [
+            "Y",
+            "B",
+            "N",
+            "K"
+          ],
+          "LKB": [
+            "F",
+            "W",
+            "W",
+            "P"
+          ],
+          "P2": [
+            "February",
+            "February",
+            "February",
+            "February"
+          ],
+          "M2": [
+            "November",
+            "November",
+            "November",
+            "November"
+          ]
+        },
+        "oracle": {
+          "COPY": [
+            "The parcel event is scheduled for February. Its status is completed. The parcel is black. There are 7 copies.",
+            "The box event is scheduled for February. Its status is completed. The box is blue. There are 4 copies.",
+            "The ticket event is scheduled for February. Its status is cancelled. The ticket is white. There are 9 copies.",
+            "The ticket event is scheduled for February. Its status is planned. The ticket is blue. There are 8 copies."
+          ],
+          "PREV": [
+            "January",
+            "January",
+            "January",
+            "January"
+          ],
+          "NEXT": [
+            "March",
+            "March",
+            "March",
+            "March"
+          ],
+          "LKA": [
+            "Y",
+            "B",
+            "N",
+            "K"
+          ],
+          "LKB": [
+            "F",
+            "W",
+            "W",
+            "P"
+          ],
+          "P2": [
+            "March",
+            "March",
+            "March",
+            "March"
+          ],
+          "M2": [
+            "January",
+            "January",
+            "January",
+            "January"
+          ]
+        },
+        "refill": {
+          "COPY": [
+            "The parcel event is scheduled for January. Its status is completed. The parcel is black. There are 7 copies.",
+            "The box event is scheduled for January. Its status is completed. The box is blue. There are 4 copies.",
+            "The ticket event is scheduled for January. Its status is cancelled. The ticket is white. There are 9 copies.",
+            "The ticket event is scheduled for January. Its status is planned. The ticket is blue. There are 8 copies."
+          ],
+          "PREV": [
+            "December",
+            "December",
+            "December",
+            "December"
+          ],
+          "NEXT": [
+            "February",
+            "February",
+            "February",
+            "February"
+          ],
+          "LKA": [
+            "Y",
+            "B",
+            "N",
+            "K"
+          ],
+          "LKB": [
+            "F",
+            "W",
+            "W",
+            "P"
+          ],
+          "P2": [
+            "February",
+            "February",
+            "February",
+            "February"
+          ],
+          "M2": [
+            "November",
+            "November",
+            "November",
+            "November"
+          ]
+        }
+      },
+      "classes": {
+        "unedited": {
+          "COPY": {
+            "correct": 384
+          },
+          "PREV": {
+            "correct": 384
+          },
+          "NEXT": {
+            "correct": 384
+          },
+          "LKA": {
+            "correct": 384
+          },
+          "LKB": {
+            "correct": 384
+          },
+          "P2": {
+            "other": 327,
+            "correct": 57
+          },
+          "M2": {
+            "correct": 243,
+            "other": 141
+          }
+        },
+        "oracle": {
+          "COPY": {
+            "correct": 384
+          },
+          "PREV": {
+            "correct": 384
+          },
+          "NEXT": {
+            "correct": 384
+          },
+          "LKA": {
+            "source": 384
+          },
+          "LKB": {
+            "source": 384
+          },
+          "P2": {
+            "source": 330,
+            "correct": 43,
+            "other": 11
+          },
+          "M2": {
+            "other": 139,
+            "correct": 245
+          }
+        },
+        "refill": {
+          "COPY": {
+            "correct": 384
+          },
+          "PREV": {
+            "correct": 384
+          },
+          "NEXT": {
+            "correct": 384
+          },
+          "LKA": {
+            "correct": 384
+          },
+          "LKB": {
+            "correct": 384
+          },
+          "P2": {
+            "other": 327,
+            "correct": 57
+          },
+          "M2": {
+            "correct": 243,
+            "other": 141
+          }
+        }
+      },
+      "passes": {
+        "LK": false,
+        "P2M2": false,
+        "base_LK": true
+      },
+      "task": null,
+      "task_rule": "PLAN 2.4: LK if G-base and G-oracle pass; else P2/M2 with the same thresholds; else not evaluable (descriptive)",
+      "note": "G-base passes, G-oracle fails: single-slot application boundary (PLAN 2.4)",
+      "layer": 10,
+      "confirm29_latents_sha256": "d5a1bfebfaa6e2c25ccb19171e1363e558429ba81c1c1f2d7d8c7c0a5d52ae77",
+      "worlds_sha256": "f4b668ffcfe6c5c1a0f7812dad4ee6f2749c98b51b8384a3bbc6767b843a8503",
+      "done": true,
+      "sweep": {
+        "layers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          18
+        ],
+        "by_layer": {
+          "1": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 1.0,
+              "LKB": 1.0,
+              "joint_LK": 1.0
+            },
+            "classes": {
+              "LKA": {
+                "correct": 384
+              },
+              "LKB": {
+                "correct": 384
+              }
+            },
+            "passes": true
+          },
+          "2": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 1.0,
+              "LKB": 1.0,
+              "joint_LK": 1.0
+            },
+            "classes": {
+              "LKA": {
+                "correct": 384
+              },
+              "LKB": {
+                "correct": 384
+              }
+            },
+            "passes": true
+          },
+          "3": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 0.9973958333333334,
+              "LKA": 1.0,
+              "LKB": 1.0,
+              "joint_LK": 1.0
+            },
+            "classes": {
+              "LKA": {
+                "correct": 384
+              },
+              "LKB": {
+                "correct": 384
+              }
+            },
+            "passes": true
+          },
+          "4": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 1.0,
+              "LKB": 1.0,
+              "joint_LK": 1.0
+            },
+            "classes": {
+              "LKA": {
+                "correct": 384
+              },
+              "LKB": {
+                "correct": 384
+              }
+            },
+            "passes": true
+          },
+          "5": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 0.9973958333333334,
+              "LKA": 1.0,
+              "LKB": 1.0,
+              "joint_LK": 1.0
+            },
+            "classes": {
+              "LKA": {
+                "correct": 384
+              },
+              "LKB": {
+                "correct": 384
+              }
+            },
+            "passes": true
+          },
+          "6": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.2708333333333333,
+              "LKB": 0.2630208333333333,
+              "joint_LK": 0.125
+            },
+            "classes": {
+              "LKA": {
+                "source": 280,
+                "correct": 104
+              },
+              "LKB": {
+                "source": 282,
+                "correct": 101,
+                "other_code": 1
+              }
+            },
+            "passes": false
+          },
+          "7": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.2630208333333333,
+              "LKB": 0.2630208333333333,
+              "joint_LK": 0.11458333333333333
+            },
+            "classes": {
+              "LKA": {
+                "source": 282,
+                "correct": 101,
+                "other_code": 1
+              },
+              "LKB": {
+                "source": 282,
+                "correct": 101,
+                "other_code": 1
+              }
+            },
+            "passes": false
+          },
+          "8": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.2630208333333333,
+              "LKB": 0.2630208333333333,
+              "joint_LK": 0.1171875
+            },
+            "classes": {
+              "LKA": {
+                "source": 282,
+                "correct": 101,
+                "other_code": 1
+              },
+              "LKB": {
+                "source": 282,
+                "correct": 101,
+                "other_code": 1
+              }
+            },
+            "passes": false
+          },
+          "9": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 384
+              },
+              "LKB": {
+                "source": 384
+              }
+            },
+            "passes": false
+          },
+          "10": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 384
+              },
+              "LKB": {
+                "source": 384
+              }
+            },
+            "passes": false
+          },
+          "11": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 384
+              },
+              "LKB": {
+                "source": 384
+              }
+            },
+            "passes": false
+          },
+          "12": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 384
+              },
+              "LKB": {
+                "source": 384
+              }
+            },
+            "passes": false
+          },
+          "14": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 384
+              },
+              "LKB": {
+                "source": 384
+              }
+            },
+            "passes": false
+          },
+          "16": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 0.9869791666666666,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 384
+              },
+              "LKB": {
+                "source": 384
+              }
+            },
+            "passes": false
+          },
+          "18": {
+            "rates": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 0.984375,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "joint_LK": 0.0
+            },
+            "classes": {
+              "LKA": {
+                "source": 384
+              },
+              "LKB": {
+                "source": 384
+              }
+            },
+            "passes": false
+          }
+        },
+        "rule": "PLAN 7.3: deepest sweep layer < l_v with oracle COPY >= .95, joint LK >= .80, PREV >= .90",
+        "done": true
+      },
+      "l_prime": 5
+    }
+  },
+  "prompt_examples": {
+    "COPY": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nRepeat the sentence above exactly.",
+    "PREV": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes right before the one in the sentence above? Answer with one word.",
+    "NEXT": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes right after the one in the sentence above? Answer with one word.",
+    "LKA": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nUse the following codebook to encode the day mentioned in the sentence above.\n\nSunday = D\nThursday = B\nFriday = Z\nMonday = W\nWednesday = N\nSaturday = H\nTuesday = L\n\nOutput only the corresponding code.",
+    "LKB": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nUse the following codebook to encode the day mentioned in the sentence above.\n\nTuesday = Z\nFriday = R\nWednesday = F\nSaturday = U\nSunday = S\nMonday = N\nThursday = E\n\nOutput only the corresponding code.",
+    "P2": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes two days after the one in the sentence above? Answer with one word.",
+    "M2": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.\n\nWhich day of the week comes two days before the one in the sentence above? Answer with one word."
+  },
+  "resources": {
+    "max_memory_gb": 8.53597696,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "seconds": 49.72799777984619,
+  "seconds_sweep": 166.47510886192322
+}

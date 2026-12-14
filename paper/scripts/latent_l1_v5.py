@@ -69,12 +69,13 @@ def main():
         out['per_backbone'][bb] = dict(records=pl['records'], cells=len(main_), worlds=len(set(wid)), latent=pl['latent'], naive=pl['naive'],
                                        latent_ci95=[lo, hi], naive_ci95=[nlo, nhi], latent_minus_naive=pl['latent_minus_naive'], locked_verdict=L1['verdict'],
                                        cells_list=sorted(main_))
-        # round 27 B95.3 (descriptive): two-level interval with the cell's operator (method; a trained editor's seed, or one closed-form
+        # round 27 B95.3; round 28 B103: Table 1 prints it (the locked world-cluster interval moves to the seed-ci table). Two-level interval with the cell's operator (method; a trained editor's seed, or one closed-form
         # operator) as the unit, then worlds within it; seed_ci.two_level's procedure (2000, default_rng(3101)).
         meth = {k: p['simulate'][bb]['cells'][k]['method'] for k in main_}; rl, rn = [], []
         for c, tab in main_.items():
             for w, x in tab.items(): rl.append((meth[c], f"{p['simulate'][bb]['cells'][c]['domain']}/{w}", x['pred'] == x['obs'])); rn.append(rl[-1][:2] + (x['naive'] == x['obs'],))
-        out['per_backbone'][bb]['two_level'] = dict(latent=two_level(rl), naive=two_level(rn), units=len(set(meth.values())))
+        uv = lambda R: {u: float(np.mean([v for s, _, v in R if s == u])) for u in sorted(set(meth.values()))}   # round 28 B103: per-unit values (seed-ci table)
+        out['per_backbone'][bb]['two_level'] = dict(latent=two_level(rl), naive=two_level(rn), units=len(set(meth.values())), unit_latent=uv(rl), unit_naive=uv(rn))
         print(bb, 'two-level (operator, then world): latent', [round(v, 4) for v in out['per_backbone'][bb]['two_level']['latent']], 'naive',
               [round(v, 4) for v in out['per_backbone'][bb]['two_level']['naive']], 'units', len(set(meth.values())), flush=True)
         print(bb, 'records', pl['records'], 'cells', len(main_), 'worlds', len(set(wid)), 'latent', round(pl['latent'], 4), 'ci95',

@@ -1,0 +1,297 @@
+{
+  "model": "qwen3_32b",
+  "repo": "Qwen/Qwen3-32B",
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "L": 64,
+  "d": 5120,
+  "encoding": "template-ids, round-27 prompts",
+  "prompt_examples": {
+    "COPY": "<|im_start|>user\n<S>\n\nRepeat the sentence above exactly.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "PREV": "<|im_start|>user\n<S>\n\nWhich day of the week comes right before the one in the sentence above? Answer with one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "NEXT": "<|im_start|>user\n<S>\n\nWhich day of the week comes right after the one in the sentence above? Answer with one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  "domains": {
+    "weekday": {
+      "excluded": {
+        "train": [],
+        "dev": [],
+        "confirm7": []
+      },
+      "token_check": {
+        "train": {
+          "worlds": 96,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 18,
+            "max": 18
+          }
+        },
+        "dev": {
+          "worlds": 32,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 18,
+            "max": 18
+          }
+        },
+        "confirm7": {
+          "worlds": 160,
+          "no_slot": 0,
+          "slot_differs": 0,
+          "prefix_differs": 0,
+          "passes": true,
+          "first_diff_after_slot": {
+            "min": 18,
+            "max": 18
+          }
+        }
+      },
+      "gate": {
+        "COPY": {
+          "n": 224,
+          "k": 224,
+          "rate": 1.0,
+          "ci95": [
+            0.9831397725393022,
+            1.0
+          ]
+        },
+        "PREV": {
+          "n": 224,
+          "k": 208,
+          "rate": 0.9285714285714286,
+          "ci95": [
+            0.8871331519904383,
+            0.9555580816146779
+          ]
+        },
+        "NEXT": {
+          "n": 224,
+          "k": 224,
+          "rate": 1.0,
+          "ci95": [
+            0.9831397725393022,
+            1.0
+          ]
+        },
+        "passes": true,
+        "examples": {
+          "COPY": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.",
+          "PREV": [
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday",
+            "Sunday"
+          ],
+          "NEXT": [
+            "Tuesday",
+            "Tuesday",
+            "Tuesday",
+            "Tuesday.",
+            "Tuesday"
+          ]
+        }
+      },
+      "copy_prev_latent_maxabs": {
+        "28": 0.0,
+        "24": 0.0,
+        "20": 0.0
+      },
+      "oracle": {
+        "28": {
+          "layer": 28,
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 207,
+            "rate": 0.9241071428571429,
+            "ci95": [
+              0.8818340885007196,
+              0.9520791114210099
+            ]
+          },
+          "passes": true
+        },
+        "24": {
+          "layer": 24,
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 208,
+            "rate": 0.9285714285714286,
+            "ci95": [
+              0.8871331519904383,
+              0.9555580816146779
+            ]
+          },
+          "passes": true
+        },
+        "20": {
+          "layer": 20,
+          "COPY": {
+            "n": 224,
+            "k": 224,
+            "rate": 1.0,
+            "ci95": [
+              0.9831397725393022,
+              1.0
+            ]
+          },
+          "PREV": {
+            "n": 224,
+            "k": 209,
+            "rate": 0.9330357142857143,
+            "ci95": [
+              0.8924670221719182,
+              0.9590022451165845
+            ]
+          },
+          "passes": true
+        }
+      },
+      "layer": 28,
+      "layer_rule": "deepest of l_v, l_v-4, l_v-8 passing both oracle checks",
+      "S_l": {
+        "share": 0.9437035231302895,
+        "k": 6
+      },
+      "latents_sha256": {
+        "train": "cee5d009615eecf1589a76b23f82ef7f8cae66e51190c4c55ada58417acb0ce1",
+        "dev": "37f36559d15ecdff8a83eb11c5e4c6a2c9d2c334feb2bd25ffedc636fd7cabee",
+        "confirm7": "eecbd19a26f08767bf689eb6e046ca529da5d887929a29224d2f4c302d4fc082"
+      },
+      "fits_sha256": "824cb739d1ff1bd080ae115dba1652eb691e8585d7a5819d9c5b28fecdcacea1",
+      "srrr_dev_single_plus": {
+        "6": 1.0,
+        "5": 1.0
+      },
+      "editors": {
+        "C1/s87": {
+          "updates": 600,
+          "dev": {
+            "n": 448,
+            "k": 448,
+            "rate": 1.0,
+            "ci95": [
+              0.9914982152573595,
+              0.9999999999999998
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_qwen3_32b_C1_weekday_s87_u600.pt",
+          "sha256": "e2b6d7ba9eb9e7905db9fd82e1126717d89c9f1e47b5c541989c69efe6b6c5c3",
+          "seconds": 158.71951961517334
+        },
+        "C1/s88": {
+          "updates": 600,
+          "dev": {
+            "n": 448,
+            "k": 448,
+            "rate": 1.0,
+            "ci95": [
+              0.9914982152573595,
+              0.9999999999999998
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_qwen3_32b_C1_weekday_s88_u600.pt",
+          "sha256": "f6394253170a0bfbd53d1d50f585ba2cfe3e0ef780c82aa3195d09e6368bc69f",
+          "seconds": 156.91355061531067
+        },
+        "C1/s89": {
+          "updates": 600,
+          "dev": {
+            "n": 448,
+            "k": 448,
+            "rate": 1.0,
+            "ci95": [
+              0.9914982152573595,
+              0.9999999999999998
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_qwen3_32b_C1_weekday_s89_u600.pt",
+          "sha256": "ce61f2f39f53c7571b2b1aa1cbbd07ce4c02599d972027200bd63e0e79a02d1d",
+          "seconds": 149.66729950904846
+        },
+        "C3U4/s87": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_qwen3_32b_C3U4_weekday_s87_u1200.pt",
+          "sha256": "f39a0a5a1651fa09d7b1a40e24e8063173e91ea6df6a2d3bfb81c55844f82304",
+          "seconds": 508.2608289718628
+        },
+        "C3U4/s88": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_qwen3_32b_C3U4_weekday_s88_u1200.pt",
+          "sha256": "2e6747f9e8b8f373b8c31518731207c52a13f64be3874d68b723b7932a540780",
+          "seconds": 502.2435646057129
+        },
+        "C3U4/s89": {
+          "updates": 1200,
+          "dev": {
+            "n": 32,
+            "k": 32,
+            "rate": 1.0,
+            "ci95": [
+              0.8928208017449293,
+              1.0
+            ]
+          },
+          "admitted": true,
+          "path": "local/e1_qwen3_32b_C3U4_weekday_s89_u1200.pt",
+          "sha256": "4a0d485216397e0360871d4139be1dd3c4d4a67dba88c9c9cb74277e7c090158",
+          "seconds": 516.5744771957397
+        }
+      },
+      "done": true
+    }
+  },
+  "resources": {
+    "max_memory_gb": 88.504874496,
+    "device": "NVIDIA B300 SXM6 AC"
+  },
+  "seconds": 2526.301777601242
+}

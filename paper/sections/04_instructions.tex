@@ -1,88 +1,80 @@
-\section{Decoder-trained edits write instructions}\label{sec:instructions}\label{sec:phenomenon}
+\section{Decodable is not usable: decoder-trained edits}\label{sec:instructions}\label{sec:phenomenon}
 
 \begin{table*}[t]\centering\small
 \input{generated/tables/table1.tex}
-\caption{Main results, month, template 0, pooled over the worlds and seeds of one confirmation set per row: value, 95\%
-bootstrap interval (over seeds, then worlds, where a row pools seeds; $^\dagger$: exact Clopper--Pearson interval over the distinct
-worlds, the value being 0 or 1) and
-number $n$ of world--seed records. One-way rows give the path. Further rows: Table~\ref{tab:table1-more}.
-\emph{Status}: confirmed (a directional prediction held), decided (one of the round's locked hypotheses won; Table~\ref{tab:hypotheses}),
-descriptive, gate or reference; the locked test may have used other worlds or seeds.}\label{tab:table1}
+\caption{Main results of the encoder--decoder models, month, template 0, pooled over the worlds and seeds of one confirmation set per
+row: value, 95\% bootstrap interval (over seeds, then worlds, where a row pools seeds; $^\dagger$: exact Clopper--Pearson interval over
+the distinct worlds, the value being 0 or 1) and number $n$ of world--seed records. One-way rows give the path. Further rows:
+Table~\ref{tab:table1-more}. \emph{Status}: confirmed (a directional prediction held), decided (one of the round's locked hypotheses
+won; Table~\ref{tab:hypotheses}), descriptive, gate or reference; the locked test may have used other worlds or seeds.}\label{tab:table1}
 \end{table*}
 
 \paragraph{One decoded step does not certify composition.}\claim{CL1}\claim{CL24}
 C1 is trained so that the decoder outputs the target sentence after one edit, and it does: on month its one-step success is
 \CLoneCOneRoneBartVal{} on BART-base and \CLoneCOneRoneTfiveVal{} on T5Gemma ($n=\CLoneCOneRoneBartN$ each; Table~\ref{tab:table1}).
-Applied a second time it fails in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ and \CLoneCOneRtwoTfiveVal). RRR-16, of the same form but
-fitted on clean encodings, composes for $2N$ steps (\CLoneRRRRtwoNBartVal{} and \CLoneRRRRtwoNTfiveVal), and so does the base operator
-in each of the ten single-template combinations tested. The C1 result holds on five further seeds in
-each of \CLtwentyfourCells{} combinations ($\Rk{2}=\CLtwentyfourSCOneRtwoMax$ in every cell). Nothing in C1's objective asks for more
-than one step, so its failure is permitted; the point is that the usual one-step check cannot tell it apart from an operator that
-composes.
+Applied a second time it fails in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ and \CLoneCOneRtwoTfiveVal), also on five further seeds in
+each of \CLtwentyfourCells{} combinations ($\Rk{2}\le\CLtwentyfourSCOneRtwoMax$). RRR-16, of the same form but fitted on clean
+encodings, composes for $2N$ steps (\CLoneRRRRtwoNBartVal{} and \CLoneRRRRtwoNTfiveVal), as does the base operator in each of the ten
+single-template combinations tested. Nothing in C1's objective asks for more than one step, so its failure is permitted; the point is
+that the usual one-step check cannot tell it apart from an operator that composes.
 
-\paragraph{The edited slot reads as the source state.}\claim{CL2}\claim{CL26}
+\paragraph{The same vector does not serve other readers.}\claim{CL83}
+In the decoder-only models we gave one edited vector to three readers (Section~\ref{sec:setup}): COPY and two lookups in fresh random
+codebooks, on \CLeightythreeN{} new worlds per domain, for Qwen3~32B (weekday, layer 28) and Gemma~2~2B (weekday and month, layer 5).
+C1 is repeated correctly in every world of every seed (\CLeightythreeQCOneCopy{} of \CLeightythreeCOneN{} records in each cell), but
+both lookups are right in only \CLeightythreeQCOneMOne{} of them on Qwen3, and \CLeightythreeGWCOneMOne{} and \CLeightythreeGMCOneMOne{}
+on Gemma~2; the closed-form S-RRR-$(N-1)$, whose output is decoded as well, supports all three readers in \CLeightythreeQSRRRMOne,
+\CLeightythreeGWSRRRMOne{} and \CLeightythreeGMSRRRMOne{} of \CLeightythreeN{} worlds, and every C3-U4 seed in at least
+\CLeightythreeCthreeMOneMin{} (Figure~\ref{fig:fig1}b). The paired gap in $M_1$ between S-RRR-$(N-1)$ and C1 is \CLeightythreeQDelta{}
+[\CLeightythreeQDeltaLo, \CLeightythreeQDeltaHi] on Qwen3 and \CLeightythreeGWDelta{} [\CLeightythreeGWDeltaLo, \CLeightythreeGWDeltaHi]
+and \CLeightythreeGMDelta{} [\CLeightythreeGMDeltaLo, \CLeightythreeGMDeltaHi] on Gemma~2, at least \CLeightythreeDeltaSeedMin{} in every
+seed (two-level intervals over the three C1 seeds and the worlds). Scoring a lookup only when the whole stripped output is the right
+letter, instead of the locked first stand-alone capital, C1's counts become \CLeightythreeQCOneMOneStrict, \CLeightythreeGWCOneMOneStrict{}
+and \CLeightythreeGMCOneMOneStrict{} and those of S-RRR-$(N-1)$ do not change. Reversing the edit direction, S-RRR-$(N-1)$ answers both
+tables right in both directions in at least \CLeightythreeSRRRCFMin{} worlds and C1 in none; C1's answer to table~A does change with
+the direction in \CLeightythreeCOneChangeMin--\CLeightythreeCOneChangeMax{} worlds per seed, so its lookups are not fixed, they are
+wrong. On Qwen3, \CLeightythreeQSrcLo--\CLeightythreeQSrcHi{} of C1's wrong answers to table~A are the source day's code; on Gemma~2 the
+wrong answers spread over other codes, the source and unparsable outputs (source \CLeightythreeGSrcLo--\CLeightythreeGSrcHi). The
+lookups need no clean encoding: the gap is visible from outputs alone. The worlds are new, but the eight objects and the sentence
+template that precede the slot were all in the editors' training data (Section~\ref{sec:scope}).
+
+\paragraph{The edited slot reads as the source state.}\claim{CL2}\claim{CL26}\claim{CL82}
 C1's writes are nearly the same for every source state (median cosine \CLtwoWriteCosSource{} between writes from different sources) and
-unrelated to the change between the clean encodings of source and target (median cosine \CLtwoWriteCosCanon), below the
-\CLtwentysixNullLo--\CLtwentysixNullHi{} of random directions (exploratory). A linear probe trained on clean encodings reads the edited slot as the \emph{source}
-state (median accuracy \CLtwoProbeSource), and so does the readout after one step in \CLtwoSlotStaysBart{} of 160 worlds (BART weekday),
-while the decoder outputs the target. The editor writes an \emph{instruction} that the decoder carries out, not the next state; a second
-application adds the instruction to a latent that is no longer a clean encoding, and the chain breaks.
+unrelated to the change between the clean encodings of source and target (median cosine \CLtwoWriteCosCanon). A linear probe trained on
+clean encodings reads the edited slot as the \emph{source} state (median accuracy \CLtwoProbeSource), and so does the readout after one
+step in \CLtwoSlotStaysBart{} of 160 worlds (BART weekday), while the decoder outputs the target. Asked which day comes right before the
+one in the edited sentence, Gemma~2~2B often names the copied target itself after C1
+(\CLeightytwoCOneEchoWdLo--\CLeightytwoCOneEchoWdHi{} of the worlds on weekday, \CLeightytwoCOneEchoMoLo--\CLeightytwoCOneEchoMoHi{} on
+month; $U_1\le\CLeightytwoCOneUoneMax$), but answers right after a state write (C3-U4: $U_1=\CLeightytwoCthreeUoneMin$ in every seed;
+Appendix~\ref{app:v17}). We read C1's write as an \emph{instruction} that the decoder carries out, to emit a word, rather than the next
+state; this interpretation fits every reader we tried, and a second application adds the instruction to a latent that is no longer a
+clean encoding. Nothing in C1's objective rewards a write the decoder would accept again as input: one nearly constant write changes what
+the decoder emits from every source, whereas a state write must depend on the source and move every harmonic plane of the slot code
+(Section~\ref{sec:fourier}). No constant vector can write states exactly: the increments $c(x+1)-c(x)$ of a state code sum to zero over a
+cycle, a constant $b\ne0$ to $Nb$.
 
-\paragraph{An instruction is not a state the model uses.}\claim{CL82}
-A decoder-only model can feed the edited vector into a computation other than copying. We put the sentence before the request, so that
-the slot's residual is the same whether Gemma~2~2B is asked to repeat the sentence or to name the day (month) right before the one in
-it, and replaced it at layer \CLeightytwoLayer{} by chains of editors fitted or trained on the repeat request alone. Let $U_k$ be the
-share of worlds that, after $k$ steps, name the predecessor of the edited state. After a state write the model uses the new state: the
-state-supervised slot editor gives $U_1=\CLeightytwoCthreeUoneMin$ in every seed, and the closed-form operator at rank $N-1$ is used
-correctly at every step of $2N$ in \CLeightytwoSRRRUtrajMin{} of the worlds. C1, which makes the model repeat the target sentence in
-every world ($R_1=\CLeightytwoCOneROneMin$), leaves $U_1\le\CLeightytwoCOneUoneMax$: on the plus path the model mostly names the copied
-target itself (\CLeightytwoCOneEchoWdLo--\CLeightytwoCOneEchoWdHi{} of the worlds on weekday, \CLeightytwoCOneEchoMoLo--\CLeightytwoCOneEchoMoHi{}
-on month) and rarely the day before the source (at most \CLeightytwoCOneSrcMax). The instruction is to emit a word, not to be in a
-state. A usable first step still does not make a chain: the operator at rank $N-2$ gives $U_1=\CLeightytwoNtwoUoneMin$, but no world is
-answered correctly at every step of $2N$ (Appendix~\ref{app:v17}).
+\paragraph{Where the slot is read matters.}
+At the layer we had used on Gemma~2~2B before (10), the lookups fail even for the clean target: with the slot replaced by the clean
+encoding of the next state, COPY, PREV and NEXT are right in every dev world, but both lookups in \CLeightythreeTenOracleWd{} of
+\CLeightythreeTenDevWd{} (weekday) and \CLeightythreeTenOracleMo{} of \CLeightythreeTenDevMo{} (month), where the tables mostly return
+the original day's code. A dev sweep of the clean target over layers put the last layer at which the lookups pass at
+\CLeightythreeSweepPassMax{} and found none from layer \CLeightythreeSweepZeroFrom{} on, while COPY stays right at every layer up to
+\CLeightythreeSweepMaxLayer; following a rule fixed before the sweep, the confirmation ran at layer 5 (Appendix~\ref{app:v18}). Lookup
+results at layer 10 are therefore not evaluable. Usability depends on where the edit is made relative to the readers; the sweep shows
+that the task is sensitive to the depth of a single-slot replacement, not which positions read the state at which layer.
 
-\paragraph{Why an instruction?}
-Nothing in C1's objective rewards a write that the decoder would accept again as input. One nearly constant write changes what the
-decoder reads from every source state, whereas a state write must depend on the source, rotating every harmonic plane of the slot code
-(Section~\ref{sec:fourier}; Appendix~\ref{app:theory}); we read the instruction as the cheaper solution of the one-step objective,
-which a target encoding the next state rules out (an interpretation).
-\paragraph{Neither form, location nor constraints make it compose.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL42}\claim{CL81}\claim{CL47}\claim{CL51}\claim{CL58}
-Trained with C1's objective, a LoReFT intervention, a full-rank linear map, an MLP and a single optimised vector (at its best learning
-rate) all write instructions (Table~\ref{tab:instr}, Appendix~\ref{app:analyses}). Restricted to the slot, C1 still writes an
-instruction in every seed of the four combinations ($\Rk{2}=\CLsixtysixSlotRtwoMax$, $D=\CLsixtysixSlotDMin$), at least
-\CLsixtysixSlotOffMin{} of it outside the span of the clean codes (Figure~\ref{fig:write}); restricted to the other tokens, it takes the
-first step through the context alone ($R_1=\CLsixtysixCtxROneMin$). Confined to that span (C1-P), it learns on BART-base a first step
-that the readout reads as the next state ($R_1=\CLeightyoneBartPROneMin$, $D\le\CLeightyoneBartPDMax$), but its chains break ($R_2$ from
-\CLeightyoneBartPRtwoLo{} to \CLeightyoneBartPRtwoHi, $\Rk{2N}=\CLeightyonePRtwoNMax$); on T5Gemma, and in a random subspace of the same
-dimension, it does not learn the step, and on Gemma~2 its first step is used in only \CLeightytwoCOnePUoneLo--\CLeightytwoCOnePUoneHi{}
-of the worlds (Appendix~\ref{app:v17}). Trained along chains of four steps, editors become exact inside the horizon and fail past it, a
-step counter (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal). Closure and inversion constraints, which
-use no target encoding, and a frozen probe of the slot given only the target's label are met without writing the state, and no one-way
-chain composes at any weight we tried ($\Rk{2N}=\CLthirtynineRtwoNMax$ under the probe); a norm penalty, input noise and several
-templates leave $\Rk{2}\le\CLsixtynineRtwoMax$ (descriptive). Started from RRR-16 instead of the identity, every objective keeps a
-readout-consistent first step, but without the state target most chains break, and with it not every chain (\CLfiftyeightAllAgainst{}
-of the \CLfiftyeightAllTests{} verdicts against our expectation; Appendices~\ref{app:v13} and~\ref{app:v14}). No constant vector can
-write states exactly: the increments $c(x+1)-c(x)$ of a state code sum to zero over a cycle, a constant $b\ne0$ to $Nb$.
-
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{figs/fig_write.pdf}
-\caption{Where the first step writes, and whether chains compose (BART-base and T5Gemma; means over weekday and month and three
-seeds). Left: share of the first write on the slot inside the span of its clean codes, on the slot outside it, and on the other
-tokens. Right: one-way (filled) and alternating (open) $\Rk{2N}$. C1-slot and C1-ctx: C1 restricted to the slot and to the other
-tokens; C3-U4-slot: the state-supervised editor restricted to the slot; SS-P: the same with its update projected onto the span.
-Only the editors that write inside the span compose.}\label{fig:write}
-\end{figure}
-
-\paragraph{Decoder-only models.}\claim{CL25}\claim{CL68}\claim{CL74}
-A decoder-only model asked to repeat the sentence has the slot's vector replaced in its residual stream after an intermediate layer, so
-every later layer, and its key--value cache, reads the edited vector. On Gemma~2~2B~\citep{gemmateam2024gemma2},
-Gemma~3~12B~\citep{gemmateam2025gemma3}, Mistral-Small~24B~\citep{mistral2025small3} and Qwen3~32B~\citep{qwen2025qwen3}, each in its own
-chat format, the decoder-trained slot editor writes an instruction in all \CLseventyfourAllLocked{} model--domain combinations
-($\Rk{2N}=\CLseventyfourAllCOneRtwoNMax$, seed-median $D$ \CLseventyfourAllCOneDLo--\CLseventyfourAllCOneDHi), and the
-state-supervised slot editor composes in \CLseventyfourAllCthreeCompose{} of its \CLseventyfourAllCthreeN{} seeds, but on Gemma~3
-in \CLseventyfourGthreeWdCthree{} of \CLseventyfourCthreeSeedsPer{} on weekday and \CLseventyfourGthreeMoCthree{} on month
-(Table~\ref{tab:do-summary}). Every locked test held in \CLseventyfourAllReplicate{} of the \CLseventyfourAllLocked{} combinations;
-\CLseventyfourRemovedFail{} of the \CLseventyfourRemovedN{} conditions that the latent pre-check had removed before the lock fail when
-decoded, so every condition holds in only \CLseventyfourAllCondHold{} (Appendices~\ref{app:v15} and~\ref{app:v16}).
-
-\input{generated/tables/do_summary.tex}
+\paragraph{Neither form, location nor constraints make it compose.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL42}\claim{CL81}\claim{CL47}\claim{CL51}\claim{CL58}\claim{CL88}\claim{CL25}\claim{CL68}\claim{CL74}
+Trained with C1's objective, a LoReFT intervention, a full-rank linear map, an MLP and a single optimised vector all write instructions
+(Table~\ref{tab:instr}), and the C1 result holds at every learning rate at which C1 learns the first step (\CLeightyeightHold{} of
+\CLeightyeightEval{} evaluable cells). Restricted to the slot, C1 still writes an instruction in every seed of the four combinations
+($\Rk{2}=\CLsixtysixSlotRtwoMax$, $D=\CLsixtysixSlotDMin$), at least \CLsixtysixSlotOffMin{} of it outside the span of the clean codes
+(Figure~\ref{fig:write}); confined to that span (C1-P), it learns on BART-base a first step that the readout reads as the next state
+($D\le\CLeightyoneBartPDMax$), but its chains break ($\Rk{2N}=\CLeightyonePRtwoNMax$). Trained along chains of four steps, editors become
+exact inside the horizon and fail past it, a step counter (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and
+\CLthreeCOneUfourTfiveVal). Closure and inversion constraints and a frozen probe of the slot given only the target's label are met
+without writing the state ($\Rk{2N}\le\CLthirtynineRtwoNMax$ under the probe). Started from RRR-16 instead of the identity, every
+objective keeps a readout-consistent first step, but without the state target most chains break, and with it not every chain
+(\CLfiftyeightAllAgainst{} of the \CLfiftyeightAllTests{} verdicts against our expectation; Appendices~\ref{app:v13}
+and~\ref{app:v14}). On all four decoder-only models the decoder-trained slot editor writes an instruction in all \CLseventyfourAllLocked{}
+model--domain combinations ($\Rk{2N}=\CLseventyfourAllCOneRtwoNMax$), and the state-supervised one composes in
+\CLseventyfourAllCthreeCompose{} of its \CLseventyfourAllCthreeN{} seeds (Table~\ref{tab:do-summary}).

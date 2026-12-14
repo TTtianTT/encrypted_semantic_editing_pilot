@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  55%|█████▍    | 388/707 [00:00<00:00, 3875.49it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 4347.06it/s]
+E1 token check qwen3_32b weekday {"train": {"worlds": 96, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 18, "max": 18}}, "dev": {"worlds": 32, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 18, "max": 18}}, "confirm7": {"worlds": 160, "no_slot": 0, "slot_differs": 0, "prefix_differs": 0, "passes": true, "first_diff_after_slot": {"min": 18, "max": 18}}}
+E1 gate qwen3_32b weekday 1.0 0.9285714285714286 1.0 {"COPY": "The ticket event is scheduled for Monday. Its status is completed. The ticket is black. There are 3 copies.", "PREV": ["Sunday", "Sunday", "Sunday", "Sunday", "Sunday"], "NEXT": ["Tuesday", "Tuesday", "Tuesday", "Tuesday.", "Tuesday"]}
+E1 oracle qwen3_32b weekday 28 1.0 0.9241071428571429
+E1 oracle qwen3_32b weekday 24 1.0 0.9285714285714286
+E1 oracle qwen3_32b weekday 20 1.0 0.9330357142857143
+/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/experiments/round27/do_prep.py:87: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if k % 25 == 0 or k == updates - 1: hist.append(dict(step=k + 1, loss=float(loss), grad=float(gn), S=len(seq)))
+E1 editor qwen3_32b weekday C1 87 600 1.0 True 159
+E1 editor qwen3_32b weekday C1 88 600 1.0 True 157
+E1 editor qwen3_32b weekday C1 89 600 1.0 True 150
+E1 editor qwen3_32b weekday C3U4 87 1200 1.0 True 508
+E1 editor qwen3_32b weekday C3U4 88 1200 1.0 True 502
+E1 editor qwen3_32b weekday C3U4 89 1200 1.0 True 517

@@ -1,0 +1,35 @@
+=== scripts/minus_diag.py
+editors 61 excluded 7
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/minus_diag.py", line 253, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/minus_diag.py", line 181, in main
+    ops = e.pop('thunk')(); e['diag'], e['W'] = measure(e, ops); e['q'] = quantities(e)
+          ^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v13/lc.py", line 47, in <lambda>
+    be = lambda p: (p, 'load_editor', lambda: (lambda ed: {op: ed[op] for op in ('plus', 'minus')})(load_editor(eng, p)))
+                                                                                                    ^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v13/lib11.py", line 594, in load_editor
+    c = load(path); ed = editors(eng.d, c.get('seed', 42)); ed.load_state_dict(c['editor']); return ed.eval().requires_grad_(False)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.four-domain-worktree/experiments/four_domain_state_coverage_v1/backend.py", line 19, in editors
+    return nn.ModuleDict({op:Editor(d) for op in ('plus','minus')}).cuda().float()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1097, in cuda
+    return self._apply(lambda t: t.cuda(device))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
+    module._apply(fn)
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/nn/modules/module.py", line 934, in _apply
+    module._apply(fn)
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/nn/modules/module.py", line 965, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1097, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                                 ^^^^^^^^^^^^^^
+  File "/dataset1/zailong/envs/peft-sft-lab/lib/python3.12/site-packages/torch/cuda/__init__.py", line 478, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available
+srun: error: Jupyter: task 0: Exited with exit code 1
+FAILED scripts/minus_diag.py

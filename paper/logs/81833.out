@@ -1,0 +1,21 @@
+=== STEP paper/scripts/appendix_tables.py (01:01:40)
+Traceback (most recent call last):
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/appendix_tables.py", line 195, in <module>
+    main()
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/appendix_tables.py", line 187, in main
+    (PAPER / 'generated/supplement').mkdir(parents=True, exist_ok=True); (PAPER / 'generated/supplement/protocol_sha256.md').write_text('\n'.join(supplement_hashes()) + '\n')
+                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/appendix_tables.py", line 180, in supplement_hashes
+    v, _ = variants(f'experiments/{d}/{fn}'); same = v['root'] == v['original']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/paper/scripts/supplement_anon.py", line 50, in variants
+    raw = (REPO / f).read_bytes(); t = raw.decode(); a = anon_text(t); assert a == t or deanon_text(a).encode() == raw, f
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/experiments/round27/protocol.json'
+srun: error: node01: task 0: Exited with exit code 1

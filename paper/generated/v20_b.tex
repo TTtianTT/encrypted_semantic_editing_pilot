@@ -1,0 +1,14 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Experiment B (controlled re-test; Gemma 2 2B weekday, the 168 test30 scenes; layer 5 seen before). C3 and C3-U4 at 1,200 updates, paired seeds 90--92 (same initialisation, batches and paths at both layers), plus path, 14 steps. $R_{14}$: COPY right at every step; PREV$_{14}$, NEXT$_{14}$: that question right at every step; $J_{14}$: all three. Per seed s90/s91/s92.}\label{tab:v20-b}
+\begin{tabular}{llllll}\toprule layer & arm & $R_{14}$ & PREV$_{14}$ & NEXT$_{14}$ & $J_{14}$ \\ \midrule
+5 & C3 & 93/168/0 & 0/8/0 & 0/27/0 & 0/2/0 \\
+5 & C3-U4 & 168/168/168 & 168/111/31 & 168/168/162 & 168/111/25 \\
+5 & clean slot & 168 & 168 & 168 & 168 \\
+10 & C3 & 168/168/168 & 168/168/168 & 168/168/168 & 168/168/168 \\
+10 & C3-U4 & 168/168/168 & 165/143/168 & 162/168/168 & 159/143/168 \\
+10 & clean slot & 168 & 168 & 168 & 168 \\
+-- & true sentence & 168 & 168 & 168 & 168 \\ \midrule
+\multicolumn{6}{p{.9\linewidth}}{$J_{14}$(C3-U4)$-J_{14}$(C3): layer 5 0.599 [0.563, 0.635], layer 10 -0.067 [-0.087, -0.048]} \\
+\multicolumn{6}{p{.9\linewidth}}{difference in differences 0.667 [0.625, 0.708] (scenes; items [0.637, 0.700]); per seed 1.054, 0.798, 0.149} \\ \bottomrule
+\end{tabular}
+\end{table}

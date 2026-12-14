@@ -1,0 +1,306 @@
+{
+  "locked": true,
+  "created": "2026-12-13T06:12:43+00:00",
+  "unit": "A2",
+  "plan": "experiments/round29/PLAN.md section 7.3 (A' at l')",
+  "split": "confirm29",
+  "data": {
+    "gemma": {
+      "month": {
+        "confirm29_latents_sha256": "8683f37ad4dddd2987197669a8de89f5ce585dcdda2abf082ee19a69e11636a8",
+        "worlds_sha256": "f4b668ffcfe6c5c1a0f7812dad4ee6f2749c98b51b8384a3bbc6767b843a8503",
+        "gate": {
+          "layer": 10,
+          "l_prime": 5,
+          "task": null,
+          "passes": {
+            "LK": false,
+            "P2M2": false,
+            "base_LK": true
+          },
+          "gate": {
+            "unedited": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 1.0,
+              "LKB": 1.0,
+              "P2": 0.1484375,
+              "M2": 0.6328125,
+              "joint_LK": 1.0,
+              "joint_P2M2": 0.1015625
+            },
+            "oracle": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.0,
+              "LKB": 0.0,
+              "P2": 0.11197916666666667,
+              "M2": 0.6380208333333334,
+              "joint_LK": 0.0,
+              "joint_P2M2": 0.09114583333333333
+            },
+            "refill": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 1.0,
+              "LKB": 1.0,
+              "P2": 0.1484375,
+              "M2": 0.6328125,
+              "joint_LK": 1.0,
+              "joint_P2M2": 0.1015625
+            }
+          },
+          "token_check": {
+            "dev": true,
+            "confirm29": true
+          },
+          "sweep_l_prime_rule": "PLAN 7.3: deepest sweep layer < l_v with oracle COPY >= .95, joint LK >= .80, PREV >= .90"
+        }
+      },
+      "weekday": {
+        "confirm29_latents_sha256": "44a7cdc562ec4347b68dcdfbff453eab02b7593a8fadbec838600e08ccd459ab",
+        "worlds_sha256": "754fe55fb6d564e084fec436237b1597cc7440f1d890f825041b55f1d2d0c2a6",
+        "gate": {
+          "layer": 10,
+          "l_prime": 5,
+          "task": null,
+          "passes": {
+            "LK": false,
+            "P2M2": false,
+            "base_LK": true
+          },
+          "gate": {
+            "unedited": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.9955357142857143,
+              "LKB": 0.9866071428571429,
+              "P2": 0.6473214285714286,
+              "M2": 0.14285714285714285,
+              "joint_LK": 0.9821428571428571,
+              "joint_P2M2": 0.05357142857142857
+            },
+            "oracle": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.004464285714285714,
+              "LKB": 0.0,
+              "P2": 0.6517857142857143,
+              "M2": 0.14285714285714285,
+              "joint_LK": 0.0,
+              "joint_P2M2": 0.044642857142857144
+            },
+            "refill": {
+              "COPY": 1.0,
+              "PREV": 1.0,
+              "NEXT": 1.0,
+              "LKA": 0.9955357142857143,
+              "LKB": 0.9866071428571429,
+              "P2": 0.6473214285714286,
+              "M2": 0.14285714285714285,
+              "joint_LK": 0.9821428571428571,
+              "joint_P2M2": 0.05803571428571429
+            }
+          },
+          "token_check": {
+            "dev": true,
+            "confirm29": true
+          },
+          "sweep_l_prime_rule": "PLAN 7.3: deepest sweep layer < l_v with oracle COPY >= .95, joint LK >= .80, PREV >= .90"
+        }
+      }
+    }
+  },
+  "editors": {
+    "gemma": {
+      "month": {
+        "layer": 5,
+        "fits_sha256": "5bd852245628651f8e0383c78e962317fcf9d2aaefc66629afb7184136393f4c",
+        "latents_sha256": {
+          "train": "2562dfe0a5885605f4b38adafb52515caa3069a5181fa8946ab3eec5e144d0ad",
+          "dev": "056e0364590959b56b4660e31c6ee82dce4e78a603aec288758d66169ca29f6d",
+          "confirm29": "8683f37ad4dddd2987197669a8de89f5ce585dcdda2abf082ee19a69e11636a8"
+        },
+        "srrr_dev_single": {
+          "11": 1.0,
+          "10": 1.0
+        },
+        "editors": {
+          "C1/s84": {
+            "sha256": "5de50a08f065392d6d95a4657db7f145046c88d99c42e4f4b416d1d6d5995a71",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C1/s85": {
+            "sha256": "379b2f72dd28b9419ad09ccbd6569ec24412a312a5f3e20939595ad0da38249c",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C1/s86": {
+            "sha256": "3b3dce5964d53887d22dcb68864f8e681fc6e5589055e1fc1c355c181327cb5f",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s84": {
+            "sha256": "6df0ebeea887f4de3346f4f345167817a6f8bb8162603671d99255de75dc6f41",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s85": {
+            "sha256": "d0af95e2b57eb8f8c202d0e7d6ef4a6e164cb59e90cf4b1ec1ba2124f8f8a641",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s86": {
+            "sha256": "e6535962275883d51c598febcaebc0c973d33ec7fe7bd2206e2b2028a58f6bc7",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          }
+        }
+      },
+      "weekday": {
+        "layer": 5,
+        "fits_sha256": "2840c01eb8ba5ebc71f079be1d8e5ff82ac7537691781a8ec4424b9dff0617cf",
+        "latents_sha256": {
+          "train": "3996f3e2dae1e5a1711bcec939ed8ba4dfdfbf7bb61eb43d5b74605890952c72",
+          "dev": "5a4795a335c09544fea588a2371c75dffe49d6a4e60a20a2986ccb08d87ec37d",
+          "confirm29": "44a7cdc562ec4347b68dcdfbff453eab02b7593a8fadbec838600e08ccd459ab"
+        },
+        "srrr_dev_single": {
+          "6": 1.0,
+          "5": 1.0
+        },
+        "editors": {
+          "C1/s84": {
+            "sha256": "7e66dab113696e9656e7cf9c5219652827a698fbfab0a4fe6a2a8fe3d82520b9",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C1/s85": {
+            "sha256": "9e955db32eb25fceb2cd51b87593c1d46cb93da40ec25f9f33f7043f4fe77ba8",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C1/s86": {
+            "sha256": "83148864980ba16867627b3ba5a775190b86b8d09284bed973f70fbade4137eb",
+            "updates": 600,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s84": {
+            "sha256": "a5ed308bca75f779a26f7293026236dea04e5f5eb070bb20df31c7b96685b8b9",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s85": {
+            "sha256": "e5d6ee287c3cec1a37e0ba60b7d61bc4080a29bbe24031764024df87a53a947b",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          },
+          "C3U4/s86": {
+            "sha256": "c3ba066abdae29f2305f4d8b6416e0900895281a6f3c4680d70df00f68e908ac",
+            "updates": 1200,
+            "admitted": true,
+            "dev": 1.0
+          }
+        }
+      }
+    }
+  },
+  "hypotheses": {
+    "A1": {
+      "claim": "reuse gap (primary)",
+      "rule": "Delta_s = M1(S-RRR-(N-1)) - M1(C1 seed s), plus path step 1; holds if Delta_s >= 0.50 in >= 2 of 3 seeds and the two-level bootstrap 95% CI lower bound of the seed mean > 0; fails if Delta_s <= 0.20 in >= 2 of 3 seeds; else intermediate",
+      "expectation": "holds"
+    },
+    "A2": {
+      "claim": "decodable but not usable (C1)",
+      "rule": "among C1 seeds with step-1 COPY >= 0.90: joint LK <= 0.20 in more than half; none: not evaluable",
+      "expectation": "holds"
+    },
+    "A3": {
+      "claim": "S-RRR-(N-1) usable",
+      "rule": "M1_1 >= 0.90 and Mbar_2N >= 0.90",
+      "expectation": "holds"
+    },
+    "A4": {
+      "claim": "C3-U4 usable",
+      "rule": "M1_1 >= 0.90 in >= 2 of 3 seeds",
+      "expectation": "holds"
+    },
+    "A5": {
+      "claim": "S-RRR-(N-2) usable once, not composable",
+      "rule": "M1_1 >= 0.90 and Mbar_2N <= 0.20",
+      "expectation": "holds"
+    },
+    "A6": {
+      "claim": "counterfactual direction (S-RRR-(N-1))",
+      "rule": "CF = joint LK correct at plus step 1 and at minus step 1 >= 0.90",
+      "expectation": "holds"
+    }
+  },
+  "measures": {
+    "M1_k": "COPY, LKA and LKB all correct from the same vector h_k",
+    "Mbar_k": "M1 correct at every step 1..k",
+    "J_k": "COPY, PREV, NEXT all correct at every step 1..k",
+    "CF": "joint LK at plus step 1 and minus step 1",
+    "statistics": "two-level bootstrap (seeds, then worlds shared across editors), 2000 resamples, seed 2903; raw k/n; per seed",
+    "subsets": "paired COPY-correct subset (S-RRR-(N-1) and C1 seed s); oracle-solvable subset (oracle k=1 joint LK); auxiliary"
+  },
+  "paths": "plus k = 1..2N (COPY PREV NEXT LKA LKB; + P2 M2 at k = 1), minus k = 1 (all seven tasks); controls: unedited, in-place refill, true target input (+1, -1), oracle patch (plus every k, minus k = 1)",
+  "evaluability": "a (model, domain) cell whose gate task is null is decoded descriptively; its A1-A6 verdicts are reported as descriptive (PLAN 2.4 and 7.1)",
+  "sources": {
+    "a29.py": "e80cb48ac4bb0e9aa7ea70fd3108fec08e4f3ae1558ad534ae500faaafaf8e49",
+    "b29.py": "ac84269d65b6a8946cf9e67600f59cfb72d6b6700ae3219e73c22f8c40d7c3d6",
+    "c29.py": "443b1f1fe7316b1ba0b790ab98bdf10dc1a19ecc28e14918ce65b3cb45ae90c2",
+    "d29.py": "0772f2e1a89dd74e2cd47102bc0b7304981365f0e2a74ab54437b79c37f2c7e0",
+    "gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "job_cpu.slurm": "b5e7db3273e683b452d5f5ba6b67fc8c01b2fec1f9f88248e3f680e094190964",
+    "job_gpu.slurm": "9daaa4a52e89b10f37ba237d4265d89c86b6fe1863a195c447a1d820a4f31c5c",
+    "lib29.py": "e80d048e0ce7d1d2dc6a99180324895dbba727d30ca6e63767be6ea7fb39ad82",
+    "lock29.sh": "ae8fdde5b39dcfbe26ebf8abd40db90d4326427ef3c8c14dcbac8260b6698836",
+    "make29.py": "fb39d172b9db9e61990c098a654a51cebfc98cdc30afa95db3d612a95ddf44a8",
+    "PLAN.md": "b5a82ec5f34f76fbe50646d92b40819338b7955554f0a4779331f01a59d39ab7",
+    "../round27/dlib.py": "7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277",
+    "../round27/do_prep.py": "cc2efee987508880ee2b0d3ac2307d767e9d918490d2b283056d6bd25fa025ae",
+    "../round27/do_run.py": "4208a235df3d8532cae38f3229fce26231989a23a34c3d22b3b7c0fc93c42346",
+    "../round27/do_sim.py": "22b134e13d7b7117f2dab4a601e677f6005e9e1f9d2c05bf05c75b1de1a66fbc",
+    "../round27/e1.py": "72e23e64cf7e6d426c81209f04c50b1fd67073be2cbff8164c0efb405c3bf04b",
+    "../round27/e2.py": "4558fd8a509e1688406da4a5ca8d174870c87ec685cc355f1c45b14a385e3441",
+    "../round27/e3.py": "2407a19f382baaa0c4ca83f73997f08745ca093d9752de9f1690713d9c8e1269",
+    "../round27/gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "../round27/job_cpu.slurm": "ff9fe248961210f5f8a72325d9fbd91c613aa5ca6377c1192c035a3f450df3f6",
+    "../round27/job_gpu.slurm": "99f7804d342d4602e0945751508011cf0a6cce595f8f5b0733a38f0bc6b38bed",
+    "../round27/lcore.py": "ac03691c9130d41c526a8fb2379888b14399e3dd6d3093f85d094c2142bbbd2f",
+    "../round27/ledger27.py": "7d40381a999c65f830eefb64f915fc3eaceb3257843fa429b41d27b41364528b",
+    "../round27/lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "../round27/lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "../round27/lib13.py": "7d1e56b56a61f416b9946e5f7588cea93ae1aa8017c816836bbef6ebcd356f38",
+    "../round27/lib15.py": "e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632",
+    "../round27/lib16.py": "7147efd32efe3a75fe52034f7c13e1fba5426117bde77d3eefd64c521633ed33",
+    "../round27/lib27d.py": "ba58471abc29f8f9ac48b424fc4cea4c85080e2906ea7bb614021981576d9f6a",
+    "../round27/lib27.py": "3e7526767e384e1fa0f1066eff923f08d6367dfd4093e3af448428d94d5ea576",
+    "../round27/lib9.py": "fd012ca0c89159353a5e5bc92b3911c03fe5c33c37aef1d170a6d5eefa8ebf60",
+    "../round27/lock27_e1b.sh": "78eab056f82ac740b47562050c7a70ea44583f24a3c1ab9e881bf2a68ed0bc48",
+    "../round27/lock27.py": "2afeff6669969a7e635ff0c15255611a1a9f4456dc2f37578f9398ec92c3dd7a",
+    "../round27/sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "../round27/sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "../round27/symutil.py": "fdc584b3818ed1ccf903cb5a00b7f51ab04d654002812a7fc57c63ab40c01c24",
+    "../round27/ws13_chains.py": "b7f9c7f343c0eb1fb084ae921dca2ba82dbad4f426e1d6abaf936c9c2ba05f12"
+  }
+}

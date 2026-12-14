@@ -1,4 +1,27 @@
 \section{Supplementary figures}\label{app:figures}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figs/fig1.pdf}
+\caption{Encoder--decoder models (the first figure of earlier versions). (a) Two rank-16 affine edits of the same encoder states both
+decode correctly after one step. The decoder-trained edit (top) leaves the slot at the source state, so the second edit fails; the
+state-writing edit (bottom; the closed-form RRR-16 or the unrolled, state-supervised C3-U4) moves the slot and composes (for C3-U4 on
+the minus path not for every seed, Section~\ref{sec:fourier}). Intermediate states are decoded only to score the chain. (b) BART-base,
+month, one-way plus chains: C1 fails from the second step; RRR-16 and C3-U4 compose.}\label{fig:bartchain}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.6\linewidth]{figs/fig_write.pdf}
+\caption{Where the first step writes, and whether chains compose (BART-base and T5Gemma; means over weekday and month and three
+seeds). Left: share of the first write on the slot inside the span of its clean codes, on the slot outside it, and on the other
+tokens. Right: one-way (filled) and alternating (open) $\Rk{2N}$. C1-slot and C1-ctx: C1 restricted to the slot and to the other
+tokens; C3-U4-slot: the state-supervised editor restricted to the slot; SS-P: the same with its update projected onto the span.
+Only the editors that write inside the span compose.}\label{fig:write}
+\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}
+\caption{(a) Unrolled decoder-trained editors are exact inside their training horizon and fail after it: a step counter. (b) Step-1
+disagreement $D$ against one-way $\Rk{2N}$ (fifth round): $D$ separates the two families but not which
+state-supervised editors compose.}\label{fig:fig5full}\end{figure}
+
+\input{generated/tables/do_summary.tex}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{figs/fig4.pdf}
 \caption{One-way $\Rk{2N}$ against the rank for closed-form operators fitted on all tokens (RRR-$r$) and on the slot only (S-RRR-$r$), on
 the same confirmation worlds; dash-dotted line: $N-1$. FF-$r$ (earlier fits) is drawn where it was evaluated on the same worlds. All

@@ -38,7 +38,9 @@ REPS, SEED = 2000, 3101
 CAP = ('Seed-level uncertainty of the trained-editor results. For each row: the pooled value over (seed, world) units, the value of each seed, '
        'the world-cluster interval used in the main text, and a two-level interval that resamples seeds and then worlds within each seed (2000 '
        'resamples). Where every seed is exactly 0 or 1 the interval is the exact Clopper--Pearson interval over the distinct worlds; $\\dagger$: '
-       'only per-seed values were recorded, so only seeds are resampled.')
+       'only per-seed values were recorded, so only seeds are resampled. Table 1 (L1): the fifth round\'s locked latent-prediction statistic and '
+       'the naive prediction on the same records; the world-cluster interval is the one at the lock, Table~\\ref{tab:table1} prints the two-level '
+       'interval, whose units are the cells\' operators (a trained editor\'s seed or one closed-form operator).')
 
 
 def cp(k, n): return [0.0 if k == 0 else float(_beta.ppf(.025, k, n - k + 1)), 1.0 if k == n else float(_beta.ppf(.975, k + 1, n - k))]
@@ -188,6 +190,21 @@ def locked_rows():
     return out
 
 
+L1J = 'paper/generated/latent_l1_v5.json'
+
+
+def l1_rows():
+    """Round 28 B103: the fifth round's locked L1 statistic (Table 1's latent and naive agreement rows, latent_l1_v5.py): the world-cluster
+    interval of the lock, which Table 1 printed until round 27, beside the two-level interval Table 1 prints now (units: the cells' operators)."""
+    out = []
+    for bb in BB:
+        x = read(L1J)['per_backbone'][bb]; t = x['two_level']
+        for k, lab in (('latent', 'latent prediction (locked L1)'), ('naive', 'naive step-1 prediction (locked L1)')):
+            out.append(dict(source='Table 1 (L1)', editor=lab, backbone=bb, domain='all', path='agreement', seeds=t['units'], pooled=x[k], seed_values=t[f'unit_{k}'],
+                            world_ci=x[f'{k}_ci95'], seed_ci=t[k], every_seed_boundary=False, seed_only=False))
+    return out
+
+
 def f2(v): return pnum(v)
 
 
@@ -202,7 +219,7 @@ def ci(x): return f'[{pnum(x[0], 3) if 0 < x[0] < 1 else pnum(x[0])}, {pnum(x[1]
 
 def main():
     require_slurm()
-    rows = t1_rows() + t2_rows() + locked_rows()
+    rows = t1_rows() + l1_rows() + t2_rows() + locked_rows()
     (PAPER / 'generated/seed_ci.json').write_text(json.dumps(dict(note=__doc__, reps=REPS, seed=SEED, rows=rows), indent=1) + '\n')
     # round 20 B64: a longtable (breaks across pages; the same rows and columns as the float of round 19)
     HEAD = 'source & editor & backbone & domain & path & seeds & pooled & per seed & world-cluster & seed, then world \\\\'
@@ -218,7 +235,7 @@ def main():
     L += ['\\end{longtable}}']
     (PAPER / 'generated/tables/seed_ci.tex').write_text('\n'.join(L) + '\n')
     m = PAPER / 'generated/tables/manifest.json'; man = json.loads(m.read_text()) if m.exists() else {}
-    man['seed_ci'] = dict(script='paper/scripts/seed_ci.py', inputs={f: sha(f) for f in [STJ, ST3J, *WS13.values(), *AU14.values(), *WL14.values(), 'paper/generated/c3u4_minus_v5.json']})
+    man['seed_ci'] = dict(script='paper/scripts/seed_ci.py', inputs={f: sha(f) for f in [STJ, ST3J, *WS13.values(), *AU14.values(), *WL14.values(), 'paper/generated/c3u4_minus_v5.json', L1J]})
     m.write_text(json.dumps(man, indent=1))
     print('seed_ci rows', len(rows), 'by source', {s: sum(1 for r in rows if r['source'] == s) for s in dict.fromkeys(r['source'] for r in rows)},
           'every-seed boundary', sum(r['every_seed_boundary'] for r in rows), flush=True)

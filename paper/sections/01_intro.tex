@@ -1,53 +1,65 @@
 \section{Introduction}\label{sec:intro}
 
-\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig1.pdf}
-\caption{\textbf{Decodable is not composable.} (a) Two rank-16 affine edits of the same encoder states both decode correctly after
-one step. The decoder-trained edit (top) writes an instruction and leaves the slot at the source state, so the second edit fails; the
-state-writing edit (bottom; the closed-form RRR-16 or the unrolled, state-supervised C3-U4) moves the slot and composes (for C3-U4 on
-the minus path not for every seed, Section~\ref{sec:fourier}). Intermediate states are decoded here only to score the chain; a pipeline
-that passes latents on never decodes them. (b) BART-base, month, one-way plus chains: C1 fails from the second step; RRR-16 and C3-U4
-compose.}\label{fig:fig1}
+\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figs/fig_reuse.pdf}
+\caption{\textbf{Decodable is not usable, and usable once is not composable.} (a) Real outputs for one world (Qwen3~32B, layer 28): one
+edit of the slot vector, Monday $\to$ Tuesday, read by a request to repeat the sentence and by two lookups in codebooks of random letters
+that give Tuesday different codes; the boxes and arrows are a schematic. The decoder-trained C1 is repeated correctly, but its lookups
+return other codes (here Monday's in table~A); the closed-form state write S-RRR-6 gets all three. (b) $M_1$, the share of \CLeightythreeN{} new worlds
+in which COPY and both lookups are right from the same edited vector at step 1 (bars: means over seeds; dots: seeds; COPY itself is right
+in every world for every editor shown). Qwen3~32B weekday at layer 28; Gemma~2~2B weekday and month at layer 5. Clean target: the slot
+replaced by the clean encoding of the target state. (c, d) $\bar M_k$, the share of worlds in which all three readers are right at every
+step up to $k$ along a one-way chain (thin green lines: the three C3-U4 seeds; C1 dashed: its copy-only $\Rk{k}$, which breaks at
+the second step). One rank below $N-1$ the closed form is usable at step 1 but in no world over $2N$ steps.}\label{fig:fig1}
 \end{figure*}
 
-Methods that edit a model's internal representations are usually judged by one round trip: apply the edit, decode, check the
-output~\citep{turner2023actadd,zou2023repe,li2023iti,wu2024reft}. Some systems pass representations on without decoding them: a server
-that computes on encrypted representations cannot read them~\citep{chen2022thex}, models can exchange key--value caches instead of
-text~\citep{fu2026c2c}, and reasoning can run in a continuous latent space~\citep{hao2024coconut}. An edit made there may be edited
-again, and what matters is whether edits \emph{compose}: applied $k$ times, an edit should move the represented variable by $k$ steps.
-We measure this where it can be measured exactly: a single-token cyclic attribute of a sentence (a weekday, a month) that a frozen
-encoder--decoder model reconstructs, edited in the encoder states, and the same attribute in the residual stream of decoder-only models.
-As in such a pipeline, each edit is applied to the latent that the previous edit produced, never to a re-encoding; we decode after each
-step only to score the chain. We find three things.
+Take the sentence ``The box event is scheduled for Monday'' and edit a model's internal representation of the day so that it says
+Tuesday. Three questions decide whether the edit is of use inside a system that keeps computing on representations. Does the model now
+repeat the sentence with Tuesday? Can other computations read the same edited vector, for example look Tuesday up in two codebooks that
+give it different codes? And can the edited representation be edited again, so that $k$ edits move the day by $k$? Methods that edit
+internal representations are usually judged by the first question alone~\citep{turner2023actadd,zou2023repe,li2023iti,wu2024reft}.
+Systems that pass representations on without decoding them need the other two: a server that computes on encrypted representations cannot
+read them~\citep{chen2022thex}, models can exchange key--value caches instead of text~\citep{fu2026c2c}, and reasoning can run in a
+continuous latent space~\citep{hao2024coconut}. We call an edit \emph{usable} if other readers of the edited vector see the new state, and
+\emph{composable} if, applied $k$ times, it moves the state by $k$ steps.
 
-\paragraph{Decoder-trained edits write instructions (Section~\ref{sec:instructions}).}\claim{CL1}\claim{CL2}\claim{CL21}\claim{CL29}\claim{CL30}\claim{CL66}\claim{CL74}\claim{CL81}\claim{CL82}
-An editor trained so that the decoder outputs the target sentence after one step does so in every world, yet fails at the second step in
-every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both backbones, $n=\CLoneCOneRtwoBartN$ each), while a closed-form map of the same form,
-fitted on clean encodings, composes (Figure~\ref{fig:fig1}). The edited token still reads as the source state, and asked which day
-comes right before the one in the edited sentence, Gemma~2~2B mostly names the copied target word itself, whereas after a state write it
-names the right day in every world: the editor writes an \emph{instruction} that the decoder carries out, not the next state. No editor
-form, write location, training horizon, algebraic constraint or probe label that we tried makes an editor trained this way from the
-identity compose, in two encoder--decoder families and four decoder-only models; confined to the state subspace, it writes towards the
-next state where it learns the step at all, but its chains still break.
+We measure both where they can be measured exactly: a single-token cyclic attribute of a sentence (a weekday, a month), edited in the
+encoder states of frozen encoder--decoder models that reconstruct the sentence, and in the residual stream of decoder-only models, where
+the same edited vector is read by a request to repeat the sentence, by two codebook lookups, and by questions about the day before and
+after it (Figure~\ref{fig:fig1}a). As in a pipeline that passes latents on, each edit is applied to the latent that the previous edit
+produced, never to a re-encoding; we decode after each step only to score the chain. We find three things.
 
-\paragraph{What composes is a write of the state (Section~\ref{sec:fourier}).}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}\claim{CL59}\claim{CL57}
-The states of a cyclic attribute lie on harmonic planes. A closed-form step fitted on the attribute's token composes from rank $N-1$,
-the least rank an exact step on $N$ states can have, and fails one rank below in all \CLseventysixCombos{} model--domain combinations,
-decoded or replayed in latent space without the decoder (descriptive; Figure~\ref{fig:rank}); at rank $N-1$ it held on every one-way
-chain over ten cycles. Editors trained towards the next state's encoding learn state writes, but these compose only in part:
-\CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} that compose on one-way chains over two cycles fail within four (against
-our expectation), and of the \CLfiftynineSSN{} that compose on alternating chains over two cycles only \CLfiftynineSSHold{} still do at
-four, even when trained on chains as long as the test.
+\paragraph{Decodable is not usable (Section~\ref{sec:instructions}).}\claim{CL1}\claim{CL2}\claim{CL21}\claim{CL29}\claim{CL30}\claim{CL66}\claim{CL74}\claim{CL81}\claim{CL82}\claim{CL83}
+An editor trained so that the decoder outputs the target sentence after one step does so in every world, yet fails at the second step
+in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both encoder--decoder backbones, $n=\CLoneCOneRtwoBartN$ each), while a closed-form map
+of the same form, fitted on clean encodings, composes. Its edited vector is repeated correctly but does not carry the new state to other
+readers: in Qwen3~32B both lookups are right in \CLeightythreeQCOneMOne{} of \CLeightythreeCOneN{} world--seed records, in Gemma~2~2B in
+\CLeightythreeGWCOneMOne{} (weekday) and \CLeightythreeGMCOneMOne{} (month), against \CLeightythreeQSRRRMOne, \CLeightythreeGWSRRRMOne{}
+and \CLeightythreeGMSRRRMOne{} of \CLeightythreeN{} worlds for a closed-form write of the state (Figure~\ref{fig:fig1}b), and asked for
+the day before, the model mostly names the copied word. Every reader we tried is consistent with an \emph{instruction} to emit the target
+word rather than a write of the next state. No editor form, write location, training horizon, constraint or probe label that we tried
+makes an editor trained this way from the identity compose, in two encoder--decoder families and four decoder-only models.
 
-\paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL9}\claim{CL36}\claim{CL59}\claim{CL8}
-Comparing a readout of the edited token with the decoded output after one step flags the instruction writes of every editor that
-learned the step from the identity on the decoder objective alone, and running chains in latent space predicts most decoded outcomes. Neither certifies composition: editors
-trained against a probe of the slot write instructions that pass the step-one check, and decoded chains of two cycles miss failures that
-come later, more often on alternating paths (Figure~\ref{fig:lc2main}).
+\paragraph{What composes is a write of the state (Section~\ref{sec:fourier}).}\claim{CL94}\claim{CL95}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}\claim{CL57}\claim{CL84}\claim{CL85}
+A closed-form step fitted on the attribute's token composes from rank $N-1$, the least rank an exact step on $N$ states can have, and
+fails one rank below in all \CLseventysixCombos{} model--domain combinations; at rank $N-1$ its copies stayed right on every one-way
+chain we ran (to ten cycles in the original configuration). One rank lower the write is usable once but does not compose: all three readers are right at the first step in
+\CLeightyfourQNtwoMOne, \CLeightyfourGWNtwoMOne{} and \CLeightyfourGMNtwoMOne{} of \CLeightythreeN{} worlds, and at every step up to
+$2N$ in none (Figure~\ref{fig:fig1}c,d). Learned editors write the state when a loss pulls their output toward the next state's
+encoding; in paired two-by-two experiments on Gemma~2~2B this loss was needed for the gain over $2N$ steps, and at layer 5, unlike layer 10, so was
+training on unrolled chains (against our expectation; the same contrast held on identical scenes). Learned state writes still compose only
+in part: \CLfiftythreeSSFail{} of the \CLfiftythreeSSN{} that compose on one-way chains over two cycles fail within four (against our
+expectation), alternating chains decay further, and on new scenes they lose lookups between two passes over identical inputs.
+
+\paragraph{Short checks screen but do not certify (Section~\ref{sec:prediction}).}\claim{CL94}\claim{CL9}\claim{CL36}\claim{CL59}\claim{CL8}\claim{CL87}
+Comparing a readout of the edited token with the decoded output, or asking a question about the edited attribute, flags the instruction
+writes of every editor that learned the step from the identity on the decoder objective alone. Neither certifies composition: decoded
+chains of two cycles miss failures that come later, more often on alternating paths, and a trained state writer whose copies stay right
+for $2N$ steps can lose the lookups between two passes over the same day (confirmed on Qwen3; on Gemma~2 only the existence).
 
 \paragraph{Protocol and scope.}\claim{CL37}
 Each of \CLmetaRounds{} rounds was planned after the previous one and committed its predictions, thresholds and decision rules to the
-repository before decoding any of its confirmation chains (two re-analyses of earlier chains aside); the lock is ours, and
-Appendix~\ref{app:protocol} lists every verdict, including those against our expectation and the conditions removed before a lock. The
-evidence covers single-token attributes, two encoder--decoder families and four decoder-only models of three families; edits that must
-look content up elsewhere in the sentence did not compose, and every construction that composes uses clean encodings of the candidate
-states (Section~\ref{sec:scope}).
+repository before decoding its confirmation chains; the lock is ours, and Appendix~\ref{app:protocol} lists every verdict, including
+those against our expectation, the amendments, and the conditions removed before a lock. The evidence covers single-token attributes,
+two encoder--decoder families and four decoder-only models of three families, at the layers we edited, and lookups compared only on the
+models and layers where we ran them; edits that must look content up elsewhere in the sentence did not compose, and every
+construction that composes uses clean encodings of the candidate states (Section~\ref{sec:scope}).

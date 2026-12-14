@@ -1,0 +1,286 @@
+{
+ "locked": true,
+ "round": 31,
+ "written": "before any conf31 editor output and before any experiment-B layer-10 editor output",
+ "data": {
+  "conf31": "29cfe469c54b3b3b973684bf296c80f0662524f2c8b4927b7f98c11af42792da",
+  "dev31": "f98a08268c5d27833e4314f264f49938bd0ec5a10269258c33a7848794fe875b",
+  "test30": "638c7204f96b5d1e407f6369b730b99389a3a6e52cd94e8b3eb682215b79d6d3",
+  "qwen3_32b_conf31_codes": "5550abbdac43d64fe7c3ee4cf8fd217c58b2ca0ba9bd2787994441d3bc115a4d",
+  "gemma_conf31_codes": "a6f809cea5d50daf2a5e4e1fbfa711c53e18a13a6186bf73eb4f065113f7e565"
+ },
+ "code": {
+  "experiments/round31/lib31.py": "ba09cb51247fd93c3a7a01567dc37e455e21ab96326fad0e2aa650e45e9d34d4",
+  "experiments/round31/prep31.py": "afb64025beafff732a0d3c78698ceb5eab2d3499eb6d7e0c855860c8b95f224c",
+  "experiments/round31/a31.py": "ebe0163cd8928522d08070bbb66310a8f865ca889a86a88660032f82f7c992da",
+  "experiments/round31/b31.py": "049a54e63d23774e4dc706a05daa2210e1791083f6122b9ffefa54c5ad5d3f7d",
+  "experiments/round31/lock31.py": "86f28e9717ac19bc866188807be58a12c326cf31515dd9709db7cab356e48b03",
+  "experiments/round31/job_gpu.slurm": "6e9fd6f0f7a657bf3d46e9d1dad3c5e302ba0ce61bc40ec61b96bb38431edf4f",
+  "experiments/round31/job_steps.slurm": "04c9e0f5e4f46490812f9dea95a9bc3b3e6b078241058d34d70219ae70547c14",
+  "experiments/round31/PLAN.md": "94167516777121da916e1832e912cc7d5e753aa6d30ed4608a1bb39b09bb1484",
+  "experiments/round30/lib30.py": "e55ac18b686b269ca72a23547e7f70d76ce3f51893f20802908117c133d6f41b",
+  "experiments/round30/prep30.py": "af974d8c3017b062a330f6f9528288725219b428c275ad04ff90ed68ec834272",
+  "experiments/round30/p1a.py": "8d862b54ab4fec972cfb388e9d02284f25567561b5af19a435d2c2cebb21084a",
+  "experiments/round29/lib29.py": "e80d048e0ce7d1d2dc6a99180324895dbba727d30ca6e63767be6ea7fb39ad82",
+  "experiments/round29/a29.py": "e80cb48ac4bb0e9aa7ea70fd3108fec08e4f3ae1558ad534ae500faaafaf8e49",
+  "experiments/round27/lib27d.py": "ba58471abc29f8f9ac48b424fc4cea4c85080e2906ea7bb614021981576d9f6a",
+  "experiments/round27/lib16.py": "7147efd32efe3a75fe52034f7c13e1fba5426117bde77d3eefd64c521633ed33",
+  "experiments/round27/symutil.py": "fdc584b3818ed1ccf903cb5a00b7f51ab04d654002812a7fc57c63ab40c01c24"
+ },
+ "editors": {
+  "qwen3_32b": {
+   "SRRR6": "824cb739d1ff1bd080ae115dba1652eb691e8585d7a5819d9c5b28fecdcacea1",
+   "C3U4_s87": "f39a0a5a1651fa09d7b1a40e24e8063173e91ea6df6a2d3bfb81c55844f82304",
+   "C3U4_s88": "2e6747f9e8b8f373b8c31518731207c52a13f64be3874d68b723b7932a540780",
+   "C3U4_s89": "4a0d485216397e0360871d4139be1dd3c4d4a67dba88c9c9cb74277e7c090158"
+  },
+  "gemma": {
+   "SRRR6": "2840c01eb8ba5ebc71f079be1d8e5ff82ac7537691781a8ec4424b9dff0617cf",
+   "C3U4_s84": "a5ed308bca75f779a26f7293026236dea04e5f5eb070bb20df31c7b96685b8b9",
+   "C3U4_s85": "e5d6ee287c3cec1a37e0ba60b7d61bc4080a29bbe24031764024df87a53a947b",
+   "C3U4_s86": "c3ba066abdae29f2305f4d8b6416e0900895281a6f3c4680d70df00f68e908ac"
+  }
+ },
+ "layers": {
+  "qwen3_32b": 28,
+  "gemma": 5
+ },
+ "models": {
+  "qwen3_32b": "Qwen3-32B (thinking off)",
+  "gemma": "Gemma 2 2B (instruction-tuned)"
+ },
+ "model_resources": {
+  "qwen3_32b": {
+   "max_memory_gb": 68.710794752,
+   "device": "NVIDIA B300 SXM6 AC"
+  },
+  "gemma": {
+   "max_memory_gb": 8.340235264,
+   "device": "NVIDIA B300 SXM6 AC"
+  }
+ },
+ "dev_gates": {
+  "qwen3_32b": {
+   "passes": true,
+   "controls": {
+    "unedited": {
+     "COPY": 1.0,
+     "LKA": 1.0,
+     "LKB": 1.0,
+     "joint": 1.0
+    },
+    "true_target": {
+     "COPY": 1.0,
+     "LKA": 1.0,
+     "LKB": 1.0,
+     "joint": 1.0
+    },
+    "refill": {
+     "COPY": 1.0,
+     "LKA": 1.0,
+     "LKB": 1.0,
+     "joint": 1.0
+    },
+    "transplant": {
+     "COPY": 1.0,
+     "LKA": 1.0,
+     "LKB": 1.0,
+     "joint": 1.0
+    }
+   },
+   "decoder_equality": {
+    "n": 24,
+    "equal": {
+     "COPY": 24,
+     "PREV": 24,
+     "NEXT": 24,
+     "LKA": 24,
+     "LKB": 24
+    }
+   }
+  },
+  "gemma": {
+   "passes": true,
+   "controls": {
+    "unedited": {
+     "COPY": 1.0,
+     "LKA": 0.9821428571428571,
+     "LKB": 0.9642857142857143,
+     "joint": 0.9464285714285714
+    },
+    "true_target": {
+     "COPY": 1.0,
+     "LKA": 1.0,
+     "LKB": 1.0,
+     "joint": 1.0
+    },
+    "refill": {
+     "COPY": 1.0,
+     "LKA": 0.9821428571428571,
+     "LKB": 0.9821428571428571,
+     "joint": 0.9642857142857143
+    },
+    "transplant": {
+     "COPY": 1.0,
+     "LKA": 1.0,
+     "LKB": 1.0,
+     "joint": 1.0
+    }
+   },
+   "decoder_equality": {
+    "n": 24,
+    "equal": {
+     "COPY": 24,
+     "PREV": 24,
+     "NEXT": 24,
+     "LKA": 24,
+     "LKB": 24
+    }
+   }
+  }
+ },
+ "generation": {
+  "greedy": true,
+  "max_new": {
+   "COPY": 64,
+   "LKA": 8,
+   "LKB": 8,
+   "PREV": 16,
+   "NEXT": 16
+  },
+  "batch_size": 48,
+  "lookups_primary_max_new": 8
+ },
+ "experiment_A": {
+  "prediction": "D > 0 on each model: more scenes lose both lookups between laps (lap 1 all right, lap 2 some wrong) than gain them",
+  "primary": "D = mean over the three C3-U4 seeds of (L - W) / 168, L and W counted inside G",
+  "G": "clean slot COPY LKA LKB right at all 14 steps and S-RRR-6 and the three C3-U4 seeds COPY right at all 14 steps",
+  "bootstrap": {
+   "unit": "item (8 scenes each), shared across models, seeds, editors and laps",
+   "reps": 5000,
+   "seed": 3105,
+   "ci": "95% percentile"
+  },
+  "sensitivity": [
+   "leave one family out",
+   "two-way item x family bootstrap (seed 3106)",
+   "per editor filter",
+   "common in-table subset"
+  ],
+  "confirmation_rule": "both models pass the dev31 and conf31 gates; on each model D CI lower bound > 0 and L > W for at least two of three seeds",
+  "otherwise": "existence statement only if some L > 0; G empty: not evaluable",
+  "noise": "repeat subset (item rank + family rank) % 8 == 0: chain recomputation, batch-size-1 and subset-batch decoding; material if > 2% of lookup records differ or the subset L or W of an editor changes -> existence statements only",
+  "truncation_trigger": "more than half of the lap-2 lookup errors of the L scenes (three C3-U4 seeds pooled) truncated -> every lookup of that model decoded again at 64 tokens; sensitivity only",
+  "semantic_claim": "only with in-table wrong-code evidence; otherwise output-protocol failure"
+ },
+ "experiment_B": {
+  "editors": {
+   "L5/C3/s90": "45794612d53dcc6e1f4d88b4617a155d654db4e726e45a474eb42c8da49efca8",
+   "L5/C3/s91": "72c7522440b821b1016ec56c8ff963782a1b24ab3d07619072b299818e20c967",
+   "L5/C3/s92": "20de6957a63b507eb394d9fa6a071afef0d4d2d27002c08b0b1fa14188fb7041",
+   "L5/C3U4/s90": "492a7544717cf23c1657dcfbe5490d2f252a6442bb0e51310b20a332999cdbba",
+   "L5/C3U4/s91": "2de01601d4667fc3459d0446747ba015f9ed2ecca0661952fa59d58b4034473b",
+   "L5/C3U4/s92": "c2b69eb499e4bd4910f5bc6eec3998d64dabe550727d37dcf471e7f07994ce9d",
+   "L10/C3/s90": "1a033a6c802f6ba7e1c57e0963d917b7c439f69dfe01d2c2517f64cc7bcc6af6",
+   "L10/C3/s91": "c1a1a06ac0f90bbb52d2703c305c52d4e19918686b2c27b79ddd2d2b670b8c7c",
+   "L10/C3/s92": "f926e09099409c3cf806af05f358b5558627d9698ac01e967ab17a7d29c1eb25",
+   "L10/C3U4/s90": "8f516623cfbf309ea597d3bf6c2c4c54e873d224e25e6ff4aa2275c43b683c11",
+   "L10/C3U4/s91": "90ec1adcfaaa8b9bba046fb97d1cee3f6e9a150a51a36dbaadf68bfe52a34201",
+   "L10/C3U4/s92": "9361fd2bd69c43b0aff74e4d782eff3515cf10e917f0d2b369c6487476cd8c33"
+  },
+  "L10_codes": "f758f6f0ecbae7e29436d776fb5d2f4d57359b3f60397f6a440f2b05d32156a3",
+  "L5_codes": "1889cd6b667590a714b676550b74a8af9b2e931cf8936e57af0f9961b9b59e81",
+  "checks": {
+   "train_worlds_equal": true,
+   "train_pos_equal": true,
+   "train_layers": {
+    "L5": 5
+   },
+   "b29_files": {
+    "C3/s90": {
+     "sha_ok": true,
+     "layer": 10,
+     "updates": 1200
+    },
+    "C3/s91": {
+     "sha_ok": true,
+     "layer": 10,
+     "updates": 1200
+    },
+    "C3/s92": {
+     "sha_ok": true,
+     "layer": 10,
+     "updates": 1200
+    },
+    "C3U4/s90": {
+     "sha_ok": true,
+     "layer": 10,
+     "updates": 1200
+    },
+    "C3U4/s91": {
+     "sha_ok": true,
+     "layer": 10,
+     "updates": 1200
+    },
+    "C3U4/s92": {
+     "sha_ok": true,
+     "layer": 10,
+     "updates": 1200
+    }
+   },
+   "p1a_files": {
+    "C3/s90": {
+     "sha_ok": true,
+     "layer": 5,
+     "updates": 1200
+    },
+    "C3/s91": {
+     "sha_ok": true,
+     "layer": 5,
+     "updates": 1200
+    },
+    "C3/s92": {
+     "sha_ok": true,
+     "layer": 5,
+     "updates": 1200
+    },
+    "C3U4/s90": {
+     "sha_ok": true,
+     "layer": 5,
+     "updates": 1200
+    },
+    "C3U4/s91": {
+     "sha_ok": true,
+     "layer": 5,
+     "updates": 1200
+    },
+    "C3U4/s92": {
+     "sha_ok": true,
+     "layer": 5,
+     "updates": 1200
+    }
+   },
+   "render_equal_round27": true,
+   "pos_equal_round30": true,
+   "L10_codes": {
+    "path": "local/gemma_test30_L10_codes.pt",
+    "sha256": "f758f6f0ecbae7e29436d776fb5d2f4d57359b3f60397f6a440f2b05d32156a3"
+   },
+   "dtype": "torch.bfloat16",
+   "model_path": "/dataset1/zailong/models/gemma-2-2b-it",
+   "resources": {
+    "max_memory_gb": 8.462149632,
+    "device": "NVIDIA B300 SXM6 AC"
+   }
+  },
+  "measure": "J14 per scene; DiD = mean over seeds of [J14(C3U4) - J14(C3)] at L5 minus at L10",
+  "expectation": "DiD > 0 (layer 5 seen; controlled re-test)",
+  "bootstrap": {
+   "unit": "scene",
+   "reps": 5000,
+   "seed": 3106,
+   "sensitivity": "old-item clusters (seed 3107)"
+  }
+ },
+ "deviations": "recorded in DEVIATIONS.md with reasons; technical faults rerun with the original records kept; no other change after this lock"
+}

@@ -1,0 +1,17 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Experiment A (locked; new items, templates and codebooks; 168 scenes per model). Inside $G$ (clean slot right on COPY and both lookups at every step 1--14, and S-RRR-6 and the three C3-U4 seeds copying right at every step), the scenes by whether both lookups are right at every step of lap 1 (steps 1--7) and of lap 2 (8--14). $L$ = lap 1 right, lap 2 wrong; $W$ = the reverse; cond.\ = $L/(\#(1,1)+L)$. $D$ = mean over the C3-U4 seeds of $(L-W)/168$ with the item-bootstrap 95\% interval (5,000 replicates).}\label{tab:v20-a}
+\begin{tabular}{llrrrrrrr}\toprule model & editor & $|G|$ & (1,1) & $L$ & $W$ & (0,0) & cond. & $(L-W)/168$ \\ \midrule
+Qwen3 32B (L28) & S-RRR-6 & 130 & 101 & 0 & 0 & 29 & 0.00 & 0.000 \\
+Qwen3 32B (L28) & C3-U4 s87 & 130 & 20 & 75 & 0 & 35 & 0.79 & 0.446 \\
+Qwen3 32B (L28) & C3-U4 s88 & 130 & 95 & 16 & 0 & 19 & 0.14 & 0.095 \\
+Qwen3 32B (L28) & C3-U4 s89 & 130 & 108 & 8 & 0 & 14 & 0.07 & 0.048 \\
+\multicolumn{9}{p{.95\linewidth}}{\quad $D=0.196$ [0.163, 0.230]; two-way [0.139, 0.254]; leave one family out 0.186--0.209; $D$ minus S-RRR-6 0.196 [0.163, 0.228]; gate passed; verdict: confirmed} \\
+\midrule
+Gemma 2 2B (L5) & S-RRR-6 & 123 & 119 & 0 & 2 & 2 & 0.00 & -0.012 \\
+Gemma 2 2B (L5) & C3-U4 s84 & 123 & 104 & 10 & 0 & 9 & 0.09 & 0.060 \\
+Gemma 2 2B (L5) & C3-U4 s85 & 123 & 90 & 18 & 5 & 10 & 0.17 & 0.077 \\
+Gemma 2 2B (L5) & C3-U4 s86 & 123 & 77 & 32 & 0 & 14 & 0.29 & 0.190 \\
+\multicolumn{9}{p{.95\linewidth}}{\quad $D=0.109$ [0.079, 0.141]; two-way [0.058, 0.165]; leave one family out 0.100--0.118; $D$ minus S-RRR-6 0.121 [0.087, 0.155]; gate passed; verdict: existence only (decoding noise material)} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,70 @@
+\subsection{The nineteenth round in full}\label{app:v19}
+
+The nineteenth round asked whether the use results of the eighteenth round hold when the words before the slot are new (P0-A), whether
+the long-chain counterexample recurs in a locked test (P1-B), whether the state target still suffices at layer 5 once the lookups are part
+of the outcome (P1-A), and why the Qwen3 PREV trajectory test failed (P0-B, descriptive). One protocol file fixed, before any confirmation
+decode, the SHA-256 of the plan, the code, the scene files, the clean encodings, every frozen editor, the weights of the newly trained
+editors and the dev gate decisions; the plan, one amendment and every deviation are in the repository.
+
+\paragraph{Scenes and the amendment.}\claim{CL90}
+Each condition has \CLninetyN{} paired blocks (24 worlds, each at seven start days). ID scenes keep an object and the sentence template of
+the editors' training worlds; new-item scenes put one of 24 objects that occur in no earlier world file in the same template; new-template
+scenes keep the object but open the sentence with one of eight template families that occur in no earlier world file; both-new scenes do
+both. The new words always precede the slot, so the token prefix up to the slot is unseen in training in every new condition (checked on
+both tokenizers), and dev and confirmation families and objects are disjoint. Every condition is rendered by one function; COPY changes
+only the day word, and the edit vector, not the text, is iterated. The plan first required the remaining attributes of each ID world
+(object, colour, quantity, status) to occur in no earlier world file; before the lock, with no model output seen, a count showed too few
+such combinations, and Amendment~0 narrowed the requirement to the worlds the editors were trained, admitted and confirmed on, with the
+three scene sets disjoint. Four controls ran before the editors: the unedited model, the slot refilled with its own encoding, the true
+target sentence, and the clean slot (the target state's clean encoding in the same scene). Every dev gate passed on both models in every
+condition.
+
+\paragraph{P0-A: frozen editors on unseen prefixes.}\claim{CL90}
+Tables~\ref{tab:v19-p0a-0} and~\ref{tab:v19-p0a-1} give step 1 for every editor and condition, and Table~\ref{tab:v19-primary} the
+primary test. The gain in $M_1$ of S-RRR-$(N-1)$ over C1 on both-new scenes is about the same on both models, with intervals far above 0
+under blocks, item clusters and template-family clusters, under the first-letter parser, and among blocks where both editors copy
+correctly. The locked rule also required step-1 COPY of at least \CLninetyCopyThr{} for S-RRR-$(N-1)$ and every C1 seed, so that a gap in
+$M_1$ could not come from a failure to decode; on Qwen3 two C1 seeds missed it (\CLninetyQCOneCopyLo{} and \CLninetyQCOneCopyMid), so
+the test is entered as failed there and holds on Gemma~2. On Gemma~2 the clean slot, S-RRR-$(N-1)$ and C3-U4 decode identically at step 1
+(the lookups of C1 differ); their COPY errors there are the seven both-new blocks that pair one new object with one new template, a
+sentence Gemma~2 rewrites with commas even from the clean slot (C1, whose slot holds no clean state, copies these blocks).
+
+\paragraph{P1-B: the long-chain counterexample.}\claim{CL91}
+Table~\ref{tab:v19-p1b} applies the selection of Section~\ref{sec:prediction} to the P0-A scenes: blocks where the clean slot keeps all
+three readers right over $2N$ steps and the editor copies correctly at every step with both lookups right at step 1. Some later lookup
+fails in such blocks for \CLninetyoneHits{} of the \CLninetyoneCells{} pairs of a C3-U4 seed and a condition, as expected. Without the
+selection, S-RRR-$(N-1)$ keeps all three readers right over $2N$ steps in \CLninetyQSRRRId{} of \CLninetyN{} ID blocks on Qwen3 but in
+\CLninetyQSRRRBn{} both-new blocks, where the clean slot does so in \CLninetyQCleanBn; on Gemma~2 the both-new count
+(\CLninetyGSRRRBn) equals the clean slot's (\CLninetyGCleanBn). These counts are descriptive.
+
+\paragraph{P1-A: state target and unrolling at layer 5.}\claim{CL92}
+The two-by-two design of the eighteenth round (Section~\ref{sec:fourier}) was repeated at layer 5 of Gemma~2~2B, where the lookups pass
+the dev gate (the clean slot keeps all three readers right over $2N$ steps in most new worlds), with the same recipe and the same paired
+seeds as at layer 10 (90--92; with the same training worlds each seed gives the same initialisation, batches and paths), checkpoints at 600 and 1,200 updates and 168 new ID worlds; the primary outcome was $\bar M_{2N}$ at 1,200 updates, with \CLninetytwoLevel\%
+intervals for the two state contrasts (Table~\ref{tab:v19-p1a}). The state target alone did not help (C3 $-$ C1
+\CLninetytwoStateHone{} [\CLninetytwoStateHoneLo, \CLninetytwoStateHoneHi]; against our expectation) and helped with unrolled training
+(\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]; as expected). C3 is usable at step 1; one seed even copies right at every step in
+every world, but no seed keeps COPY, PREV and NEXT right to $2N$ in more than two worlds, whereas at layer 10 C3 keeps them right in every
+world (Appendix~\ref{app:v20}). Between 600 and 1,200 updates two C3-U4 seeds keep
+copying right but lose PREV or NEXT in many worlds (descriptive). The cost counters now come from separate caches of prompt and target
+lengths (the eighteenth round shared one): the unrolled arms used about \CLninetytwoCERatio{} times the cross-entropy calls.
+
+\paragraph{P0-B: the Qwen3 PREV test.}\claim{CL93}
+The test failed in the seventeenth round, which kept only the parsed days; the saved PREV texts of the eighteenth round on its 160
+confirmation worlds were re-scored four ways fixed before any replay, and these worlds were replayed for S-RRR-$(N-1)$, the clean slot and
+the true target sentence, first at the
+original 16 new tokens (every text identical to the saved one: \CLninetythreeReproBad{} differences) and then at \CLninetythreeLim{}
+(Table~\ref{tab:v19-p0b}). Under the locked parser the true sentence, with no edit at all, fails nearly as often as the edit (\CLninetythreeTrueOld{} of 160
+worlds right at every step). At
+\CLninetythreeLim{} tokens no output is cut off, every error of the locked parser is a restatement of Tuesday followed by the right answer,
+and every arm is right in every world at every step when the answer is read as the one other day named, as the last day named or by
+the constrained readout; the strict scoring, which requires a single day word, fails exactly as the locked parser does (erratum: Appendix~\ref{app:v20}). The locked verdict
+stays failed; we read the failure as one of scoring and length, not of the edit.
+
+\paragraph{Independent re-computation.}
+A separate script that shares no analysis code with the round rebuilt the expected sentences and both codebooks from the scene files,
+re-scored COPY and the lookups from the raw output texts, and recomputed every locked quantity, verdict and interval above, with its own
+bootstrap and another seed. Its flags agree with the stored ones in every record, and it reports \CLninetyAuditBad{} mismatches (point
+values exact; intervals within resampling noise, \CLninetyAuditTol).
+
+\input{generated/tables/v19.tex}

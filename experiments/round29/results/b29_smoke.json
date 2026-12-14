@@ -1,0 +1,219 @@
+{
+  "model": "gemma",
+  "domain": "weekday",
+  "layer": 10,
+  "arms": {
+    "C1": {
+      "horizon": 1,
+      "l2": false
+    },
+    "C3": {
+      "horizon": 1,
+      "l2": true
+    },
+    "C1U4": {
+      "horizon": 4,
+      "l2": false
+    },
+    "C3U4": {
+      "horizon": 4,
+      "l2": true
+    }
+  },
+  "seeds": [
+    90
+  ],
+  "updates": 4,
+  "checkpoints": [
+    2,
+    4
+  ],
+  "editors": {
+    "C1/s90": {
+      "arm": "C1",
+      "seed": 90,
+      "checkpoints": {
+        "2": {
+          "path": "local/b29_smoke_C1_s90_u2.pt",
+          "sha256": "5ebb864a2d4e5b339f811eb92d1461acd1307bb08f992eab0c85515a9122b417",
+          "cost": {
+            "ce_calls": 2,
+            "prompt_tokens": 625,
+            "target_tokens": 400,
+            "l2_terms": 0
+          },
+          "gpu_seconds": 2.0242960453033447,
+          "peak_memory_gb": 8.027011072,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        },
+        "4": {
+          "path": "local/b29_smoke_C1_s90_u4.pt",
+          "sha256": "53aba39ba5b8eaf480c0b109f089db32036f24df41be2fd7983a4610ed7223ed",
+          "cost": {
+            "ce_calls": 4,
+            "prompt_tokens": 1265,
+            "target_tokens": 815,
+            "l2_terms": 0
+          },
+          "gpu_seconds": 2.2834372520446777,
+          "peak_memory_gb": 8.027619328,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        }
+      },
+      "wall_seconds": 30.70723009109497,
+      "final_loss": {
+        "step": 4,
+        "loss": 0.9933069348335266,
+        "ce": 0.9933069348335266,
+        "l2": null,
+        "grad": 0.1859741508960724,
+        "S": 1
+      }
+    },
+    "C3/s90": {
+      "arm": "C3",
+      "seed": 90,
+      "checkpoints": {
+        "2": {
+          "path": "local/b29_smoke_C3_s90_u2.pt",
+          "sha256": "ccac8114540246258e4597f58df3ba9b9aeaafe1b86bbd25a7acf8a1c1f67f41",
+          "cost": {
+            "ce_calls": 2,
+            "prompt_tokens": 625,
+            "target_tokens": 400,
+            "l2_terms": 2
+          },
+          "gpu_seconds": 0.2466120719909668,
+          "peak_memory_gb": 8.027011072,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        },
+        "4": {
+          "path": "local/b29_smoke_C3_s90_u4.pt",
+          "sha256": "80532d6f8d90bd9f827a22417c4d5f8a536e5fcf3880736f3fa4e5a75a051efb",
+          "cost": {
+            "ce_calls": 4,
+            "prompt_tokens": 1265,
+            "target_tokens": 815,
+            "l2_terms": 4
+          },
+          "gpu_seconds": 0.5048656463623047,
+          "peak_memory_gb": 8.027619328,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        }
+      },
+      "wall_seconds": 28.650716304779053,
+      "final_loss": {
+        "step": 4,
+        "loss": 2.0452656745910645,
+        "ce": 0.9947060942649841,
+        "l2": 1.050559639930725,
+        "grad": 0.19305874407291412,
+        "S": 1
+      }
+    },
+    "C1U4/s90": {
+      "arm": "C1U4",
+      "seed": 90,
+      "checkpoints": {
+        "2": {
+          "path": "local/b29_smoke_C1U4_s90_u2.pt",
+          "sha256": "167260a469a6607396f0f3337cf9f294eadf7431b75b1e90902711ed2a94850d",
+          "cost": {
+            "ce_calls": 5,
+            "prompt_tokens": 1600,
+            "target_tokens": 1015,
+            "l2_terms": 0
+          },
+          "gpu_seconds": 0.534390926361084,
+          "peak_memory_gb": 11.450260992,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        },
+        "4": {
+          "path": "local/b29_smoke_C1U4_s90_u4.pt",
+          "sha256": "1b81e89201fcb847003930546f8384b8a38e7f99694b908e6e5e322873deade3",
+          "cost": {
+            "ce_calls": 8,
+            "prompt_tokens": 2560,
+            "target_tokens": 1735,
+            "l2_terms": 0
+          },
+          "gpu_seconds": 0.8921694755554199,
+          "peak_memory_gb": 11.450260992,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        }
+      },
+      "wall_seconds": 28.83287239074707,
+      "final_loss": {
+        "step": 4,
+        "loss": 1.0339466333389282,
+        "ce": 1.0339466333389282,
+        "l2": null,
+        "grad": 0.2661314010620117,
+        "S": 1
+      }
+    },
+    "C3U4/s90": {
+      "arm": "C3U4",
+      "seed": 90,
+      "checkpoints": {
+        "2": {
+          "path": "local/b29_smoke_C3U4_s90_u2.pt",
+          "sha256": "b705147aae9de7d79591cc16ba42c48a0589a62f58b7527ae56932c1d211b903",
+          "cost": {
+            "ce_calls": 5,
+            "prompt_tokens": 1600,
+            "target_tokens": 1015,
+            "l2_terms": 5
+          },
+          "gpu_seconds": 0.5384402275085449,
+          "peak_memory_gb": 11.450433536,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        },
+        "4": {
+          "path": "local/b29_smoke_C3U4_s90_u4.pt",
+          "sha256": "25fec01c7366f514a0a2481f411c5b58cd4e2fd54692615d9857c228ec71a6cd",
+          "cost": {
+            "ce_calls": 8,
+            "prompt_tokens": 2560,
+            "target_tokens": 1735,
+            "l2_terms": 8
+          },
+          "gpu_seconds": 0.9107666015625,
+          "peak_memory_gb": 11.450433536,
+          "dev_single": 0.0,
+          "dev_single_plus": 0.0,
+          "dev_R4_plus": 0.0
+        }
+      },
+      "wall_seconds": 29.142661571502686,
+      "final_loss": {
+        "step": 4,
+        "loss": 1.8953888416290283,
+        "ce": 1.033454179763794,
+        "l2": 0.8619346022605896,
+        "grad": 0.28677690029144287,
+        "S": 1
+      }
+    }
+  },
+  "train_latents_sha256": "54b9dc8c51e0f17190eca7f35d1dc42a1d1b1d79de3469792425a9aa455e97a6",
+  "dev_latents_sha256": "3b68d4328e17988511ac6aca6204c4ba1b6bac2b9d38fa60e5142a9c8e648fa0",
+  "resources": {
+    "max_memory_gb": 11.450433536,
+    "device": "NVIDIA B300 SXM6 AC"
+  }
+}

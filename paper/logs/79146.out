@@ -1,0 +1,35 @@
+=== make_fig_rank.py
+bart/weekday dec {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+bart/month dec {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+bart/hour dec {'-2': 0.0, '-1': 0.16875, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.06875, '0': 1.0, '1': 1.0, '2': 1.0}
+bart/compass8 dec {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+t5/weekday dec {'-2': 0.0, '-1': 0.1625, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.1625, '0': 1.0, '1': 1.0, '2': 1.0}
+t5/month dec {'-2': 0.29375, '-1': 0.09375, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.09375, '0': 1.0, '1': 1.0, '2': 1.0}
+t5/hour dec {'-2': 0.0, '-1': 0.03125, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+t5/compass8 dec {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+v9/gemma/weekday dec {'-2': 0.0, '-1': 0.1375, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.03125, '0': 1.0, '1': 1.0, '2': 1.0}
+v15/gemma/month dec {'-2': 0.10625, '-1': 0.075, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.00625, '0': 1.0, '1': 1.0, '2': 1.0}
+v15/gemma3_12b/weekday dec {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.0, '0': 0.8625, '1': 0.94375, '2': 0.94375}
+v15/gemma3_12b/month dec {'-2': 0.0, '-1': 0.03125, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.0, '0': 0.84375, '1': 0.925, '2': 0.925}
+v16/mistral_small/weekday dec {'-2': 0.0, '-1': 0.075, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+v16/mistral_small/month dec {'-2': 0.0, '-1': 0.06875, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+v16/qwen3_32b/weekday dec {'-2': 0.0, '-1': 0.03125, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.0, '0': 1.0, '1': 1.0, '2': 1.0}
+v16/qwen3_32b/month dec {'-2': 0.0, '-1': 0.04375, '0': 1.0, '1': 1.0, '2': None} lat {'-2': 0.0, '-1': 0.04375, '0': 1.0, '1': 1.0, '2': 1.0}
+wrote fig_rank pdf size in 3.3 x 2.3 (all text 8 pt at this width)
+=== make_fig_write.py
+largest |sum of the three shares - 1| over units 0.00017043051596465908
+C1 (all tokens), BART-base {'slot_in_plane': 0.002, 'slot_off_plane': 0.371, 'context': 0.628} one-way 0.0 alt 0.0 units one-way>=.9 0 alt>=.9 0
+C1 (all tokens), T5Gemma {'slot_in_plane': 0.0, 'slot_off_plane': 0.086, 'context': 0.913} one-way 0.0 alt 0.0 units one-way>=.9 0 alt>=.9 0
+C1-ctx, BART-base {'slot_in_plane': 0.0, 'slot_off_plane': 0.0, 'context': 1.0} one-way 0.0 alt 0.0 units one-way>=.9 0 alt>=.9 0
+C1-ctx, T5Gemma {'slot_in_plane': 0.0, 'slot_off_plane': 0.0, 'context': 1.0} one-way 0.0 alt 0.0 units one-way>=.9 0 alt>=.9 0
+C1-slot, BART-base {'slot_in_plane': 0.01, 'slot_off_plane': 0.99, 'context': 0.0} one-way 0.0 alt 0.0 units one-way>=.9 0 alt>=.9 0
+C1-slot, T5Gemma {'slot_in_plane': 0.002, 'slot_off_plane': 0.998, 'context': -0.0} one-way 0.0 alt 0.0 units one-way>=.9 0 alt>=.9 0
+C3-U4-slot, BART-base {'slot_in_plane': 0.994, 'slot_off_plane': 0.006, 'context': -0.0} one-way 1.0 alt 0.932 units one-way>=.9 6 alt>=.9 4
+C3-U4-slot, T5Gemma {'slot_in_plane': 0.768, 'slot_off_plane': 0.232, 'context': 0.0} one-way 1.0 alt 0.391 units one-way>=.9 6 alt>=.9 0
+SS-P, BART-base {'slot_in_plane': 0.994, 'slot_off_plane': 0.006, 'context': 0.0} one-way 1.0 alt 0.951 units one-way>=.9 6 alt>=.9 5
+SS-P, T5Gemma {'slot_in_plane': 0.991, 'slot_off_plane': 0.009, 'context': 0.0} one-way 1.0 alt 0.847 units one-way>=.9 6 alt>=.9 3
+legend width in 3.036 of 3.3
+wrote fig_write pdf size in 3.3 x 2.6 (all text 8 pt at this width)
+=== make_fig_lc2_main.py
+one-way units {'S-RRR ($N-1$)': 16, 'base operator': 16, 'Table 1 C3-U4': 10} alternating units {'S-RRR ($N-1$)': 8, 'base operator': 8, 'state-supervised': 63}
+wrote fig_lc2_main pdf size in 3.3 x 2.7 (all text 8 pt at this width)

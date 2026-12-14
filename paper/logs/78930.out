@@ -1,0 +1,101 @@
+=== scripts/theory_sim.py
+N 7 {'a=0': (4, 1.0, 1.0), 'a=0.2': (6, 1.0, 1.0), 'a=0.45': (6, 1.0, 1.0), 'b=0': (4, 1.0, 1.0), 'b=0.3': (4, 1.0, 1.0), 'b=1': (4, 1.0, 1.0), 'c=0': (4, 1.0, 1.0), 'c=0.1': (4, 1.0, 1.0), 'c=0.3': (4, 1.0, 1.0), 'd=0': (4, 1.0, 1.0), 'd=0.1': (4, 1.0, 1.0), 'd=0.3': (None, 0.0, 0.838), 'e=0': (4, 1.0, 1.0), 'e=0.1': (4, 1.0, 1.0), 'e=0.3': (4, 1.0, 1.0), 'f=0': (4, 1.0, 1.0), 'f=0.1': (4, 1.0, 1.0), 'f=0.3': (4, 0.994, 0.995), 'g=0': (4, 1.0, 1.0), 'g=0.05': (4, 1.0, 1.0), 'g=0.1': (4, 1.0, 1.0), 'combo': (None, 0.716, 0.968)}
+N 12 {'a=0': (9, 1.0, 1.0), 'a=0.2': (10, 1.0, 1.0), 'a=0.45': (11, 1.0, 1.0), 'b=0': (9, 1.0, 1.0), 'b=0.3': (9, 1.0, 1.0), 'b=1': (9, 1.0, 1.0), 'c=0': (9, 1.0, 1.0), 'c=0.1': (9, 1.0, 1.0), 'c=0.3': (9, 1.0, 1.0), 'd=0': (9, 1.0, 1.0), 'd=0.1': (9, 1.0, 1.0), 'd=0.3': (None, 0.0, 0.938), 'e=0': (9, 1.0, 1.0), 'e=0.1': (9, 1.0, 1.0), 'e=0.3': (9, 1.0, 1.0), 'f=0': (9, 1.0, 1.0), 'f=0.1': (9, 1.0, 1.0), 'f=0.3': (9, 0.994, 0.997), 'g=0': (9, 1.0, 1.0), 'g=0.05': (9, 1.0, 1.0), 'g=0.1': (9, 1.0, 1.0), 'combo': (None, 0.212, 0.974)}
+calibrated 1/k bart/weekday N 7 sim r* 4 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.9974999999999999, 'minus': 0.9087500000000001, 'alt': 0.97625} real N-2 {'plus': 0.0, 'alt': 0.84375}
+calibrated 1/k bart/month N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated 1/k bart/hour N 12 sim r* 10 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 0.98125} sim N-2 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-2 {'plus': 0.16875, 'alt': 0.98125}
+calibrated 1/k bart/compass8 N 8 sim r* 5 real r* 7 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.9887499999999999, 'minus': 0.9225, 'alt': 0.98375} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated 1/k t5/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.8012499999999999, 'minus': 0.8450000000000001, 'alt': 0.9125000000000002} real N-2 {'plus': 0.1625, 'alt': 0.95}
+calibrated 1/k t5/month N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-2 {'plus': 0.09375, 'alt': 1.0}
+calibrated 1/k t5/hour N 12 sim r* 10 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-2 {'plus': 0.03125, 'alt': 1.0}
+calibrated 1/k t5/compass8 N 8 sim r* 7 real r* 7 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 0.99375} sim N-2 {'plus': 0.7262500000000001, 'minus': 0.7350000000000001, 'alt': 0.95375} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated 1/k gemma/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.5787500000000001, 'minus': 0.72875, 'alt': 0.9} real N-2 {'plus': 0.1375, 'alt': None}
+calibrated 1/k gemma/month N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-2 {'plus': 0.075, 'alt': None}
+calibrated 1/k gemma3_12b/weekday N 7 sim r* None real r* 6 sim N-1 {'plus': 0.08499999999999999, 'minus': 0.08, 'alt': 0.7725} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.057499999999999996, 'minus': 0.06499999999999999, 'alt': 0.375} real N-2 {'plus': 0.0, 'alt': None}
+calibrated 1/k gemma3_12b/month N 12 sim r* None real r* 11 sim N-1 {'plus': 0.0, 'minus': 0.0, 'alt': 0.48} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0, 'minus': 0.0, 'alt': 0.19375} real N-2 {'plus': 0.03125, 'alt': None}
+calibrated 1/k mistral_small/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 0.99875, 'minus': 1.0, 'alt': 0.99875} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.31000000000000005, 'minus': 0.215, 'alt': 0.81375} real N-2 {'plus': 0.0, 'alt': None}
+calibrated 1/k mistral_small/month N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.9962500000000001, 'minus': 0.9925, 'alt': 0.93625} real N-2 {'plus': 0.0, 'alt': None}
+calibrated flat bart/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.2675, 'minus': 0.2575, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 0.84375}
+calibrated flat bart/month N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.32249999999999995, 'minus': 0.32249999999999995, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated flat bart/hour N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 0.98125} sim N-2 {'plus': 0.31124999999999997, 'minus': 0.32249999999999995, 'alt': 1.0} real N-2 {'plus': 0.16875, 'alt': 0.98125}
+calibrated flat bart/compass8 N 8 sim r* 7 real r* 7 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.275, 'minus': 0.26749999999999996, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated flat t5/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.24375, 'minus': 0.22625, 'alt': 1.0} real N-2 {'plus': 0.1625, 'alt': 0.95}
+calibrated flat t5/month N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.32375, 'minus': 0.32375, 'alt': 1.0} real N-2 {'plus': 0.09375, 'alt': 1.0}
+calibrated flat t5/hour N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.29500000000000004, 'minus': 0.31124999999999997, 'alt': 1.0} real N-2 {'plus': 0.03125, 'alt': 1.0}
+calibrated flat t5/compass8 N 8 sim r* 7 real r* 7 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 0.99375} sim N-2 {'plus': 0.29625, 'minus': 0.28874999999999995, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated flat gemma/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.21625, 'minus': 0.20875, 'alt': 1.0} real N-2 {'plus': 0.1375, 'alt': None}
+calibrated flat gemma/month N 12 sim r* 9 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.305, 'minus': 0.31999999999999995, 'alt': 1.0} real N-2 {'plus': 0.075, 'alt': None}
+calibrated flat gemma3_12b/weekday N 7 sim r* None real r* 6 sim N-1 {'plus': 0.0, 'minus': 0.0, 'alt': 0.36624999999999996} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0, 'minus': 0.0, 'alt': 0.27} real N-2 {'plus': 0.0, 'alt': None}
+calibrated flat gemma3_12b/month N 12 sim r* None real r* 11 sim N-1 {'plus': 0.0, 'minus': 0.0, 'alt': 0.012499999999999999} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0, 'minus': 0.0, 'alt': 0.015} real N-2 {'plus': 0.03125, 'alt': None}
+calibrated flat mistral_small/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 0.99875} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.12250000000000001, 'minus': 0.032499999999999994, 'alt': 0.9275} real N-2 {'plus': 0.0, 'alt': None}
+calibrated flat mistral_small/month N 12 sim r* 11 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 0.9974999999999999} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.18125, 'minus': 0.19, 'alt': 0.99} real N-2 {'plus': 0.0, 'alt': None}
+calibrated measured bart/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.11500000000000002, 'minus': 0.0037500000000000007, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 0.84375}
+calibrated measured bart/month N 12 sim r* 11 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.0, 'minus': 0.00125, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated measured bart/hour N 12 sim r* 11 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 0.98125} sim N-2 {'plus': 0.0, 'minus': 0.027500000000000004, 'alt': 1.0} real N-2 {'plus': 0.16875, 'alt': 0.98125}
+calibrated measured bart/compass8 N 8 sim r* 7 real r* 7 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.15999999999999998, 'minus': 0.1475, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated measured t5/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.15375, 'minus': 0.0625, 'alt': 1.0} real N-2 {'plus': 0.1625, 'alt': 0.95}
+calibrated measured t5/month N 12 sim r* 11 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.0, 'minus': 0.00625, 'alt': 1.0} real N-2 {'plus': 0.09375, 'alt': 1.0}
+calibrated measured t5/hour N 12 sim r* 11 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 1.0} sim N-2 {'plus': 0.0, 'minus': 0.027499999999999997, 'alt': 0.99875} real N-2 {'plus': 0.03125, 'alt': 1.0}
+calibrated measured t5/compass8 N 8 sim r* 7 real r* 7 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': 0.99375} sim N-2 {'plus': 0.01625, 'minus': 0.01, 'alt': 1.0} real N-2 {'plus': 0.0, 'alt': 1.0}
+calibrated measured gemma/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0225, 'minus': 0.0037500000000000007, 'alt': 0.97625} real N-2 {'plus': 0.1375, 'alt': None}
+calibrated measured gemma/month N 12 sim r* 11 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.00125, 'minus': 0.0075000000000000015, 'alt': 1.0} real N-2 {'plus': 0.075, 'alt': None}
+calibrated measured gemma3_12b/weekday N 7 sim r* None real r* 6 sim N-1 {'plus': 0.0, 'minus': 0.00125, 'alt': 0.485} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0, 'minus': 0.0, 'alt': 0.3475} real N-2 {'plus': 0.0, 'alt': None}
+calibrated measured gemma3_12b/month N 12 sim r* None real r* 11 sim N-1 {'plus': 0.0, 'minus': 0.0, 'alt': 0.11750000000000002} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0, 'minus': 0.0, 'alt': 0.095} real N-2 {'plus': 0.03125, 'alt': None}
+calibrated measured mistral_small/weekday N 7 sim r* 6 real r* 6 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 0.99875} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0, 'minus': 0.0, 'alt': 0.7487499999999999} real N-2 {'plus': 0.0, 'alt': None}
+calibrated measured mistral_small/month N 12 sim r* 11 real r* 11 sim N-1 {'plus': 1.0, 'minus': 1.0, 'alt': 1.0} real N-1 {'plus': 1.0, 'alt': None} sim N-2 {'plus': 0.0, 'minus': 0.0, 'alt': 0.9974999999999999} real N-2 {'plus': 0.0, 'alt': None}
+r* equal to the real r* {'1/k': 4, 'flat': 7, 'measured': 12}
+=== scripts/build_claims.py
+claims 81 numbers 1323 pending 0
+=== scripts/bound_audit.py
+bound_audit hits 56 {'ok': 50, 'violates': 0, 'integer': 6, 'not numeric': 0, 'macro not in claims.yaml': 0} violations []
+violations outside multi-use [] round mismatch ['CLfiftysixCosMax', 'CLsixtySRRRDistMax', 'CLthirtyfiveLoReFTBartHigh'] both directions []
+  ok CLsixtysixSlotOffMin lower exact 0.9843103036068342 printed 0.98 fmt {:.2f} round down sections/04_instructions.tex 48
+  ok CLsixtynineRtwoMax upper exact 0.0125 printed 0.02 fmt {:.2f} round up sections/04_instructions.tex 54
+  ok CLseventyfourAllCOneDMin lower exact 0.8375 printed 0.83 fmt {:.2f} round down sections/04_instructions.tex 78
+  ok CLtwentyfourCThreeMin lower exact 0.98125 printed 0.98 fmt {:.2f} round down sections/05_state_code.tex 5
+  ok CLfiftysixCosMax upper exact 0.4484582984337866 printed 0.45 fmt {:.2f} round None sections/05_state_code.tex 15
+  ok CLseventeenDMin lower exact 0.9665271966527197 printed 0.96 fmt {:.2f} round down sections/07_scope.tex 6
+  ok CLseventythreeShareMin lower exact 0.9893014238842909 printed 0.98 fmt {:.2f} round down sections/D_implementation.tex 70
+  ok CLtwentynineDefPlusMax upper exact 0.19375 printed 0.20 fmt {:.2f} round up sections/G_analyses.tex 25
+  ok CLtwentynineDefTfiveMax upper exact 0.38125 printed 0.39 fmt {:.2f} round up sections/G_analyses.tex 26
+  ok CLfortytwoROneMin lower exact 0.971875 printed 0.97 fmt {:.2f} round down sections/G_analyses.tex 41
+  ok CLfortytwoDMin lower exact 0.971875 printed 0.97 fmt {:.2f} round down sections/G_analyses.tex 41
+  ok CLfortytwoUnadmittedROneMax upper exact 0.553125 printed 0.56 fmt {:.2f} round up sections/G_analyses.tex 42
+  ok CLthirtythreeRRRBart lower exact 0.9888888888888889 printed 0.98 fmt {:.2f} round down sections/G_analyses.tex 51
+  ok CLtenRRRMax upper exact 0.6125 printed 0.62 fmt {:.2f} round up sections/G_analyses.tex 67
+  ok CLtenOtherFFMax upper exact 0.45 printed 0.45 fmt {:.2f} round up sections/G_analyses.tex 69
+  ok CLthirtyfiveStateMax upper exact 0.532370665784249 printed 0.54 fmt {:.2f} round up sections/G_analyses.tex 76
+  ok CLthirtyfiveLoReFTBartLow upper exact 0.2580918464129389 printed 0.26 fmt {:.2f} round up sections/G_analyses.tex 77
+  ok CLthirtyfiveLoReFTBartHigh upper exact 1.029411673980162 printed 1.03 fmt {:.2f} round None sections/G_analyses.tex 78
+  ok CLfortyReaderRRRMinBd lower exact 0.9750000238418579 printed 0.97 fmt {:.2f} round down sections/G_analyses.tex 114
+  ok CLthirtysixInstrDMin lower exact 0.95 printed 0.95 fmt {:.2f} round down sections/G_analyses.tex 136
+  ok CLfortysixBartDevROne upper exact 0.15625 printed 0.16 fmt {:.2f} round up sections/G_analyses.tex 148
+  ok CLfortysevenCOneInplaneMax upper exact 0.06796628816498343 printed 0.07 fmt {:.2f} round up sections/G_analyses.tex 167
+  ok CLfiftyReadMonthStateMin lower exact 1.0 printed 1.00 fmt {:.2f} round down sections/G_analyses.tex 191
+  ok CLfiftyeightWsAltBartHi upper exact 0.825 printed 0.83 fmt {:.2f} round up sections/G_analyses.tex 262
+  ok CLsixtySRRRDistMax upper exact 0.176095 printed 0.18 fmt {:.2f} round None sections/G_analyses.tex 278
+  ok CLsixtythreeAuAltAgree lower exact 0.94375 printed 0.94 fmt {:.2f} round down sections/G_analyses.tex 306
+  ok CLsixtysixSlotOffMin lower exact 0.9843103036068342 printed 0.98 fmt {:.2f} round down sections/G_analyses.tex 324
+  ok CLsixtysixCtxRtwoMax upper exact 0.03125 printed 0.04 fmt {:.2f} round up sections/G_analyses.tex 326
+  ok CLsixtynineRtwoMax upper exact 0.0125 printed 0.02 fmt {:.2f} round up sections/G_analyses.tex 335
+  ok CLsixtynineDMin lower exact 0.9625 printed 0.96 fmt {:.2f} round down sections/G_analyses.tex 335
+  ok CLsixtyfiveOneWayMin lower exact 0.99375 printed 0.99 fmt {:.2f} round down sections/G_analyses.tex 342
+  ok CLsixtysevenOffBartMax upper exact 0.006500652361721787 printed 0.01 fmt {:.2f} round up sections/G_analyses.tex 346
+  ok CLseventythreeShareMin lower exact 0.9893014238842909 printed 0.98 fmt {:.2f} round down sections/G_analyses.tex 373
+  ok CLseventythreeOffMax upper exact 0.010665729235269782 printed 0.02 fmt {:.2f} round up sections/G_analyses.tex 374
+  ok CLseventyfourSRRRBelowMax upper exact 0.075 printed 0.08 fmt {:.2f} round up sections/G_analyses.tex 388
+  ok CLseventyfourCOneDMin lower exact 0.90625 printed 0.90 fmt {:.2f} round down sections/G_analyses.tex 389
+  ok CLseventyfiveOffsetOtherMax upper exact 0.07054662148340671 printed 0.08 fmt {:.2f} round up sections/G_analyses.tex 427
+  ok CLseventysixNtwoLatentMax upper exact 0.1625 printed 0.17 fmt {:.2f} round up sections/G_analyses.tex 432
+  ok CLseventysixNtwoDecodedMax upper exact 0.16875 printed 0.17 fmt {:.2f} round up sections/G_analyses.tex 432
+  ok CLseventysevenMeasNtwoSeedMax upper exact 0.31875 printed 0.32 fmt {:.2f} round up sections/G_analyses.tex 446
+  ok CLseventysevenMeasNtwoMax upper exact 0.15999999999999998 printed 0.16 fmt {:.2f} round up sections/G_analyses.tex 446
+  ok CLseventysevenRealNtwoMax upper exact 0.16875 printed 0.17 fmt {:.2f} round up sections/G_analyses.tex 447
+  ok CLtwentysevenVfiveLo lower exact 0.028583499527608806 printed 0.02 fmt {:.2f} round down sections/G_analyses.tex 495
+  ok CLtwobRelOtherMax upper exact 0.16979166666666667 printed 0.17 fmt {:.2f} round up sections/G_analyses.tex 503
+  ok CLtwentythreeEllLo lower exact 0.8487512688996072 printed 0.84 fmt {:.2f} round down sections/G_analyses.tex 575
+  ok CLtwentythreeAngHi upper exact 0.14337477218822006 printed 0.15 fmt {:.2f} round up sections/G_analyses.tex 576
+  ok CLtwentythreeScrAngLo lower exact 0.2529875344640006 printed 0.25 fmt {:.2f} round down sections/G_analyses.tex 577
+  ok CLthirteenHundredMax upper exact 0.0625 printed 0.07 fmt {:.2f} round up sections/G_analyses.tex 599
+  ok CLthirteenEtwoRthirtyMax upper exact 0.0375 printed 0.04 fmt {:.2f} round up sections/G_analyses.tex 608
+  ok CLthirteenEtwoDirMin lower exact 0.99375 printed 0.99 fmt {:.2f} round down sections/G_analyses.tex 611

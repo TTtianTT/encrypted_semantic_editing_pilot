@@ -1,0 +1,291 @@
+{
+  "locked": true,
+  "created": "2026-12-13T07:00:31+00:00",
+  "unit": "C2",
+  "plan": "experiments/round29/PLAN.md sections 4 and 8 (Amendment 2: confirm7, reconstruction gate >= 0.95)",
+  "backbone": "bart",
+  "domain": "month",
+  "split": "confirm7",
+  "fits_sha256": "e17b1c8b25cdc01fbc7e8fb13814712a6992de5d2b4ae7b751497aea8b5d7642",
+  "data_sha256": {
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s0.pt": "3824e327915e6b0b8b80ca62ebbb2debcdb7d14eb8c5de5c1abbd26c0715469b",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s1.pt": "713385ed56694684cb32667a3cf6bb1a4e42e0ea7a015661afcf4d9651ed4f17",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s2.pt": "90a660784ad992b091c1d9933a096536a717976e10e0bca5640e09bf14e4415a",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s3.pt": "ed199dd7b8a546a3edda9b841da12c849696b06ca7c1ebf762ec7067fc3cf5b9",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s4.pt": "4b3e83aed4433a33e937b7eb60044a84a9fe7fc5868553a5996243d1352bdab6",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s5.pt": "eaed9bfd0aaf07290c5f4b8df3de201f170ec7ede5216a0003b73f78de3e7625",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s6.pt": "ee87b0a4dcbfa87100c2135963fb2ce729a283a98d0811a02b23236c72c930ac",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s7.pt": "96d3215c413e8d7b4ddc1068a0b375622db71344ed5e02b76d9dc8f66fbc1f00",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s8.pt": "ecf819682af55d72144e4e509db0cddcd02018412b36319b0bc940ddf5e5a496",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s9.pt": "b64026a242fb974f6ba6c5c935e6746612d144b8d82c4592bda28681db52e39c",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s10.pt": "d25b97f42c4ffb7a6ef5b7a8d290cc20f5ad7a94540bacb1eb1c668e31f12d8b",
+    "/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/experiments/composability_mechanisms_v6/local/bart_month_confirm7_t0_s11.pt": "664c8c4cbab7928db6d5c8401c260857c99d476cb7261097457a2aa98f0b7613"
+  },
+  "reconstruction_gate": "unedited reconstruction of every (world, state) >= 0.95 (C2 only; Amendment 2)",
+  "maps": {
+    "s1": {
+      "kind": "shift",
+      "nxt": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0
+      ],
+      "r_min": 11
+    },
+    "s2": {
+      "kind": "shift",
+      "nxt": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        1
+      ],
+      "r_min": 10
+    },
+    "s3": {
+      "kind": "shift",
+      "nxt": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        1,
+        2
+      ],
+      "r_min": 9
+    },
+    "s4": {
+      "kind": "shift",
+      "nxt": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        1,
+        2,
+        3
+      ],
+      "r_min": 8
+    },
+    "s5": {
+      "kind": "shift",
+      "nxt": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "r_min": 11
+    },
+    "s6": {
+      "kind": "shift",
+      "nxt": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "r_min": 6
+    },
+    "perm_g1": {
+      "kind": "perm",
+      "nxt": [
+        10,
+        4,
+        3,
+        5,
+        11,
+        1,
+        7,
+        9,
+        2,
+        0,
+        8,
+        6
+      ],
+      "r_min": 11
+    },
+    "perm_g2": {
+      "kind": "perm",
+      "nxt": [
+        1,
+        10,
+        5,
+        7,
+        2,
+        11,
+        9,
+        4,
+        0,
+        8,
+        6,
+        3
+      ],
+      "r_min": 10
+    },
+    "perm_g3": {
+      "kind": "perm",
+      "nxt": [
+        5,
+        0,
+        10,
+        2,
+        1,
+        4,
+        9,
+        6,
+        3,
+        11,
+        8,
+        7
+      ],
+      "r_min": 9
+    },
+    "perm_g4": {
+      "kind": "perm",
+      "nxt": [
+        1,
+        4,
+        5,
+        6,
+        0,
+        9,
+        8,
+        10,
+        3,
+        2,
+        11,
+        7
+      ],
+      "r_min": 8
+    },
+    "perm_g6": {
+      "kind": "perm",
+      "nxt": [
+        8,
+        3,
+        6,
+        1,
+        7,
+        10,
+        2,
+        4,
+        0,
+        11,
+        5,
+        9
+      ],
+      "r_min": 6
+    }
+  },
+  "synthetic_C1": true,
+  "ranks_decoded": {
+    "shift": "4..12",
+    "perm": "max(4, r_min - 2)..12"
+  },
+  "steps": 24,
+  "starts": "every state of every confirm29 world",
+  "hypotheses": {
+    "C1": {
+      "rule": "synthetic exact: residual < 1e-8 iff r >= N - gcd(N, s) (every s and permutation)",
+      "expectation": "holds",
+      "status": "computed before the lock (synthetic only)"
+    },
+    "C2": {
+      "rule": "r_dec(5) > r_dec(6) and r_dec(1) > r_dec(6); r_dec(s) = smallest decoded rank with trajectory accuracy >= 0.90 at k = 24 and at k = 2 N / gcd(N, s); none counts as > 12",
+      "expectation": "holds"
+    },
+    "C3": {
+      "rule": "r_dec(s) = r_min(s) per s",
+      "expectation": null
+    }
+  },
+  "measures": {
+    "fit": "relative residual ||T(X) - X_target||^2 / ||X_target - X||^2 (train, confirm29)",
+    "latent": "nearest clean slot code of the same world",
+    "decoded": "Ev.score success, trajectory"
+  },
+  "sources": {
+    "a29.py": "e80cb48ac4bb0e9aa7ea70fd3108fec08e4f3ae1558ad534ae500faaafaf8e49",
+    "b29.py": "ac84269d65b6a8946cf9e67600f59cfb72d6b6700ae3219e73c22f8c40d7c3d6",
+    "c29.py": "8239450e8749fc6f88630ad3f8c416f1acfc8e39fa49f28aff2df36abcfa04ab",
+    "d29.py": "0772f2e1a89dd74e2cd47102bc0b7304981365f0e2a74ab54437b79c37f2c7e0",
+    "gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "job_cpu.slurm": "b5e7db3273e683b452d5f5ba6b67fc8c01b2fec1f9f88248e3f680e094190964",
+    "job_gpu.slurm": "9daaa4a52e89b10f37ba237d4265d89c86b6fe1863a195c447a1d820a4f31c5c",
+    "lib29.py": "e80d048e0ce7d1d2dc6a99180324895dbba727d30ca6e63767be6ea7fb39ad82",
+    "lock29.sh": "703f0fc681a9d942b0b28db105932290bfd2ddcf39eb688d8110ffff2009bf33",
+    "make29.py": "fb39d172b9db9e61990c098a654a51cebfc98cdc30afa95db3d612a95ddf44a8",
+    "PLAN.md": "71ef76a5b50c9ec86f20eb5e2587e45253bd3ccd92f24e5475b687146c982446",
+    "../round27/dlib.py": "7f76069327bd8ed27702f0a21e5d0de682a6dc2cfe0182c16682deed2f72f277",
+    "../round27/do_prep.py": "cc2efee987508880ee2b0d3ac2307d767e9d918490d2b283056d6bd25fa025ae",
+    "../round27/do_run.py": "4208a235df3d8532cae38f3229fce26231989a23a34c3d22b3b7c0fc93c42346",
+    "../round27/do_sim.py": "22b134e13d7b7117f2dab4a601e677f6005e9e1f9d2c05bf05c75b1de1a66fbc",
+    "../round27/e1.py": "72e23e64cf7e6d426c81209f04c50b1fd67073be2cbff8164c0efb405c3bf04b",
+    "../round27/e2.py": "4558fd8a509e1688406da4a5ca8d174870c87ec685cc355f1c45b14a385e3441",
+    "../round27/e3.py": "2407a19f382baaa0c4ca83f73997f08745ca093d9752de9f1690713d9c8e1269",
+    "../round27/gpu_guard.sh": "7eb55c41803d4061f99336e5f4e00f56cc99af962524b8380ccf58b5eca33e41",
+    "../round27/job_cpu.slurm": "ff9fe248961210f5f8a72325d9fbd91c613aa5ca6377c1192c035a3f450df3f6",
+    "../round27/job_gpu.slurm": "99f7804d342d4602e0945751508011cf0a6cce595f8f5b0733a38f0bc6b38bed",
+    "../round27/lcore.py": "ac03691c9130d41c526a8fb2379888b14399e3dd6d3093f85d094c2142bbbd2f",
+    "../round27/ledger27.py": "7d40381a999c65f830eefb64f915fc3eaceb3257843fa429b41d27b41364528b",
+    "../round27/lib11.py": "d39867f12854a2c52413258e79cceb80a78a9ecd5a6c9b103089d5ba468131b4",
+    "../round27/lib12.py": "8acb94847256a4a7585623c45d8a517fb458010f8b0fabd7fb01693d19ab8b19",
+    "../round27/lib13.py": "7d1e56b56a61f416b9946e5f7588cea93ae1aa8017c816836bbef6ebcd356f38",
+    "../round27/lib15.py": "e394fe669eed0e6106a9d93b1c355ba2203de68e841e6708497e36304de4e632",
+    "../round27/lib16.py": "7147efd32efe3a75fe52034f7c13e1fba5426117bde77d3eefd64c521633ed33",
+    "../round27/lib27d.py": "ba58471abc29f8f9ac48b424fc4cea4c85080e2906ea7bb614021981576d9f6a",
+    "../round27/lib27.py": "3e7526767e384e1fa0f1066eff923f08d6367dfd4093e3af448428d94d5ea576",
+    "../round27/lib9.py": "fd012ca0c89159353a5e5bc92b3911c03fe5c33c37aef1d170a6d5eefa8ebf60",
+    "../round27/lock27_e1b.sh": "78eab056f82ac740b47562050c7a70ea44583f24a3c1ab9e881bf2a68ed0bc48",
+    "../round27/lock27.py": "2afeff6669969a7e635ff0c15255611a1a9f4456dc2f37578f9398ec92c3dd7a",
+    "../round27/sym5_evaluator.py": "3048478c57d75b922306aa1f75dc2c9ba0a69232f7ee668ce8a214179d8301e5",
+    "../round27/sym5_semantics.py": "35767572dc25b19e78eed7a2c7fe4a9a06e9f8b2e7a6fb64e9394f15c0d17334",
+    "../round27/symutil.py": "fdc584b3818ed1ccf903cb5a00b7f51ab04d654002812a7fc57c63ab40c01c24",
+    "../round27/ws13_chains.py": "b7f9c7f343c0eb1fb084ae921dca2ba82dbad4f426e1d6abaf936c9c2ba05f12"
+  }
+}

@@ -27,7 +27,10 @@ def section_numbers(aux):
     out = {}
     for p in sorted((PAPER / 'sections').glob('*.tex')):
         m = re.search(r'\\section(\*?)\{(?:[^{}]|\{[^{}]*\})*\}\s*(?:\\label\{([^}]*)\})?', p.read_text())
-        if not m: continue
+        if not m:   # round 30 v1: a file that only continues an appendix (first heading a labelled \subsection) takes that appendix's number
+            s = re.search(r'\\subsection\{(?:[^{}]|\{[^{}]*\})*\}\s*\\label\{([^}]*)\}', p.read_text())
+            if s and s.group(1) in lab: out[p.stem] = lab[s.group(1)].split('.')[0]
+            continue
         if m.group(1): out[p.stem] = 'St.'; continue
         assert m.group(2) and m.group(2) in lab, (p.stem, m.group(2)); out[p.stem] = lab[m.group(2)]
     h = hashlib.sha256(Path(aux).read_bytes()).hexdigest()

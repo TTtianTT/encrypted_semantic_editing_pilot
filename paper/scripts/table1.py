@@ -16,6 +16,8 @@ Round 25 B84 (LEAD_ROUND25 section 4): the one-step gate row of RRR-16 (R_1) mov
 table1_more is the naive agreement of the same locked L1 records (generated/latent_l1_v5.json), with its interval and n.
 Round 27 B95 (LEAD_ROUND27 section 5): the readout-indexed steering row moves to table1_more, labelled oracle-indexed; a row that pools a
 trained editor over seeds prints the two-level interval of two_level.py (seeds, then worlds) instead of the world-cluster interval.
+Round 28 B103 (LEAD_ROUND28 section 5): the latent and naive agreement rows print the two-level interval of latent_l1_v5.py (the cell's operator,
+then worlds), as the other pooled rows; the locked world-cluster interval of L1 stays in the seed-ci table (seed_ci.py).
 Writes generated/tables/table1.tex, table1_more.tex and records the inputs (SHA256) in generated/tables/manifest.json."""
 import csv
 from collections import defaultdict
@@ -92,9 +94,9 @@ def main():
         assert L1[bb]['latent'] == p5[bb]['L1']['latent'] and L1[bb]['records'] == p5[bb]['L1']['records'] and L1[bb]['naive'] == p5[bb]['L1']['naive'], bb
     def cell(bb, k):
         if k == 'latent_agreement':
-            x = L1[bb]; return f"{x['latent']:.3f} {fmt_ci(x['latent_ci95'][0], x['latent_ci95'][1], nd=3)} ({x['records']:,})"
+            x = L1[bb]; t = x['two_level']['latent']; return f"{x['latent']:.3f} {fmt_ci(t[0], t[1], nd=3)} ({x['records']:,})"   # round 28 B103: two-level (operator, then world)
         if k == 'naive_agreement':                               # round 25 B84: the same locked L1 records as the latent row
-            x = L1[bb]; return f"{x['naive']:.3f} {fmt_ci(x['naive_ci95'][0], x['naive_ci95'][1], nd=3)} ({x['records']:,})"
+            x = L1[bb]; t = x['two_level']['naive']; return f"{x['naive']:.3f} {fmt_ci(t[0], t[1], nd=3)} ({x['records']:,})"     # round 28 B103: two-level
         x = st.get(bb, {}).get(k)
         if not x: return '--'
         if x['value'] in (0.0, 1.0):                                   # B27 (rule 11): boundary proportion -> Clopper-Pearson over the distinct worlds

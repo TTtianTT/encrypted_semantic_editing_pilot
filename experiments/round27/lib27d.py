@@ -28,6 +28,8 @@ UNIT = {'weekday': 'day of the week', 'month': 'month'}
 MAXNEW = {'COPY': 64, 'PREV': 16, 'NEXT': 16}
 LV = {'gemma': 10, 'qwen3_32b': 28, 'gemma3_12b': 18}        # the layer of rounds 9/15 (Gemma 2 2B), 16 (Qwen3 32B), 15 (Gemma 3 12B)
 E1_SEEDS = (84, 85, 86)
+SEEDS = {'gemma': E1_SEEDS, 'qwen3_32b': (87, 88, 89), 'gemma3_12b': (87, 88, 89)}       # B101 (round 28): seeds 87-89 for the second model
+VARIANTS = {'gemma': (('C1', 600), ('C3U4', 1200), ('C1P', 600)), 'qwen3_32b': (('C1', 600), ('C3U4', 1200)), 'gemma3_12b': (('C1', 600), ('C3U4', 1200))}   # B101: no C1-P
 CONF1 = 'confirm7'
 
 

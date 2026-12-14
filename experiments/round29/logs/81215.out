@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 5531.53it/s]
+/dataset1/zailong/workspace/encrypted_semantic_editing_pilot/.paper-worktree/experiments/round29/b29.py:47: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if k % 25 == 0 or k == updates - 1: hist.append(dict(step=k + 1, loss=float(loss), ce=float(ce) / len(seq), l2=float(l2t) / len(seq) if l2 else None, grad=float(gn), S=len(seq)))
+B29 train C1/s90 {"600": {"dev": 1.0, "R4": 0.0, "gpu_s": 59, "ce": 600}, "1200": {"dev": 1.0, "R4": 0.0, "gpu_s": 108, "ce": 1200}}
+B29 train C3/s90 {"600": {"dev": 1.0, "R4": 1.0, "gpu_s": 38, "ce": 600}, "1200": {"dev": 1.0, "R4": 1.0, "gpu_s": 96, "ce": 1200}}
+B29 train C1U4/s90 {"600": {"dev": 1.0, "R4": 0.281, "gpu_s": 127, "ce": 1525}, "1200": {"dev": 1.0, "R4": 0.812, "gpu_s": 278, "ce": 3010}}
+B29 train C3U4/s90 {"600": {"dev": 1.0, "R4": 1.0, "gpu_s": 171, "ce": 1525}, "1200": {"dev": 1.0, "R4": 1.0, "gpu_s": 299, "ce": 3010}}
+B29 train C1/s91 {"600": {"dev": 1.0, "R4": 0.0, "gpu_s": 72, "ce": 600}, "1200": {"dev": 1.0, "R4": 0.0, "gpu_s": 154, "ce": 1200}}
+B29 train C3/s91 {"600": {"dev": 1.0, "R4": 1.0, "gpu_s": 42, "ce": 600}, "1200": {"dev": 1.0, "R4": 1.0, "gpu_s": 79, "ce": 1200}}
+B29 train C1U4/s91 {"600": {"dev": 1.0, "R4": 0.0, "gpu_s": 166, "ce": 1466}, "1200": {"dev": 1.0, "R4": 0.156, "gpu_s": 338, "ce": 3011}}
+B29 train C3U4/s91 {"600": {"dev": 1.0, "R4": 1.0, "gpu_s": 166, "ce": 1466}, "1200": {"dev": 1.0, "R4": 1.0, "gpu_s": 338, "ce": 3011}}
+B29 train C1/s92 {"600": {"dev": 1.0, "R4": 0.0, "gpu_s": 90, "ce": 600}, "1200": {"dev": 1.0, "R4": 0.0, "gpu_s": 179, "ce": 1200}}
+B29 train C3/s92 {"600": {"dev": 1.0, "R4": 1.0, "gpu_s": 90, "ce": 600}, "1200": {"dev": 1.0, "R4": 1.0, "gpu_s": 146, "ce": 1200}}
+B29 train C1U4/s92 {"600": {"dev": 1.0, "R4": 0.062, "gpu_s": 114, "ce": 1499}, "1200": {"dev": 1.0, "R4": 0.156, "gpu_s": 266, "ce": 3016}}
+B29 train C3U4/s92 {"600": {"dev": 1.0, "R4": 1.0, "gpu_s": 169, "ce": 1499}, "1200": {"dev": 1.0, "R4": 1.0, "gpu_s": 339, "ce": 3016}}
