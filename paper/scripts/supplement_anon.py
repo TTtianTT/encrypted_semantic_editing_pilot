@@ -6,10 +6,12 @@
     variants are hashed. The variant without lock_commit is json.dumps(indent=2, ensure_ascii=False) + newline of the remaining fields.
 Package files: the code of the twelve rounds (v11 added in round 8, B22; v12 in round 11, B35) and of the paper (*.py, *.slurm, *.sh) and each round's protocol.json / protocol_lock.json.
 Writes generated/supplement/anonymisation.md (every changed file with both SHA-256) and is called by appendix_tables.supplement_hashes for
-the per-round table; --write DIR materialises the anonymised files under DIR (package build, January).
+the per-round table; --write DIR materialises the anonymised files under DIR (package build, January) and, since paper v5, copies the
+offline Figure 3 package (generated/fig3_offline, built by fig3_offline.py) to DIR/fig3_offline.
 Round 22 B72: the author strings are checked with anon_words.has_author (SHA-256 of the words only, n-gram matching), so this file holds
 no author string in any reversible form and is no longer exempt from the check."""
 import re
+import shutil
 import subprocess
 from common import *
 
@@ -76,6 +78,9 @@ def main():
         for f in package_files():
             _, t = variants(f); p = out / f; p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(t['root'] if keep or 'root_no_lock_commit' not in t else t['root_no_lock_commit'])
+        fig3 = PAPER / 'generated/fig3_offline'                                 # paper v5: the offline Figure 3 package (fig3_offline.py)
+        assert (fig3 / 'SHA256SUMS').exists(), 'run scripts/fig3_offline.py first'
+        shutil.copytree(fig3, out / 'fig3_offline', dirs_exist_ok=True)
     print('anonymisation written', flush=True)
 
 

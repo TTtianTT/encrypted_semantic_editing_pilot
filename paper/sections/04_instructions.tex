@@ -20,16 +20,18 @@ that the usual one-step check cannot tell it apart from an operator that compose
 
 \paragraph{The same vector does not serve other readers.}\claim{CL83}
 In the decoder-only models we gave one edited vector to three readers (Section~\ref{sec:setup}): COPY and two lookups in fresh random
-codebooks, on \CLeightythreeN{} new worlds per domain, for Qwen3~32B (weekday, layer 28) and Gemma~2~2B (weekday and month, layer 5).
-C1 is repeated correctly in every world of every seed (\CLeightythreeQCOneCopy{} of \CLeightythreeCOneN{} records in each cell), but
+codebooks, on \CLeightythreeN{} new worlds per domain, for Qwen3~32B (weekday, layer 28) and Gemma~2~2B (weekday and month, layer 5, chosen by a rule fixed before a dev sweep because at layer 10 the lookups fail even for the clean target; Appendix~\ref{app:main-details}).
+After C1 the target sentence is copied correctly in every world of every seed (\CLeightythreeQCOneCopy{} of \CLeightythreeCOneN{} records in each cell), but
 both lookups are right in only \CLeightythreeQCOneMOne{} of them on Qwen3, and \CLeightythreeGWCOneMOne{} and \CLeightythreeGMCOneMOne{}
 on Gemma~2; the closed-form S-RRR-$(N-1)$, whose output is decoded as well, supports all three readers in \CLeightythreeQSRRRMOne,
 \CLeightythreeGWSRRRMOne{} and \CLeightythreeGMSRRRMOne{} of \CLeightythreeN{} worlds, and every C3-U4 seed in at least
 \CLeightythreeCthreeMOneMin{} (Figure~\ref{fig:fig1}b). The paired gap in $M_1$ between S-RRR-$(N-1)$ and C1 is \CLeightythreeQDelta{}
 [\CLeightythreeQDeltaLo, \CLeightythreeQDeltaHi] on Qwen3 and \CLeightythreeGWDelta{} [\CLeightythreeGWDeltaLo, \CLeightythreeGWDeltaHi]
 and \CLeightythreeGMDelta{} [\CLeightythreeGMDeltaLo, \CLeightythreeGMDeltaHi] on Gemma~2, at least \CLeightythreeDeltaSeedMin{} in every
-seed. It survives a stricter scoring and a reversed edit direction, and C1's wrong answers are not fixed but wrong
-(Appendix~\ref{app:main-details}). The lookups need no clean encoding, so the gap is visible from outputs alone; the worlds are new, but
+seed. It survives a stricter scoring (Appendix~\ref{app:main-details}). Reversing the edit changed C1's table-A answer in
+\CLeightythreeCOneChangeMin--\CLeightythreeCOneChangeMax{} of \CLeightythreeN{} worlds per seed, yet no seed passed both lookups in both
+directions in any world (largest count \CLeightythreeCOneCFMax; S-RRR-$(N-1)$: at least \CLeightythreeSRRRCFMin), so C1's lookups
+respond to the edit but not as to the new state. The lookups need no clean encoding, so the gap is visible from outputs alone; the worlds are new, but
 the objects and template before the slot were in the editors' training data (Section~\ref{sec:scope}).
 
 \paragraph{The edited slot reads as the source state.}\claim{CL2}\claim{CL26}\claim{CL82}
@@ -39,26 +41,29 @@ clean encodings reads the edited slot as the \emph{source} state (median accurac
 step in \CLtwoSlotStaysBart{} of 160 worlds (BART weekday), while the decoder outputs the target. Asked which day comes right before the
 one in the edited sentence, Gemma~2~2B often names the copied target itself after C1
 (\CLeightytwoCOneEchoWdLo--\CLeightytwoCOneEchoWdHi{} of the worlds on weekday, \CLeightytwoCOneEchoMoLo--\CLeightytwoCOneEchoMoHi{} on
-month), but answers right after a state write (C3-U4: $U_1=\CLeightytwoCthreeUoneMin$ in every seed). We read C1's write as an
-\emph{instruction} that the decoder carries out, to emit a word, rather than the next state; this interpretation fits every reader we
-tried, and a second application adds the instruction to a latent that is no longer a clean encoding. No constant vector can write states
+month), but answers right after a state write (C3-U4: $U_1=\CLeightytwoCthreeUoneMin$ in every seed). We read the write of
+unconstrained one-step C1 as an \emph{instruction} that the decoder carries out, to emit a word, rather than the next state; this reading
+fits every reader we applied to it, and a second application adds the instruction to a latent that is no longer a clean encoding. No constant vector can write states
 exactly: the increments $c(x+1)-c(x)$ of a state code sum to zero over a cycle, a constant $b\ne0$ to $Nb$.
 
-\paragraph{Where the slot is read matters.}
-At layer 10 of Gemma~2~2B, which we had used before, the lookups fail even for the clean target (both right in
-\CLeightythreeTenOracleWd{} of \CLeightythreeTenDevWd{} dev worlds on weekday) while COPY, PREV and NEXT are right; by a rule fixed before
-a dev sweep over layers, the confirmation ran at layer 5 (Appendix~\ref{app:v18}), and lookup results at layer 10 are not evaluable.
-
-\paragraph{Neither form, location nor constraints make it compose.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL42}\claim{CL81}\claim{CL47}\claim{CL51}\claim{CL58}\claim{CL88}\claim{CL25}\claim{CL68}\claim{CL74}
+\paragraph{Neither form, location nor constraints make it compose.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL42}\claim{CL47}\claim{CL51}\claim{CL58}\claim{CL88}\claim{CL25}\claim{CL68}\claim{CL74}
 Trained with C1's objective, a LoReFT intervention, a full-rank linear map, an MLP and a single optimised vector all write instructions
 (Table~\ref{tab:instr}), at every learning rate at which C1 learns the first step (\CLeightyeightHold{} of \CLeightyeightEval{}
 evaluable cells). Restricted to the slot, C1 still writes an instruction in every seed of the four combinations
-($\Rk{2}=\CLsixtysixSlotRtwoMax$, $D=\CLsixtysixSlotDMin$), mostly outside the span of the clean codes (Figure~\ref{fig:write}); confined
-to that span (C1-P), its chains break ($\Rk{2N}=\CLeightyonePRtwoNMax$). Trained along chains of four steps, editors become exact inside
-the horizon and fail past it, a step counter (C1-U4: one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal).
-Closure and inversion constraints and a frozen probe of the slot given only the target's label are met without writing the state
-($\Rk{2N}\le\CLthirtynineRtwoNMax$ under the probe). Started from RRR-16, every objective keeps a readout-consistent first step, but
-without the state target most chains break, and with it not every chain (Appendices~\ref{app:v13} and~\ref{app:v14}). On all four
-decoder-only models the decoder-trained slot editor writes an instruction in all \CLseventyfourAllLocked{} model--domain combinations
-($\Rk{2N}=\CLseventyfourAllCOneRtwoNMax$), and the state-supervised one composes in \CLseventyfourAllCthreeCompose{} of its
-\CLseventyfourAllCthreeN{} seeds (Table~\ref{tab:do-summary}).
+($\Rk{2}=\CLsixtysixSlotRtwoMax$, $D=\CLsixtysixSlotDMin$), mostly outside the span of the clean codes (Figure~\ref{fig:write}).
+Trained on the decoder objective along chains of four steps, C1-U4 becomes exact inside the horizon and fails past it, a step counter
+(one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal). Closure, inversion and probe constraints do not make it
+compose, and started from a state write, editors keep it only with the state target, and not always (Appendix~\ref{app:main-details}). On all four decoder-only models the decoder-trained slot editor
+writes an instruction in all \CLseventyfourAllLocked{} model--domain combinations ($\Rk{2N}=\CLseventyfourAllCOneRtwoNMax$), and the
+state-supervised one composes in \CLseventyfourAllCthreeCompose{} of its \CLseventyfourAllCthreeN{} seeds (Table~\ref{tab:do-summary}).
+
+\paragraph{A first step that agrees with a state readout still need not compose.}\claim{CL81}
+The instruction reading describes unconstrained one-step C1, not every editor trained on the decoder objective. On BART-base we
+projected C1's update onto the clean-state subspace, the top $N-1$ principal directions of the world-centred clean slot codes (C1-P;
+weekday and month, seeds 81--83, locked). Every seed copied perfectly after one step ($R_1=\CLeightyoneBartPROneMin$ on both one-way
+paths) with step-1 disagreement at most \CLeightyoneBartPDMax{} ($D\le\Dlo$: readout-consistent), yet $R_2$ was
+\CLeightyoneBartPRtwoLo--\CLeightyoneBartPRtwoHi{} and no trajectory survived two cycles ($\Rk{2N}=\CLeightyonePRtwoNMax$ on every
+path). Even agreement between copying and a state readout does not guarantee composition. Nor does a low $D$ show that the full state
+was written: $D$ compares one argmax readout with the decoded day, and on Gemma~2~2B the same constraint left PREV right after one step
+in only \CLeightytwoCOnePUoneLo--\CLeightytwoCOnePUoneHi{} of the worlds. Both BART-base cells stay mixed under the locked rule
+(Appendix~\ref{app:v17}); on T5Gemma C1-P did not learn the first step.

@@ -119,3 +119,11 @@ for m in 'QG':
     DERIVED_R31[f'r31v4_{m}_D_pt'] = ((lambda m=m: 100 * a(m)['D']['value']), [A])
     DERIVED_R31[f'r31v4_{m}_D_pt_lo'] = ((lambda m=m: 100 * a(m)['D']['ci95_item'][0]), [A])
     DERIVED_R31[f'r31v4_{m}_D_pt_hi'] = ((lambda m=m: 100 * a(m)['D']['ci95_item'][1]), [A])
+
+# ---- paper v5: Experiment B per seed (J_2N out of 168) and the copy-only example (layer 5, C3 seed 91) ----
+for L in (5, 10):
+    for arm in ('C3', 'C3U4'):
+        for i, w in enumerate(ORDW):
+            DERIVED_R31[f'r31_B_J_L{L}_{arm}_{w}'] = ((lambda L=L, arm=arm, i=i: read(B)['J14'][f'L{L}/{arm}'][i]), [B])
+DERIVED_R31['r31_B_L5_C3_s91_R'] = (lambda: read(B)['per_seed']['L5/C3/s91']['R14'], [B])
+DERIVED_R31['r31_B_L5_C3_s91_J'] = (lambda: read(B)['per_seed']['L5/C3/s91']['J14'], [B])

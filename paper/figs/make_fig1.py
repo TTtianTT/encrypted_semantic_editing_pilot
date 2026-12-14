@@ -62,7 +62,7 @@ def main():
     row(ax, .55, 'instruction write (C1)', ['Mar', 'Mar', 'Mar'], [('April', True), ('', False)], True)
     row(ax, -.45, 'state write (RRR-16 / C3-U4)', ['Mar', 'Apr', 'May'], [('April', True), ('May', True)], False)
     ax.text(3.5, -.97, 'dashed: decoded here only to score', ha='right', fontsize=FA, style='italic')
-    ax.set_title('(a) same edit rank (rank-16 affine map), different writes', fontsize=FA)
+    ax.set_title('(a) same form (rank-16 residual update), different writes', fontsize=FA)
     ax = axs[1]
     # RRR-16 thick and light underneath; C3-U4 dashed with open markers on top (both at 1.00, so they overlap); labels at the curve ends.
     # Okabe-Ito colours (colour-blind safe). Data unchanged.

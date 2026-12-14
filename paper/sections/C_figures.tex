@@ -1,6 +1,6 @@
 \section{Supplementary figures}\label{app:figures}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{figs/fig1.pdf}
-\caption{Encoder--decoder models (the first figure of earlier versions). (a) Two rank-16 affine edits of the same encoder states both
+\caption{Encoder--decoder models. (a) Two affine edits with rank-16 residual updates of the same encoder states both
 decode correctly after one step. The decoder-trained edit (top) leaves the slot at the source state, so the second edit fails; the
 state-writing edit (bottom; the closed-form RRR-16 or the unrolled, state-supervised C3-U4) moves the slot and composes (for C3-U4 on
 the minus path not for every seed, Section~\ref{sec:fourier}). Intermediate states are decoded only to score the chain. (b) BART-base,
@@ -13,7 +13,7 @@ month, one-way plus chains: C1 fails from the second step; RRR-16 and C3-U4 comp
 seeds). Left: share of the first write on the slot inside the span of its clean codes, on the slot outside it, and on the other
 tokens. Right: one-way (filled) and alternating (open) $\Rk{2N}$. C1-slot and C1-ctx: C1 restricted to the slot and to the other
 tokens; C3-U4-slot: the state-supervised editor restricted to the slot; SS-P: the same with its update projected onto the span.
-Only the editors that write inside the span compose.}\label{fig:write}
+Only the editors that write inside the span compose; writing inside it is not sufficient (C1-P, Section~\ref{sec:instructions}).}\label{fig:write}
 \end{figure}
 
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{figs/fig5.pdf}

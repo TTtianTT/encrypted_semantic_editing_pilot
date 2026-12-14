@@ -364,7 +364,9 @@ claims:
     pending: false
 - id: CL2
   zh: CE 编辑器写的是指令，不是状态
-  en: Decoder-trained (CE) editors write instructions, not states.
+  en: Unconstrained one-step decoder-trained (CE) editors write instructions, not
+    states; confined to the clean-state subspace (C1-P, BART-base) the objective gives
+    a readout-consistent first step that still does not compose (CL81).
   nature: confirmed
   predictions:
   - v2/M1
@@ -1382,9 +1384,10 @@ claims:
     pending: false
 - id: CL9
   zh: 第 1 步分歧率可以识别指令捷径
-  en: Step-1 disagreement detects the instruction writes of editors trained from the
-    identity with the decoder objective alone; editors trained against a probe or
-    started from a state write pass it.
+  en: Step-1 disagreement detects the instruction writes of unconstrained editors
+    trained from the identity with the decoder objective alone; editors trained against
+    a probe, started from a state write or confined to the clean-state subspace (C1-P)
+    pass it, so a low value does not certify composition.
   nature: confirmed
   predictions:
   - v5/L3a
@@ -11737,10 +11740,12 @@ claims:
   zh: 第十七轮 E2（锁定）：把 C1 的更新限制在 SS-P 的状态子空间（C1-P）。BART-base 上每个种子都学会第一步，读出读为目标（D ≤ 0.05），但
     R_2 只有 0.14–0.76，R_2N 为 0（两格 mixed）；T5Gemma 上学不会第一步（none/mixed）。限制在同维随机子空间（C1-R）则四格都是
     H-P-none，符合预期
-  en: Confined to the state subspace, a decoder-trained editor learns a first step
-    that the readout reads as the next state on BART-base, but no chain composes;
-    on T5Gemma, and in a random subspace of the same dimension, it does not learn
-    the step.
+  en: Confined to the clean-state subspace, a decoder-trained editor on BART-base
+    copies perfectly after one step with a write the readout reads as the next state,
+    yet no chain survives two cycles - agreement between copying and a state readout
+    does not guarantee composition, and the low D is not evidence that the full state
+    was written; on T5Gemma, and in a random subspace of the same dimension, it does
+    not learn the step.
   nature: decided (seventeenth round, E2); C1-P mixed on BART-base weekday and month
     and on T5Gemma month, H-P-none on T5Gemma weekday (no expectation); C1-R H-P-none
     in all four cells, as expected
@@ -13737,8 +13742,9 @@ claims:
     C3-U4 部分保持；第 10 层 C3 全部保持、C3-U4 略低；DiD 0.67。
   en: On the same scenes and paired seeds, the advantage of unrolled training for
     keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at
-    layer 10 (controlled re-test; two layers, two recipes; unrolling also costs more
-    compute).
+    layer 10, where C3 already passes every scene, so unrolling is not generally necessary;
+    at layer 5 copying alone can meet the criterion while the questions fail (controlled
+    re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
   nature: as expected (twentieth round, B; a controlled re-test, layer 5 seen before;
     pass rule written before its outputs)
   predictions:
@@ -13839,6 +13845,104 @@ claims:
     value: 168
     text: '168'
     source: derived:r31_B_clean_L10
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveCthreeSeeda
+    value: 0
+    text: '0'
+    source: derived:r31_B_J_L5_C3_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveCthreeSeedb
+    value: 2
+    text: '2'
+    source: derived:r31_B_J_L5_C3_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveCthreeSeedc
+    value: 0
+    text: '0'
+    source: derived:r31_B_J_L5_C3_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveUSeeda
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L5_C3U4_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveUSeedb
+    value: 111
+    text: '111'
+    source: derived:r31_B_J_L5_C3U4_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJFiveUSeedc
+    value: 25
+    text: '25'
+    source: derived:r31_B_J_L5_C3U4_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenCthreeSeeda
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L10_C3_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenCthreeSeedb
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L10_C3_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenCthreeSeedc
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L10_C3_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenUSeeda
+    value: 159
+    text: '159'
+    source: derived:r31_B_J_L10_C3U4_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenUSeedb
+    value: 143
+    text: '143'
+    source: derived:r31_B_J_L10_C3U4_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveJTenUSeedc
+    value: 168
+    text: '168'
+    source: derived:r31_B_J_L10_C3U4_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveSnineoneR
+    value: 168
+    text: '168'
+    source: derived:r31_B_L5_C3_s91_R
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfiveSnineoneJ
+    value: 2
+    text: '2'
+    source: derived:r31_B_L5_C3_s91_J
     path: null
     note: null
     pending: false

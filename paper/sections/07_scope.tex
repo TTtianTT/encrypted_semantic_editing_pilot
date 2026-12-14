@@ -7,19 +7,19 @@ new templates or both before the slot (locked; Appendix~\ref{app:v19}), S-RRR-$(
 did not; the test held on Gemma~2 and failed on Qwen3, where two C1 seeds copied in too few worlds, and over $2N$ steps with both new
 S-RRR-$(N-1)$ kept all readers right in fewer Qwen3 worlds (\CLninetyQSRRRBn{} against \CLninetyQSRRRId{} of \CLninetyN; descriptive).
 On Qwen3~32B the locked PREV trajectory test after the rank-$(N-1)$ write failed ($U_1=\CLeightynineUone$, but \CLeightynineUbar{} right
-at every step to $2N$). Re-scoring the saved PREV texts of the eighteenth round's confirmation worlds (the seventeenth round's test kept
-only parsed days) points to scoring and length: the true sentence fails alike (\CLninetythreeTrueOld{} of \CLeightythreeN), and with
+at every step to $2N$). Re-scoring the eighteenth round's saved PREV texts (the seventeenth round's test kept
+only parsed days) points to scoring and length: the true sentence fails alike (\CLninetythreeTrueOld{} of \CLeightythreeN); with
 \CLninetythreeLim{} new tokens all three arms name the right day in \CLninetythreeUniqueMin{} of \CLeightythreeN{} worlds at every step
-under a semantic reading, which is not the strict format (descriptive; the failed verdict stands). On \CLseventeenWorlds{} WikiText-103
+under a semantic reading, not the strict format (descriptive; the verdict stands). On \CLseventeenWorlds{} WikiText-103
 sentences that mention one month the slot-only operator composes and C1 again writes instructions, and on T5Gemma 9B--9B five of six
 locked tests hold (Appendix~\ref{app:analyses}).
 
 \paragraph{What this means for latent pipelines.}
 Edits or adapters trained end to end through a decoder see only the decoded output, C1's signal, which here gave writes that one reader
-accepts and others do not. Two remedies helped learned editors in part: a target that encodes the next state, unavailable where no
-encoder of the next state exists, as for a step of latent reasoning; and edits confined to the attribute's own state subspace. Our
-results do not show that any real latent-reasoning, encrypted-computation or cache-transfer system has these failures; they show that the
-acceptance tests such systems would naturally use cannot rule them out.
+accepts and other readers, or a second step, do not, even when confined to the attribute's state subspace. A target that encodes the
+next state helped learned editors in part, but is unavailable where no encoder of the next state exists, as for a step of latent
+reasoning. Our results do not show that any real latent-reasoning, encrypted-computation or cache-transfer system has these failures;
+they show that the acceptance tests such systems would naturally use cannot rule them out.
 
 \paragraph{Other limits.}\claim{CL43}\claim{CL33}\claim{CL13}\claim{CL40}\claim{CL50}
 States are single tokens of cyclic attributes, and the tasks are copying, naming a neighbour and table lookup; we have not tested

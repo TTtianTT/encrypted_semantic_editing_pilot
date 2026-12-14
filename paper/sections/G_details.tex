@@ -1,15 +1,14 @@
-\subsection{Details moved from the main text}\label{app:main-details}
+\subsection{Additional controls and robustness checks}\label{app:main-details}
 
-In version 4 these passages moved here from Sections~\ref{sec:instructions}--\ref{sec:scope} to make room for the two-lap comparison;
-their numbers and status are unchanged.
+This subsection gives the controls, ranges and secondary analyses that Sections~\ref{sec:instructions}--\ref{sec:scope} summarise.
 
 \paragraph{Section~\ref{sec:instructions}: other readers.}
 Scoring a lookup only when the whole stripped output is the right letter, instead of the locked first stand-alone capital, C1's counts
 of worlds with both lookups right become \CLeightythreeQCOneMOneStrict{} (Qwen3), \CLeightythreeGWCOneMOneStrict{} and
 \CLeightythreeGMCOneMOneStrict{} (Gemma~2 weekday and month), and those of S-RRR-$(N-1)$ do not change. Reversing the edit direction,
 S-RRR-$(N-1)$ answers both tables right in both directions in at least \CLeightythreeSRRRCFMin{} worlds and C1 in none; C1's answer to
-table~A does change with the direction in \CLeightythreeCOneChangeMin--\CLeightythreeCOneChangeMax{} worlds per seed, so its lookups are
-not fixed, they are wrong. On Qwen3, \CLeightythreeQSrcLo--\CLeightythreeQSrcHi{} of C1's wrong answers to table~A are the source day's
+table~A does change with the direction in \CLeightythreeCOneChangeMin--\CLeightythreeCOneChangeMax{} worlds per seed: its lookups
+respond to the edit, but not as to the new state. On Qwen3, \CLeightythreeQSrcLo--\CLeightythreeQSrcHi{} of C1's wrong answers to table~A are the source day's
 code; on Gemma~2 the wrong answers spread over other codes, the source and unparsable outputs (source
 \CLeightythreeGSrcLo--\CLeightythreeGSrcHi). Gemma~2's PREV answers after C1 give $U_1\le\CLeightytwoCOneUoneMax$
 (Appendix~\ref{app:v17}). Nothing in C1's objective rewards a write the decoder would accept again as input: one nearly constant write
@@ -22,12 +21,16 @@ world, but both lookups in \CLeightythreeTenOracleWd{} of \CLeightythreeTenDevWd
 \CLeightythreeTenDevMo{} (month), where the tables mostly return the original day's code. A dev sweep of the clean target over layers put
 the last layer at which the lookups pass at \CLeightythreeSweepPassMax{} and found none from layer \CLeightythreeSweepZeroFrom{} on, while
 COPY stays right at every layer up to \CLeightythreeSweepMaxLayer. Usability depends on where the edit is made relative to the readers;
-the sweep shows that the task is sensitive to the depth of a single-slot replacement, not which positions read the state at which layer.
+the sweep shows that the task is sensitive to the depth of a single-slot replacement, not which positions read the state at which layer. By a rule fixed before that sweep, the confirmation ran at layer 5 (Appendix~\ref{app:v18}); lookup results at layer 10 are not evaluable.
 
 \paragraph{Section~\ref{sec:instructions}: editor forms and constraints.}
 Restricted to the slot, at least \CLsixtysixSlotOffMin{} of C1's write lies outside the span of the clean codes; confined to that span
-(C1-P), it learns on BART-base a first step that the readout reads as the next state ($D\le\CLeightyoneBartPDMax$). Started from RRR-16
+(C1-P), it learns on BART-base a first step that the readout reads as the next state ($D\le\CLeightyoneBartPDMax$) but no chain that lasts $2N$ steps (Section~\ref{sec:instructions}). Started from RRR-16
 instead of the identity, \CLfiftyeightAllAgainst{} of the \CLfiftyeightAllTests{} verdicts went against our expectation.
+Closure and inversion constraints and a frozen probe of the slot given only the target's label are met without writing the state
+($\Rk{2N}\le\CLthirtynineRtwoNMax$ under the probe). Started from RRR-16, every objective keeps a readout-consistent first step, but
+without the state target most chains break, and with it not every chain (Appendices~\ref{app:v13} and~\ref{app:v14}). Confined to a
+random subspace of the same dimension as C1-P (C1-R), C1 was H-P-none (first step not learned) in all four cells, as expected.
 
 \paragraph{Section~\ref{sec:fourier}: harmonic planes.}
 Measured planes are not exactly orthogonal (cosines up to \CLfiftysixCosMax{} and \CLfiftysixCosMaxDec{} on the decoder-only models;

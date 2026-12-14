@@ -1,11 +1,11 @@
 \section{Checking composability}\label{sec:prediction}
 
-\paragraph{One decoded step flags decoder-trained instruction writes.}\claim{CL9}\claim{CL36}\claim{CL39}\claim{CL55}\claim{CL47}\claim{CL78}
+\paragraph{One decoded step flags instruction writes, but does not certify.}\claim{CL9}\claim{CL36}\claim{CL39}\claim{CL55}\claim{CL47}\claim{CL78}
 Because an instruction leaves the slot at the source while the decoder outputs the target, the step-1 disagreement $D$ exposes it. In the
 locked tests of the fifth round every decoder-trained cell had $D\ge\Dhi$ and failed, and every state-supervised cell had $D\le\Dlo$
-(Figure~\ref{fig:fig5full}), as had every later editor that learned the step from the identity on the decoder objective alone. $D$
+(Figure~\ref{fig:fig5full}); the decoder-trained editors of Table~\ref{tab:instr} that learn the step have pooled $D$ near 1. $D$
 misses other failing editors, such as those trained against a probe of the slot (flagged in \CLthirtynineFlagged{} of
-\CLthirtynineCells{} cells), and it is not a certificate: across five rounds \CLfiftyfiveTrainedFail{} of the
+\CLthirtynineCells{} cells), and it is not a certificate: C1-P passes it and still fails by step $2N$ (Section~\ref{sec:instructions}), and across five rounds \CLfiftyfiveTrainedFail{} of the
 \CLfiftyfiveTrainedAccepted{} passing units of trained editors do not compose (descriptive; Table~\ref{tab:d-accept}). A question about the
 edited attribute, or a lookup, flags the same writes from outputs alone, and is equally a test of the step it asks about.
 
@@ -20,8 +20,8 @@ Decoded chains of two cycles do not certify composition (Figure~\ref{fig:lc2main
 closed-form or state-supervised, that compose over $2N$ steps, \CLfiftythreeFail{} fall below 90\% by $4N$ (against our expectation), and of the
 \CLfiftynineUnits{} units that compose on alternating chains over $2N$ steps, \CLfiftynineHold{} hold at $4N$ (Appendices~\ref{app:v18} and~\ref{app:main-details}). Copy-only chains can also hide errors of
 other readers: C3-U4 whose copies stay right with both lookups right at step 1 loses a later lookup in some worlds (in \CLninetyoneHits{}
-of \CLninetyoneCells{} seed--condition pairs of a locked test; Appendix~\ref{app:v19}), and identical questions one lap apart can get
-different answers while copying stays right (Section~\ref{sec:laps}). Only the slot-only operator at rank $N-1$ held nearly everywhere on
+of \CLninetyoneCells{} seed--condition pairs of a locked test; Appendix~\ref{app:v19}; see also Section~\ref{sec:laps}).
+Only the slot-only operator at rank $N-1$ held nearly everywhere on
 copying: all \CLfiftythreeSRRRN{} of its original one-way units to $10N$, and \CLfiftynineSRRRHold{} of its \CLfiftynineSRRRN{}
 alternating ones to $4N$.
 
@@ -32,8 +32,3 @@ each step, for the units that compose over $2N$ steps: one-way chains to $10N$ (
 are units, thick lines family medians. All \CLsixtyCThreeFail{} one-way C3-U4 units of Table~\ref{tab:table1} fall below the 90\% criterion by $10N$, the
 best ending at \CLsixtyCThreeMax{} (descriptive).}\label{fig:lc2main}
 \end{figure}
-
-\paragraph{What to check.}
-Test an edit as it will be used: by every reader that will consume it, on one-way and alternating chains, for as many steps as it will be
-applied, comparing repeated states across laps. The step-1 disagreement, a question or lookup about the attribute and a latent screen
-reject or rank candidates; none replaces such chains.

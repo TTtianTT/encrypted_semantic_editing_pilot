@@ -36,7 +36,7 @@ changes (clean slot at 16 tokens, right at every step: \CLninetysixErrOld{} $\to
 Table~\ref{tab:v20-erratum}). The saved PREV texts re-scored there are the eighteenth round's, on its 160 confirmation worlds (the
 seventeenth round's test kept only the parsed days). In P1-A the seeds 90--92 are the same seed numbers as at layer 10 in the eighteenth
 round, not new ones: with the same training worlds, each seed gives the same initialisation, batches and paths at both layers. At
-layer 5, C3 seed 91 copies right at every step in all 168 worlds but keeps COPY, PREV and NEXT right in only two, so copying composes
+layer 5, C3 seed 91 copies right at every step in \CLninetyfiveSnineoneR{} of \CLninetyN{} scenes but keeps COPY, PREV and NEXT right in only \CLninetyfiveSnineoneJ, so copying composes
 there while the questions do not; and one C3-U4 seed keeps all three readers right in more worlds than the clean slot does: the clean
 slot is a reference, not an upper bound for an edit.
 
@@ -96,12 +96,12 @@ day's codes, while the clean slot is right at both steps.}\label{fig:laps}
 \end{figure*}
 
 \paragraph{Experiment B: two layers on the same scenes.}\claim{CL95}
-The nineteenth round's 168 test scenes, C3 and C3-U4 after 1,200 updates with the paired seeds 90--92 at layer 5 (the nineteenth round's
+The nineteenth round's \CLninetyN{} test scenes, C3 and C3-U4 after 1,200 updates with the paired seeds 90--92 at layer 5 (the nineteenth round's
 editors) and layer 10 (the eighteenth round's), the clean slot at both layers and the true target sentence, COPY, PREV and NEXT at every
 step to $2N$ (Table~\ref{tab:v20-b}). The layer-5 editors were decoded again with the same code, and every text equals the nineteenth
-round's. The clean slot and the true sentence keep all three readers right in every scene at both layers. At layer 5, C3 keeps them right
-($J_{2N}$) in at most \CLninetyfiveJFiveCthreeMax{} scenes per seed and C3-U4 in \CLninetyfiveJFiveUMin--\CLninetyfiveJFiveUMax; at
-layer 10, C3 in at least \CLninetyfiveJTenCthreeMin{} and C3-U4 in \CLninetyfiveJTenUMin--\CLninetyfiveJTenUMax. Unrolled
+round's. The clean slot and the true sentence keep all three readers right in every scene at both layers. Per seed (90/91/92), C3 keeps them right
+($J_{2N}$) in \CLninetyfiveJFiveCthreeSeeda/\CLninetyfiveJFiveCthreeSeedb/\CLninetyfiveJFiveCthreeSeedc{} scenes at layer 5 and C3-U4 in \CLninetyfiveJFiveUSeeda/\CLninetyfiveJFiveUSeedb/\CLninetyfiveJFiveUSeedc; at
+layer 10, C3 in \CLninetyfiveJTenCthreeSeeda/\CLninetyfiveJTenCthreeSeedb/\CLninetyfiveJTenCthreeSeedc{} and C3-U4 in \CLninetyfiveJTenUSeeda/\CLninetyfiveJTenUSeedb/\CLninetyfiveJTenUSeedc. Unrolled
 training raises $J_{2N}$ by \CLninetysevenBGainFive{} points at layer 5 and lowers it by \CLninetysevenBLossTen{} points at layer 10, where
 C3 is already right in every scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi] (paired
 over scenes; as expected; the layer-5 data had been seen; the protocol and result files hold the same values as fractions). No PREV or

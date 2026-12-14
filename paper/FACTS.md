@@ -34,7 +34,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL2
 
-1. **Statement.** Decoder-trained (CE) editors write instructions, not states.
+1. **Statement.** Unconstrained one-step decoder-trained (CE) editors write instructions, not states; confined to the clean-state subspace (C1-P, BART-base) the objective gives a readout-consistent first step that still does not compose (CL81).
 2. **Status.** confirmed
    - Supporting predictions: v2/M1 (decided, H-instr); v2/M2 (decided, H-instr); v2/M3 (decided, H-instr); v5/L3b (confirmed)
 3. **Cells and n.** v2 M1-M3 (write cosines and probes over the v1 domains); v5 L3b (all CE cells).
@@ -215,7 +215,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL9
 
-1. **Statement.** Step-1 disagreement detects the instruction writes of editors trained from the identity with the decoder objective alone; editors trained against a probe or started from a state write pass it.
+1. **Statement.** Step-1 disagreement detects the instruction writes of unconstrained editors trained from the identity with the decoder objective alone; editors trained against a probe, started from a state write or confined to the clean-state subspace (C1-P) pass it, so a low value does not certify composition.
 2. **Status.** confirmed
    - Supporting predictions: v5/L3a (confirmed); v5/L3b (confirmed); v5/L3c (confirmed); v8/G/G5 (confirmed)
 3. **Cells and n.** v5 L3a-L3c (all trained editor cells); v8 G5; ST: v5 L3 extreme cells (exact Clopper-Pearson over the 160 worlds of the cell).
@@ -2011,7 +2011,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL81
 
-1. **Statement.** Confined to the state subspace, a decoder-trained editor learns a first step that the readout reads as the next state on BART-base, but no chain composes; on T5Gemma, and in a random subspace of the same dimension, it does not learn the step.
+1. **Statement.** Confined to the clean-state subspace, a decoder-trained editor on BART-base copies perfectly after one step with a write the readout reads as the next state, yet no chain survives two cycles - agreement between copying and a state readout does not guarantee composition, and the low D is not evidence that the full state was written; on T5Gemma, and in a random subspace of the same dimension, it does not learn the step.
 2. **Status.** decided (seventeenth round, E2); C1-P mixed on BART-base weekday and month and on T5Gemma month, H-P-none on T5Gemma weekday (no expectation); C1-R H-P-none in all four cells, as expected
    - Supporting predictions: v17/E2/C1-R/bart/weekday (decided, H-P-none); v17/E2/C1-R/bart/month (decided, H-P-none); v17/E2/C1-R/t5/weekday (decided, H-P-none); v17/E2/C1-R/t5/month (decided, H-P-none); v17/E2/C1-P/t5/weekday (decided, H-P-none)
 3. **Cells and n.** 
@@ -2391,7 +2391,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL95
 
-1. **Statement.** On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10 (controlled re-test; two layers, two recipes; unrolling also costs more compute).
+1. **Statement.** On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling is not generally necessary; at layer 5 copying alone can meet the criterion while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
 2. **Status.** as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)
    - Supporting predictions: v20/B/DiD (confirmed)
 3. **Cells and n.** 
@@ -2409,6 +2409,20 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLninetyfiveJTenUMax` = 168
    - `\CLninetyfiveCleanFive` = 168
    - `\CLninetyfiveCleanTen` = 168
+   - `\CLninetyfiveJFiveCthreeSeeda` = 0
+   - `\CLninetyfiveJFiveCthreeSeedb` = 2
+   - `\CLninetyfiveJFiveCthreeSeedc` = 0
+   - `\CLninetyfiveJFiveUSeeda` = 168
+   - `\CLninetyfiveJFiveUSeedb` = 111
+   - `\CLninetyfiveJFiveUSeedc` = 25
+   - `\CLninetyfiveJTenCthreeSeeda` = 168
+   - `\CLninetyfiveJTenCthreeSeedb` = 168
+   - `\CLninetyfiveJTenCthreeSeedc` = 168
+   - `\CLninetyfiveJTenUSeeda` = 159
+   - `\CLninetyfiveJTenUSeedb` = 143
+   - `\CLninetyfiveJTenUSeedc` = 168
+   - `\CLninetyfiveSnineoneR` = 168
+   - `\CLninetyfiveSnineoneJ` = 2
 5. **Counter-predictions and failed predictions.** none listed
 6. **Removed or demoted conditions.** none
 7. **Relations.** 

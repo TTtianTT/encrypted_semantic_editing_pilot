@@ -13,7 +13,7 @@ key--value cache read the edited vector.
 
 \paragraph{Editors.}
 \emph{Closed-form operators} are fitted on pairs of clean encodings $(E(x),E(x\pm1))$ of training worlds by reduced-rank regression:
-RRR-$r$ on all tokens and S-RRR-$r$ on the slot only. \emph{Trained editors} are rank-16 affine maps $h_i\mapsto h_i+UVh_i+b$ trained
+RRR-$r$ on all tokens and S-RRR-$r$ on the slot only. By default \emph{trained editors} apply an affine residual update $T(h_i)=h_i+UVh_i+b$ with $\operatorname{rank}(UV)\le16$, trained
 through the frozen model: C1 minimises the cross-entropy (CE) of the target sentence after one step; C3 adds an $L_2$ term that pulls
 $T(E(x))$ towards $E(x\pm1)$, the \emph{state target}; U4 variants are trained along chains of up to four steps (AdamW, learning rate
 $10^{-3}$; \CLmetaUpdatesOneStep{} and \CLmetaUpdatesUnrolled{} updates). The state target is the encoding of the target sentence whose

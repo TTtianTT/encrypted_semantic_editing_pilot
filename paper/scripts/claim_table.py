@@ -13,7 +13,7 @@ from common import *
 
 def tex(s):
     s = str(s).replace('\\', '/').replace('_', '\\_').replace('&', '\\&').replace('%', '\\%').replace('#', '\\#').replace('{', '\\{').replace('}', '\\}')
-    return s.replace('>=', '$\\geq$').replace('<=', '$\\leq$').replace('~', '$\\sim$').replace('^', '\\^{}')
+    return s.replace('′', "$'$").replace('>=', '$\\geq$').replace('<=', '$\\leq$').replace('~', '$\\sim$').replace('^', '\\^{}')
 
 
 SECJ = 'paper/generated/section_numbers.json'

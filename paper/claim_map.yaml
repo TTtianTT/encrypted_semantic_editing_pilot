@@ -78,7 +78,7 @@ claims:
       - {macro: CLoneCOneRtwoNTfiveHi, file: experiments/composability_mechanisms_v9/results/st.json, path: t5/C1_R2N/ci95/1, fmt: '{:.2f}'}
   - id: CL2
     zh: CE 编辑器写的是指令，不是状态
-    en: Decoder-trained (CE) editors write instructions, not states.
+    en: Unconstrained one-step decoder-trained (CE) editors write instructions, not states; confined to the clean-state subspace (C1-P, BART-base) the objective gives a readout-consistent first step that still does not compose (CL81).
     nature: confirmed
     predictions: [v2/M1, v2/M2, v2/M3, v5/L3b]
     figures: [fig5]
@@ -259,7 +259,7 @@ claims:
       - {macro: CLeightbEqualTfive, file: experiments/composability_mechanisms_v5/results/patch/p1_posthoc6.json, path: P1a/all_nonCE/t5/equal/world, fmt: '{:.3f}'}
   - id: CL9
     zh: 第 1 步分歧率可以识别指令捷径
-    en: Step-1 disagreement detects the instruction writes of editors trained from the identity with the decoder objective alone; editors trained against a probe or started from a state write pass it.
+    en: Step-1 disagreement detects the instruction writes of unconstrained editors trained from the identity with the decoder objective alone; editors trained against a probe, started from a state write or confined to the clean-state subspace (C1-P) pass it, so a low value does not certify composition.
     nature: confirmed
     predictions: [v5/L3a, v5/L3b, v5/L3c, v8/G/G5]
     figures: [fig5]
@@ -2047,7 +2047,7 @@ claims:
       - {macro: CLeightyRhoOtherMin, derived: sr_rho_other_min, fmt: '{:.2f}', round: down, note: 'smallest rho_k of a plane other than the fundamental at rank N-2'}
   - id: CL81
     zh: 第十七轮 E2（锁定）：把 C1 的更新限制在 SS-P 的状态子空间（C1-P）。BART-base 上每个种子都学会第一步，读出读为目标（D ≤ 0.05），但 R_2 只有 0.14–0.76，R_2N 为 0（两格 mixed）；T5Gemma 上学不会第一步（none/mixed）。限制在同维随机子空间（C1-R）则四格都是 H-P-none，符合预期
-    en: Confined to the state subspace, a decoder-trained editor learns a first step that the readout reads as the next state on BART-base, but no chain composes; on T5Gemma, and in a random subspace of the same dimension, it does not learn the step.
+    en: Confined to the clean-state subspace, a decoder-trained editor on BART-base copies perfectly after one step with a write the readout reads as the next state, yet no chain survives two cycles - agreement between copying and a state readout does not guarantee composition, and the low D is not evidence that the full state was written; on T5Gemma, and in a random subspace of the same dimension, it does not learn the step.
     nature: decided (seventeenth round, E2); C1-P mixed on BART-base weekday and month and on T5Gemma month, H-P-none on T5Gemma weekday (no expectation); C1-R H-P-none in all four cells, as expected
     predictions: [v17/E2/C1-R/bart/weekday, v17/E2/C1-R/bart/month, v17/E2/C1-R/t5/weekday, v17/E2/C1-R/t5/month, v17/E2/C1-P/t5/weekday]   # round 29 (B103 follow-up): C1-P/t5/weekday is decided with no expectation
     counter_predictions: [v17/E2/C1-P/bart/weekday, v17/E2/C1-P/bart/month, v17/E2/C1-P/t5/month]
@@ -2386,7 +2386,7 @@ claims:
       - {macro: CLninetyfourGSrc, derived: r31_G_src_share, fmt: '{:.0f}'}
   - id: CL95
     zh: 第二十轮实验 B（受控复测，第 5 层已见）：Gemma 2 2B weekday，同一 168 个场景、同一配对种子，第 5 层 C3 的 J14 几乎为零而 C3-U4 部分保持；第 10 层 C3 全部保持、C3-U4 略低；DiD 0.67。
-    en: On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10 (controlled re-test; two layers, two recipes; unrolling also costs more compute).
+    en: On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling is not generally necessary; at layer 5 copying alone can meet the criterion while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
     nature: 'as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)'
     predictions: [v20/B/DiD]
     counter_predictions: []
@@ -2405,6 +2405,20 @@ claims:
       - {macro: CLninetyfiveJTenUMax, derived: r31_B_J_L10_C3U4_max, fmt: '{:d}'}
       - {macro: CLninetyfiveCleanFive, derived: r31_B_clean_L5, fmt: '{:d}'}
       - {macro: CLninetyfiveCleanTen, derived: r31_B_clean_L10, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveCthreeSeeda, derived: r31_B_J_L5_C3_a, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveCthreeSeedb, derived: r31_B_J_L5_C3_b, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveCthreeSeedc, derived: r31_B_J_L5_C3_c, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveUSeeda, derived: r31_B_J_L5_C3U4_a, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveUSeedb, derived: r31_B_J_L5_C3U4_b, fmt: '{:d}'}
+      - {macro: CLninetyfiveJFiveUSeedc, derived: r31_B_J_L5_C3U4_c, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenCthreeSeeda, derived: r31_B_J_L10_C3_a, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenCthreeSeedb, derived: r31_B_J_L10_C3_b, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenCthreeSeedc, derived: r31_B_J_L10_C3_c, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenUSeeda, derived: r31_B_J_L10_C3U4_a, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenUSeedb, derived: r31_B_J_L10_C3U4_b, fmt: '{:d}'}
+      - {macro: CLninetyfiveJTenUSeedc, derived: r31_B_J_L10_C3U4_c, fmt: '{:d}'}
+      - {macro: CLninetyfiveSnineoneR, derived: r31_B_L5_C3_s91_R, fmt: '{:d}'}
+      - {macro: CLninetyfiveSnineoneJ, derived: r31_B_L5_C3_s91_J, fmt: '{:d}'}
   - id: CL96
     zh: 第二十轮事后分析（第十九轮记录，非确认）：both_new 上同日两圈对比 Qwen3 G 110，L 72/13/3；Gemma G 135，L 18/23/37；P0-B 计分勘误（16 token clean 唯一轨迹 123→122）。
     en: Post hoc, the round-30 records already show the same pattern (lookups right on lap 1 and wrong on lap 2 at the same day) for every C3-U4 seed on both models, and an erratum to the P0-B scoring changes one count.

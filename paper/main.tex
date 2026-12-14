@@ -1,4 +1,4 @@
-% ICML 2027 submission (round 30 v1). Style: official icml2027.sty, version of 2027-10-30 (see ICML_FIT_TEST.md).
+% ICML 2027 submission. Style: official icml2027.sty, version of 2027-10-30 (see ICML_FIT_TEST.md).
 \documentclass{article}
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -30,16 +30,17 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-An edit can change what a model repeats while leaving other computations tied to the original state. Across two encoder--decoder
-families and four decoder-only models, we edit single-token weekdays and months and apply each edit to its own output without
-re-encoding. At layer 28 of Qwen3~32B, a decoder-trained editor was copied correctly in all \CLeightythreeQCOneCopy{} trials over three
-seeds, yet both randomized codebook lookups were right in only \CLeightythreeQCOneMOne; a closed-form state edit passed all three tasks in
-\CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds. For $N$ affinely independent codes, an exact affine cyclic step needs residual rank
-at least $N-1$. At this rank the closed form copied correctly through ten cycles in all \CLfiftythreeSRRRN{} original
-one-way settings; one rank lower, most first steps passed all three tasks, but no trajectory did throughout two cycles in the three
-settings tested. On new scenes, we asked identical questions about the same weekday one cycle apart. Although copying stayed right, each of
-three Qwen3 seeds of a state-supervised editor lost perfect lookups more often than it regained them; Gemma~2 showed the same pattern, but
-repeat decoding changed the counts, so we claim only its existence.
+An edit to a model's internal representation can change what the model repeats while other computations still read the original state.
+We separate decodability (the model repeats the edited content), usability (other computations read the new state) and composability
+(the edit, applied repeatedly, keeps supporting them). Across two encoder--decoder families and four decoder-only models,
+we edit single-token weekdays and months and chain edits without re-encoding. After an edit trained only on the decoder's output (C1) at
+layer 28 of Qwen3~32B, the model copied the target sentence in all \CLeightythreeQCOneCopy{} trials across three seeds but answered both
+randomized lookups correctly in only \CLeightythreeQCOneMOne; a closed-form state edit passed all three tasks in \CLeightythreeQSRRRMOne{}
+of \CLeightythreeN{} worlds. Agreement at one step is not enough: on BART-base, the same objective confined to the clean-state subspace
+copied perfectly and agreed with a state readout, yet no trajectory survived two cycles. For $N$ affinely independent codes, an exact
+affine cyclic step needs residual rank at least $N-1$; at this rank the closed form copied correctly through ten cycles in all
+\CLfiftythreeSRRRN{} original one-way settings. On new Qwen3 scenes, a state-supervised editor kept copying right, yet each of three seeds
+lost perfect lookups between identical questions one cycle apart more often than it regained them.
 \end{abstract}
 
 \input{sections/01_intro}
@@ -50,6 +51,7 @@ repeat decoding changed the counts, so we claim only its existence.
 \input{sections/02_related}
 \input{sections/07_scope}
 \input{sections/08_conclusion}
+\clearpage   % statements start on page 9, after the main text
 \input{sections/09_statements}
 
 \bibliographystyle{icml2027}

@@ -1,0 +1,109 @@
+{
+ "models": {
+  "qwen3_32b": {
+   "G": 130,
+   "editors": {
+    "SRRR6": {
+     "L": 0,
+     "W": 0
+    },
+    "C3U4_s87": {
+     "L": 75,
+     "W": 0
+    },
+    "C3U4_s88": {
+     "L": 16,
+     "W": 0
+    },
+    "C3U4_s89": {
+     "L": 8,
+     "W": 0
+    }
+   },
+   "net_lap_loss": 0.19642857142857142,
+   "ci95_item": [
+    0.1626984126984127,
+    0.23015873015873015
+   ],
+   "repeat_lookup_differ": [
+    21,
+    5880
+   ]
+  },
+  "gemma": {
+   "G": 123,
+   "editors": {
+    "SRRR6": {
+     "L": 0,
+     "W": 2
+    },
+    "C3U4_s84": {
+     "L": 10,
+     "W": 0
+    },
+    "C3U4_s85": {
+     "L": 18,
+     "W": 5
+    },
+    "C3U4_s86": {
+     "L": 32,
+     "W": 0
+    }
+   },
+   "net_lap_loss": 0.10912698412698411,
+   "ci95_item": [
+    0.07936507936507937,
+    0.14087301587301587
+   ],
+   "repeat_lookup_differ": [
+    14,
+    5880
+   ]
+  }
+ },
+ "example": {
+  "model": "qwen3_32b",
+  "block": 114,
+  "editor": "C3U4_s87",
+  "step_list": [
+   1,
+   8
+  ],
+  "source": "Wednesday",
+  "steps": [
+   {
+    "step": 1,
+    "lap": 1,
+    "target": "Thursday",
+    "COPY_right": true,
+    "LKA": "R",
+    "LKA_day": "Thursday",
+    "LKA_right_code": "R",
+    "LKB": "Z",
+    "LKB_day": "Thursday",
+    "LKB_right_code": "Z",
+    "clean_LKA": "R",
+    "clean_LKB": "Z",
+    "SRRR6_LKA": "R",
+    "SRRR6_LKB": "Z"
+   },
+   {
+    "step": 8,
+    "lap": 2,
+    "target": "Thursday",
+    "COPY_right": true,
+    "LKA": "C",
+    "LKA_day": "Wednesday",
+    "LKA_right_code": "R",
+    "LKB": "U",
+    "LKB_day": "Wednesday",
+    "LKB_right_code": "Z",
+    "clean_LKA": "R",
+    "clean_LKB": "Z",
+    "SRRR6_LKA": "R",
+    "SRRR6_LKB": "Z"
+   }
+  ]
+ },
+ "note": "Locked counts of the twentieth round (Qwen3 32B layer 28, Gemma 2 2B layer 5); the example of panel (a) was chosen after the data were seen and is an illustration. net_lap_loss is the paper's Delta_lap as a fraction (result key D)."
+}

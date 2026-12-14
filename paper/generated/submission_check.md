@@ -5,8 +5,8 @@ Fresh tectonic build of `paper/` in a temporary directory: exit 0, 135 pages, un
 ## (1) Page limit
 
 - "(limits: Section 7)." is on page 8: PASS (limit: page 8).
-- Page 8, right column: the sentence ends on the line at 585.0 pt from the page top; 130.0 pt to the lowest body line of the page, i.e. 10.8 lines at a baseline skip of 12.0 pt.
-- "What this means for latent pipelines." starts on page 8, left column, baseline 557.5 pt from the page top.
+- Page 8, right column: the sentence ends on the line at 646.0 pt from the page top; 69.0 pt to the lowest body line of the page, i.e. 5.8 lines at a baseline skip of 12.0 pt.
+- "What this means for latent pipelines." starts on page 8, left column, baseline 631.5 pt from the page top.
 
 ## (2) Anonymity (PDF text, PDF metadata, main.tex and its \input files)
 
@@ -18,17 +18,18 @@ Self-test of the hashed matcher on the absolute path of the local repository (a 
 
 | file | line | word |
 | --- | --- | --- |
-| `main.pdf p.10` | 58 | `Tian` |
+| `main.pdf p.10` | 65 | `Tian` |
 
 ## (3) Fonts and file size
 
-PDF size: 1,082,123 bytes (1.03 MiB). 82 fonts; not embedded: 0.
+PDF size: 1,084,996 bytes (1.03 MiB). 82 fonts; not embedded: 0.
 
 | font | type | embedded |
 | --- | --- | --- |
 | `/AIBCOH+CMMI5` | Type1 | yes |
 | `/AKHCZK+NimbusRomNo9L-ReguItal` | Type1 | yes |
 | `/ALHFJP+MSBM5` | Type1 | yes |
+| `/BAKFTU+STIXGeneral-Regular` | Type0 | yes |
 | `/BANAVH+DejaVuSans-Oblique` | Type0 | yes |
 | `/BGBKWN+STIXGeneral-Italic` | Type0 | yes |
 | `/BLGGHX+DejaVuSans-Oblique` | Type0 | yes |
@@ -55,10 +56,9 @@ PDF size: 1,082,123 bytes (1.03 MiB). 82 fonts; not embedded: 0.
 | `/DMYWSN+STIXGeneral-Regular` | Type0 | yes |
 | `/DOIFGJ+DejaVuSans` | Type0 | yes |
 | `/DTTECM+DejaVuSans` | Type0 | yes |
-| `/DZGKAF+CMR12` | Type1 | yes |
+| `/DZGKAF+CMSY6` | Type1 | yes |
 | `/EGAGXF+STIXGeneral-Italic` | Type0 | yes |
 | `/ELLMGN+DejaVuSans` | Type0 | yes |
-| `/EMFONL+STIXGeneral-Regular` | Type0 | yes |
 | `/EMJNAI+DejaVuSans-Oblique` | Type0 | yes |
 | `/ENFLVG+DejaVuSans-Oblique` | Type0 | yes |
 | `/EOEWBE+STIXGeneral-Regular` | Type0 | yes |
@@ -69,14 +69,14 @@ PDF size: 1,082,123 bytes (1.03 MiB). 82 fonts; not embedded: 0.
 | `/EYHFDP+STIXGeneral-Bold` | Type0 | yes |
 | `/FBXEDP+CMEX9` | Type1 | yes |
 | `/FJMAQB+DejaVuSans-Oblique` | Type0 | yes |
-| `/FKHYCW+STIXGeneral-Regular` | Type0 | yes |
 | `/FKPJSN+CMR9` | Type1 | yes |
+| `/FMEASD+STIXGeneral-Regular` | Type0 | yes |
 | `/FMLADU+STIXGeneral-Bold` | Type0 | yes |
 | `/FMZBOJ+STIXGeneral-Regular` | Type0 | yes |
 | `/FNKTNM+STIXGeneral-Bold` | Type0 | yes |
 | `/FOHVCW+STIXGeneral-Regular` | Type0 | yes |
 | `/FUCKIC+DejaVuSans-Oblique` | Type0 | yes |
-| `/FZDNHS+CMMI12` | Type1 | yes |
+| `/FZDNHS+CMR12` | Type1 | yes |
 | `/GCZYJG+STIXGeneral-Regular` | Type0 | yes |
 | `/GINRNC+DejaVuSans-Oblique` | Type0 | yes |
 | `/GINRNC+STIXGeneral-Italic` | Type0 | yes |
@@ -100,7 +100,7 @@ PDF size: 1,082,123 bytes (1.03 MiB). 82 fonts; not embedded: 0.
 | `/TQTHRL+CMSY10` | Type1 | yes |
 | `/UBBQTN+CMSY5` | Type1 | yes |
 | `/UERBOA+STIXGeneral-Italic` | Type0 | yes |
-| `/UTACNV+CMSY6` | Type1 | yes |
+| `/UTACNV+CMMI12` | Type1 | yes |
 | `/VDVGTR+CMSY9` | Type1 | yes |
 | `/WTPBES+STIXGeneral-Bold` | Type0 | yes |
 | `/WXMALW+MSBM10` | Type1 | yes |
@@ -111,11 +111,25 @@ PDF size: 1,082,123 bytes (1.03 MiB). 82 fonts; not embedded: 0.
 
 ## (4) Statements
 
-- Impact Statement: present, page 8, before the References.
+- Impact Statement: present, page 9, before the References.
 - AI Disclosure Statement: present, page 9, before the References.
 - References heading: page 9.
 
 ## (5) Anonymous supplement (`supplement_anon.py --write`, default variant without lock_commit)
 
-- 638 files, 9,584,424 bytes (9.14 MiB); as a zip archive 2,467,558 bytes (2.35 MiB).
+- 666 files, 9,866,766 bytes (9.41 MiB); as a zip archive 2,674,351 bytes (2.55 MiB).
 - Anonymity check (2) on every file: no hits.
+- Absolute paths (the top directories of the repository and home on the build machine) in packaged files: none.
+
+## (6) Offline recomputation of Figure 3 (`fig3_offline/` of the supplement, copied to a fresh directory, `python -I recompute.py`)
+
+- 26 files, 262,990 bytes; exit code 0 (PASS); fig3.pdf written: yes.
+
+```
+qwen3_32b G 130 L/W {'SRRR6': (0, 0), 'C3U4_s87': (75, 0), 'C3U4_s88': (16, 0), 'C3U4_s89': (8, 0)} net lap loss 0.1964 [0.1627, 0.2302] repeat lookup differ 21/5880
+gemma G 123 L/W {'SRRR6': (0, 2), 'C3U4_s84': (10, 0), 'C3U4_s85': (18, 5), 'C3U4_s86': (32, 0)} net lap loss 0.1091 [0.0794, 0.1409] repeat lookup differ 14/5880
+example step 1 Thursday COPY True A R Thursday B Z Thursday
+example step 8 Thursday COPY True A C Wednesday B U Wednesday
+wrote /tmp/subcheck-2pgtxtyt/fig3_clean/fig3.pdf
+mismatches 0
+```

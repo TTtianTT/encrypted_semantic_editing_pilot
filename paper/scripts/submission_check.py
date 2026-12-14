@@ -12,10 +12,11 @@ Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job
     descriptor (for Type0 fonts, in the descendant font's descriptor); Type3 fonts carry their glyphs as content streams and count as
     embedded. Also the file size.
 (4) Impact Statement and AI Disclosure Statement: present (as headings), their pages, and whether they come before or after the References.
-(5) Supplement: supplement_anon.py --write into a temporary directory (the default variant, without lock_commit); file count, total size,
+(5) Supplement (paper v5: gzip files scanned decompressed; (6) the offline Figure 3 package is run in a fresh directory): supplement_anon.py --write into a temporary directory (the default variant, without lock_commit); file count, total size,
     size as a zip archive, and check (2) on every file, also on its rot13 and reversed text (B72: no encoded copy either). The temporary
     build and package directories are removed at the end."""
 import codecs
+import gzip
 import re
 import shutil
 import subprocess
@@ -25,6 +26,7 @@ from common import *
 from anon_words import find
 
 MAIN = Path(subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()).parent
+ROOTS = sorted({'/' + MAIN.parts[1] + '/', '/' + Path.home().parts[1] + '/'})   # paper v5: top directories of repository and home (runtime values)
 TECTONIC = MAIN.parents[1] / 'envs' / 'tectonic' / 'bin' / 'tectonic'
 
 
@@ -134,9 +136,16 @@ def supplement(tmp):
     z = tmp / 'supplement.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for p in files: zf.write(p, p.relative_to(d))
-    hits = []
-    for p in files: hits += scan_text(str(p.relative_to(d)), p.read_text(errors='replace'), 'all')
-    return dict(files=len(files), bytes=size, zip_bytes=z.stat().st_size), hits
+    hits = []; paths = []
+    for p in files:                                        # paper v5: gzip files (the Figure 3 package) are scanned decompressed
+        t = gzip.decompress(p.read_bytes()).decode(errors='replace') if p.suffix == '.gz' else p.read_text(errors='replace')
+        hits += scan_text(str(p.relative_to(d)), t, 'all'); paths += [str(p.relative_to(d)) for w in ROOTS if w in t]
+    # paper v5: the offline Figure 3 package, copied to a fresh directory and run there with only its own files (python -I)
+    clean = tmp / 'fig3_clean'; shutil.copytree(d / 'fig3_offline', clean)
+    rr = subprocess.run([sys.executable, '-I', 'recompute.py'], cwd=clean, capture_output=True, text=True)
+    fig3 = dict(rc=rr.returncode, out=rr.stdout.strip().splitlines(), err=rr.stderr.strip().splitlines()[-5:], pdf=(clean / 'fig3.pdf').exists(),
+                files=sum(1 for p in (d / 'fig3_offline').rglob('*') if p.is_file()), bytes=sum(p.stat().st_size for p in (d / 'fig3_offline').rglob('*') if p.is_file()))
+    return dict(files=len(files), bytes=size, zip_bytes=z.stat().st_size, abs_paths=paths, fig3=fig3), hits
 
 
 def main():
@@ -188,6 +197,10 @@ def main():
           f'- {sup["files"]} files, {sup["bytes"]:,} bytes ({sup["bytes"] / 2 ** 20:.2f} MiB); as a zip archive {sup["zip_bytes"]:,} bytes ({sup["zip_bytes"] / 2 ** 20:.2f} MiB).',
           f'- Anonymity check (2) on every file: ' + (f'{len(sup_hits)} hits.' if sup_hits else 'no hits.')]
     if sup_hits: L += ['', '| file | line | word |', '| --- | --- | --- |'] + [f'| `{h["file"]}` | {h["line"]} | `{h["word"]}` |' for h in sup_hits]
+    L.append(f'- Absolute paths (the top directories of the repository and home on the build machine) in packaged files: ' + (', '.join(f'`{p}`' for p in sup['abs_paths']) if sup['abs_paths'] else 'none.'))
+    f3 = sup['fig3']
+    L += ['', '## (6) Offline recomputation of Figure 3 (`fig3_offline/` of the supplement, copied to a fresh directory, `python -I recompute.py`)', '',
+          f'- {f3["files"]} files, {f3["bytes"]:,} bytes; exit code {f3["rc"]} ({"PASS" if f3["rc"] == 0 else "FAIL"}); fig3.pdf written: {"yes" if f3["pdf"] else "no"}.', '', '```'] + f3['out'] + f3['err'] + ['```']
     if undef: L += ['', '## Undefined references (main.log)', ''] + [f'- `{u}`' for u in undef]
     (PAPER / 'generated/submission_check.md').write_text('\n'.join(L) + '\n')
     print('\n'.join(L), flush=True)

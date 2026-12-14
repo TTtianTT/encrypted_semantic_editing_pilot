@@ -8,9 +8,9 @@ Given the state target, editors write the next state: C3-U4 reaches one-way $\Rk
 below 90\% in \CLsixtyBaseFail{} of \CLsixtyBaseCombos{} combinations, as does every C3-U4 unit of Table~\ref{tab:table1} (descriptive;
 Figure~\ref{fig:lc2main}). In the decoder-only models the state writes also serve the other readers: S-RRR-$(N-1)$ keeps all three
 right at every step up to $2N$ in \CLeightyfourQSRRRMbar, \CLeightyfourGWSRRRMbar{} and \CLeightyfourGMSRRRMbar{} of
-\CLeightythreeN{} worlds (Figure~\ref{fig:fig1}c,d). This is not every chain: on the \CLninetyN{} new Qwen3 scenes of
-Section~\ref{sec:laps}, S-RRR-6 copied right at all 14 steps in \CLninetysevenCopy{} (\CLninetysevenCopyPct\%, above the 90\% criterion;
-the \CLninetysevenExcScenes{} exceptions write a wrong day in \CLninetysevenExcRecords{} records, each ended normally), and kept both
+\CLeightythreeN{} worlds (Figure~\ref{fig:fig1}c,d). This is not every chain: on the \CLninetyN{} new Qwen3 scenes of the
+two-lap test below, S-RRR-6 copied right at all 14 steps in \CLninetysevenCopy{} (\CLninetysevenCopyPct\%, above the 90\% criterion;
+the \CLninetysevenExcScenes{} exceptions write a wrong day; Appendix~\ref{app:v20}), and kept both
 lookups right as well in \CLninetysevenFull; \CLninetysevenCopyOnly{} scenes copied right throughout with some lookup wrong (post hoc).
 
 \paragraph{Usable once is not composable.}\claim{CL84}
@@ -23,8 +23,8 @@ step, is a test of that step.
 \paragraph{The slot's states lie on harmonic planes.}\claim{CL7}\claim{CL56}\claim{CL11}
 Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projected on the discrete
 Fourier modes of the cycle they form \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which state $x$ sits at angle
-$2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}; measured planes are not
-exactly orthogonal, so we orthonormalize them in order of $k$ (Appendix~\ref{app:implementation}). The \emph{fundamental} ($k=1$) fixes
+$2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}
+(orthonormalized in order of $k$; Appendix~\ref{app:implementation}). The \emph{fundamental} ($k=1$) fixes
 the position on the whole cycle; higher harmonics separate neighbouring states. Its one-step change $s_1$ is the smallest of all planes
 in all \CLsevenCellsAll{} cells of the two main backbones (Appendix~\ref{app:main-details}).
 
@@ -34,11 +34,11 @@ $S$ with orthogonal projector $P_S$, and let $\Omega$ be the linear map on $S$ t
 whenever the $N$ codes are affinely independent ($\dim S=N-1$), and in the coordinates of each harmonic plane's Fourier pair it is the
 rotation by $2\pi k/N$ (Appendix~\ref{app:theory}).
 
-\emph{Proposition~1 (Appendix~\ref{app:theory}).} If an edit $T(h)=h+\Delta h+b$ sends every state exactly to the next, $T(c(x))=c(x+1)$
-for all $x$ with $N-1\mapsto0$, then $\operatorname{rank}\Delta\ge\dim S$, which is $N-1$ for affinely independent codes, and
-$\Delta^\star=(\Omega-I)P_S$, $b^\star=-\Delta^\star\mu$ attains the bound. Averaging the $N$ equations gives $\Delta\mu+b=0$, so $\Delta$
-equals $\Omega-I$ on $S$. If $\Omega v=v$ for some $v\in S$, then $v=\frac1N\sum_{t<N}\Omega^tv$, and this average of the powers of
-$\Omega$ sends every $\tilde c(x)$, and so all of $S$, to $0$; hence $v=0$ and $\operatorname{rank}\Delta\ge\dim S$. For a shift by $s$
+\emph{Proposition~1 (Appendix~\ref{app:theory}).} If an edit $T(h)=h+\Delta h+b$ ($\Delta=UV$ for trained editors) sends every state exactly to the
+next, $T(c(x))=c(x+1)$ for all $x$ with $N-1\mapsto0$, then $\operatorname{rank}\Delta\ge\dim S$, which is $N-1$ for affinely
+independent codes, and $\Delta^\star=(\Omega-I)P_S$, $b^\star=-\Delta^\star\mu$ attains the bound. Averaging the $N$ equations gives
+$\Delta\mu+b=0$, so $\Delta=\Omega-I$ on $S$; and $\Omega$ fixes no $v\ne0$ in $S$, since $v=\frac1N\sum_{t<N}\Omega^tv$ and this
+average of powers sends every $\tilde c(x)$, so all of $S$, to $0$. For a shift by $s$
 steps, again with affinely independent codes, the least rank is $N-\gcd(N,s)$ (Appendix~\ref{app:v18}).
 
 So an exact step must move every harmonic plane. The bound is elementary and concerns exact affine steps on these codes, not every
@@ -47,36 +47,34 @@ fail one rank below in all \CLseventysixCombos{} model--domain combinations; rep
 nearest clean code, they also fail below $N-1$ in all of them and compose at $N-1$ in all but Gemma~3 (descriptive;
 Figure~\ref{fig:rank}), so the threshold belongs to the operators on these codes. It is not a decoding threshold in general: for shifts by
 $s$ steps on BART-base month the decoded thresholds lie at or below $N-\gcd(N,s)$ and equal it only at $s=1$, as a decoder tolerates
-residuals in directions it does not read. Short of rank, the real fits give up the fundamental first (\CLeightyNtwoDropFund{} of
-\CLeightyNtwoFits{} fits at $N-2$), and fitted on all tokens the operators often need more rank (up to \CLthirtyoneRstarTfiveHour{} for
-hour on T5Gemma; Table~\ref{tab:rank}), as the fit spends directions on the context (Appendices~\ref{app:theory},
-\ref{app:analyses} and~\ref{app:main-details}).
+residuals in directions it does not read. Short of rank, the fits give up the fundamental first (\CLeightyNtwoDropFund{} of
+\CLeightyNtwoFits{} at $N-2$); fitted on all tokens they often need more rank, spent on the context (up to \CLthirtyoneRstarTfiveHour{}
+for hour on T5Gemma; Table~\ref{tab:rank}; Appendices~\ref{app:theory}, \ref{app:analyses} and~\ref{app:main-details}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figs/fig_rank.pdf}
 \caption{The rank threshold is already there without the decoder (descriptive). One-way $\Rk{2N}$ (plus path) of the closed-form step fitted on the
 slot, at ranks $N-3$ to $N+1$, in the model--domain combinations run in the model's own prompt format: decoded (solid; decoder-only
 models up to rank $N$) and replayed in latent space with the nearest clean code as readout (dashed). Every combination fails at $N-2$
-under both, and composes at $N-1$ when decoded; in latent space Gemma~3 stays below 90\% (Appendix~\ref{app:theory-sim}). Families are
-offset slightly along the rank axis.}\label{fig:rank}
+under both, and composes at $N-1$ when decoded; in latent space Gemma~3 stays below 90\% (Appendix~\ref{app:theory-sim}).}\label{fig:rank}
 \end{figure}
 
-\paragraph{State supervision, and at one layer unrolling.}\claim{CL85}\claim{CL92}\claim{CL95}\claim{CL96}
+\paragraph{State supervision helps; the gain from unrolling depends on the layer.}\claim{CL85}\claim{CL92}\claim{CL95}\claim{CL96}
 C1 and C3-U4 differ in the state target and in training on unrolled chains. We crossed the two in paired two-by-two designs on
-Gemma~2~2B weekday (four rank-16 slot editors with the same initialisation, optimiser, batches and paths; three paired seeds;
+Gemma~2~2B weekday (four slot editors with the same initialisation, optimiser, batches and paths; three paired seeds;
 \CLeightyfiveUpdates{} updates). At layer 10 the state target raised $J_{2N}$ (COPY, PREV and NEXT right at every step to $2N$) from
 \CLeightyfiveJCOne{} to \CLeightyfiveJCthree{} with one-step training and from \CLeightyfiveJCOneUfour{} to \CLeightyfiveJCthreeUfour{}
 with unrolled training; unrolled C1 learned a step counter, not a state. At layer 5, with the lookups in the locked outcome
 ($\bar M_{2N}$), the state target alone did not help (\CLninetytwoStateHone{} [\CLninetytwoStateHoneLo, \CLninetytwoStateHoneHi], against
 our expectation), while with unrolled training it did (\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]). On
-the same \CLninetyN{} scenes at both layers (paired seeds; every count out of \CLninetyN), unrolled training raised $J_{2N}$ by
-\CLninetysevenBGainFive{} points at layer 5, where C3 keeps it in at most \CLninetyfiveJFiveCthreeMax{} scenes per seed, and lowered it by
-\CLninetysevenBLossTen{} points at layer 10, where C3 keeps it in all \CLninetyfiveJTenCthreeMin; the gains differ by \CLninetysevenBDiD{}
-points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi] (paired over scenes). This is a controlled re-test, not a blind one: layer 5 had been
-seen, and the decision rule was written after the lock but before any of its outputs. Copying, the questions and the lookups part: at
-layer 5 one C3 seed copies right throughout in every scene yet keeps the questions right in two. Unrolled arms also cost about
-\CLninetytwoCERatio{} times the cross-entropy calls, so among the two layers and two recipes compared the layer dependence is not a pure
-effect of unrolling (Appendices~\ref{app:v18}--\ref{app:v20}).
+the same \CLninetyN{} new scenes at both layers, the change in $J_{2N}$ from unrolling depended on the layer: relative to C3, C3-U4 gained
+\CLninetysevenBGainFive{} percentage points at layer 5 and lost \CLninetysevenBLossTen{} points at layer 10, where C3 already passed every
+scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi]. Copying alone can meet our
+criterion while other computations fail: at layer 5, C3 seed 91 copied right at every step to $2N$ in \CLninetyfiveSnineoneR{} of
+\CLninetyN{} scenes but kept COPY, PREV and NEXT right in \CLninetyfiveSnineoneJ. Unrolling is thus not required for composition in
+general, and its benefit at layer 5 is not a pure effect of unrolling: this controlled re-test reused a layer seen before, its rule was
+written after the lock but before its outputs, seeds differ widely, and unrolled arms cost about \CLninetytwoCERatio{} times the
+cross-entropy calls (Appendices~\ref{app:v18}--\ref{app:v20}).
 
 \paragraph{Learned state writes compose only in part.}\claim{CL48}\claim{CL54}\claim{CL57}\claim{CL67}\claim{CL73}\claim{CL70}\claim{CL88}
 Although their training sampled plus, minus and alternating paths, \CLfortyeightFail{} of the \CLfortyeightPop{} state-supervised
@@ -96,8 +94,8 @@ seed.}\label{fig:laps-main}
 
 \paragraph{The same question, one lap later.}\label{sec:laps}\claim{CL94}\claim{CL97}
 A cumulative score cannot show whether a reader is lost late, so we compared identical requests: on the plus path of a weekday chain,
-steps $k$ and $k+7$ share the source sentence, the question, both codebooks with their row order and the target day; each lap of seven
-steps is scored separately and passes if both lookups are right at all its steps. On \CLninetyfourN{} new scenes per model (new items,
+steps $k$ and $k+7$ share the source sentence, question, both codebooks with their row order and target day; a lap of seven steps
+passes if both lookups are right at all its steps. On \CLninetyfourN{} new scenes per model (new items,
 templates and codebooks; the frozen editors of the nineteenth round; locked), we kept for each model the scenes $G$ in which the clean
 target keeps COPY and both lookups right and S-RRR-6 and three C3-U4 seeds keep COPY right at all 14 steps, so no tested editor's lookups
 select $G$. Per seed, $L$ counts scenes of $G$ that pass lap 1 and fail lap 2, $W$ the reverse; the net lap loss $\Delta_{\mathrm{lap}}$

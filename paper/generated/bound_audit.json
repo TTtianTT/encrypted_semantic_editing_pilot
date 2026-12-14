@@ -72,16 +72,30 @@
   },
   {
    "file": "sections/04_instructions.tex",
-   "line": 60,
-   "bound": "\\le",
+   "line": 33,
+   "bound": "at least",
+   "direction": "lower",
+   "macro": "CLeightythreeSRRRCFMin",
+   "fmt": "{:d}",
+   "round": null,
+   "context": "est count \\CLeightythreeCOneCFMax; S-RRR-$(N-1)$: at least \\CLeightythreeSRRRCFMin), so C1's",
+   "exact": 156,
+   "printed": "156",
+   "claim": "CL83",
+   "verdict": "integer"
+  },
+  {
+   "file": "sections/04_instructions.tex",
+   "line": 64,
+   "bound": "at most",
    "direction": "upper",
-   "macro": "CLthirtynineRtwoNMax",
+   "macro": "CLeightyoneBartPDMax",
    "fmt": "{:.2f}",
    "round": "up",
-   "context": "label are met without writing the state ($\\Rk{2N}\\le\\CLthirtynineRtwoNMax$ under th",
-   "exact": 0.0,
-   "printed": "0.00",
-   "claim": "CL39",
+   "context": "$ on both one-way paths) with step-1 disagreement at most \\CLeightyoneBartPDMax{} ($D\\le\\",
+   "exact": 0.05,
+   "printed": "0.05",
+   "claim": "CL81",
    "verdict": "ok",
    "round_matches": true
   },
@@ -108,24 +122,10 @@
    "macro": "CLthirtyoneRstarTfiveHour",
    "fmt": "{:d}",
    "round": null,
-   "context": "on all tokens the operators often need more rank (up to \\CLthirtyoneRstarTfiveHour{} for hou",
+   "context": "they often need more rank, spent on the context (up to \\CLthirtyoneRstarTfiveHour{} for hou",
    "exact": 32,
    "printed": "32",
    "claim": "CL31",
-   "verdict": "integer"
-  },
-  {
-   "file": "sections/05_state_code.tex",
-   "line": 73,
-   "bound": "at most",
-   "direction": "upper",
-   "macro": "CLninetyfiveJFiveCthreeMax",
-   "fmt": "{:d}",
-   "round": null,
-   "context": "ainFive{} points at layer 5, where C3 keeps it in at most \\CLninetyfiveJFiveCthreeMax{} scenes",
-   "exact": 2,
-   "printed": "2",
-   "claim": "CL95",
    "verdict": "integer"
   },
   {
@@ -1156,7 +1156,7 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 10,
+   "line": 9,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLeightythreeSRRRCFMin",
@@ -1170,7 +1170,7 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 14,
+   "line": 13,
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLeightytwoCOneUoneMax",
@@ -1185,7 +1185,7 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 24,
+   "line": 23,
    "bound": "up to",
    "direction": "upper",
    "macro": "CLeightythreeSweepMaxLayer",
@@ -1199,7 +1199,7 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 28,
+   "line": 27,
    "bound": "at least",
    "direction": "lower",
    "macro": "CLsixtysixSlotOffMin",
@@ -1214,13 +1214,13 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 29,
+   "line": 28,
    "bound": "\\le",
    "direction": "upper",
    "macro": "CLeightyoneBartPDMax",
    "fmt": "{:.2f}",
    "round": "up",
-   "context": "step that the readout reads as the next state ($D\\le\\CLeightyoneBartPDMax$). Starte",
+   "context": "step that the readout reads as the next state ($D\\le\\CLeightyoneBartPDMax$) but no",
    "exact": 0.05,
    "printed": "0.05",
    "claim": "CL81",
@@ -1229,7 +1229,22 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 33,
+   "line": 31,
+   "bound": "\\le",
+   "direction": "upper",
+   "macro": "CLthirtynineRtwoNMax",
+   "fmt": "{:.2f}",
+   "round": "up",
+   "context": "label are met without writing the state ($\\Rk{2N}\\le\\CLthirtynineRtwoNMax$ under th",
+   "exact": 0.0,
+   "printed": "0.00",
+   "claim": "CL39",
+   "verdict": "ok",
+   "round_matches": true
+  },
+  {
+   "file": "sections/G_details.tex",
+   "line": 36,
    "bound": "up to",
    "direction": "upper",
    "macro": "CLfiftysixCosMax",
@@ -1244,7 +1259,7 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 53,
+   "line": 56,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLninetytwoCthreeJMax",
@@ -1258,7 +1273,7 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 54,
+   "line": 57,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLeightyeightLrLowMax",
@@ -1273,7 +1288,7 @@
   },
   {
    "file": "sections/G_details.tex",
-   "line": 54,
+   "line": 57,
    "bound": "at most",
    "direction": "upper",
    "macro": "CLeightyeightTfiveAltMax",
@@ -1314,34 +1329,6 @@
    "printed": "1",
    "claim": "CL96",
    "verdict": "integer"
-  },
-  {
-   "file": "sections/G_v20.tex",
-   "line": 103,
-   "bound": "at most",
-   "direction": "upper",
-   "macro": "CLninetyfiveJFiveCthreeMax",
-   "fmt": "{:d}",
-   "round": null,
-   "context": "rs. At layer 5, C3 keeps them right ($J_{2N}$) in at most \\CLninetyfiveJFiveCthreeMax{} scenes",
-   "exact": 2,
-   "printed": "2",
-   "claim": "CL95",
-   "verdict": "integer"
-  },
-  {
-   "file": "sections/G_v20.tex",
-   "line": 104,
-   "bound": "at least",
-   "direction": "lower",
-   "macro": "CLninetyfiveJTenCthreeMin",
-   "fmt": "{:d}",
-   "round": null,
-   "context": "eUMin--\\CLninetyfiveJFiveUMax; at layer 10, C3 in at least \\CLninetyfiveJTenCthreeMin{} and C3-",
-   "exact": 168,
-   "printed": "168",
-   "claim": "CL95",
-   "verdict": "integer"
   }
  ],
  "multi_use": {
@@ -1359,7 +1346,7 @@
    "plain_positions": [
     {
      "file": "sections/G_details.tex",
-     "line": 71,
+     "line": 74,
      "context": "\\CLninetyQCOneCopyMid{} of the worlds, below the \\CLninetyCopyThr{} require"
     }
    ]
@@ -1380,9 +1367,9 @@
  "violations_outside_multi_use": [],
  "round_mismatch": [],
  "counts": {
-  "ok": 71,
+  "ok": 72,
   "violates": 0,
-  "integer": 18,
+  "integer": 16,
   "not numeric": 0,
   "macro not in claims.yaml": 0
  }

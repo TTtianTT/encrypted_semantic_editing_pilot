@@ -1,8 +1,13 @@
 \section{Reproduction}\label{app:reproduction}
 \paragraph{Experiment records.}
 Each round has its own record: the verbatim plan, the protocol file and the lock commit, the deviations log, the run ledger, the report,
-and the results (decoded chains as compressed shard archives). An anonymized archive of them, with the code and the ledger behind every number, accompanies the submission as supplementary
-material; we will release it in a public repository with the camera-ready version.
+and the results (decoded chains as compressed shard archives). The anonymized supplementary material holds the code and the protocol
+files of every round, and an offline package for Figure~\ref{fig:laps-main}: the synthetic test scenes, the saved outputs of every
+condition and seed at every step, the repeat decodes, a standalone scorer and plotting script, the expected values and checksums. Run with
+only its own files, it rebuilds both codebooks, re-scores every text, and recomputes $G$, $L$, $W$, $\Delta_{\mathrm{lap}}$ with its
+interval, the repeat-decoding differences and the figure; it does not regenerate the outputs, which needs the models and editors. The
+remaining decoded chains are too large for the supplement; we will release all records in a public repository with the camera-ready
+version.
 
 \paragraph{Paper build.}
 A generated reproduction guide lists the command for every figure, table and number with the SHA256 of each input, and the lock commit of
