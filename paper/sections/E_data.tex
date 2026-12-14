@@ -1,7 +1,8 @@
 \section{Data and templates}\label{app:data}
 \paragraph{Worlds and splits.}
 A world fixes every surface field of a template sentence except the state. Each cyclic domain has $96$ train and $32$ dev worlds and,
-for every round that evaluates it, $160$ freshly generated confirmation worlds. Confirmation worlds are text-level deduplicated against
+by default, $160$ freshly generated confirmation worlds for each round that evaluates it (units that reused earlier confirmation
+worlds or scenes say so; Appendix~\ref{app:protocol}). Confirmation worlds are text-level deduplicated against
 every render of the domain in all earlier rounds and splits (since v3; Appendix~\ref{app:deviations} for v2). Every world is rendered in
 all $N$ states; a render is the gold text of a state.
 

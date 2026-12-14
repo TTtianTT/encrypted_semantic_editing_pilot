@@ -2443,7 +2443,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 ## CL95
 
 1. **Statement.** On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling was not needed there; at layer 5 copy composability (one-way R2N at least 90%) can hold while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
-2. **Status.** as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)
+2. **Status.** as expected (twentieth round, B; a controlled re-test, layer 5 seen before; expected direction and bootstrap fixed at the lock, pass rule recorded after the lock and before any B output)
    - Supporting predictions: v20/B/DiD (confirmed)
 3. **Cells and n.** 
 4. **Key numbers.**

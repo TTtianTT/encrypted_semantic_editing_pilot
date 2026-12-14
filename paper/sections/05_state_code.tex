@@ -69,8 +69,8 @@ our expectation), while with unrolled training it did (\CLninetytwoStateHfour{} 
 the same \CLninetyN{} new scenes at both layers, the change in $J_{2N}$ from unrolling depended on the layer: relative to C3, C3-U4 gained
 \CLninetysevenBGainFive{} percentage points at layer 5 and lost \CLninetysevenBLossTen{} points at layer 10, where C3 already passed every
 scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi].
-Unrolling was thus not needed at layer 10, and its benefit at layer 5 is not a pure effect of unrolling: this controlled re-test reused a layer seen before, its rule was
-written after the lock but before its outputs, seeds differ widely, and unrolled arms cost about \CLninetytwoCERatio{} times the
+Unrolling was thus not needed at layer 10, and its benefit at layer 5 is not a pure effect of unrolling: this controlled re-test reused a layer seen before, its pass rule was
+recorded after the lock but before its outputs, seeds differ widely, and unrolled arms cost about \CLninetytwoCERatio{} times the
 cross-entropy calls (Appendices~\ref{app:v18}--\ref{app:v20}).
 
 \paragraph{Learned state writes compose only in part.}\claim{CL48}\claim{CL54}\claim{CL57}\claim{CL67}\claim{CL73}\claim{CL70}\claim{CL88}

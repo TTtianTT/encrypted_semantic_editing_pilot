@@ -57,15 +57,16 @@ compose while the neighbouring-day questions fail.
 
 \paragraph{Is the same question answered again? Not always, even when copying stays right (Sections~\ref{sec:fourier} and~\ref{sec:prediction}).}\claim{CL94}\claim{CL9}\claim{CL36}\claim{CL59}\claim{CL8}\claim{CL87}
 At steps $k$ and $k+N$ of a weekday chain the prompt, both codebooks and the target day are identical. In new scenes where the clean
-target passed and every tested editor copied right throughout, all three seeds of a state-supervised editor on Qwen3~32B more often lost
-perfect lookup performance from the first cycle to the second (both lookups right throughout the first, one wrong in the second) than
-they regained it (locked; Figure~\ref{fig:laps-main}); on Gemma~2~2B we saw the same pattern, but decoding a subset again changed
+target passed and every tested editor copied right throughout, each of three seeds of a state-supervised editor on Qwen3~32B lost
+perfect lookup performance from the first cycle to the second (both lookups right throughout the first, at least one wrong in the
+second) in more scenes than
+it regained it (locked; Figure~\ref{fig:laps-main}); on Gemma~2~2B we saw the same pattern, but decoding a subset again changed
 some counts, so only its existence is claimed and the prediction for both models together was not met. Short checks therefore screen but
 do not certify: comparing a readout of the edited token with the output flags unconstrained decoder-trained editors but passes
 the subspace-confined one, and decoded chains of two cycles miss later failures.
 
 \paragraph{Protocol and scope.}\claim{CL37}
-Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules before decoding its confirmation chains; the lock
-is ours, and Appendix~\ref{app:protocol} lists every verdict, amendment and removed condition. The evidence covers single-token
+Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules before decoding its confirmation chains (one
+pass rule was recorded after a lock but before the outputs); the lock is ours, and Appendix~\ref{app:protocol} lists every verdict, amendment and removed condition. The evidence covers single-token
 attributes in two encoder--decoder families and four decoder-only models at the layers we edited; every construction that composes uses
 clean encodings of the candidate states (Section~\ref{sec:scope}).

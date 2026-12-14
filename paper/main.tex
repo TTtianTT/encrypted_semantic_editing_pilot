@@ -35,11 +35,12 @@ usability (other computations read the new state) and composability (repeated ed
 encoder--decoder families and four decoder-only models, we edit weekdays and months, applying each edit to its own output without
 re-encoding. In Qwen3~32B, an edit trained only on decoder output let the model copy the target sentence in all
 \CLeightythreeQCOneCopy{} trials (three seeds), yet both codebook lookups were right in only \CLeightythreeQCOneMOne; a closed-form state
-edit got the copy and both lookups right in \CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds. On BART-base, the same objective confined to the
-clean-state subspace copied perfectly and agreed with a state readout at step 1, yet no trajectory survived two cycles. For $N$ affinely
-independent state codes, an exact affine cyclic step needs residual rank at least $N-1$. In \CLninetyfourQG{} of
-\CLninetyfourN{} new Qwen3 scenes that passed control and copying checks, all three seeds of a state-supervised editor lost perfect lookup
-performance between identical cycles more often than they regained it.
+edit got all three right in \CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds. On BART-base, the same objective, with
+its update projected onto the clean-state subspace, copied perfectly at step 1 with readout disagreement at most
+\CLeightyoneBartPDMax, yet no trajectory survived two cycles. For $N$ affinely independent state codes, an exact affine cyclic step
+needs residual rank at least $N-1$. Of \CLninetyfourN{} new Qwen3 scenes, \CLninetyfourQG{} passed control and copying checks; on these,
+each of three seeds of a state-supervised editor lost perfect lookup performance between consecutive cycles in more scenes than
+it regained it.
 \end{abstract}
 
 \input{sections/01_intro}

@@ -1,17 +1,26 @@
 \section{Locked protocol and all predictions}\label{app:protocol}
 % protocol summary (all claims); design flaws of earlier plans (PLAN A6)
 \paragraph{Rounds.}
-The work consists of \CLmetaRounds{} locked rounds, labelled v1--v16 in the tables; Table~\ref{tab:rounds} lists the lock and the units of each round.
-Each round started from a written plan, committed verbatim before any data of the round existed. The plan states the questions, the
-competing hypotheses, every prediction with its threshold and decision rule, the gates, the statistics and the stop rules.
+The work consists of \CLmetaRounds{} locked rounds, labelled v1--v20 in the tables and in the supplementary material (which files each
+round's protocol under \texttt{rounds/v1/} to \texttt{rounds/v20/}); the experiment directories of the code are numbered differently (the twentieth
+round is \texttt{round31}), and the reproduction ledger \texttt{REPRODUCE.md} names the directory behind every table. Table~\ref{tab:rounds} lists the lock and the
+units of each round. Each round started from a written plan, committed before its confirmation chains were decoded (for the two
+re-analyses of the twelfth round, before their predictions were computed). The plan states
+the questions, the competing hypotheses, every prediction with its threshold and decision rule, the gates, the statistics and the stop
+rules; the one exception is the pass rule of Experiment~B of the twentieth round (below). The seventeenth and eighteenth rounds locked
+each of their units by its own protocol file (Table~\ref{tab:timeline}).
 
 \paragraph{Pre-lock pipeline.}
-Before the lock, each round (i) generated fresh confirmation worlds, text-level deduplicated against all earlier renders of the domain,
-and audited them (gold parse, slot position, negative controls); (ii) fitted or trained every editor on train worlds only and selected
-nothing on the confirmation split; (iii) passed a reconstruction gate (re-encoding the gold sentence decodes back to it) and a synthetic
-self-test of the analysis code against planted ground truth; (iv) ran every post-lock code path once on dev worlds only (the smoke test);
-and (v) from v5 on, computed the latent predictions on the encoded confirmation worlds. Encoding the confirmation worlds before the lock
-was allowed; decoding them was not.
+The default pipeline before a lock, set in the first rounds, was: (i) generate fresh confirmation worlds, text-level deduplicated
+against all earlier renders of the domain, and audit them (gold parse, slot position, negative controls); (ii) fit or train every editor
+on train worlds only and select nothing on the confirmation split; (iii) pass a reconstruction gate (re-encoding the gold sentence
+decodes back to it) and a synthetic self-test of the analysis code against planted ground truth; (iv) run every post-lock code path
+once on dev worlds only (the smoke test); and (v) from v5 on, compute the latent predictions on the encoded confirmation worlds.
+Encoding the confirmation worlds before the lock was allowed; decoding them was not. Later rounds departed from this default where
+their entries below and their appendices say: several units reused confirmation worlds or chains of earlier rounds; the decoder-only
+units replaced the reconstruction gate by gates on clean prompts and lookups; and the nineteenth and twentieth rounds tested editors
+frozen in earlier rounds instead of training new ones (Experiment~A of the twentieth on new scenes, Experiment~B on the nineteenth
+round's test scenes; Appendix~\ref{app:v20}).
 
 \paragraph{Lock.}
 The lock writes a protocol file: the predictions verbatim, the operational rules that turn plan text into code, the SHA256 of every
@@ -21,15 +30,19 @@ its status and the locked predictions behind it in Table~\ref{tab:claims}. Every
 After the lock, changes are possible only as a dated amendment (a change of what is run, decided by the authors) or erratum (a
 correction of a statement in a report); locked verdicts are never re-decided (Appendix~\ref{app:deviations}).
 
-\begin{table}[H]\centering\small
+\begin{table}[tp]\centering\small
 \input{generated/tables/rounds.tex}
 \caption{Locked rounds: lock date and the units of each round.}\label{tab:rounds}
 \end{table}
 
 \paragraph{Gates and statistics.}
-Every round opens its post-lock runs with a sanity gate on the confirmation worlds (gates G2-0 to G14-0, one per round: the closed-form base operator must compose
-there); a failed gate stops the round. Confidence intervals are world-cluster bootstraps: worlds are resampled with all their records
-(all steps, paths and seeds), 2000 resamples with a fixed seed. Rates are reported with the number of worlds.
+From v2 to v16 each round opened its post-lock runs with a sanity gate on the confirmation worlds (gates G2-0 to G16-0, one per round:
+the closed-form base operator must compose there); a failed gate stops the round. The later rounds used the gates of their units (for
+example the lookup gate of the eighteenth round and the dev gates of the nineteenth and twentieth; Appendices~\ref{app:v17}--\ref{app:v20}).
+By default, confidence intervals are world-cluster bootstraps: worlds are resampled with all their records (all steps, paths and
+seeds), 2,000 resamples with a fixed seed; the eighteenth and nineteenth rounds resampled seeds and then worlds or blocks, also 2,000
+times. The twentieth round used 5,000 resamples: Experiment~A resamples the 21 items of eight scenes each with the seeds fixed, and
+Experiment~B resamples scenes, paired across its arms (Appendix~\ref{app:v20}). Rates are reported with the number of worlds.
 
 \paragraph{Design flaws of earlier plans.}
 We list the tests that could not discriminate between the hypotheses they were meant to separate; their verdicts stand as locked and
@@ -102,6 +115,12 @@ earlier round had decoded with these models.
 match the model's own chat format token for token (Appendix~\ref{app:v16}); the pre-check removed two decoder-only conditions. The
 projected slot editors reused the worlds and seeds of v15's slot-restricted ones, so that every seed can be compared with its
 unprojected counterpart, and the decoder-only units used new seeds on the ninth round's confirmation worlds.
+\item v17--v20: the seventeenth round reused the confirmation worlds of the fifth and seventh rounds, and its Qwen3 unit was locked
+after the Gemma~2 results of the same question were known; the eighteenth round amended two units after a gate failure and a data
+failure, before their decodes; the nineteenth and twentieth rounds tested editors frozen in earlier rounds, the twentieth on new scenes
+in Experiment~A and, in Experiment~B, on the nineteenth round's test scenes with layer-5 results already seen and a pass rule recorded
+after the lock (see ``When what was decided'' below). Appendix~\ref{app:deviations} lists their amendments and deviations, and
+Appendices~\ref{app:v17}--\ref{app:v20} their tests.
 \item Counting a mixed verdict against expectation where the plan named one and as without an expectation otherwise, as the
 round analyses did, the eleventh round's
 \CLthirtyeightElevenTests{} locked tests split into \CLthirtyeightElevenAsExpected{} as expected, \CLthirtyeightElevenAgainst{} against
@@ -140,13 +159,18 @@ the hypothesis codes that won. Every cell of the eleventh round is in Table~\ref
 \begin{small}\sloppy\input{generated/tables/predictions_all.tex}\end{small}
 
 \paragraph{When what was decided.}
-Table~\ref{tab:timeline} lists, per round, the dates of the first commit, the lock and the report (from the git history); every prediction of a
-round was committed before any of its confirmation outputs existed, and every change after a lock is an amendment or erratum file listed
-there. Each round's plan was written after the previous report, so the design of a round could respond to the previous round's failures;
-which changes did so is stated in each plan.
+Table~\ref{tab:timeline} lists, per round, the dates of the first commit, of the lock (of each unit, where units were locked
+separately) and of the report or, for rounds without a report file in the repository, of the verdict files (from the git history).
+Every prediction of a round was committed before its confirmation chains were decoded (the twelfth round's two re-analyses aside), and
+every change after a lock is recorded in an amendment, erratum or deviation log listed there. For Experiment~B of the twentieth round, the
+expected direction of the effect and the bootstrap analysis were specified at the lock; the pass rule was recorded after the lock and
+before any Experiment~B output was generated (its deviation log, entry 6: committed 11 minutes after the lock; the Experiment~B
+decodes started 20 minutes later). Experiment~B is a controlled re-test on previously used scenes, whose layer-5 results had been seen,
+not an independent blind test; its verdict is kept as locked. Each round's plan was written after the previous report, so the design
+of a round could respond to the previous round's failures; which changes did so is stated in each plan.
 \begin{table}[H]\centering\tiny
 \input{generated/tables/timeline.tex}
-\caption{Timeline of the locked rounds (from the git history).}\label{tab:timeline}
+\caption{Timeline of the locked rounds (dates of commits in the git history). Where a round locked several units, each unit's lock date is given. \emph{Report}: the round's report file or, where the repository holds none (v17, v19, v20), the date by which its last verdict file was first committed. Details of v17--v20: Appendices~\ref{app:v17}, \ref{app:v18}, \ref{app:v19} and~\ref{app:v20}.}\label{tab:timeline}
 \end{table}
 
 \paragraph{Locked rules and hypothesis codes.}
@@ -201,5 +225,6 @@ Table~\ref{tab:removed} lists the \CLthirtysevenConditions{} locked conditions o
 threshold: \CLthirtysevenMet{} meet it, \CLthirtysevenNotMet{} do not and \CLthirtysevenNotEval{} cannot be evaluated. Over the
 \CLthirtysevenPredictions{} locked predictions of v1--v9, the share confirmed or decided is \CLthirtysevenRateTable{} when the demoted
 rows count as not confirmed (Table~\ref{tab:table2} as published) and \CLthirtysevenRateAll{} when they are judged by their original
-thresholds.
+thresholds. The table covers v1--v9; demoted entries of later rounds are marked in Table~\ref{tab:predictions-all} (\CLthirtysevenDemotedAll{}
+in all rounds), and conditions that later latent pre-checks removed are described in their rounds' appendices.
 \begin{footnotesize}\sloppy\input{generated/tables/removed.tex}\end{footnotesize}

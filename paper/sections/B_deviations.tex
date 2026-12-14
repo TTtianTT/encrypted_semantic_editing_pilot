@@ -157,3 +157,33 @@ encoded with the template's option for continuing a final message; the token-for
 pre-check ran twice, once before the Qwen3 preparation had finished, to test the code; the two runs gave identical values for every unit
 they share. After the lock: the report script, which is not part of the lock, cut the domain names in one comparison section; it was
 fixed and the report regenerated, with no value changed.
+
+\paragraph{v17.} Each of the four units (E1, E2, E3 and E1b) was locked by its own protocol file before its confirmation decodes.
+E1b, the replication of E1 on Qwen3~32B, was planned and locked two days after the others, when E1's Gemma~2 results were known. E2
+ran on the fifth round's confirmation worlds and E1 on the seventh round's. After the E1 lock, two code files gained a branch for the
+Qwen3 interface; the Gemma~2 decodes had finished before the change, and E1b's lock records the changed files (deviation 5 in the
+eighteenth round's report). The round has no deviations log of its own.
+
+\paragraph{v18.} Amendment~1: the lookup gate failed at layer 10 on Gemma~2, also for the clean target; a rule written before a dev
+layer sweep took the deepest passing layer below 10 (layer 5), unit A$^\prime$ was locked there, and the layer-10 runs are reported as
+descriptive (Appendix~\ref{app:v18}). Amendment~2: BART-base could not reconstruct the unit-C confirmation worlds with quantities of 10
+or more, so the decodes moved to the seventh round's confirmation worlds, decoded before in the $\pm1$ tests (unit C2, locked before its
+decodes). Both amendments preceded the affected decodes. The report also lists that the lock files were written by a shell script
+(same checks, without the second hash verification of the usual script), that analysis ran inside the decoding jobs, that unit B's two
+primary measures carry no multiplicity correction (stated in the plan), and that one descriptive measure of unit C was added after the
+lock. The long-chain analysis D is post hoc.
+
+\paragraph{v19.} Amendment~0, before the lock and with no model output seen, narrowed the novelty requirement for contexts to the worlds
+the frozen editors were trained, admitted and confirmed on and to the eighteenth round's confirmation worlds, since too few unused
+contexts remained otherwise; the overlap with other earlier world files is reported. After the lock no rule, threshold, file or analysis
+changed. Analyses added after unblinding (S-RRR-6 counts in P1-B, the Gemma~2 copy-error blocks, the change in $J_{14}$ between 600 and
+1,200 updates) are descriptive. The P0-B scoring code did not count an answer without end of sequence as wrong, as the plan required;
+the erratum in Appendix~\ref{app:v20} recomputes it, one cell changes and no verdict does.
+
+\paragraph{v20.} Before the lock: a dev template family was replaced after a novelty audit, a smoke-analysis error was fixed, and the
+dev smoke results and unit tests were recorded (deviations 1--5). After the lock: the pass rule of Experiment~B was recorded before any
+Experiment~B output was generated (deviation 6; Appendix~\ref{app:protocol}); a descriptive classification of wrong lookup answers was
+added after Experiment~A was unblinded (deviation 7, no decision rule); and a ledger identifier was shortened (deviation 8, no value
+changed). The round's post hoc parts (the re-reading of the nineteenth round's records that motivated Experiment~A, the worked examples
+of Figures~\ref{fig:laps-main} and~\ref{fig:laps}, the sensitivity without seed 87, and the composition of the lap losses added while
+revising the paper) are labelled post hoc wherever they are reported (Appendix~\ref{app:v20}); none is a confirmation.

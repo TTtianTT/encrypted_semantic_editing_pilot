@@ -31,10 +31,10 @@ of random capital letters drawn per world, with the rows shuffled and every stat
 (Appendix~\ref{app:v18}). One edited vector is patched into all five. At step $k$ let $m_k$ indicate that COPY, LKA and LKB are all
 right; $M_1$ is the share of worlds with $m_1$, and the trajectory share $\bar M_k$ the share with $m_1,\dots,m_k$ all true. $J_k$
 requires COPY, PREV and NEXT at every step $1,\dots,k$, and $U_k$ is the share answering PREV right at step $k$ alone. By definition
-$\bar M_k\le\Rk{k}$; the gap between them is what a copy-only test misses, not by itself evidence for a mechanism. We evaluate
-composability for a stated set of readers, path and horizon. The default, locked in every round, is \emph{copy composability}: an
-editor \emph{composes} if its one-way $\Rk{2N}$ (two cycles; plus path unless stated) is at least 90\% and \emph{fails} if it is at
-most 20\%. Joint success with the lookups ($\bar M_k$) or with PREV and NEXT ($J_k$) is reported separately, without that threshold;
+$\bar M_k\le\Rk{k}$; the gap between them is what a copy-only test misses, not by itself evidence for a mechanism.
+Unless otherwise stated, we evaluate \emph{copy composability}
+over two cycles on the one-way plus path: an editor \emph{composes} if $\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%.
+Historical verdicts keep the thresholds of their own locked tests (Appendix~\ref{app:protocol}). Joint success with the lookups ($\bar M_k$) or with PREV and NEXT ($J_k$) is reported separately, without that threshold;
 the two can differ: at layer 5 of Gemma~2, one C3 seed copied right through $2N$ steps in \CLninetyfiveSnineoneR{} of \CLninetyN{}
 scenes but kept COPY, PREV and NEXT right in \CLninetyfiveSnineoneJ{} (Appendix~\ref{app:v20}). Exactness
 (Section~\ref{sec:fourier}) concerns maps on clean codes; every success measure is behavioural. Intervals are 95\% bootstraps over worlds, and over seeds and then worlds where a value pools seeds (the two-lap test resamples items with the seeds fixed; Section~\ref{sec:laps}), or exact
@@ -52,9 +52,9 @@ state; $D\ge\Dhi$ marks an instruction write and $D\le\Dlo$ a readout-consistent
 \paragraph{Protocol.}\claim{CL37}\claim{CL38}
 The work ran in \CLmetaRounds{} rounds, each planned after the previous round's results. Each round committed its predictions,
 thresholds and decision rules to the repository before decoding any of its confirmation chains, mostly on freshly generated worlds, and
-sanity gates had to pass first; two re-analyses used chains decoded earlier, and two amendments of the eighteenth round, made after a gate
-failure and a data failure and before the affected decodes, are disclosed with the failed runs (Appendices~\ref{app:protocol}
-and~\ref{app:v18}). The lock is ours, not an external registry's, and it does not protect the choice of what to test next, so the
+sanity gates had to pass first; disclosed exceptions are two re-analyses of chains decoded earlier, two amendments of the eighteenth
+round made after a gate and a data failure but before the affected decodes (Appendix~\ref{app:v18}), and one pass rule recorded
+after a lock but before the outputs (Appendix~\ref{app:v20}). The lock is ours, not an external registry's, and it does not protect the choice of what to test next, so the
 appendix lists every locked prediction and cell we ran and the \CLthirtysevenDemotedAll{} conditions removed or demoted before or at their
 lock. Counting an expectation wherever a plan named one, \CLthirtyeightAsExpected{} of the \CLthirtyeightDecided{} decided tests went as
 expected, \CLthirtyeightAgainst{} against and \CLthirtyeightNone{} had no expectation (Table~\ref{tab:table2}). Every result in

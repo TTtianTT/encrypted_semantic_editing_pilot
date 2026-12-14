@@ -2438,7 +2438,7 @@ claims:
   - id: CL95
     zh: 第二十轮实验 B（受控复测，第 5 层已见）：Gemma 2 2B weekday，同一 168 个场景、同一配对种子，第 5 层 C3 的 J14 几乎为零而 C3-U4 部分保持；第 10 层 C3 全部保持、C3-U4 略低；DiD 0.67。
     en: On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling was not needed there; at layer 5 copy composability (one-way R2N at least 90%) can hold while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
-    nature: 'as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)'
+    nature: 'as expected (twentieth round, B; a controlled re-test, layer 5 seen before; expected direction and bootstrap fixed at the lock, pass rule recorded after the lock and before any B output)'
     predictions: [v20/B/DiD]
     counter_predictions: []
     figures: []
