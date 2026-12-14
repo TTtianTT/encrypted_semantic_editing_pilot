@@ -9,8 +9,8 @@ below 90\% in \CLsixtyBaseFail{} of \CLsixtyBaseCombos{} combinations, as does e
 Figure~\ref{fig:lc2main}). In the decoder-only models the state writes also serve the other readers: S-RRR-$(N-1)$ keeps all three
 right at every step up to $2N$ in \CLeightyfourQSRRRMbar, \CLeightyfourGWSRRRMbar{} and \CLeightyfourGMSRRRMbar{} of
 \CLeightythreeN{} worlds (Figure~\ref{fig:fig1}c,d). This is not every chain: on the \CLninetyN{} new Qwen3 scenes of the
-two-lap test below, S-RRR-6 copied right at all 14 steps in \CLninetysevenCopy{} (\CLninetysevenCopyPct\%, above the 90\% criterion;
-the \CLninetysevenExcScenes{} exceptions write a wrong day; Appendix~\ref{app:v20}), and kept both
+two-lap test below, S-RRR-6 copied right at all 14 steps in \CLninetysevenCopy{} (\CLninetysevenCopyPct\%;
+Appendix~\ref{app:v20}), and kept both
 lookups right as well in \CLninetysevenFull; \CLninetysevenCopyOnly{} scenes copied right throughout with some lookup wrong (post hoc).
 
 \paragraph{Usable once is not composable.}\claim{CL84}
@@ -19,19 +19,20 @@ One rank lower, the closed form writes a first step that every reader uses: all 
 question after it in every world ($U_1=\CLeightyfourGNtwoPrevOne$ in both domains). Yet no world keeps all three readers right up to $2N$
 ($\bar M_{2N}=\CLeightyfourQNtwoMbar$ in all three cells; Figure~\ref{fig:fig1}c,d).
 
-\paragraph{The slot's states lie on harmonic planes.}\claim{CL7}\claim{CL56}\claim{CL11}
-Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projected on the discrete
-Fourier modes of the cycle they form \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), in which state $x$ sits at angle
-$2\pi kx/N$, as found for cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}
-(orthonormalized in order of $k$; Appendix~\ref{app:implementation}). The \emph{fundamental} ($k=1$) fixes
+\paragraph{The slot's states lie on harmonic planes.}\claim{CL7}\claim{CL56}\claim{CL11}\claim{CL23}
+Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$; their discrete Fourier
+components, orthonormalized in increasing order of $k$, span \emph{harmonic planes} ($k=1,\dots,\lfloor N/2\rfloor$), as found for
+cyclic features in language models~\citep{engels2025notall,karkada2026symmetries}. In the ideal harmonic model mode $k$ has phase
+$2\pi kx/N$; the measured projected angles deviate from it (up to \CLtwentythreeAngHi{} rad per step in the fundamental;
+Appendices~\ref{app:implementation} and~\ref{app:further}). The \emph{fundamental} ($k=1$) fixes
 the position on the whole cycle; higher harmonics separate neighbouring states. Its one-step change $s_1$ is the smallest of all planes
 in all \CLsevenCellsAll{} cells of the two main backbones (Appendix~\ref{app:main-details}).
 
 \paragraph{Rank $N-1$.}\claim{CL5}\claim{CL31}\claim{CL76}\claim{CL75}\claim{CL77}\claim{CL80}\claim{CL86}\claim{CL41}\claim{CL32}\claim{CL10}\claim{CL12}
 Write the clean slot code as $c(x)=\mu+\tilde c(x)$, with $\mu$ the mean of the $N$ codes and the centred states spanning a subspace
 $S$ with orthogonal projector $P_S$, and let $\Omega$ be the linear map on $S$ that sends $\tilde c(x)$ to $\tilde c(x+1)$; it exists
-whenever the $N$ codes are affinely independent ($\dim S=N-1$), and in the coordinates of each harmonic plane's Fourier pair it is the
-rotation by $2\pi k/N$ (Appendix~\ref{app:theory}).
+whenever the $N$ codes are affinely independent ($\dim S=N-1$), and in the coordinates of each Fourier pair it is the rotation by
+$2\pi k/N$, an algebraic identity whatever the measured angles (Appendix~\ref{app:theory}).
 
 \emph{Proposition~1 (Appendix~\ref{app:theory}).} If an edit $T(h)=h+\Delta h+b$ ($\Delta=UV$ for trained editors) sends every state exactly to the
 next, $T(c(x))=c(x+1)$ for all $x$ with $N-1\mapsto0$, then $\operatorname{rank}\Delta\ge\dim S$, which is $N-1$ for affinely
@@ -65,10 +66,10 @@ Gemma~2~2B weekday (four slot editors with the same initialisation, optimiser, b
 \CLeightyfiveJCOne{} to \CLeightyfiveJCthree{} with one-step training and from \CLeightyfiveJCOneUfour{} to \CLeightyfiveJCthreeUfour{}
 with unrolled training; unrolled C1 learned a step counter, not a state. At layer 5, with the lookups in the locked outcome
 ($\bar M_{2N}$), the state target alone did not help (\CLninetytwoStateHone{} [\CLninetytwoStateHoneLo, \CLninetytwoStateHoneHi], against
-our expectation), while with unrolled training it did (\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]). On
+our expectation), while with unrolled training it did (\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]; both \CLninetytwoLevel\% two-level bootstrap intervals). On
 the same \CLninetyN{} new scenes at both layers, the change in $J_{2N}$ from unrolling depended on the layer: relative to C3, C3-U4 gained
 \CLninetysevenBGainFive{} percentage points at layer 5 and lost \CLninetysevenBLossTen{} points at layer 10, where C3 already passed every
-scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi].
+scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi] (95\%, scenes resampled in pairs).
 Unrolling was thus not needed at layer 10, and its benefit at layer 5 is not a pure effect of unrolling: this controlled re-test reused a layer seen before, its pass rule was
 recorded after the lock but before its outputs, seeds differ widely, and unrolled arms cost about \CLninetytwoCERatio{} times the
 cross-entropy calls (Appendices~\ref{app:v18}--\ref{app:v20}).

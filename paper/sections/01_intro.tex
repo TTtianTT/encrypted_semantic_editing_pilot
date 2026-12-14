@@ -66,7 +66,7 @@ do not certify: comparing a readout of the edited token with the output flags un
 the subspace-confined one, and decoded chains of two cycles miss later failures.
 
 \paragraph{Protocol and scope.}\claim{CL37}
-Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules before decoding its confirmation chains (one
-pass rule was recorded after a lock but before the outputs); the lock is ours, and Appendix~\ref{app:protocol} lists every verdict, amendment and removed condition. The evidence covers single-token
+Each of \CLmetaRounds{} rounds locked its predictions and decision rules before decoding its confirmation chains (the lock is ours; exceptions:
+Section~\ref{sec:setup}); Appendix~\ref{app:protocol} lists every verdict, post-lock change and removed condition. The evidence covers single-token
 attributes in two encoder--decoder families and four decoder-only models at the layers we edited; every construction that composes uses
 clean encodings of the candidate states (Section~\ref{sec:scope}).

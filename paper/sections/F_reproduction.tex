@@ -2,8 +2,11 @@
 \paragraph{Experiment records.}
 Each round has its own record: the plan, the protocol file or files with the lock commit, and the results (decoded chains as compressed
 shard archives); most rounds also keep a deviations log, a run ledger and a report (Table~\ref{tab:timeline}).
-The anonymized supplementary material holds the code and the protocol
-files of every round, and an offline package for Figure~\ref{fig:laps-main}: the synthetic test scenes, the saved outputs of every
+The anonymized supplementary material keeps the repository layout: the code and the protocol and lock files of every round under
+\texttt{experiments/}\textit{directory}\texttt{/} (the index \texttt{PROTOCOLS.md} maps v1--v20 to the directories and lists all 47 protocol and lock
+files with their lock dates and SHA-256; Appendix~\ref{app:protocol}), the scripts of the paper under \texttt{paper/scripts/}, a
+checksum file for every file, a list of what anonymization changed (local paths and git commit identifiers only; lock commits become
+lock dates), and an offline package for Figure~\ref{fig:laps-main}: the synthetic test scenes, the saved outputs of every
 condition and seed at every step, the repeat decodes (COPY and both lookups, alone and in a batch), a standalone scorer and plotting script, the expected values and checksums. Run with
 only its own files, it rebuilds both codebooks, re-scores every text, and recomputes $G$, $L$, $W$, $\Delta_{\mathrm{lap}}$ with its
 interval, the repeat-decoding differences, $G$, $L$ and $W$ of the repeat subset from each condition's own outputs, and the figure, exiting with an error on any mismatch; it does not regenerate the outputs, which needs the models and editors. The
@@ -12,6 +15,6 @@ version.
 
 \paragraph{Paper build.}
 A generated reproduction guide lists the command for every figure, table and number with the SHA256 of each input, and the lock commit of
-every round. All numbers in the text are macros produced from the locked results by a build script; a consistency check verifies, before
+every round (it stays in the repository and is not part of the anonymous supplement). All numbers in the text are macros produced from the locked results by a build script; a consistency check verifies, before
 every commit, that each macro is defined, that each cited claim exists in the claim table (Table~\ref{tab:claims}), that each confirmed claim cites a locked
 prediction, and that no bare decimal number appears in the text.

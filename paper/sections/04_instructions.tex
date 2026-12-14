@@ -43,8 +43,7 @@ one in the edited sentence, Gemma~2~2B often names the copied target itself afte
 (\CLeightytwoCOneEchoWdLo--\CLeightytwoCOneEchoWdHi{} of the worlds on weekday, \CLeightytwoCOneEchoMoLo--\CLeightytwoCOneEchoMoHi{} on
 month), but answers right after a state write (C3-U4: $U_1=\CLeightytwoCthreeUoneMin$ in every seed). We read the write of
 unconstrained one-step C1 as an \emph{instruction} that the decoder carries out, to emit a word, rather than the next state; this reading
-fits every reader we applied to it, and a second application adds the instruction to a latent that is no longer a clean encoding. No constant vector can write states
-exactly: the increments $c(x+1)-c(x)$ of a state code sum to zero over a cycle, a constant $b\ne0$ to $Nb$.
+fits every reader we applied to it, and a second application adds the instruction to a latent that is no longer a clean encoding.
 
 \paragraph{Neither form, location nor constraints make it compose.}\claim{CL21}\claim{CL20}\claim{CL29}\claim{CL66}\claim{CL69}\claim{CL64}\claim{CL3}\claim{CL30}\claim{CL39}\claim{CL42}\claim{CL47}\claim{CL51}\claim{CL58}\claim{CL88}\claim{CL25}\claim{CL68}\claim{CL74}
 Trained with C1's objective, a LoReFT intervention, a full-rank linear map, an MLP and a single optimised vector all write instructions
@@ -63,7 +62,7 @@ projected C1's update onto the clean-state subspace, the top $N-1$ principal dir
 weekday and month, seeds 81--83, locked). Every seed copied perfectly after one step ($R_1=\CLeightyoneBartPROneMin$ on both one-way
 paths) with step-1 disagreement at most \CLeightyoneBartPDMax{} ($D\le\Dlo$: readout-consistent), yet $R_2$ was
 \CLeightyoneBartPRtwoLo--\CLeightyoneBartPRtwoHi{} and no trajectory survived two cycles ($\Rk{2N}=\CLeightyonePRtwoNMax$ on every
-path). Even agreement between copying and a state readout does not guarantee composition. Nor does a low $D$ show that the full state
+path). Nor does a low $D$ show that the full state
 was written: $D$ compares one argmax readout with the decoded day, and on Gemma~2~2B the same constraint left PREV right after one step
 in only \CLeightytwoCOnePUoneLo--\CLeightytwoCOnePUoneHi{} of the worlds. Both BART-base cells stay mixed under the locked rule
 (Appendix~\ref{app:v17}; on T5Gemma C1-P did not learn the step).

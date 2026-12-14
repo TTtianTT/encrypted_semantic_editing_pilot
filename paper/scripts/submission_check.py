@@ -12,11 +12,14 @@ Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job
     descriptor (for Type0 fonts, in the descendant font's descriptor); Type3 fonts carry their glyphs as content streams and count as
     embedded. Also the file size.
 (4) Impact Statement and AI Disclosure Statement: present (as headings), their pages, and whether they come before or after the References.
-(5) Supplement (paper v5: gzip files scanned decompressed; (6, paper v6) the final fig3_offline.zip is unpacked into a fresh directory outside git and run there, plus two tamper tests): supplement_anon.py --write into a temporary directory (the default variant, without lock_commit); file count, total size,
-    size as a zip archive, and check (2) on every file, also on its rot13 and reversed text (B72: no encoded copy either). The temporary
-    build and package directories are removed at the end."""
+(5) Supplement (paper v7.1): the final anonymous ZIP ($SUPP_ZIP, written by supplement_anon.py --zip outside the repository) as uploaded,
+    checked by supplement_check.py (structure, checksums, the 47 protocol and lock files, git commit identifiers, identity strings, Figure 3
+    from the ZIP); its result for the same ZIP SHA-256 (generated/supplement_check.json) is reused. (6) generated/fig3_offline.zip is
+    unpacked into a fresh directory outside git and run there, plus two tamper tests; the ZIP's fig3_offline/ must be byte-identical.
+    The temporary build directories are removed at the end."""
 import codecs
 import gzip
+import hashlib
 import re
 import shutil
 import subprocess
@@ -129,25 +132,26 @@ def fonts(R):
 
 
 def supplement(tmp):
-    d = tmp / 'supplement'
-    r = subprocess.run([sys.executable, str(PAPER / 'scripts/supplement_anon.py'), '--write', str(d)], cwd=PAPER / 'scripts', capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr[-2000:]
-    files = sorted(p for p in d.rglob('*') if p.is_file()); size = sum(p.stat().st_size for p in files)
-    z = tmp / 'supplement.zip'
-    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
-        for p in files: zf.write(p, p.relative_to(d))
-    hits = []; paths = []
-    for p in files:                                        # paper v5: gzip files (the Figure 3 package) are scanned decompressed
-        t = gzip.decompress(p.read_bytes()).decode(errors='replace') if p.suffix == '.gz' else p.read_text(errors='replace')
-        hits += scan_text(str(p.relative_to(d)), t, 'all'); paths += [str(p.relative_to(d)) for w in ROOTS if w in t]
-    # paper v6: the final fig3_offline.zip, unpacked into a fresh directory outside any git repository and run there with only its
-    # own files (python -I); the supplement's copy must be byte-identical; two tampered copies must fail (exit code not 0)
-    fig3 = fig3_offline(d / 'fig3_offline')
-    return dict(files=len(files), bytes=size, zip_bytes=z.stat().st_size, abs_paths=paths, fig3=fig3), hits
+    """Paper v7.1: the final anonymous ZIP (path in $SUPP_ZIP, written by supplement_anon.py --zip) is checked as uploaded, by the
+    independent supplement_check.py (structure, checksums, the 47 protocol and lock files, commit identifiers, identity, Figure 3 from the
+    ZIP with its tamper tests); its fig3_offline/ is also compared with generated/fig3_offline.zip, which is run again below."""
+    import supplement_check as sc
+    zp = Path(os.environ['SUPP_ZIP']); prev = PAPER / 'generated/supplement_check.json'
+    pj = json.loads(prev.read_text()) if prev.exists() else {}
+    # the result of supplement_check.py on this very ZIP (same SHA-256) is reused; otherwise the checks run again here
+    res = pj['result'] if pj.get('zip_sha256') == hashlib.sha256(zp.read_bytes()).hexdigest() else sc.check(zp, sc.Repo(REPO))
+    with zipfile.ZipFile(zp) as z: files, _ = sc.members(z)
+    d = tmp / 'supplement_fig3'
+    for n, b in files.items():
+        if '/fig3_offline/' in n: p = d / n.split('/fig3_offline/', 1)[1]; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b)
+    fig3 = fig3_offline(d)
+    hits = [dict(file=h['file'], line='', word=h['kind']) for h in res['identity']['hits']]
+    paths = [h['file'] for h in res['identity']['hits'] if 'directory' in h['kind'] or 'path' in h['kind']]
+    return dict(files=len(files), bytes=sum(len(b) for b in files.values()), zip_bytes=zp.stat().st_size, zip_sha=hashlib.sha256(zp.read_bytes()).hexdigest(),
+                zip_name=zp.name, abs_paths=paths, fig3=fig3, check=res), hits
 
 
 def fig3_offline(sup_dir):
-    import hashlib
     zp = PAPER / 'generated/fig3_offline.zip'; base = Path(tempfile.mkdtemp(prefix='fig3-'))
     with zipfile.ZipFile(zp) as z: z.extractall(base); names = [n for n in z.namelist() if not n.endswith('/')]
     run = base / 'fig3_offline'
@@ -222,20 +226,25 @@ def main():
     for t in ('Impact Statement', 'AI Disclosure Statement'):
         L.append(f'- {t}: ' + (f'present, page {pos[t][0]}, {rel(t)}' if pos[t] else 'MISSING') + '.')
     L.append(f'- References heading: page {pos["References"][0] if pos["References"] else "not found"}.')
-    L += ['', '## (5) Anonymous supplement (`supplement_anon.py --write`, default variant without lock_commit)', '',
-          f'- {sup["files"]} files, {sup["bytes"]:,} bytes ({sup["bytes"] / 2 ** 20:.2f} MiB); as a zip archive {sup["zip_bytes"]:,} bytes ({sup["zip_bytes"] / 2 ** 20:.2f} MiB).',
-          f'- Anonymity check (2) on every file: ' + (f'{len(sup_hits)} hits.' if sup_hits else 'no hits.')]
+    ck = sup['check']
+    L += ['', f'## (5) Anonymous supplement: the final ZIP `{sup["zip_name"]}` as uploaded (`supplement_check.py`)', '',
+          f'- {sup["files"]} files, {sup["bytes"]:,} bytes unpacked ({sup["bytes"] / 2 ** 20:.2f} MiB); ZIP {sup["zip_bytes"]:,} bytes ({sup["zip_bytes"] / 2 ** 20:.2f} MiB), SHA-256 `{sup["zip_sha"]}`.',
+          f'- Structure: {"PASS" if ck["structure"]["ok"] else "FAIL"}; checksums (SHA256SUMS, {ck["checksums"]["listed"]} files): {"PASS" if ck["checksums"]["ok"] else "FAIL"}.',
+          f'- Protocol and lock files: {ck["protocols"]["present"]} of {ck["protocols"]["expected"]} present at `experiments/<directory>/`, {ck["protocols"]["listed"]} in PROTOCOLS.md, content and lock dates checked against the repository: {"PASS" if ck["protocols"]["ok"] else "FAIL"}.',
+          f'- Git commit identifiers of the repository (full or abbreviated): {len(ck["commits"]["hits"])}: {"PASS" if ck["commits"]["ok"] else "FAIL"}.',
+          f'- Figure 3 from the ZIP (fresh directory, `python -I recompute.py`, two tamper tests): {"PASS" if ck["fig3"]["ok"] else "FAIL"}.',
+          f'- Anonymity check (2) and the identity terms on every file, name and nested content: ' + (f'{len(sup_hits)} hits.' if sup_hits else 'no hits.')]
     if sup_hits: L += ['', '| file | line | word |', '| --- | --- | --- |'] + [f'| `{h["file"]}` | {h["line"]} | `{h["word"]}` |' for h in sup_hits]
     L.append(f'- Absolute paths (the top directories of the repository and home on the build machine) in packaged files: ' + (', '.join(f'`{p}`' for p in sup['abs_paths']) if sup['abs_paths'] else 'none.'))
     f3 = sup['fig3']
     tt = f3['tamper']; ok = f3['rc'] == 0 and not f3['in_git'] and f3['supplement_identical'] and all(v['rc'] != 0 for v in tt.values())
     L += ['', '## (6) Offline recomputation of Figure 3 (`generated/fig3_offline.zip` unpacked into a fresh temporary directory, `python -I recompute.py`)', '',
           f'- {f3["files"]} files, {f3["bytes"]:,} bytes unpacked ({f3["zip_bytes"]:,} bytes zipped); run directory inside a git work tree: '
-          f'{"yes" if f3["in_git"] else "no"}; the supplement\'s `fig3_offline/` byte-identical to the ZIP: {"yes" if f3["supplement_identical"] else "no"}.',
+          f'{"yes" if f3["in_git"] else "no"}; the final supplement ZIP\'s `fig3_offline/` byte-identical to this package: {"yes" if f3["supplement_identical"] else "no"}.',
           f'- Exit code {f3["rc"]}; fig3.pdf written: {"yes" if f3["pdf"] else "no"}.',
           f'- Tamper tests (checksums updated, so only the recomputation can detect them): one expected count changed (G of Qwen3 + 1): exit code '
           f'{tt["expected_G"]["rc"]}; the EOS flag of one repeated COPY record of Gemma 2 flipped: exit code {tt["repeat_text"]["rc"]} (both must be non-zero).',
-          f'- Overall: {"PASS" if ok else "FAIL"}.', '', '```'] + f3['out'] + f3['err'] + ['```']
+          f'- Overall: {"PASS" if ok else "FAIL"}.', '', '```'] + f3['out'] + f3['err'] + ['```', '', f'Final supplement ZIP, all checks of supplement_check.py: {"PASS" if ck["ok"] else "FAIL"} (regression tests: generated/supplement_check.md).']
     if undef: L += ['', '## Undefined references (main.log)', ''] + [f'- `{u}`' for u in undef]
     (PAPER / 'generated/submission_check.md').write_text('\n'.join(L) + '\n')
     print('\n'.join(L), flush=True)
