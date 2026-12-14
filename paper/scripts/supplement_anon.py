@@ -238,7 +238,8 @@ mkdir -p ../fig3_out
 ../fig3_env/bin/python -I fig3_offline/recompute.py --out ../fig3_out
 ```
 
-The installation step needs network access. Where numpy and matplotlib are already installed, the last line can be
+`python3 -m venv` needs Python's `ensurepip` (on Debian and Ubuntu, the `python3-venv` package), and the installation step
+needs network access. Where numpy and matplotlib are already installed, the last line can be
 `python3 -I fig3_offline/recompute.py --out ../fig3_out` instead (without matplotlib, every number is still checked but no figure is
 drawn). `recompute.py` checks `fig3_offline/SHA256SUMS`, rescores every saved output, recomputes the counts, the net lap loss and its
 interval, compares them with `expected.json`, prints `mismatches 0` and exits with code 0 only if every value matches, and writes
