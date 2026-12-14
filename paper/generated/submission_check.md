@@ -22,7 +22,7 @@ Self-test of the hashed matcher on the absolute path of the local repository (a 
 
 ## (3) Fonts and file size
 
-PDF size: 1,103,854 bytes (1.05 MiB). 82 fonts; not embedded: 0.
+PDF size: 1,103,821 bytes (1.05 MiB). 82 fonts; not embedded: 0.
 
 | font | type | embedded |
 | --- | --- | --- |
@@ -115,9 +115,9 @@ PDF size: 1,103,854 bytes (1.05 MiB). 82 fonts; not embedded: 0.
 - AI Disclosure Statement: present, page 9, before the References.
 - References heading: page 9.
 
-## (5) Anonymous supplement: the final ZIP `supplement_anon_v7_2.zip` as uploaded (`supplement_check.py`)
+## (5) Anonymous supplement: the final ZIP `supplement_anon_v7_2_1.zip` as uploaded (`supplement_check.py`)
 
-- 670 files, 10,037,193 bytes unpacked (9.57 MiB); ZIP 2,765,785 bytes (2.64 MiB), SHA-256 `a5077531644695a4d5d2546320518a6ac37eebac0c067dab7b9dfeda83f7bf43`.
+- 670 files, 10,037,536 bytes unpacked (9.57 MiB); ZIP 2,765,932 bytes (2.64 MiB), SHA-256 `66e5af24aa0cf84ae7bfb11ed30549bf0cb200b6883421de28bf0d2e3105015f`.
 - Structure: PASS; checksums (SHA256SUMS, 669 files): PASS.
 - Protocol and lock files: 47 of 47 present at `experiments/<directory>/`, 47 in PROTOCOLS.md, content and lock dates checked against the repository: PASS.
 - Git commit identifiers of the repository (full or abbreviated): 0: PASS.
@@ -148,8 +148,16 @@ gemma G 123 L/W {'SRRR6': (0, 2), 'C3U4_s84': (10, 0), 'C3U4_s85': (18, 5), 'C3U
 records: main 70560, repeat lookup 11760, repeat COPY 5880
 example step 1 Thursday COPY True A R Thursday B Z Thursday
 example step 8 Thursday COPY True A C Wednesday B U Wednesday
-wrote /tmp/fig3-g0tgxwsd/fig3_offline/fig3.pdf
+wrote /tmp/fig3-lxvzrgdy/fig3_offline/fig3.pdf
 mismatches 0
 ```
 
 Final supplement ZIP, all checks of supplement_check.py: PASS (regression tests: generated/supplement_check.md).
+
+## (7) Table numbering and links (paper v7.2.1)
+
+- Captions in the PDF text: 59, numbered 1 to 59; missing numbers: none; duplicated: none; in page order: yes.
+- "Table n, continued" headers: 34; outside their table: none.
+- Table labels (tab:) of main.aux: 59; not on their caption page: none.
+- All 112 labels: PDF destination on another page than LaTeX recorded: none; anchor missing: none. Internal links: 531; to undefined destinations: 0.
+- Overall: PASS.

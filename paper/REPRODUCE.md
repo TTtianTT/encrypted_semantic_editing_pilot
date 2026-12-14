@@ -207,7 +207,7 @@ Then compile in a CPU job: `cd paper && tectonic --keep-logs main.tex` (tectonic
 |  | `experiments/round31/protocol.json` | `30b2f75c81f48419ef94419d3a0357884b365f800ae16806db82fcfdcc214db8` |
 |  | `experiments/symmetry_composability_v1/protocol.json` | `34d0220252ed2f4de627ed2e1a19855f2fd3a3e4c92137aeae214969af0427a1` |
 | claim_table | `paper/claim_map.yaml` | `39fbd5c0ca3a6beaa147378733b5c8b9657646d0172151587f3f7ed907476e7e` |
-|  | `paper/generated/section_numbers.json` | `ce8c0960b8b25148b3ba19194409af709139dc6833b024002d6ae88a535d84c4` |
+|  | `paper/generated/section_numbers.json` | `84f124ba3326e8678abe8bf38f3acdcfbbe682a3de16927ad193c32a639a5264` |
 | code_stats | `experiments/composability_mechanisms_v4/lib5.py` | `22a8c4e2a5c54814fc79247fe908af302aa522dad86a0b0c3e79d0a5d5ef8a0e` |
 | d_accept | `experiments/composability_mechanisms_v10/results/predictions.json` | `78344567ec188524a86486ad92a4c5e9c7d639d8ee5855a1c81eed0ffd014daf` |
 |  | `experiments/composability_mechanisms_v11/results/ws_bart.json` | `b287eda06eb1f4b41c417008cbf36befe91e4b4a21602217687aa8364eb4749f` |
