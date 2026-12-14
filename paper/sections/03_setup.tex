@@ -31,9 +31,13 @@ of random capital letters drawn per world, with the rows shuffled and every stat
 (Appendix~\ref{app:v18}). One edited vector is patched into all five. At step $k$ let $m_k$ indicate that COPY, LKA and LKB are all
 right; $M_1$ is the share of worlds with $m_1$, and the trajectory share $\bar M_k$ the share with $m_1,\dots,m_k$ all true. $J_k$
 requires COPY, PREV and NEXT at every step $1,\dots,k$, and $U_k$ is the share answering PREV right at step $k$ alone. By definition
-$\bar M_k\le\Rk{k}$; the gap between them is what a copy-only test misses, not by itself evidence for a mechanism. An editor
-\emph{composes} if its one-way $\Rk{2N}$ is at least 90\% and \emph{fails} if it is at most 20\%; one-way results are on the plus path
-unless stated. Intervals are 95\% bootstraps over worlds, and over seeds and then worlds where a value pools seeds (the two-lap test resamples items with the seeds fixed; Section~\ref{sec:laps}), or exact
+$\bar M_k\le\Rk{k}$; the gap between them is what a copy-only test misses, not by itself evidence for a mechanism. We evaluate
+composability for a stated set of readers, path and horizon. The default, locked in every round, is \emph{copy composability}: an
+editor \emph{composes} if its one-way $\Rk{2N}$ (two cycles; plus path unless stated) is at least 90\% and \emph{fails} if it is at
+most 20\%. Joint success with the lookups ($\bar M_k$) or with PREV and NEXT ($J_k$) is reported separately, without that threshold;
+the two can differ: at layer 5 of Gemma~2, one C3 seed copied right through $2N$ steps in \CLninetyfiveSnineoneR{} of \CLninetyN{}
+scenes but kept COPY, PREV and NEXT right in \CLninetyfiveSnineoneJ{} (Section~\ref{sec:fourier}). Exactness
+(Section~\ref{sec:fourier}) concerns maps on clean codes; every success measure is behavioural. Intervals are 95\% bootstraps over worlds, and over seeds and then worlds where a value pools seeds (the two-lap test resamples items with the seeds fixed; Section~\ref{sec:laps}), or exact
 (Clopper--Pearson) intervals where every or no world succeeds; $n$ counts world--seed records, and per-seed values are in
 Appendix~\ref{app:seed-ci}.
 

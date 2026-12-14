@@ -3,12 +3,12 @@
 Decodability, usability and composability of a latent edit come apart. Unconstrained one-step editors trained on the decoder objective
 behave as if they wrote an instruction to emit the target word: the sentence is repeated, but lookups and questions about the edited
 attribute do not see the new state, and a second edit breaks the chain. Confined to the clean-state subspace, the same objective agreed
-with a state readout at step 1 on BART-base, and still no chain survived two cycles. What composed was a write of the state: a
-closed-form step at rank $N-1$, the least an exact affine step on $N$ affinely independent codes can have, which copied correctly through
-ten cycles in the original one-way settings, though not in every new scene. Among editors trained from the identity, only those with a
-state target composed, and only in part; the benefit of unrolled training depended on the layer, copying could meet our criterion while
-the questions failed, and on new Qwen3 scenes a state-supervised editor lost lookups between two passes over the same day while copying
-stayed right.
+with a state readout at step 1 on BART-base, and still no chain survived two cycles. In our tests, what composed was a write of the state:
+a closed-form step at rank $N-1$, the least an exact affine step on $N$ affinely independent codes can have, which copied correctly
+through ten cycles in the original one-way settings, though not in every new scene. Of the editors we trained from the identity, only
+those with a state target composed, and only in part; the benefit of unrolled training depended on the layer, copying could compose while
+the questions failed, and among new Qwen3 scenes in which every editor copied right throughout, a state-supervised editor lost perfect
+lookup performance between two passes over the same day more often than it regained it.
 
 One decoded step is the wrong acceptance test for an edit that will be applied again or read by other computations: test chains as they
 will be used, with the readers that will consume them, and ask the same question again on later cycles. These results come from

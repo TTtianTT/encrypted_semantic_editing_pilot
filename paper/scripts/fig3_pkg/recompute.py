@@ -1,8 +1,9 @@
 """Offline recomputation of Figure 3 (the two-lap test) from the saved outputs in this directory. No model is loaded or run.
 
   python recompute.py            # checks SHA256SUMS, re-scores every saved text, recomputes G, L, W, the net lap loss and its
-                                 # item-bootstrap interval, the repeat-decoding counts and the example of panel (a), compares them
-                                 # with expected.json, writes results.json and fig3.pdf (fig3.pdf needs matplotlib)
+                                 # item-bootstrap interval; on the 21-scene repeat subset it rebuilds G, L and W separately from the
+                                 # main, alone and batch outputs and applies the noise rule; also the example of panel (a); it compares
+                                 # everything with expected.json (used only to check) and writes results.json and fig3.pdf
 
 Requires Python >= 3.9 and numpy; matplotlib only for the figure. Exits 1 on any mismatch with expected.json.
 Scoring (as locked): COPY is right if decoding ended (EOS) and the whitespace-normalised text equals the expected sentence; a lookup is
@@ -90,15 +91,57 @@ def model(m, scs):
         if e != 'SRRR6': dL.append((A & ~B & G).astype(int) - (~A & B & G).astype(int))
     dL = np.array(dL); item = np.array([s['item_index'] for s in scs])
     r['net_lap_loss'] = float(dL.sum(1).mean() / len(scs)); r['ci95_item'] = boot_items(dL, item)
-    diff = tot = 0                                    # repeat decoding: lookup texts that differ from the main run (alone and batch)
-    for c in ['clean'] + eds:
-        rep = gz(HERE / f'outputs/{m}/repeat_{c}.json.gz')
-        for k, st in enumerate(rep['steps']):
-            for how in ('alone', 'batch'):
-                for t in ('LKA', 'LKB'):
-                    diff += sum(a != X[c]['steps'][k][t][i] for a, i in zip(st[how][t], rep['idx'])); tot += len(rep['idx'])
-    r['repeat_lookup_differ'] = [diff, tot]
+    r['repeat'] = repeat(m, scs, X, eds)
+    r['repeat_lookup_differ'] = r['repeat']['lookup_differ']['pooled']
+    r['records'] = dict(main=sum(3 * len(st['states']) for c in X for st in X[c]['steps']))
+    r['loss_anatomy_posthoc'] = anatomy(F, G, eds[1:])
     return r, X
+
+
+def cells4(A, B, m): return {'11': int((A & B & m).sum()), '10': int((A & ~B & m).sum()), '01': int((~A & B & m).sum()), '00': int((~A & ~B & m).sum())}
+
+
+def anatomy(F, G, seeds):
+    """post hoc: lap losses L by the tables wrong in lap 2 (only A, only B, both at some step; both at one step); distinct scenes."""
+    out = dict(pairs=0, only_A=0, only_B=0, both_tables=0, both_same_step=0); sc = set()
+    for e in seeds:
+        A = lap(F[e], 0, 7, ('LKA', 'LKB')); B = lap(F[e], 7, 14, ('LKA', 'LKB')); L = A & ~B & G
+        wa = np.array([~F[e][k]['LKA'] for k in range(7, 14)]).T; wb = np.array([~F[e][k]['LKB'] for k in range(7, 14)]).T
+        a, b = wa.any(1), wb.any(1)
+        for k, v in (('pairs', L), ('only_A', L & a & ~b), ('only_B', L & ~a & b), ('both_tables', L & a & b), ('both_same_step', L & (wa & wb).any(1))):
+            out[k] += int(v.sum())
+        sc |= set(np.flatnonzero(L).tolist())
+    out['distinct_scenes'] = len(sc); return out
+
+
+def repeat(m, scs, X, eds):
+    """the locked noise subset, rebuilt for main, alone and batch from each condition's own saved outputs (G is recomputed per condition)."""
+    rep = {c: gz(HERE / f'outputs/{m}/repeat_{c}.json.gz') for c in ['clean'] + eds}; idx = rep['clean']['idx']; sub = [scs[i] for i in idx]
+    if any(rep[c]['idx'] != idx for c in rep): BAD.append(f'{m}/repeat: subset differs between conditions')
+    differ = {h: {t: 0 for t in TASKS} for h in ('alone', 'batch')}; eos = {h: 0 for h in ('alone', 'batch')}; states = 0
+    nrec = dict(lookup=0, copy=0); Fm = {h: {} for h in ('main', 'alone', 'batch')}
+    for c in ['clean'] + eds:
+        Fm['main'][c] = score([dict(states=[st['states'][i] for i in idx], **{t: [st[t][i] for i in idx] for t in TASKS}) for st in X[c]['steps']], sub)
+        for h in ('alone', 'batch'):
+            for k, st in enumerate(rep[c]['steps']):
+                mk = X[c]['steps'][k]; states += sum(st['states'][j] != mk['states'][i] for j, i in enumerate(idx))
+                for t in ('LKA', 'LKB'): differ[h][t] += sum(a != mk[t][i] for a, i in zip(st[h][t], idx))
+                differ[h]['COPY'] += sum(a[0] != mk['COPY'][i][0] for a, i in zip(st[h]['COPY'], idx))
+                eos[h] += sum(bool(a[1]) != bool(mk['COPY'][i][1]) for a, i in zip(st[h]['COPY'], idx))
+                nrec['lookup'] += 2 * len(idx); nrec['copy'] += len(idx)
+            Fm[h][c] = score([dict(states=st['states'], **st[h]) for st in rep[c]['steps']], sub)
+    cells = {}
+    for h, Fh in Fm.items():
+        Gh = lap(Fh['clean'], 0, 14, TASKS) & np.logical_and.reduce([lap(Fh[e], 0, 14, ('COPY',)) for e in eds])
+        cells[h] = {e: cells4(lap(Fh[e], 0, 7, ('LKA', 'LKB')), lap(Fh[e], 7, 14, ('LKA', 'LKB')), Gh) for e in eds}; cells[h]['G'] = int(Gh.sum())
+    lk = {h: differ[h]['LKA'] + differ[h]['LKB'] for h in differ}; tot = nrec['lookup']
+    changed = {h: any(cells[h][e][k] != cells['main'][e][k] for e in eds for k in ('10', '01')) for h in ('alone', 'batch')}
+    # the noise rule: > 2% of lookup records differ, or L or W of any editor changes on the subset; a31.py pools alone and batch,
+    # PLAN.md words it per condition; both are reported
+    return dict(subset_scenes=len(idx), records=nrec, text_differ=differ, copy_eos_differ=eos, states_differ=states,
+                lookup_differ=dict(alone=[lk['alone'], tot // 2], batch=[lk['batch'], tot // 2], pooled=[sum(lk.values()), tot]),
+                subset_cells=cells, LW_changed=changed, material=bool(sum(lk.values()) > .02 * tot or any(changed.values())),
+                material_per_condition=bool(any(v > .02 * tot / 2 for v in lk.values()) or any(changed.values())))
 
 
 def example(scs, X, block, editor, steps):
@@ -125,6 +168,19 @@ def compare(res, exp):
         if abs(r['net_lap_loss'] - v['net_lap_loss']) > 1e-12: BAD.append(f'{m}/net_lap_loss')
         if any(abs(a - b) > 1e-12 for a, b in zip(r['ci95_item'], v['ci95_item'])): BAD.append(f'{m}/ci95_item')
         if r['repeat_lookup_differ'] != v['repeat_lookup_differ']: BAD.append(f'{m}/repeat {r["repeat_lookup_differ"]} vs {v["repeat_lookup_differ"]}')
+        q, w = r['repeat'], v['repeat']
+        if q['subset_cells'] != w['subset_cells']: BAD.append(f'{m}/repeat subset G, L, W per condition')
+        for k, a, b in (('LW_changed', any(q['LW_changed'].values()), w['LW_changed']), ('material', q['material'], w['material']),
+                        ('lookup alone', q['lookup_differ']['alone'], w['lookup_differ_alone']), ('lookup batch', q['lookup_differ']['batch'], w['lookup_differ_batch']),
+                        ('copy texts', {h: q['text_differ'][h]['COPY'] for h in q['text_differ']}, w['copy_differ']), ('copy EOS', q['copy_eos_differ'], w['copy_eos_differ']),
+                        ('states', q['states_differ'], 0), ('anatomy', r['loss_anatomy_posthoc'], v['loss_anatomy_posthoc'])):
+            if a != b: BAD.append(f'{m}/{k} {a} vs {b}')
+        if q['material'] != ('noise material' in w['verdict']): BAD.append(f'{m}/noise flag and verdict disagree')
+    tot = dict(main=sum(res['models'][m]['records']['main'] for m in res['models']),
+               repeat_lookup=sum(res['models'][m]['repeat']['records']['lookup'] for m in res['models']),
+               repeat_copy=sum(res['models'][m]['repeat']['records']['copy'] for m in res['models']))
+    if tot != exp['records']: BAD.append(f'record counts {tot} vs {exp["records"]}')
+    res['records'] = tot
     for a, b in zip(res['example']['steps'], exp['example']['steps']):
         for k, v in b.items():
             if a.get(k) != v: BAD.append(f'example step {b["step"]} {k}: {a.get(k)} vs {v}')
@@ -175,6 +231,14 @@ def main():
     for m, r in res['models'].items():
         print(m, 'G', r['G'], 'L/W', {e: (v['L'], v['W']) for e, v in r['editors'].items()}, 'net lap loss %.4f [%.4f, %.4f]' % (r['net_lap_loss'], *r['ci95_item']),
               'repeat lookup differ %d/%d' % tuple(r['repeat_lookup_differ']))
+        q = r['repeat']
+        print('  repeat subset (%d scenes): lookup texts differing from main: alone %d/%d, batch %d/%d, pooled %d/%d; COPY texts %s, EOS flags %s'
+              % (q['subset_scenes'], *q['lookup_differ']['alone'], *q['lookup_differ']['batch'], *q['lookup_differ']['pooled'],
+                 {h: q['text_differ'][h]['COPY'] for h in q['text_differ']}, q['copy_eos_differ']))
+        for h, c in q['subset_cells'].items(): print('   ', h, 'G', c['G'], 'L/W', {e: (v['10'], v['01']) for e, v in c.items() if e != 'G'})
+        print('  L or W changed:', q['LW_changed'], '| noise rule triggered (as implemented, pooled):', q['material'],
+              '| (as worded, per condition):', q['material_per_condition'], '| post hoc loss anatomy:', r['loss_anatomy_posthoc'])
+    print('records: main %(main)d, repeat lookup %(repeat_lookup)d, repeat COPY %(repeat_copy)d' % res['records'])
     for s in res['example']['steps']: print('example step', s['step'], s['target'], 'COPY', s['COPY_right'], 'A', s['LKA'], s['LKA_day'], 'B', s['LKB'], s['LKB_day'])
     try:
         figure(res, out / 'fig3.pdf'); print('wrote', out / 'fig3.pdf')

@@ -1,0 +1,380 @@
+{
+ "note": "post hoc, descriptive; read only; no verdict changes",
+ "models": {
+  "qwen3_32b": {
+   "n": 168,
+   "G": 130,
+   "records_main": 35280,
+   "per_editor": {
+    "clean": {
+     "R14": 168,
+     "Mbar14": 162
+    },
+    "SRRR6": {
+     "R14": 164,
+     "Mbar14": 120
+    },
+    "C3U4_s87": {
+     "R14": 135,
+     "Mbar14": 20
+    },
+    "C3U4_s88": {
+     "R14": 165,
+     "Mbar14": 106
+    },
+    "C3U4_s89": {
+     "R14": 165,
+     "Mbar14": 123
+    }
+   },
+   "loss_anatomy": {
+    "C3U4_s87": {
+     "pairs": 75,
+     "only_A": 20,
+     "only_B": 13,
+     "both_tables": 42,
+     "both_same_step": 38
+    },
+    "C3U4_s88": {
+     "pairs": 16,
+     "only_A": 6,
+     "only_B": 8,
+     "both_tables": 2,
+     "both_same_step": 2
+    },
+    "C3U4_s89": {
+     "pairs": 8,
+     "only_A": 3,
+     "only_B": 3,
+     "both_tables": 2,
+     "both_same_step": 2
+    },
+    "all_seeds": {
+     "pairs": 99,
+     "only_A": 29,
+     "only_B": 24,
+     "both_tables": 46,
+     "both_same_step": 42,
+     "distinct_scenes": 89
+    }
+   },
+   "repeat": {
+    "subset_scenes": 21,
+    "records": {
+     "lookup": 5880,
+     "copy": 2940
+    },
+    "text_differ": {
+     "alone": {
+      "COPY": 0,
+      "LKA": 9,
+      "LKB": 8
+     },
+     "batch": {
+      "COPY": 0,
+      "LKA": 3,
+      "LKB": 1
+     }
+    },
+    "copy_eos_differ": {
+     "alone": 0,
+     "batch": 0
+    },
+    "states_differ": 0,
+    "lookup_differ": {
+     "alone": [
+      17,
+      2940
+     ],
+     "batch": [
+      4,
+      2940
+     ],
+     "pooled": [
+      21,
+      5880
+     ]
+    },
+    "subset_cells": {
+     "main": {
+      "SRRR6": {
+       "11": 14,
+       "10": 0,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s87": {
+       "11": 4,
+       "10": 5,
+       "01": 0,
+       "00": 5
+      },
+      "C3U4_s88": {
+       "11": 10,
+       "10": 1,
+       "01": 0,
+       "00": 3
+      },
+      "C3U4_s89": {
+       "11": 10,
+       "10": 1,
+       "01": 0,
+       "00": 3
+      },
+      "G": 14
+     },
+     "alone": {
+      "SRRR6": {
+       "11": 14,
+       "10": 0,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s87": {
+       "11": 4,
+       "10": 5,
+       "01": 0,
+       "00": 5
+      },
+      "C3U4_s88": {
+       "11": 10,
+       "10": 1,
+       "01": 0,
+       "00": 3
+      },
+      "C3U4_s89": {
+       "11": 10,
+       "10": 1,
+       "01": 0,
+       "00": 3
+      },
+      "G": 14
+     },
+     "batch": {
+      "SRRR6": {
+       "11": 14,
+       "10": 0,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s87": {
+       "11": 4,
+       "10": 5,
+       "01": 0,
+       "00": 5
+      },
+      "C3U4_s88": {
+       "11": 10,
+       "10": 1,
+       "01": 0,
+       "00": 3
+      },
+      "C3U4_s89": {
+       "11": 10,
+       "10": 1,
+       "01": 0,
+       "00": 3
+      },
+      "G": 14
+     }
+    },
+    "LW_changed": {
+     "alone": false,
+     "batch": false
+    },
+    "material_as_implemented": false,
+    "material_as_worded": false,
+    "rules_agree": true,
+    "verdict": "confirmed"
+   }
+  },
+  "gemma": {
+   "n": 168,
+   "G": 123,
+   "records_main": 35280,
+   "per_editor": {
+    "clean": {
+     "R14": 168,
+     "Mbar14": 124
+    },
+    "SRRR6": {
+     "R14": 168,
+     "Mbar14": 122
+    },
+    "C3U4_s84": {
+     "R14": 168,
+     "Mbar14": 106
+    },
+    "C3U4_s85": {
+     "R14": 168,
+     "Mbar14": 94
+    },
+    "C3U4_s86": {
+     "R14": 167,
+     "Mbar14": 79
+    }
+   },
+   "loss_anatomy": {
+    "C3U4_s84": {
+     "pairs": 10,
+     "only_A": 4,
+     "only_B": 5,
+     "both_tables": 1,
+     "both_same_step": 0
+    },
+    "C3U4_s85": {
+     "pairs": 18,
+     "only_A": 8,
+     "only_B": 9,
+     "both_tables": 1,
+     "both_same_step": 0
+    },
+    "C3U4_s86": {
+     "pairs": 32,
+     "only_A": 13,
+     "only_B": 14,
+     "both_tables": 5,
+     "both_same_step": 5
+    },
+    "all_seeds": {
+     "pairs": 60,
+     "only_A": 25,
+     "only_B": 28,
+     "both_tables": 7,
+     "both_same_step": 5,
+     "distinct_scenes": 52
+    }
+   },
+   "repeat": {
+    "subset_scenes": 21,
+    "records": {
+     "lookup": 5880,
+     "copy": 2940
+    },
+    "text_differ": {
+     "alone": {
+      "COPY": 0,
+      "LKA": 4,
+      "LKB": 1
+     },
+     "batch": {
+      "COPY": 0,
+      "LKA": 6,
+      "LKB": 3
+     }
+    },
+    "copy_eos_differ": {
+     "alone": 0,
+     "batch": 0
+    },
+    "states_differ": 0,
+    "lookup_differ": {
+     "alone": [
+      5,
+      2940
+     ],
+     "batch": [
+      9,
+      2940
+     ],
+     "pooled": [
+      14,
+      5880
+     ]
+    },
+    "subset_cells": {
+     "main": {
+      "SRRR6": {
+       "11": 14,
+       "10": 0,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s84": {
+       "11": 13,
+       "10": 1,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s85": {
+       "11": 7,
+       "10": 4,
+       "01": 1,
+       "00": 2
+      },
+      "C3U4_s86": {
+       "11": 10,
+       "10": 3,
+       "01": 0,
+       "00": 1
+      },
+      "G": 14
+     },
+     "alone": {
+      "SRRR6": {
+       "11": 14,
+       "10": 0,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s84": {
+       "11": 13,
+       "10": 1,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s85": {
+       "11": 9,
+       "10": 3,
+       "01": 0,
+       "00": 2
+      },
+      "C3U4_s86": {
+       "11": 10,
+       "10": 3,
+       "01": 0,
+       "00": 1
+      },
+      "G": 14
+     },
+     "batch": {
+      "SRRR6": {
+       "11": 14,
+       "10": 0,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s84": {
+       "11": 13,
+       "10": 1,
+       "01": 0,
+       "00": 0
+      },
+      "C3U4_s85": {
+       "11": 8,
+       "10": 4,
+       "01": 0,
+       "00": 2
+      },
+      "C3U4_s86": {
+       "11": 10,
+       "10": 2,
+       "01": 0,
+       "00": 2
+      },
+      "G": 14
+     }
+    },
+    "LW_changed": {
+     "alone": true,
+     "batch": true
+    },
+    "material_as_implemented": true,
+    "material_as_worded": true,
+    "rules_agree": true,
+    "verdict": "existence only (decoding noise material)"
+   }
+  }
+ },
+ "mismatches_with_locked": []
+}

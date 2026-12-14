@@ -1,6 +1,6 @@
 \section{What composes, and why rank $N-1$}\label{sec:fourier}
 
-\paragraph{Writing the state composes.}\claim{CL4}\claim{CL60}\claim{CL53}\claim{CL24}\claim{CL97}
+\paragraph{Writes of the state compose in our settings.}\claim{CL4}\claim{CL60}\claim{CL53}\claim{CL24}\claim{CL97}
 Given the state target, editors write the next state: C3-U4 reaches one-way $\Rk{2N}$ of \CLfourCThreeUfourBartVal{} and
 \CLfourCThreeUfourTfiveVal{} on month (Table~\ref{tab:table1}), at least \CLtwentyfourCThreeMin{} per seed on five further seeds, and
 \CLeighteenNineBCThreeMin{} at 9B--9B. On the copy metric, the closed-form operator fitted on the slot alone holds at rank $N-1$ in all
@@ -17,8 +17,7 @@ lookups right as well in \CLninetysevenFull; \CLninetysevenCopyOnly{} scenes cop
 One rank lower, the closed form writes a first step that every reader uses: all three are right at step 1 in \CLeightyfourQNtwoMOne{}
 (Qwen3), \CLeightyfourGWNtwoMOne{} and \CLeightyfourGMNtwoMOne{} (Gemma~2) of \CLeightythreeN{} worlds, and Gemma~2 answers the PREV
 question after it in every world ($U_1=\CLeightyfourGNtwoPrevOne$ in both domains). Yet no world keeps all three readers right up to $2N$
-($\bar M_{2N}=\CLeightyfourQNtwoMbar$ in all three cells; Figure~\ref{fig:fig1}c,d). A test of usability at one step, like a decoded
-step, is a test of that step.
+($\bar M_{2N}=\CLeightyfourQNtwoMbar$ in all three cells; Figure~\ref{fig:fig1}c,d).
 
 \paragraph{The slot's states lie on harmonic planes.}\claim{CL7}\claim{CL56}\claim{CL11}
 Averaging the clean slot encodings over worlds and removing each world's mean gives $N$ points $\bar c(x)$. Projected on the discrete
@@ -69,10 +68,8 @@ with unrolled training; unrolled C1 learned a step counter, not a state. At laye
 our expectation), while with unrolled training it did (\CLninetytwoStateHfour{} [\CLninetytwoStateHfourLo, \CLninetytwoStateHfourHi]). On
 the same \CLninetyN{} new scenes at both layers, the change in $J_{2N}$ from unrolling depended on the layer: relative to C3, C3-U4 gained
 \CLninetysevenBGainFive{} percentage points at layer 5 and lost \CLninetysevenBLossTen{} points at layer 10, where C3 already passed every
-scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi]. Copying alone can meet our
-criterion while other computations fail: at layer 5, C3 seed 91 copied right at every step to $2N$ in \CLninetyfiveSnineoneR{} of
-\CLninetyN{} scenes but kept COPY, PREV and NEXT right in \CLninetyfiveSnineoneJ. Unrolling is thus not required for composition in
-general, and its benefit at layer 5 is not a pure effect of unrolling: this controlled re-test reused a layer seen before, its rule was
+scene; the gains differ by \CLninetysevenBDiD{} points [\CLninetysevenBDiDLo, \CLninetysevenBDiDHi].
+Unrolling was thus not needed at layer 10, and its benefit at layer 5 is not a pure effect of unrolling: this controlled re-test reused a layer seen before, its rule was
 written after the lock but before its outputs, seeds differ widely, and unrolled arms cost about \CLninetytwoCERatio{} times the
 cross-entropy calls (Appendices~\ref{app:v18}--\ref{app:v20}).
 
@@ -87,8 +84,8 @@ steps; composition also depends on the learning rate (Appendices~\ref{app:v17} a
 \caption{\textbf{The same question, one lap later.} (a) One scene of the locked test, chosen after the results were seen to illustrate
 them: steps 1 and 8 have the same prompt, codebooks and target day (Thursday); COPY is right at both, but the lookups return Thursday's
 codes at step 1 and the source day's at step 8 (repeat decoding of these two steps, alone and in another batch, gives the same outputs).
-(b) Counts of the locked test: per editor, the scenes of $G$ whose two lookups are right at every step of lap 1 (steps 1--7) and wrong at
-some step of lap 2 (8--14) ($L$, up) and the reverse ($W$, down, hatched). Each bar is one frozen seed; a scene counts once per
+(b) Counts of the locked test: per editor, the scenes of $G$ whose lookups are both right at every step of lap 1 (steps 1--7) while at
+least one is wrong at some step of lap 2 (8--14) ($L$, a loss of perfect lookups; up) and the reverse ($W$, a recovery; down, hatched). Each bar is one frozen seed; a scene counts once per
 seed.}\label{fig:laps-main}
 \end{figure}
 
@@ -98,7 +95,8 @@ steps $k$ and $k+7$ share the source sentence, question, both codebooks with the
 passes if both lookups are right at all its steps. On \CLninetyfourN{} new scenes per model (new items,
 templates and codebooks; the frozen editors of the nineteenth round; locked), we kept for each model the scenes $G$ in which the clean
 target keeps COPY and both lookups right and S-RRR-6 and three C3-U4 seeds keep COPY right at all 14 steps, so no tested editor's lookups
-select $G$. Per seed, $L$ counts scenes of $G$ that pass lap 1 and fail lap 2, $W$ the reverse; the net lap loss $\Delta_{\mathrm{lap}}$
+select $G$. Per seed, $L$ counts scenes of $G$ that pass lap 1 and fail lap 2, where one wrong lookup suffices (a loss of perfect
+lookup performance), and $W$ the reverse (a recovery); the net lap loss $\Delta_{\mathrm{lap}}$
 is the mean over seeds of $(L-W)/\CLninetyfourN$, with a 95\% interval from \CLninetyfourReps{} resamples of the 21 items (eight scenes
 each; seeds fixed). On Qwen3~32B ($|G|=\CLninetyfourQG$), $L=\CLninetyfourQLa$, \CLninetyfourQLb{} and \CLninetyfourQLc{} against
 $W=\CLninetyfourQWa$, \CLninetyfourQWb{} and \CLninetyfourQWc$: \Delta_{\mathrm{lap}}=\CLninetysevenQDpt$ points [\CLninetysevenQDptLo,

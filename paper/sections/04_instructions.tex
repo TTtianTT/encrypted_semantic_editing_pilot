@@ -13,7 +13,7 @@ won; Table~\ref{tab:hypotheses}), descriptive, gate or reference; the locked tes
 C1 is trained so that the decoder outputs the target sentence after one edit, and it does: on month its one-step success is
 \CLoneCOneRoneBartVal{} on BART-base and \CLoneCOneRoneTfiveVal{} on T5Gemma ($n=\CLoneCOneRoneBartN$ each; Table~\ref{tab:table1}).
 Applied a second time it fails in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ and \CLoneCOneRtwoTfiveVal), also on five further seeds in
-each of \CLtwentyfourCells{} combinations ($\Rk{2}\le\CLtwentyfourSCOneRtwoMax$). RRR-16, of the same form but fitted on clean
+each of \CLtwentyfourCells{} combinations (largest $\Rk{2}$: \CLtwentyfourSCOneRtwoMax). RRR-16, of the same form but fitted on clean
 encodings, composes for $2N$ steps (\CLoneRRRRtwoNBartVal{} and \CLoneRRRRtwoNTfiveVal), as does the base operator in each of the ten
 single-template combinations tested. Nothing in C1's objective asks for more than one step, so its failure is permitted; the point is
 that the usual one-step check cannot tell it apart from an operator that composes.
@@ -53,7 +53,7 @@ evaluable cells). Restricted to the slot, C1 still writes an instruction in ever
 ($\Rk{2}=\CLsixtysixSlotRtwoMax$, $D=\CLsixtysixSlotDMin$), mostly outside the span of the clean codes (Figure~\ref{fig:write}).
 Trained on the decoder objective along chains of four steps, C1-U4 becomes exact inside the horizon and fails past it, a step counter
 (one-way $\Rk{2N}=\CLthreeCOneUfourBartVal$ and \CLthreeCOneUfourTfiveVal). Closure, inversion and probe constraints do not make it
-compose, and started from a state write, editors keep it only with the state target, and not always (Appendix~\ref{app:main-details}). On all four decoder-only models the decoder-trained slot editor
+compose; started from a state write, most chains break without the state target and some with it (Appendix~\ref{app:main-details}). On all four decoder-only models the decoder-trained slot editor
 writes an instruction in all \CLseventyfourAllLocked{} model--domain combinations ($\Rk{2N}=\CLseventyfourAllCOneRtwoNMax$), and the
 state-supervised one composes in \CLseventyfourAllCthreeCompose{} of its \CLseventyfourAllCthreeN{} seeds (Table~\ref{tab:do-summary}).
 
@@ -66,4 +66,4 @@ paths) with step-1 disagreement at most \CLeightyoneBartPDMax{} ($D\le\Dlo$: rea
 path). Even agreement between copying and a state readout does not guarantee composition. Nor does a low $D$ show that the full state
 was written: $D$ compares one argmax readout with the decoded day, and on Gemma~2~2B the same constraint left PREV right after one step
 in only \CLeightytwoCOnePUoneLo--\CLeightytwoCOnePUoneHi{} of the worlds. Both BART-base cells stay mixed under the locked rule
-(Appendix~\ref{app:v17}); on T5Gemma C1-P did not learn the first step.
+(Appendix~\ref{app:v17}; on T5Gemma C1-P did not learn the step).

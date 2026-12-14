@@ -12,7 +12,7 @@ Run: SCRIPT=scripts/submission_check.py sbatch --parsable --export=ALL paper/job
     descriptor (for Type0 fonts, in the descendant font's descriptor); Type3 fonts carry their glyphs as content streams and count as
     embedded. Also the file size.
 (4) Impact Statement and AI Disclosure Statement: present (as headings), their pages, and whether they come before or after the References.
-(5) Supplement (paper v5: gzip files scanned decompressed; (6) the offline Figure 3 package is run in a fresh directory): supplement_anon.py --write into a temporary directory (the default variant, without lock_commit); file count, total size,
+(5) Supplement (paper v5: gzip files scanned decompressed; (6, paper v6) the final fig3_offline.zip is unpacked into a fresh directory outside git and run there, plus two tamper tests): supplement_anon.py --write into a temporary directory (the default variant, without lock_commit); file count, total size,
     size as a zip archive, and check (2) on every file, also on its rot13 and reversed text (B72: no encoded copy either). The temporary
     build and package directories are removed at the end."""
 import codecs
@@ -140,12 +140,41 @@ def supplement(tmp):
     for p in files:                                        # paper v5: gzip files (the Figure 3 package) are scanned decompressed
         t = gzip.decompress(p.read_bytes()).decode(errors='replace') if p.suffix == '.gz' else p.read_text(errors='replace')
         hits += scan_text(str(p.relative_to(d)), t, 'all'); paths += [str(p.relative_to(d)) for w in ROOTS if w in t]
-    # paper v5: the offline Figure 3 package, copied to a fresh directory and run there with only its own files (python -I)
-    clean = tmp / 'fig3_clean'; shutil.copytree(d / 'fig3_offline', clean)
-    rr = subprocess.run([sys.executable, '-I', 'recompute.py'], cwd=clean, capture_output=True, text=True)
-    fig3 = dict(rc=rr.returncode, out=rr.stdout.strip().splitlines(), err=rr.stderr.strip().splitlines()[-5:], pdf=(clean / 'fig3.pdf').exists(),
-                files=sum(1 for p in (d / 'fig3_offline').rglob('*') if p.is_file()), bytes=sum(p.stat().st_size for p in (d / 'fig3_offline').rglob('*') if p.is_file()))
+    # paper v6: the final fig3_offline.zip, unpacked into a fresh directory outside any git repository and run there with only its
+    # own files (python -I); the supplement's copy must be byte-identical; two tampered copies must fail (exit code not 0)
+    fig3 = fig3_offline(d / 'fig3_offline')
     return dict(files=len(files), bytes=size, zip_bytes=z.stat().st_size, abs_paths=paths, fig3=fig3), hits
+
+
+def fig3_offline(sup_dir):
+    import hashlib
+    zp = PAPER / 'generated/fig3_offline.zip'; base = Path(tempfile.mkdtemp(prefix='fig3-'))
+    with zipfile.ZipFile(zp) as z: z.extractall(base); names = [n for n in z.namelist() if not n.endswith('/')]
+    run = base / 'fig3_offline'
+    in_git = subprocess.run(['git', 'rev-parse', '--is-inside-work-tree'], cwd=run, capture_output=True, text=True).returncode == 0
+    same = all((sup_dir / n.split('/', 1)[1]).read_bytes() == (base / n).read_bytes() for n in names) and \
+        len(names) == sum(1 for p in sup_dir.rglob('*') if p.is_file())
+    rr = subprocess.run([sys.executable, '-I', 'recompute.py'], cwd=run, capture_output=True, text=True)
+
+    def tampered(tag, edit):
+        t = base / f'tamper_{tag}'; shutil.copytree(run, t, ignore=shutil.ignore_patterns('results.json', 'fig3.pdf')); f = edit(t)
+        lines = [l if not l.endswith('  ' + f) else f'{hashlib.sha256((t / f).read_bytes()).hexdigest()}  {f}' for l in (t / 'SHA256SUMS').read_text().splitlines()]
+        (t / 'SHA256SUMS').write_text('\n'.join(lines) + '\n')       # checksums updated, so only the recomputation can catch it
+        r = subprocess.run([sys.executable, '-I', 'recompute.py', '--out', str(t)], cwd=t, capture_output=True, text=True)
+        return dict(rc=r.returncode, first=[l for l in r.stdout.splitlines() if l.startswith('   ')][:2])
+
+    def exp_g(t):
+        e = json.loads((t / 'expected.json').read_text()); e['models']['qwen3_32b']['G'] += 1; (t / 'expected.json').write_text(json.dumps(e, indent=1) + '\n'); return 'expected.json'
+
+    def rep_text(t):
+        f = 'outputs/gemma/repeat_C3U4_s85.json.gz'
+        with gzip.open(t / f, 'rt') as h: x = json.load(h)
+        r = x['steps'][9]['alone']['COPY'][0]; r[1] = not r[1]           # every saved repeat EOS flag equals the main run's, so this must show
+        (t / f).write_bytes(gzip.compress(json.dumps(x).encode(), mtime=0)); return f
+    tests = dict(expected_G=tampered('exp', exp_g), repeat_text=tampered('rep', rep_text))
+    return dict(rc=rr.returncode, out=rr.stdout.strip().splitlines(), err=rr.stderr.strip().splitlines()[-5:], pdf=(run / 'fig3.pdf').exists(),
+                files=len(names), bytes=sum((base / n).stat().st_size for n in names), zip_bytes=zp.stat().st_size, in_git=in_git,
+                supplement_identical=same, tamper=tests)
 
 
 def main():
@@ -199,8 +228,14 @@ def main():
     if sup_hits: L += ['', '| file | line | word |', '| --- | --- | --- |'] + [f'| `{h["file"]}` | {h["line"]} | `{h["word"]}` |' for h in sup_hits]
     L.append(f'- Absolute paths (the top directories of the repository and home on the build machine) in packaged files: ' + (', '.join(f'`{p}`' for p in sup['abs_paths']) if sup['abs_paths'] else 'none.'))
     f3 = sup['fig3']
-    L += ['', '## (6) Offline recomputation of Figure 3 (`fig3_offline/` of the supplement, copied to a fresh directory, `python -I recompute.py`)', '',
-          f'- {f3["files"]} files, {f3["bytes"]:,} bytes; exit code {f3["rc"]} ({"PASS" if f3["rc"] == 0 else "FAIL"}); fig3.pdf written: {"yes" if f3["pdf"] else "no"}.', '', '```'] + f3['out'] + f3['err'] + ['```']
+    tt = f3['tamper']; ok = f3['rc'] == 0 and not f3['in_git'] and f3['supplement_identical'] and all(v['rc'] != 0 for v in tt.values())
+    L += ['', '## (6) Offline recomputation of Figure 3 (`generated/fig3_offline.zip` unpacked into a fresh temporary directory, `python -I recompute.py`)', '',
+          f'- {f3["files"]} files, {f3["bytes"]:,} bytes unpacked ({f3["zip_bytes"]:,} bytes zipped); run directory inside a git work tree: '
+          f'{"yes" if f3["in_git"] else "no"}; the supplement\'s `fig3_offline/` byte-identical to the ZIP: {"yes" if f3["supplement_identical"] else "no"}.',
+          f'- Exit code {f3["rc"]}; fig3.pdf written: {"yes" if f3["pdf"] else "no"}.',
+          f'- Tamper tests (checksums updated, so only the recomputation can detect them): one expected count changed (G of Qwen3 + 1): exit code '
+          f'{tt["expected_G"]["rc"]}; the EOS flag of one repeated COPY record of Gemma 2 flipped: exit code {tt["repeat_text"]["rc"]} (both must be non-zero).',
+          f'- Overall: {"PASS" if ok else "FAIL"}.', '', '```'] + f3['out'] + f3['err'] + ['```']
     if undef: L += ['', '## Undefined references (main.log)', ''] + [f'- `{u}`' for u in undef]
     (PAPER / 'generated/submission_check.md').write_text('\n'.join(L) + '\n')
     print('\n'.join(L), flush=True)

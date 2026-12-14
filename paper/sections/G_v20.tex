@@ -1,6 +1,6 @@
 \subsection{The twentieth round: the same day on two laps, and two layers on the same scenes}\label{app:v20}
 
-The twentieth round asked whether a trained state writer that keeps copying right can lose the lookups between two passes over the same
+The twentieth round asked whether a trained state writer that keeps copying right can lose perfect lookup performance between two passes over the same
 day, and re-tested the layer dependence of unrolled training on identical scenes. It trained nothing: every editor is a frozen file of an
 earlier round, checked by its hash. Its post hoc part re-reads the nineteenth round's records; its new confirmation (Experiment A) uses
 new items, templates and codebooks; its layer comparison (Experiment B) re-uses the nineteenth round's test scenes and is a controlled
@@ -11,9 +11,10 @@ any of its outputs existed (Appendix~\ref{app:protocol}).
 \paragraph{Why two laps.}
 On the plus path of a weekday chain, steps $k$ and $k+7$ target the same day; within a scene the source sentence, both codebooks and
 their row order are fixed for all 14 steps, and each request is decoded afresh from the same prompt with only the slot replaced. If both
-lookups are right at every step of lap 1 (steps 1--7) and wrong at some step of lap 2 (8--14) although COPY stays right throughout, the
-edited vector has changed what it tells the lookups while still being repeated correctly; a cumulative score $\bar M_k$ cannot separate
-this from an early failure. We count such scenes ($L$) and the reverse ($W$) inside $G$: the scenes where the clean slot keeps COPY and
+lookups are right at every step of lap 1 (steps 1--7) and at least one lookup is wrong at some step of lap 2 (8--14) although COPY stays
+right throughout, the edited vector has changed what it tells the lookups while still being repeated correctly; a cumulative score
+$\bar M_k$ cannot separate this from an early failure. We count such losses of perfect lookup performance ($L$) and the reverse
+transitions, recoveries ($W$), inside $G$: the scenes where the clean slot keeps COPY and
 both lookups right at every step and S-RRR-6 and the three C3-U4 seeds copy right at every step (no lookup of a tested editor enters
 $G$). $L/|G|$ is a share of scenes, not a failure rate; the rate conditional on a correct first lap is $L/(\#(1,1)+L)$. We write the
 primary measure as $\Delta_{\mathrm{lap}}$; the protocol and result files keep its original key \texttt{D}, which is unrelated to the step-1
@@ -62,7 +63,19 @@ Table~\ref{tab:v20-a} and Figure~\ref{fig:laps-main}. On Qwen3, $|G|=\CLninetyfo
 \CLninetyfourGLc{} against $W$ = \CLninetyfourGWa, \CLninetyfourGWb{} and \CLninetyfourGWc, and $\Delta_{\mathrm{lap}}=\CLninetysevenGDpt$ points
 [\CLninetysevenGDptLo, \CLninetysevenGDptHi], but decoding the repeat subset again changed two seeds' $L$ or $W$ there (\CLninetyfourGDiffer{} of
 \CLninetyfourDifferN{} lookup records differed, against \CLninetyfourQDiffer{} on Qwen3, without any change of $L$ or $W$), so by our rule
-the loss is stated to exist on Gemma~2 and the directional claim across both models is not confirmed. S-RRR-6 has $L=\CLninetyfourQSL$
+the loss is stated to exist on Gemma~2 and the directional claim across both models is not confirmed. Rebuilt from each condition's own
+saved outputs (post hoc check of the locked counts), the subset's $G$ has \CLninetyfourQRepSubG{} scenes under the main run, alone and in
+the subset batch on both models; of \CLninetyfourRepPerN{} lookup records per condition, \CLninetyfourQRepAlone{} (alone) and
+\CLninetyfourQRepBatch{} (batch) differ on Qwen3 and \CLninetyfourGRepAlone{} and \CLninetyfourGRepBatch{} on Gemma~2, where $L$/$W$ of
+seed 85 is \CLninetyfourGRepBMainL/\CLninetyfourGRepBMainW{} in the main run, \CLninetyfourGRepBAloneL/\CLninetyfourGRepBAloneW{} alone
+and \CLninetyfourGRepBBatchL/\CLninetyfourGRepBBatchW{} in the batch, and of seed 86
+\CLninetyfourGRepCMainL/\CLninetyfourGRepCMainW, \CLninetyfourGRepCAloneL/\CLninetyfourGRepCAloneW{} and
+\CLninetyfourGRepCBatchL/\CLninetyfourGRepCBatchW; none of the \CLninetyfourRepCopyN{} repeated COPY outputs differs from the main run
+in text or end of sequence (\CLninetyfourRepCopyDiffer{} differences). The plan states the 2\% bound for each condition and the round's
+code applied it to both pooled; neither reading comes near 2\%, so the change of $L$ or $W$ alone decides the rule on Gemma~2. On Qwen3
+the three C3-U4 seeds copied right at all 14 steps in \CLninetyfourQRfourteenA, \CLninetyfourQRfourteenB{} and
+\CLninetyfourQRfourteenC{} of the \CLninetyfourN{} scenes and kept COPY and both lookups right throughout in \CLninetyfourQMfourteenA,
+\CLninetyfourQMfourteenB{} and \CLninetyfourQMfourteenC; $G$ keeps only scenes that every editor copies right throughout. S-RRR-6 has $L=\CLninetyfourQSL$
 on Qwen3 and $L=\CLninetyfourGSL$, $W=\CLninetyfourGSW$ on Gemma~2. The truncation rule was not triggered; of the lap-2 lookup errors in the
 $L$ scenes, \CLninetyfourQIntab\% (Qwen3) and \CLninetyfourGIntab\% (Gemma~2) are codes of another row of the scene's table, so the
 change is in what the lookups return, not only in the output format. The results hold for these frozen weights, layers and scenes; the
@@ -74,7 +87,11 @@ These counts were computed by a read-only script from the saved texts after the 
 changes a verdict. (i) Seeds. Given a passed first lap, the Qwen3 seeds 87 and 89 failed the second in \CLninetysevenCondA\% and
 \CLninetysevenCondC\% of the scenes of $G$; with $G$ fixed and seed 87 left out of the mean, $\Delta_{\mathrm{lap}}$ is
 \CLninetysevenDrop{} points [\CLninetysevenDropLo, \CLninetysevenDropHi] (same item bootstrap). The $L$ counts are scene--seed pairs, not
-independent scenes. (ii) Source day. Over all four Qwen3 editors, both laps and all \CLninetyfourN{} scenes, \CLninetysevenSrcAll{} of
+independent scenes: the \CLninetysevenQAnatPairs{} pairs of the three Qwen3 seeds come from \CLninetysevenQAnatScenes{} distinct scenes.
+A loss does not mean that both lookups fail: in lap 2 of these pairs, \CLninetysevenQAnatOnlyA{} have errors only in table A,
+\CLninetysevenQAnatOnlyB{} only in table B and \CLninetysevenQAnatBoth{} in both tables, \CLninetysevenQAnatSame{} of them with both
+wrong at one step (Gemma~2: \CLninetysevenGAnatPairs{} pairs from \CLninetysevenGAnatScenes{} scenes; \CLninetysevenGAnatOnlyA,
+\CLninetysevenGAnatOnlyB{} and \CLninetysevenGAnatBoth, \CLninetysevenGAnatSame{} at one step). (ii) Source day. Over all four Qwen3 editors, both laps and all \CLninetyfourN{} scenes, \CLninetysevenSrcAll{} of
 the \CLninetysevenIntabAll{} wrong answers that are a code of the table are the source day's code (\CLninetyfourGSrc\% on Gemma~2; a
 uniform wrong row would give about 17\%); these are answers, not independent scenes. Restricted to the lap-2 errors of the $L$ scenes of
 the C3-U4 seeds in $G$ on Qwen3, \CLninetysevenGLIntab{} of the \CLninetysevenGLErr{} errors are wrong codes of the table, and

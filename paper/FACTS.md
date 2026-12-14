@@ -2124,7 +2124,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL84
 
-1. **Statement.** Usable once is not composable - a rank-(N-2) state write supports all three readers at step 1 in most worlds but in no world over 2N steps, and (post hoc) a trained state writer whose copies stay right for 14 steps loses the lookups later in some worlds of some seeds.
+1. **Statement.** Usable once is not composable - a rank-(N-2) state write supports all three readers at step 1 in most worlds but in no world over 2N steps, and (post hoc) a trained state writer whose copies stay right for 14 steps loses perfect lookup performance later in some worlds of some seeds.
 2. **Status.** confirmed (eighteenth round, A3 and A5 in all three evaluable cells); the paired counterexample is post hoc (descriptive)
    - Supporting predictions: v18/A/qwen3_32b/weekday/A3 (confirmed); v18/A/qwen3_32b/weekday/A5 (confirmed); v18/A2/gemma/weekday/A3 (confirmed); v18/A2/gemma/weekday/A5 (confirmed); v18/A2/gemma/month/A3 (confirmed); v18/A2/gemma/month/A5 (confirmed)
 3. **Cells and n.** 
@@ -2347,7 +2347,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL94
 
-1. **Statement.** With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose both lookups between laps in more scenes than they gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write does not.
+1. **Statement.** With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose perfect lookup performance between laps (both lookups right at every step of lap 1, at least one wrong at some step of lap 2) in more scenes than they regain it, among new scenes where the clean target passes all three tasks and every tested editor copies right at all 14 steps; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form S-RRR-6 has no such loss.
 2. **Status.** confirmed on Qwen3 32B (as expected); on Gemma 2 2B the net lap loss (result key D) is above 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table
    - Supporting predictions: v20/A/two_laps/qwen3_32b (confirmed)
 3. **Cells and n.** 
@@ -2381,6 +2381,57 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
    - `\CLninetyfourGDiffer` = 14
    - `\CLninetyfourQDiffer` = 21
    - `\CLninetyfourDifferN` = 5,880
+   - `\CLninetyfourQRepAlone` = 17
+   - `\CLninetyfourQRepBatch` = 4
+   - `\CLninetyfourQRepSubG` = 14
+   - `\CLninetyfourQRepAMainL` = 5
+   - `\CLninetyfourQRepAMainW` = 0
+   - `\CLninetyfourQRepAAloneL` = 5
+   - `\CLninetyfourQRepAAloneW` = 0
+   - `\CLninetyfourQRepABatchL` = 5
+   - `\CLninetyfourQRepABatchW` = 0
+   - `\CLninetyfourQRepBMainL` = 1
+   - `\CLninetyfourQRepBMainW` = 0
+   - `\CLninetyfourQRepBAloneL` = 1
+   - `\CLninetyfourQRepBAloneW` = 0
+   - `\CLninetyfourQRepBBatchL` = 1
+   - `\CLninetyfourQRepBBatchW` = 0
+   - `\CLninetyfourQRepCMainL` = 1
+   - `\CLninetyfourQRepCMainW` = 0
+   - `\CLninetyfourQRepCAloneL` = 1
+   - `\CLninetyfourQRepCAloneW` = 0
+   - `\CLninetyfourQRepCBatchL` = 1
+   - `\CLninetyfourQRepCBatchW` = 0
+   - `\CLninetyfourGRepAlone` = 5
+   - `\CLninetyfourGRepBatch` = 9
+   - `\CLninetyfourGRepSubG` = 14
+   - `\CLninetyfourGRepAMainL` = 1
+   - `\CLninetyfourGRepAMainW` = 0
+   - `\CLninetyfourGRepAAloneL` = 1
+   - `\CLninetyfourGRepAAloneW` = 0
+   - `\CLninetyfourGRepABatchL` = 1
+   - `\CLninetyfourGRepABatchW` = 0
+   - `\CLninetyfourGRepBMainL` = 4
+   - `\CLninetyfourGRepBMainW` = 1
+   - `\CLninetyfourGRepBAloneL` = 3
+   - `\CLninetyfourGRepBAloneW` = 0
+   - `\CLninetyfourGRepBBatchL` = 4
+   - `\CLninetyfourGRepBBatchW` = 0
+   - `\CLninetyfourGRepCMainL` = 3
+   - `\CLninetyfourGRepCMainW` = 0
+   - `\CLninetyfourGRepCAloneL` = 3
+   - `\CLninetyfourGRepCAloneW` = 0
+   - `\CLninetyfourGRepCBatchL` = 2
+   - `\CLninetyfourGRepCBatchW` = 0
+   - `\CLninetyfourRepPerN` = 2,940
+   - `\CLninetyfourRepCopyN` = 5,880
+   - `\CLninetyfourRepCopyDiffer` = 0
+   - `\CLninetyfourQRfourteenA` = 135
+   - `\CLninetyfourQMfourteenA` = 20
+   - `\CLninetyfourQRfourteenB` = 165
+   - `\CLninetyfourQMfourteenB` = 106
+   - `\CLninetyfourQRfourteenC` = 165
+   - `\CLninetyfourQMfourteenC` = 123
    - `\CLninetyfourQIntab` = 82
    - `\CLninetyfourGIntab` = 100
    - `\CLninetyfourQSrc` = 94
@@ -2391,7 +2442,7 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL95
 
-1. **Statement.** On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling is not generally necessary; at layer 5 copying alone can meet the criterion while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
+1. **Statement.** On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling was not needed there; at layer 5 copy composability (one-way R2N at least 90%) can hold while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
 2. **Status.** as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)
    - Supporting predictions: v20/B/DiD (confirmed)
 3. **Cells and n.** 
@@ -2454,10 +2505,22 @@ Verdict strings in parentheses are quoted from the predictions table; numbers in
 
 ## CL97
 
-1. **Statement.** Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive; no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3 scenes, the net lap loss without seed 87, the source-day share of lap-2 errors, the per-layer gains of Experiment B, and NEXT answers given only as abbreviations.
+1. **Statement.** Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive; no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3 scenes, the net lap loss without seed 87, the source-day share of lap-2 errors, the per-layer gains of Experiment B, and NEXT answers given only as abbreviations; for paper v6, which tables are wrong in lap 2 of the lap losses (a loss needs only one wrong lookup).
 2. **Status.** post hoc, descriptive (re-scoring of saved texts after the results were seen); no verdict changes
 3. **Cells and n.** 
 4. **Key numbers.**
+   - `\CLninetysevenQAnatPairs` = 99
+   - `\CLninetysevenQAnatOnlyA` = 29
+   - `\CLninetysevenQAnatOnlyB` = 24
+   - `\CLninetysevenQAnatBoth` = 46
+   - `\CLninetysevenQAnatSame` = 42
+   - `\CLninetysevenQAnatScenes` = 89
+   - `\CLninetysevenGAnatPairs` = 60
+   - `\CLninetysevenGAnatOnlyA` = 25
+   - `\CLninetysevenGAnatOnlyB` = 28
+   - `\CLninetysevenGAnatBoth` = 7
+   - `\CLninetysevenGAnatSame` = 5
+   - `\CLninetysevenGAnatScenes` = 52
    - `\CLninetysevenCopy` = 164
    - `\CLninetysevenFull` = 120
    - `\CLninetysevenCopyOnly` = 44

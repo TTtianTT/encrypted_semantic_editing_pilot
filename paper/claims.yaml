@@ -12447,8 +12447,8 @@ claims:
     Qwen 61/158、3/158、0/158，Gemma 9/153、10/154、21/154。
   en: Usable once is not composable - a rank-(N-2) state write supports all three
     readers at step 1 in most worlds but in no world over 2N steps, and (post hoc)
-    a trained state writer whose copies stay right for 14 steps loses the lookups
-    later in some worlds of some seeds.
+    a trained state writer whose copies stay right for 14 steps loses perfect lookup
+    performance later in some worlds of some seeds.
   nature: confirmed (eighteenth round, A3 and A5 in all three evaluable cells); the
     paired counterexample is post hoc (descriptive)
   predictions:
@@ -13481,13 +13481,16 @@ claims:
     note: null
     pending: false
 - id: CL94
-  zh: 第二十轮实验 A（锁定，新物品、新模板、新码本，每模型 168 个场景）：同一星期几在第 k 步与第 k+7 步完全相同的输入下，C3-U4 的两张查表在第
-    1 圈全对、第 2 圈出错的场景多于相反情况。Qwen3 确认；Gemma 2 因重复解码改变子集 L/W，按锁定规则只作存在性陈述。S-RRR-6 无此现象。
+  zh: 第二十轮实验 A（锁定，新物品、新模板、新码本，每模型 168 个场景）：同一星期几在第 k 步与第 k+7 步完全相同的输入下，C3-U4 在第 1
+    圈两张表每步全对、第 2 圈至少一次查表出错（失去完美查表表现）的场景多于相反情况（限干净对照三项全对且所有被测编辑器 14 步复述全对的场景）。Qwen3
+    确认；Gemma 2 因重复解码改变子集 L/W，按锁定规则只作存在性陈述。S-RRR-6 无此现象。
   en: With the prompt, codebooks and target day identical at steps k and k+7, trained
-    state writers (C3-U4) lose both lookups between laps in more scenes than they
-    gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence
-    only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write
-    does not.
+    state writers (C3-U4) lose perfect lookup performance between laps (both lookups
+    right at every step of lap 1, at least one wrong at some step of lap 2) in more
+    scenes than they regain it, among new scenes where the clean target passes all
+    three tasks and every tested editor copies right at all 14 steps; confirmed on
+    Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule;
+    the closed-form S-RRR-6 has no such loss.
   nature: confirmed on Qwen3 32B (as expected); on Gemma 2 2B the net lap loss (result
     key D) is above 0 with its interval above 0, but repeat decoding changed the subset
     counts, so by the locked rule only existence is stated (counted against); most
@@ -13505,6 +13508,7 @@ claims:
     experiments/round31/results/a31_verdicts.json: f2709e0459fdcb8dfe34e8211f464282065924ab8417673167cb57416e02cd62
     experiments/round31/results/diag31.json: 6b309417e7f451f59cf8f7615e3ee4a0165a7c9565c36c7e8c5f4f4711d79b55
     paper/generated/r31_audit.json: 9cfabd1d21b405a4f490a97271eb4eaa88782e00158c67a536eea37e77f95954
+    paper/generated/r31_v6_checks.json: bdbf3fa0f9b64959bb8ea408f9402a1dc193a4e7ea0a52442224bfe45f40f802
   numbers:
   - macro: CLninetyfourN
     value: 168
@@ -13709,6 +13713,363 @@ claims:
     path: null
     note: null
     pending: false
+  - macro: CLninetyfourQRepAlone
+    value: 17
+    text: '17'
+    source: derived:r31v6_rep_Q_alone
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepBatch
+    value: 4
+    text: '4'
+    source: derived:r31v6_rep_Q_batch
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepSubG
+    value: 14
+    text: '14'
+    source: derived:r31v6_rep_Q_subG
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepAMainL
+    value: 5
+    text: '5'
+    source: derived:r31v6_rep_Q_a_main_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepAMainW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_a_main_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepAAloneL
+    value: 5
+    text: '5'
+    source: derived:r31v6_rep_Q_a_alone_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepAAloneW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_a_alone_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepABatchL
+    value: 5
+    text: '5'
+    source: derived:r31v6_rep_Q_a_batch_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepABatchW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_a_batch_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepBMainL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_Q_b_main_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepBMainW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_b_main_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepBAloneL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_Q_b_alone_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepBAloneW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_b_alone_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepBBatchL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_Q_b_batch_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepBBatchW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_b_batch_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepCMainL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_Q_c_main_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepCMainW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_c_main_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepCAloneL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_Q_c_alone_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepCAloneW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_c_alone_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepCBatchL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_Q_c_batch_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRepCBatchW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_Q_c_batch_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepAlone
+    value: 5
+    text: '5'
+    source: derived:r31v6_rep_G_alone
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepBatch
+    value: 9
+    text: '9'
+    source: derived:r31v6_rep_G_batch
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepSubG
+    value: 14
+    text: '14'
+    source: derived:r31v6_rep_G_subG
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepAMainL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_G_a_main_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepAMainW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_a_main_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepAAloneL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_G_a_alone_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepAAloneW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_a_alone_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepABatchL
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_G_a_batch_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepABatchW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_a_batch_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepBMainL
+    value: 4
+    text: '4'
+    source: derived:r31v6_rep_G_b_main_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepBMainW
+    value: 1
+    text: '1'
+    source: derived:r31v6_rep_G_b_main_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepBAloneL
+    value: 3
+    text: '3'
+    source: derived:r31v6_rep_G_b_alone_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepBAloneW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_b_alone_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepBBatchL
+    value: 4
+    text: '4'
+    source: derived:r31v6_rep_G_b_batch_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepBBatchW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_b_batch_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepCMainL
+    value: 3
+    text: '3'
+    source: derived:r31v6_rep_G_c_main_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepCMainW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_c_main_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepCAloneL
+    value: 3
+    text: '3'
+    source: derived:r31v6_rep_G_c_alone_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepCAloneW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_c_alone_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepCBatchL
+    value: 2
+    text: '2'
+    source: derived:r31v6_rep_G_c_batch_L
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourGRepCBatchW
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_G_c_batch_W
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourRepPerN
+    value: 2940
+    text: 2,940
+    source: derived:r31v6_rep_per_condition
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourRepCopyN
+    value: 5880
+    text: 5,880
+    source: derived:r31v6_rep_copy_records
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourRepCopyDiffer
+    value: 0
+    text: '0'
+    source: derived:r31v6_rep_copy_differ
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRfourteenA
+    value: 135
+    text: '135'
+    source: derived:r31v6_Q_R14_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQMfourteenA
+    value: 20
+    text: '20'
+    source: derived:r31v6_Q_Mbar14_a
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRfourteenB
+    value: 165
+    text: '165'
+    source: derived:r31v6_Q_R14_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQMfourteenB
+    value: 106
+    text: '106'
+    source: derived:r31v6_Q_Mbar14_b
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQRfourteenC
+    value: 165
+    text: '165'
+    source: derived:r31v6_Q_R14_c
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetyfourQMfourteenC
+    value: 123
+    text: '123'
+    source: derived:r31v6_Q_Mbar14_c
+    path: null
+    note: null
+    pending: false
   - macro: CLninetyfourQIntab
     value: 82.46445497630332
     text: '82'
@@ -13742,9 +14103,10 @@ claims:
     C3-U4 部分保持；第 10 层 C3 全部保持、C3-U4 略低；DiD 0.67。
   en: On the same scenes and paired seeds, the advantage of unrolled training for
     keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at
-    layer 10, where C3 already passes every scene, so unrolling is not generally necessary;
-    at layer 5 copying alone can meet the criterion while the questions fail (controlled
-    re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
+    layer 10, where C3 already passes every scene, so unrolling was not needed there;
+    at layer 5 copy composability (one-way R2N at least 90%) can hold while the questions
+    fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also
+    costs more compute).
   nature: as expected (twentieth round, B; a controlled re-test, layer 5 seen before;
     pass rule written before its outputs)
   predictions:
@@ -14075,7 +14437,9 @@ claims:
   en: Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive;
     no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3
     scenes, the net lap loss without seed 87, the source-day share of lap-2 errors,
-    the per-layer gains of Experiment B, and NEXT answers given only as abbreviations.
+    the per-layer gains of Experiment B, and NEXT answers given only as abbreviations;
+    for paper v6, which tables are wrong in lap 2 of the lap losses (a loss needs
+    only one wrong lookup).
   nature: post hoc, descriptive (re-scoring of saved texts after the results were
     seen); no verdict changes
   predictions: []
@@ -14087,7 +14451,92 @@ claims:
   evidence:
     experiments/round31/results/a31_verdicts.json: f2709e0459fdcb8dfe34e8211f464282065924ab8417673167cb57416e02cd62
     paper/generated/r31_v4_checks.json: 14f144228428e14c497b22e0323cb53587481322a56f19d873db34a08d372f07
+    paper/generated/r31_v6_checks.json: bdbf3fa0f9b64959bb8ea408f9402a1dc193a4e7ea0a52442224bfe45f40f802
   numbers:
+  - macro: CLninetysevenQAnatPairs
+    value: 99
+    text: '99'
+    source: derived:r31v6_anat_Q_pairs
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQAnatOnlyA
+    value: 29
+    text: '29'
+    source: derived:r31v6_anat_Q_only_A
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQAnatOnlyB
+    value: 24
+    text: '24'
+    source: derived:r31v6_anat_Q_only_B
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQAnatBoth
+    value: 46
+    text: '46'
+    source: derived:r31v6_anat_Q_both_tables
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQAnatSame
+    value: 42
+    text: '42'
+    source: derived:r31v6_anat_Q_both_same_step
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenQAnatScenes
+    value: 89
+    text: '89'
+    source: derived:r31v6_anat_Q_distinct_scenes
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGAnatPairs
+    value: 60
+    text: '60'
+    source: derived:r31v6_anat_G_pairs
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGAnatOnlyA
+    value: 25
+    text: '25'
+    source: derived:r31v6_anat_G_only_A
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGAnatOnlyB
+    value: 28
+    text: '28'
+    source: derived:r31v6_anat_G_only_B
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGAnatBoth
+    value: 7
+    text: '7'
+    source: derived:r31v6_anat_G_both_tables
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGAnatSame
+    value: 5
+    text: '5'
+    source: derived:r31v6_anat_G_both_same_step
+    path: null
+    note: null
+    pending: false
+  - macro: CLninetysevenGAnatScenes
+    value: 52
+    text: '52'
+    source: derived:r31v6_anat_G_distinct_scenes
+    path: null
+    note: null
+    pending: false
   - macro: CLninetysevenCopy
     value: 164
     text: '164'

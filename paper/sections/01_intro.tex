@@ -20,8 +20,9 @@ intervention~\citep{turner2023actadd,zou2023repe,li2023iti,wu2024reft}. Systems 
 all three: a server that computes on encrypted representations cannot read them~\citep{chen2022thex}, models can exchange key--value
 caches instead of text~\citep{fu2026c2c}, and reasoning can run in a continuous latent space~\citep{hao2024coconut}. We call an edit
 \emph{decodable} if the model repeats the edited content, \emph{usable} if other readers of the edited vector see the new state, and
-\emph{composable} if, applied $k$ times to its own output, it moves the state by $k$ steps and keeps serving those readers. Work on cyclic representations describes where states lie~\citep{engels2025notall}, and linear models of dynamics fit
-one-step maps that may drift when iterated~\citep{schmid2010dmd,venkatraman2015multistep}; we instead apply one edit to its own output,
+\emph{composable}, for a given set of readers, path and horizon, if applied $k$ times to its own output it keeps those readers right
+at every step; unless stated, the reader is COPY over two cycles (Section~\ref{sec:setup}). Unlike work that locates cyclic features~\citep{engels2025notall} or fits one-step dynamics
+that drift when iterated~\citep{schmid2010dmd,venkatraman2015multistep}, we apply one edit to its own output,
 give the same edited vector to several readers, and compare identical questions across cycles.
 
 We measure this where it can be measured exactly: a single-token cyclic attribute of a sentence (a weekday, a month), edited in the
@@ -41,7 +42,7 @@ across editor forms, write locations and probe labels, in two encoder--decoder f
 step is not composition either: confined to the clean-state subspace on BART-base, the same objective copied perfectly and agreed with a
 state readout at step 1, yet no trajectory survived two cycles.
 
-\paragraph{Does a first step that passes survive repetition? Only for writes of the state (Section~\ref{sec:fourier}).}\claim{CL95}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}\claim{CL57}\claim{CL84}\claim{CL85}\claim{CL97}
+\paragraph{Does a first step that passes survive repetition? In our tests, only for writes of the state (Section~\ref{sec:fourier}).}\claim{CL95}\claim{CL5}\claim{CL31}\claim{CL60}\claim{CL76}\claim{CL53}\claim{CL57}\claim{CL84}\claim{CL85}\claim{CL97}
 C1 fails at the second step in every world ($\Rk{2}=\CLoneCOneRtwoBartVal$ on both encoder--decoder backbones), while a closed-form map
 of the same form, fitted on clean encodings, composes. For $N$ affinely independent state codes an exact affine step needs a residual of
 rank at least $N-1$; fitted on the attribute's token, the closed form composes from that rank and fails one rank below in all
@@ -49,23 +50,22 @@ rank at least $N-1$; fitted on the attribute's token, the closed form composes f
 original one-way settings, and on new Qwen3 scenes over 14 steps in \CLninetysevenCopy{} of \CLninetyN, of which \CLninetysevenFull{}
 also kept both lookups right. One rank lower the write is usable once but does not compose: all three readers are right at the first
 step in \CLeightyfourQNtwoMOne, \CLeightyfourGWNtwoMOne{} and \CLeightyfourGMNtwoMOne{} of \CLeightythreeN{} worlds, and at every step
-up to $2N$ in none (Figure~\ref{fig:fig1}c,d). Among editors trained from the identity, only those with a loss that pulls their output
-toward the next state's encoding composed, and only in part (\CLfiftythreeSSFail{} of \CLfiftythreeSSN{} that compose over two cycles
-fall below 90\% within four, against our expectation); the benefit of unrolled training depended on the layer, and copying alone can
-meet our criterion while the neighbouring-day questions fail.
+up to $2N$ in none (Figure~\ref{fig:fig1}c,d). Of the editors we trained from the identity, only those with a loss that pulls their
+output toward the next state's encoding composed, and only in part (\CLfiftythreeSSFail{} of \CLfiftythreeSSN{} that compose over two
+cycles fall below 90\% within four, against our expectation); the benefit of unrolled training depended on the layer, and copying can
+compose while the neighbouring-day questions fail.
 
 \paragraph{Is the same question answered again? Not always, even when copying stays right (Sections~\ref{sec:fourier} and~\ref{sec:prediction}).}\claim{CL94}\claim{CL9}\claim{CL36}\claim{CL59}\claim{CL8}\claim{CL87}
-At steps $k$ and $k+N$ of a weekday chain the prompt, both codebooks and the target day are identical. On new scenes, all three seeds of a
-state-supervised editor on Qwen3~32B more often passed both lookups throughout the first cycle and failed in the second than the reverse,
-while copying stayed right (locked; Figure~\ref{fig:laps-main}); on Gemma~2~2B we saw the same pattern, but decoding a subset again changed
+At steps $k$ and $k+N$ of a weekday chain the prompt, both codebooks and the target day are identical. In new scenes where the clean
+target passed and every tested editor copied right throughout, all three seeds of a state-supervised editor on Qwen3~32B more often lost
+perfect lookup performance from the first cycle to the second (both lookups right throughout the first, one wrong in the second) than
+they regained it (locked; Figure~\ref{fig:laps-main}); on Gemma~2~2B we saw the same pattern, but decoding a subset again changed
 some counts, so only its existence is claimed and the prediction for both models together was not met. Short checks therefore screen but
 do not certify: comparing a readout of the edited token with the output flags unconstrained decoder-trained editors but passes
 the subspace-confined one, and decoded chains of two cycles miss later failures.
 
 \paragraph{Protocol and scope.}\claim{CL37}
-Each of \CLmetaRounds{} rounds was planned after the previous one and committed its predictions, thresholds and decision rules to the
-repository before decoding its confirmation chains; the lock is ours, and Appendix~\ref{app:protocol} lists every verdict, including
-those against our expectation, the amendments, and the conditions removed before a lock. The evidence covers single-token attributes,
-two encoder--decoder families and four decoder-only models of three families at the layers we edited, with lookups only where we ran
-them; every construction
-that composes uses clean encodings of the candidate states (Section~\ref{sec:scope}).
+Each of \CLmetaRounds{} rounds committed its predictions, thresholds and decision rules before decoding its confirmation chains; the lock
+is ours, and Appendix~\ref{app:protocol} lists every verdict, amendment and removed condition. The evidence covers single-token
+attributes in two encoder--decoder families and four decoder-only models at the layers we edited; every construction that composes uses
+clean encodings of the candidate states (Section~\ref{sec:scope}).

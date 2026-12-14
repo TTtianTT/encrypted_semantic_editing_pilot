@@ -127,3 +127,33 @@ for L in (5, 10):
             DERIVED_R31[f'r31_B_J_L{L}_{arm}_{w}'] = ((lambda L=L, arm=arm, i=i: read(B)['J14'][f'L{L}/{arm}'][i]), [B])
 DERIVED_R31['r31_B_L5_C3_s91_R'] = (lambda: read(B)['per_seed']['L5/C3/s91']['R14'], [B])
 DERIVED_R31['r31_B_L5_C3_s91_J'] = (lambda: read(B)['per_seed']['L5/C3/s91']['J14'], [B])
+
+def one(vals):
+    """the single value shared by every condition (fails if the conditions differ)."""
+    s = set(vals); assert len(s) == 1, s; return s.pop()
+
+
+# ---- paper v6: the anatomy of the lap losses (post hoc, r31_v6_checks.json) and the repeat subset per condition (locked verdict file) ----
+V6 = 'paper/generated/r31_v6_checks.json'
+for m in ('Q', 'G'):
+    for k in ('pairs', 'only_A', 'only_B', 'both_tables', 'both_same_step', 'distinct_scenes'):
+        DERIVED_R31[f'r31v6_anat_{m}_{k}'] = ((lambda m=m, k=k: read(V6)['models'][M[m]]['loss_anatomy']['all_seeds'][k]), [V6])
+    for h in ('alone', 'batch'):
+        DERIVED_R31[f'r31v6_rep_{m}_{h}'] = ((lambda m=m, h=h: sum(v['differ'][h][t] for e, v in a(m)['repeat'].items() if e != 'material' and e != 'subset_cells'
+                                                                       for t in ('LKA', 'LKB'))), [A])
+        for i, w in enumerate(ORDW):
+            for c, lw in (('10', 'L'), ('01', 'W')):
+                DERIVED_R31[f'r31v6_rep_{m}_{w}_{h}_{lw}'] = ((lambda m=m, h=h, i=i, c=c: a(m)['repeat']['subset_cells'][h][ed(m, i)][c]), [A])
+    for i, w in enumerate(ORDW):
+        for c, lw in (('10', 'L'), ('01', 'W')):
+            DERIVED_R31[f'r31v6_rep_{m}_{w}_main_{lw}'] = ((lambda m=m, i=i, c=c: a(m)['repeat']['subset_cells']['main'][ed(m, i)][c]), [A])
+    DERIVED_R31[f'r31v6_rep_{m}_subG'] = ((lambda m=m: one(a(m)['repeat']['subset_cells'][h]['G'] for h in ('main', 'alone', 'batch'))), [A])
+DERIVED_R31['r31v6_rep_per_condition'] = (lambda: read(V6)['models']['qwen3_32b']['repeat']['lookup_differ']['alone'][1], [V6])
+DERIVED_R31['r31v6_rep_copy_records'] = (lambda: sum(v['repeat']['records']['copy'] for v in read(V6)['models'].values()), [V6])
+DERIVED_R31['r31v6_rep_copy_differ'] = (lambda: sum(v['repeat']['text_differ'][h]['COPY'] + v['repeat']['copy_eos_differ'][h]
+                                                    for v in read(V6)['models'].values() for h in ('alone', 'batch')), [V6])
+DERIVED_R31['r31v6_rep_rules_agree'] = (lambda: int(all(v['repeat']['rules_agree'] for v in read(V6)['models'].values())), [V6])
+for m in ('Q',):
+    for i, w in enumerate(ORDW):
+        DERIVED_R31[f'r31v6_{m}_R14_{w}'] = ((lambda m=m, i=i: read(V6)['models'][M[m]]['per_editor'][ed(m, i)]['R14']), [V6])
+        DERIVED_R31[f'r31v6_{m}_Mbar14_{w}'] = ((lambda m=m, i=i: read(V6)['models'][M[m]]['per_editor'][ed(m, i)]['Mbar14']), [V6])

@@ -2151,7 +2151,7 @@ claims:
       - {macro: CLeightythreePrefixSeen, derived: r29_prefix_seen, fmt: '{:d}'}
   - id: CL84
     zh: 第十八轮 A/A′（锁定 A3、A5）：可用不等于可组合。S-RRR-(N−2) 第一步三项全对 147/160、152/160、160/160，但没有一个世界在 2N 步内始终三项全对；S-RRR-(N−1) 在三格都保持。事后（post hoc）配对反例：干净目标替换 14 步始终三项全对、C3-U4 始终复述正确且第一步两表都对的星期场景中，随后至少一次查错的比例逐种子为 Qwen 61/158、3/158、0/158，Gemma 9/153、10/154、21/154。
-    en: Usable once is not composable - a rank-(N-2) state write supports all three readers at step 1 in most worlds but in no world over 2N steps, and (post hoc) a trained state writer whose copies stay right for 14 steps loses the lookups later in some worlds of some seeds.
+    en: Usable once is not composable - a rank-(N-2) state write supports all three readers at step 1 in most worlds but in no world over 2N steps, and (post hoc) a trained state writer whose copies stay right for 14 steps loses perfect lookup performance later in some worlds of some seeds.
     nature: confirmed (eighteenth round, A3 and A5 in all three evaluable cells); the paired counterexample is post hoc (descriptive)
     predictions: [v18/A/qwen3_32b/weekday/A3, v18/A/qwen3_32b/weekday/A5, v18/A2/gemma/weekday/A3, v18/A2/gemma/weekday/A5, v18/A2/gemma/month/A3, v18/A2/gemma/month/A5]
     counter_predictions: [v18/A/gemma/weekday/A5, v18/A/gemma/month/A5]
@@ -2344,8 +2344,8 @@ claims:
       - {macro: CLninetythreeFmt, derived: r30_pb_fmt64, fmt: '{:d}'}
       - {macro: CLninetythreeReproBad, derived: r30_pb_repro_bad, fmt: '{:d}'}
   - id: CL94
-    zh: 第二十轮实验 A（锁定，新物品、新模板、新码本，每模型 168 个场景）：同一星期几在第 k 步与第 k+7 步完全相同的输入下，C3-U4 的两张查表在第 1 圈全对、第 2 圈出错的场景多于相反情况。Qwen3 确认；Gemma 2 因重复解码改变子集 L/W，按锁定规则只作存在性陈述。S-RRR-6 无此现象。
-    en: With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose both lookups between laps in more scenes than they gain them, on new items, templates and codebooks; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form write does not.
+    zh: 第二十轮实验 A（锁定，新物品、新模板、新码本，每模型 168 个场景）：同一星期几在第 k 步与第 k+7 步完全相同的输入下，C3-U4 在第 1 圈两张表每步全对、第 2 圈至少一次查表出错（失去完美查表表现）的场景多于相反情况（限干净对照三项全对且所有被测编辑器 14 步复述全对的场景）。Qwen3 确认；Gemma 2 因重复解码改变子集 L/W，按锁定规则只作存在性陈述。S-RRR-6 无此现象。
+    en: With the prompt, codebooks and target day identical at steps k and k+7, trained state writers (C3-U4) lose perfect lookup performance between laps (both lookups right at every step of lap 1, at least one wrong at some step of lap 2) in more scenes than they regain it, among new scenes where the clean target passes all three tasks and every tested editor copies right at all 14 steps; confirmed on Qwen3 32B, existence only on Gemma 2 2B under the locked decoding-noise rule; the closed-form S-RRR-6 has no such loss.
     nature: 'confirmed on Qwen3 32B (as expected); on Gemma 2 2B the net lap loss (result key D) is above 0 with its interval above 0, but repeat decoding changed the subset counts, so by the locked rule only existence is stated (counted against); most lap-2 errors are other rows of the table'
     predictions: [v20/A/two_laps/qwen3_32b]
     counter_predictions: [v20/A/two_laps/gemma]
@@ -2380,13 +2380,64 @@ claims:
       - {macro: CLninetyfourGDiffer, derived: r31_G_lw_differ, fmt: '{:d}'}
       - {macro: CLninetyfourQDiffer, derived: r31_Q_lw_differ, fmt: '{:d}'}
       - {macro: CLninetyfourDifferN, derived: r31_Q_lw_total, fmt: '{:,d}'}
+      - {macro: CLninetyfourQRepAlone, derived: r31v6_rep_Q_alone, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepBatch, derived: r31v6_rep_Q_batch, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepSubG, derived: r31v6_rep_Q_subG, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepAMainL, derived: r31v6_rep_Q_a_main_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepAMainW, derived: r31v6_rep_Q_a_main_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepAAloneL, derived: r31v6_rep_Q_a_alone_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepAAloneW, derived: r31v6_rep_Q_a_alone_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepABatchL, derived: r31v6_rep_Q_a_batch_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepABatchW, derived: r31v6_rep_Q_a_batch_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepBMainL, derived: r31v6_rep_Q_b_main_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepBMainW, derived: r31v6_rep_Q_b_main_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepBAloneL, derived: r31v6_rep_Q_b_alone_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepBAloneW, derived: r31v6_rep_Q_b_alone_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepBBatchL, derived: r31v6_rep_Q_b_batch_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepBBatchW, derived: r31v6_rep_Q_b_batch_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepCMainL, derived: r31v6_rep_Q_c_main_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepCMainW, derived: r31v6_rep_Q_c_main_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepCAloneL, derived: r31v6_rep_Q_c_alone_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepCAloneW, derived: r31v6_rep_Q_c_alone_W, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepCBatchL, derived: r31v6_rep_Q_c_batch_L, fmt: '{:d}'}
+      - {macro: CLninetyfourQRepCBatchW, derived: r31v6_rep_Q_c_batch_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepAlone, derived: r31v6_rep_G_alone, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepBatch, derived: r31v6_rep_G_batch, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepSubG, derived: r31v6_rep_G_subG, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepAMainL, derived: r31v6_rep_G_a_main_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepAMainW, derived: r31v6_rep_G_a_main_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepAAloneL, derived: r31v6_rep_G_a_alone_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepAAloneW, derived: r31v6_rep_G_a_alone_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepABatchL, derived: r31v6_rep_G_a_batch_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepABatchW, derived: r31v6_rep_G_a_batch_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepBMainL, derived: r31v6_rep_G_b_main_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepBMainW, derived: r31v6_rep_G_b_main_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepBAloneL, derived: r31v6_rep_G_b_alone_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepBAloneW, derived: r31v6_rep_G_b_alone_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepBBatchL, derived: r31v6_rep_G_b_batch_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepBBatchW, derived: r31v6_rep_G_b_batch_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepCMainL, derived: r31v6_rep_G_c_main_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepCMainW, derived: r31v6_rep_G_c_main_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepCAloneL, derived: r31v6_rep_G_c_alone_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepCAloneW, derived: r31v6_rep_G_c_alone_W, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepCBatchL, derived: r31v6_rep_G_c_batch_L, fmt: '{:d}'}
+      - {macro: CLninetyfourGRepCBatchW, derived: r31v6_rep_G_c_batch_W, fmt: '{:d}'}
+      - {macro: CLninetyfourRepPerN, derived: r31v6_rep_per_condition, fmt: '{:,d}'}
+      - {macro: CLninetyfourRepCopyN, derived: r31v6_rep_copy_records, fmt: '{:,d}'}
+      - {macro: CLninetyfourRepCopyDiffer, derived: r31v6_rep_copy_differ, fmt: '{:d}'}
+      - {macro: CLninetyfourQRfourteenA, derived: r31v6_Q_R14_a, fmt: '{:d}'}
+      - {macro: CLninetyfourQMfourteenA, derived: r31v6_Q_Mbar14_a, fmt: '{:d}'}
+      - {macro: CLninetyfourQRfourteenB, derived: r31v6_Q_R14_b, fmt: '{:d}'}
+      - {macro: CLninetyfourQMfourteenB, derived: r31v6_Q_Mbar14_b, fmt: '{:d}'}
+      - {macro: CLninetyfourQRfourteenC, derived: r31v6_Q_R14_c, fmt: '{:d}'}
+      - {macro: CLninetyfourQMfourteenC, derived: r31v6_Q_Mbar14_c, fmt: '{:d}'}
       - {macro: CLninetyfourQIntab, derived: r31_Q_intab_share, fmt: '{:.0f}'}
       - {macro: CLninetyfourGIntab, derived: r31_G_intab_share, fmt: '{:.0f}'}
       - {macro: CLninetyfourQSrc, derived: r31_Q_src_share, fmt: '{:.0f}'}
       - {macro: CLninetyfourGSrc, derived: r31_G_src_share, fmt: '{:.0f}'}
   - id: CL95
     zh: 第二十轮实验 B（受控复测，第 5 层已见）：Gemma 2 2B weekday，同一 168 个场景、同一配对种子，第 5 层 C3 的 J14 几乎为零而 C3-U4 部分保持；第 10 层 C3 全部保持、C3-U4 略低；DiD 0.67。
-    en: On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling is not generally necessary; at layer 5 copying alone can meet the criterion while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
+    en: On the same scenes and paired seeds, the advantage of unrolled training for keeping COPY, PREV and NEXT right over 2N steps appears at layer 5 and not at layer 10, where C3 already passes every scene, so unrolling was not needed there; at layer 5 copy composability (one-way R2N at least 90%) can hold while the questions fail (controlled re-test; two layers, two recipes; seeds differ; unrolling also costs more compute).
     nature: 'as expected (twentieth round, B; a controlled re-test, layer 5 seen before; pass rule written before its outputs)'
     predictions: [v20/B/DiD]
     counter_predictions: []
@@ -2444,12 +2495,24 @@ claims:
       - {macro: CLninetysixErrPlan, derived: r31_erratum_clean16_plan, fmt: '{:d}'}
   - id: CL97
     zh: 论文 v4 事后核对（只读第二十轮已保存文本，非确认）：Qwen3 S-RRR-6 在 168 个新场景上 14 步复述全对 164 个、复述及两张表全对 120 个；四个例外共 12 条写错星期的复述，均正常结束；G 内 29 个场景两圈都有查表错误；去掉 seed 87 后跨圈净下降 7.1 个百分点；G 内 L 场景第二圈 211 个查表错误中 174 个为表内错码、152 个为源日码；实验 B 中第 5 层提高、第 10 层降低；10 个 NEXT 回答只给出缩写，原解析器不识别。
-    en: Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive; no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3 scenes, the net lap loss without seed 87, the source-day share of lap-2 errors, the per-layer gains of Experiment B, and NEXT answers given only as abbreviations.
+    en: Post hoc checks of the twentieth round's saved texts for paper v4 (descriptive; no verdict changes) - S-RRR-6 copying versus lookups over 14 steps on new Qwen3 scenes, the net lap loss without seed 87, the source-day share of lap-2 errors, the per-layer gains of Experiment B, and NEXT answers given only as abbreviations; for paper v6, which tables are wrong in lap 2 of the lap losses (a loss needs only one wrong lookup).
     nature: 'post hoc, descriptive (re-scoring of saved texts after the results were seen); no verdict changes'
     predictions: []
     counter_predictions: []
     figures: [fig_laps_main]
     numbers:
+      - {macro: CLninetysevenQAnatPairs, derived: r31v6_anat_Q_pairs, fmt: '{:d}'}
+      - {macro: CLninetysevenQAnatOnlyA, derived: r31v6_anat_Q_only_A, fmt: '{:d}'}
+      - {macro: CLninetysevenQAnatOnlyB, derived: r31v6_anat_Q_only_B, fmt: '{:d}'}
+      - {macro: CLninetysevenQAnatBoth, derived: r31v6_anat_Q_both_tables, fmt: '{:d}'}
+      - {macro: CLninetysevenQAnatSame, derived: r31v6_anat_Q_both_same_step, fmt: '{:d}'}
+      - {macro: CLninetysevenQAnatScenes, derived: r31v6_anat_Q_distinct_scenes, fmt: '{:d}'}
+      - {macro: CLninetysevenGAnatPairs, derived: r31v6_anat_G_pairs, fmt: '{:d}'}
+      - {macro: CLninetysevenGAnatOnlyA, derived: r31v6_anat_G_only_A, fmt: '{:d}'}
+      - {macro: CLninetysevenGAnatOnlyB, derived: r31v6_anat_G_only_B, fmt: '{:d}'}
+      - {macro: CLninetysevenGAnatBoth, derived: r31v6_anat_G_both_tables, fmt: '{:d}'}
+      - {macro: CLninetysevenGAnatSame, derived: r31v6_anat_G_both_same_step, fmt: '{:d}'}
+      - {macro: CLninetysevenGAnatScenes, derived: r31v6_anat_G_distinct_scenes, fmt: '{:d}'}
       - {macro: CLninetysevenCopy, derived: r31v4_Q_copy14, fmt: '{:d}'}
       - {macro: CLninetysevenFull, derived: r31v4_Q_full14, fmt: '{:d}'}
       - {macro: CLninetysevenCopyOnly, derived: r31v4_Q_copyonly, fmt: '{:d}'}

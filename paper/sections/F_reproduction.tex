@@ -3,9 +3,9 @@
 Each round has its own record: the verbatim plan, the protocol file and the lock commit, the deviations log, the run ledger, the report,
 and the results (decoded chains as compressed shard archives). The anonymized supplementary material holds the code and the protocol
 files of every round, and an offline package for Figure~\ref{fig:laps-main}: the synthetic test scenes, the saved outputs of every
-condition and seed at every step, the repeat decodes, a standalone scorer and plotting script, the expected values and checksums. Run with
+condition and seed at every step, the repeat decodes (COPY and both lookups, alone and in a batch), a standalone scorer and plotting script, the expected values and checksums. Run with
 only its own files, it rebuilds both codebooks, re-scores every text, and recomputes $G$, $L$, $W$, $\Delta_{\mathrm{lap}}$ with its
-interval, the repeat-decoding differences and the figure; it does not regenerate the outputs, which needs the models and editors. The
+interval, the repeat-decoding differences, $G$, $L$ and $W$ of the repeat subset from each condition's own outputs, and the figure, exiting with an error on any mismatch; it does not regenerate the outputs, which needs the models and editors. The
 remaining decoded chains are too large for the supplement; we will release all records in a public repository with the camera-ready
 version.
 

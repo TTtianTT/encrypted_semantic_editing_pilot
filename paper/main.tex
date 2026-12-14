@@ -30,17 +30,16 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-An edit to a model's internal representation can change what the model repeats while other computations still read the original state.
-We separate decodability (the model repeats the edited content), usability (other computations read the new state) and composability
-(the edit, applied repeatedly, keeps supporting them). Across two encoder--decoder families and four decoder-only models,
-we edit single-token weekdays and months and chain edits without re-encoding. After an edit trained only on the decoder's output (C1) at
-layer 28 of Qwen3~32B, the model copied the target sentence in all \CLeightythreeQCOneCopy{} trials across three seeds but answered both
-randomized lookups correctly in only \CLeightythreeQCOneMOne; a closed-form state edit passed all three tasks in \CLeightythreeQSRRRMOne{}
-of \CLeightythreeN{} worlds. Agreement at one step is not enough: on BART-base, the same objective confined to the clean-state subspace
-copied perfectly and agreed with a state readout, yet no trajectory survived two cycles. For $N$ affinely independent codes, an exact
-affine cyclic step needs residual rank at least $N-1$; at this rank the closed form copied correctly through ten cycles in all
-\CLfiftythreeSRRRN{} original one-way settings. On new Qwen3 scenes, a state-supervised editor kept copying right, yet each of three seeds
-lost perfect lookups between identical questions one cycle apart more often than it regained them.
+Can an edited representation be read by other computations and edited again? We separate decodability (the model repeats the edit),
+usability (other computations read the new state) and composability (repeated edits keep a given set of readers right). In two
+encoder--decoder families and four decoder-only models, we edit weekdays and months, applying each edit to its own output without
+re-encoding. At layer 28 of Qwen3~32B, an edit trained only on decoder output let the model copy the target sentence in all
+\CLeightythreeQCOneCopy{} trials (three seeds), yet both codebook lookups were right in only \CLeightythreeQCOneMOne; a closed-form state
+edit got the copy and both lookups right in \CLeightythreeQSRRRMOne{} of \CLeightythreeN{} worlds. On BART-base, the same objective confined to the
+clean-state subspace copied perfectly and agreed with a state readout at step 1, yet no trajectory survived two cycles. For $N$ affinely
+independent state codes, an exact affine cyclic step needs residual rank at least $N-1$. In \CLninetyfourQG{} of
+\CLninetyfourN{} new Qwen3 scenes that passed control and copying checks, all three seeds of a state-supervised editor lost perfect lookup
+performance between identical cycles more often than they regained it.
 \end{abstract}
 
 \input{sections/01_intro}
